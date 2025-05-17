@@ -1,11 +1,16 @@
 import React from 'react';
 import {UserProvider} from './src/context/Context';
-import Routes from './src/navigations/Routes';
+import {StackNavigation} from './src/navigations/Routes';
+import {NavigationContainer} from '@react-navigation/native';
 
 export default function App() {
   return (
-    <UserProvider>
-      <Routes />
-    </UserProvider>
+    <NavigationContainer
+    // ref={navigationRef}
+    >
+      <UserProvider>
+        <StackNavigation />
+      </UserProvider>
+    </NavigationContainer>
   );
 }

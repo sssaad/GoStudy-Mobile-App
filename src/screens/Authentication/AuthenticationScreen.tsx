@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useUserContext} from '../../context/Context';
 import {
   GoogleSignin,
@@ -13,6 +13,13 @@ import {
 } from '@react-native-firebase/auth';
 import {AppMessages} from '../../constants/AppMessages';
 import {showToast} from '../../utils/CommonFunctions';
+import Authentication from '../../components/authentication/Authentication';
+import {webClientId} from '../../constants/Config';
+GoogleSignin.configure({
+  webClientId: webClientId,
+  // offlineAccess: true,
+  // forceCodeForRefreshToken: true,
+});
 
 const AuthenticationScreen = () => {
   const {isInternetConnected} = useUserContext();
@@ -23,36 +30,49 @@ const AuthenticationScreen = () => {
 
   //state that have error message text
   const [errorMessage, setErrorMessage] = useState<string>('');
+  // useEffect(() => {
+  //   onGoogleButtonPress();
+  // }, []);
 
   const onGoogleButtonPress = async () => {
     try {
-      if (!isInternetConnected) {
-        showToast(AppMessages.internet);
-        setIsLoading(false);
-        return;
-      }
-
       setErrorMessage('');
       setIsLoading(true);
 
-      // Check for Google Play Services
+      // Ensure play services are available
       await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
 
-      // Sign in and get user info (not the token)
-      await GoogleSignin.signIn();
-
-      // Get the ID token separately
+      // Sign in and get user info
       const userInfo = await GoogleSignin.signIn();
-      //   const { idToken } = await GoogleSignin.getTokens();
+      console.log('User signed in', userInfo);
       const idToken = userInfo.data?.idToken;
-
       if (!idToken) {
         throw new Error('No ID token found');
       }
 
-      // Create credential and sign in to Firebase
       const googleCredential = GoogleAuthProvider.credential(idToken);
       await signInWithCredential(getAuth(), googleCredential);
+      console.log('Firebase sign-in successful');
+      //      user
+      // :
+      // email
+      // :
+      // "kamran11106@gmail.com"
+      // familyName
+      // :
+      // "Qamar"
+      // givenName
+      // :
+      // "Kamran"
+      // id
+      // :
+      // "116856596738742651968"
+      // name
+      // :
+      // "Kamran Qamar"
+      // photo
+      // :
+      // "https://lh3.googleusercontent.com/a/ACg8ocLDtfGefwSaVpptc1fO8W8Lj0r2tur-mM9amSRnab-bykPjoA=s96-c"
     } catch (error: any) {
       if (
         !(
@@ -61,7 +81,6 @@ const AuthenticationScreen = () => {
       ) {
         showErrorMessage(AppMessages.loginWentWrong);
       }
-
       console.warn('Google sign-in error', error);
     } finally {
       setIsLoading(false);
@@ -72,6 +91,6 @@ const AuthenticationScreen = () => {
     setErrorMessage(message);
   };
 
-  return <></>;
+  return <Authentication />;
 };
 export default AuthenticationScreen;

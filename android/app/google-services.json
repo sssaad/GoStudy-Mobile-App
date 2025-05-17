@@ -12,7 +12,20 @@
           "package_name": "com.gostudy"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "651458289969-21rqluilk5r8423dhce7uga9pth3hn78.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gostudy",
+            "certificate_hash": "959e11a7acb9ac0e1777a0515bd7d6301fe0837c"
+          }
+        },
+        {
+          "client_id": "651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBfWGkSojH5RYRXjP886vb4ezo_8wET2_A"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
