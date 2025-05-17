@@ -1,5 +1,5 @@
 import {Text, TextProps} from 'react-native';
-import {AppFonts} from '../../../constants/AppFonts';
+import {Fonts} from '../../../constants/AppFonts';
 import {normalizeFont} from '../../../utils/CommonFunctions';
 
 interface IProps extends TextProps {
@@ -7,7 +7,7 @@ interface IProps extends TextProps {
   fontSize: number;
   lineHeight?: number;
   text: string | number;
-  fontType: keyof typeof AppFonts;
+  fontType: keyof typeof Fonts;
 }
 
 const CustomText = ({
@@ -27,7 +27,7 @@ const CustomText = ({
           fontSize: normalizeFont(fontSize),
           color: color ? color : 'black',
           lineHeight,
-          fontFamily: AppFonts[fontType] ?? AppFonts['regular'],
+          fontFamily: Fonts[fontType] ?? Fonts['regular'],
         },
         style,
       ]}

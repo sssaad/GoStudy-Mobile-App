@@ -1,7 +1,8 @@
-export const AppFonts = {
-  bold: 'Nunito-Bold',
-  light: 'Nunito-Light',
-  medium: 'Nunito-Medium',
-  regular: 'Nunito-Regular',
-  semiBold: 'Nunito-SemiBold',
+export const Fonts = {
+  thin: 'Lato-Thin',
+  light: 'Lato-Light',
+  regular: 'Lato-Regular',
+  bold: 'Lato-Bold',
+  medium: 'Lato-Medium',
+  semiBold: 'Lato-Semibold',
 };

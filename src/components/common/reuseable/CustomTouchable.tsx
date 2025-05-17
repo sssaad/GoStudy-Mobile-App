@@ -17,6 +17,7 @@ interface IProps extends TouchableOpacityProps {
   text: string;
   width?: number;
   fontSize: number;
+  backgroundColor: string;
   paddingHorizontal?: number;
   paddingVertical?: number;
   textColor: string;
@@ -29,6 +30,7 @@ const CustomTouchableOpacity: React.FC<IProps> = ({
   fontType,
   numberOfLines,
   paddingHorizontal,
+  backgroundColor,
   paddingVertical,
   text,
   width,
@@ -46,6 +48,7 @@ const CustomTouchableOpacity: React.FC<IProps> = ({
         {width},
         style,
         {
+          backgroundColor: backgroundColor,
           paddingHorizontal: paddingHorizontal
             ? normalizeWidth(paddingHorizontal)
             : normalizeWidth(10),
@@ -73,8 +76,8 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: borderWidth,
-    borderRadius: buttonBorderRadius,
+
+    borderRadius: 5,
   },
 });
 

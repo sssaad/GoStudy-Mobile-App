@@ -4,4 +4,5 @@ export const AppColors = {
   borderColor: '#CECECE',
   shadowColor: '#a6a6a6',
   placeholderColor: '',
+  primaryColor: '#019DF6',
 };
