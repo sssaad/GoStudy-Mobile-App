@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "651458289969",
+    "project_id": "gostudy-5bcf8",
+    "storage_bucket": "gostudy-5bcf8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:651458289969:android:692d26e816c229b6475010",
+        "android_client_info": {
+          "package_name": "com.gostudy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfWGkSojH5RYRXjP886vb4ezo_8wET2_A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
