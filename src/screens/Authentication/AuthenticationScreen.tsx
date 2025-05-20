@@ -15,6 +15,12 @@ import {AppMessages} from '../../constants/AppMessages';
 import {showToast} from '../../utils/CommonFunctions';
 import Authentication from '../../components/authentication/Authentication';
 import {webClientId} from '../../constants/Config';
+import {
+  addUserService,
+  getRoleService,
+  getTokenService,
+  userLoginService,
+} from '../../services/LoginServices';
 GoogleSignin.configure({
   webClientId: webClientId,
   // offlineAccess: true,
@@ -30,9 +36,10 @@ const AuthenticationScreen = () => {
 
   //state that have error message text
   const [errorMessage, setErrorMessage] = useState<string>('');
-  // useEffect(() => {
-  //   onGoogleButtonPress();
-  // }, []);
+  useEffect(() => {
+    console.log('I am called');
+    login();
+  }, []);
 
   const onGoogleButtonPress = async () => {
     try {
@@ -87,6 +94,20 @@ const AuthenticationScreen = () => {
     }
   };
 
+  const login = async () => {
+    try {
+      console.log('i am called');
+      let data = {
+        token:
+          '879d4450e46582c78696404466948f3df1388242c7ff2e8992bbf85e432cc290',
+      };
+
+      let response = await getRoleService(data.token);
+      console.log('response------>', response);
+    } catch (error) {
+      console.log('error');
+    }
+  };
   const showErrorMessage = (message: string) => {
     setErrorMessage(message);
   };
