@@ -4,5 +4,5 @@ declare module '*.webp' {
 }
 
 declare module globalThis {
-  var authToken: string;
+  var token: string;
 }

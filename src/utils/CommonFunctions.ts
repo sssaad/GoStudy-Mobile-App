@@ -5,6 +5,17 @@ import {initialWindowMetrics} from 'react-native-safe-area-context';
 import moment from 'moment';
 import {AppColors} from '../constants/AppColors';
 import {AxiosError} from 'axios';
+import {
+  GoogleSignin,
+  SignInResponse,
+  isErrorWithCode,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
+import {
+  GoogleAuthProvider,
+  getAuth,
+  signInWithCredential,
+} from '@react-native-firebase/auth';
 
 const figmaScreenWidth = 440;
 const figmaScreenHeight = 932;
@@ -85,4 +96,24 @@ export const getRelativeDate = (timestamp: string, title: string): string => {
   if (daysDifference === 0) return 'Today';
   if (daysDifference === 1) return 'Yesterday';
   return `${daysDifference} days ago`;
+};
+
+export const handleGoogleLogin = async () => {
+  try {
+    await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
+
+    const userInfo: SignInResponse = await GoogleSignin.signIn();
+    // console.log('User signed in', userInfo);
+    const idToken = userInfo.data?.idToken;
+    if (!idToken) {
+      throw new Error('No ID token found');
+    }
+
+    const googleCredential = GoogleAuthProvider.credential(idToken);
+    await signInWithCredential(getAuth(), googleCredential);
+    console.log('Firebase sign-in successful');
+    return userInfo;
+  } catch (error: any) {
+    throw error;
+  }
 };

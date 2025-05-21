@@ -1,0 +1,166 @@
+import {useEffect, useState} from 'react';
+import {useUserContext} from '../../context/Context';
+import {
+  GoogleSignin,
+  SignInResponse,
+  isErrorWithCode,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
+
+import {webClientId} from '../../constants/Config';
+import {addUserService} from '../../services/AuthenticatonServices';
+import Register from '../../components/authentication/Register';
+import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
+import {AppMessages} from '../../constants/AppMessages';
+import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
+import {MainStackScreenProps} from '../../@types/NavigationTypes';
+
+GoogleSignin.configure({
+  webClientId: webClientId,
+  offlineAccess: true,
+  // forceCodeForRefreshToken: true,
+});
+
+const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
+  const {isInternetConnected, roles} = useUserContext();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  const [userInfo, setUserInfo] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    phoneNumber: '',
+  });
+  const [errors, setErrors] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    phoneNumber: '',
+  });
+
+  useEffect(() => {
+    const filterResult = roles.find(item => item.rolename.includes('teacher'));
+    setSelectedrole(filterResult ?? null);
+  }, []);
+
+  const onChange = (key: string, value: string) => {
+    setUserInfo(prev => ({...prev, [key]: value}));
+    setErrors(prev => ({...prev, [key]: ''}));
+  };
+  const handleValidateFields = () => {
+    const newErrors: any = {};
+    if (!userInfo.name.trim()) newErrors.name = AppMessages.nameRequired;
+    if (!userInfo.email.trim()) newErrors.email = AppMessages.emailRequired;
+    if (!userInfo.password.trim())
+      newErrors.password = AppMessages.passwordRequired;
+    if (!userInfo.confirmPassword.trim())
+      newErrors.confirmPassword = AppMessages.confirmPassRequired;
+    if (!userInfo.phoneNumber.trim())
+      newErrors.phoneNumber = AppMessages.phoneNumRequired;
+    if (userInfo.password !== userInfo.confirmPassword) {
+      newErrors.confirmPassword = AppMessages.passwordNotMatch;
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+
+    // if (key === 'name' && !alphabetsOnlyRegex.test(value)) {
+    //   return;
+    // } else if (key === 'email' && emailRegex.test(value)) {
+    //   return;
+    // }
+    // else if (key === 'password' && !strongPasswordRegex.test(value)) {
+    // }
+    //  else if (key === 'confirmPassword' && !strongPasswordRegex.test(value)) {
+    // }
+    // else if (key === 'phoneNumber' && !phoneNumberRegex.test(value)) {
+    //   return;
+    // }
+  };
+  const onPressRegister = () => {
+    if (!isInternetConnected) {
+      showToast(AppMessages.internet);
+      return;
+    }
+    if (!selectedRole) {
+      showToast(AppMessages.selectRole);
+      return;
+    }
+    if (handleValidateFields()) {
+      setLoading(true);
+      handleAddUser();
+    }
+  };
+  const handleAddUser = async () => {
+    try {
+      const data = {
+        fullname: userInfo.name,
+        // userid: 'test',
+        email: userInfo.email,
+        password: userInfo.password,
+        firstname: userInfo.name,
+        lastname: userInfo.name,
+        // country: 'pak',
+        roleid: selectedRole?.roleid!,
+        // city: 'rwp',
+      };
+      const response = await addUserService(data);
+      if (response.statusCode === 200) {
+        // navigation to dashboard
+      } else {
+        if (response.message.includes('Duplicate entry')) {
+          showToast(AppMessages.emailExist);
+        } else {
+          showToast(AppMessages.unableRegister);
+        }
+      }
+    } catch (error) {
+      showToast(AppMessages.unableRegister);
+      console.log('Erorr arises on adding user');
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onSelectRole = (role: IRole) => {
+    setSelectedrole(role);
+  };
+
+  const onpressGoogle = async () => {
+    try {
+      const result: SignInResponse = await handleGoogleLogin();
+      console.log('reult', result);
+    } catch (error: any) {
+      if (
+        !(
+          isErrorWithCode(error) && error.code === statusCodes.SIGN_IN_CANCELLED
+        )
+      ) {
+        // showErrorMessage(AppMessages.loginWentWrong);
+      } else {
+        // something went wrong
+      }
+      console.warn('Google sign-in error', error);
+    }
+  };
+  const onPressLogin = () => {
+    navigation.navigate('Login');
+  };
+
+  return (
+    <Register
+      loading={loading}
+      roles={roles}
+      selectedRole={selectedRole}
+      userInfo={userInfo}
+      errors={errors}
+      onChange={onChange}
+      onSelectRole={onSelectRole}
+      onPressRegister={onPressRegister}
+      onpressGoogle={onpressGoogle}
+      onPressLogin={onPressLogin}
+    />
+  );
+};
+export default RegisterScreen;

@@ -1,0 +1,134 @@
+import {useEffect, useState} from 'react';
+import Login from '../../components/authentication/Login';
+import {useUserContext} from '../../context/Context';
+import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
+import {AppMessages} from '../../constants/AppMessages';
+import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
+import {
+  SignInResponse,
+  isErrorWithCode,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
+import {emailRegex, simplePasswordRegex} from '../../constants/Regex';
+import {userLoginService} from '../../services/AuthenticatonServices';
+import {MainStackScreenProps} from '../../@types/NavigationTypes';
+
+const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
+  const {isInternetConnected, roles} = useUserContext();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  const [userInfo, setUserInfo] = useState({
+    email: '',
+    password: '',
+  });
+  const [errors, setErrors] = useState({
+    email: '',
+    password: '',
+  });
+
+  useEffect(() => {
+    const filterResult = roles.find(item => item.rolename.includes('teacher'));
+    setSelectedrole(filterResult ?? null);
+  }, []);
+
+  const onChange = (key: string, value: string) => {
+    setUserInfo(prev => ({...prev, [key]: value}));
+    setErrors(prev => ({...prev, [key]: ''}));
+  };
+
+  const handleValidateFields = () => {
+    const newErrors: any = {};
+    if (!userInfo.email.trim()) {
+      newErrors.email = AppMessages.emailRequired;
+    } else if (!emailRegex.test(userInfo.email.trim())) {
+      newErrors.email = AppMessages.invalidEmail;
+    }
+
+    // Password validation
+    if (!userInfo.password.trim()) {
+      newErrors.password = AppMessages.passwordRequired;
+    } else if (!simplePasswordRegex.test(userInfo.password.trim())) {
+      newErrors.password = AppMessages.weakPassword;
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  const onPressLogin = () => {
+    try {
+      if (!isInternetConnected) {
+        showToast(AppMessages.internet);
+        return;
+      }
+      if (!selectedRole) {
+        showToast(AppMessages.selectRole);
+        return;
+      }
+      if (handleValidateFields()) {
+        setLoading(true);
+        handleLogin();
+      }
+    } catch (error) {}
+  };
+  const handleLogin = async () => {
+    try {
+      let data = {
+        userid: userInfo.email,
+        password: userInfo.password,
+      };
+      const response = await userLoginService(data);
+      console.log('Rep of login ::', response);
+      if (response.statusCode === 200) {
+        console.log('Navigation+++');
+      } else {
+        if (response.message.includes('Invalid Login')) {
+          showToast(AppMessages.invalidCreds);
+        } else {
+          showToast(AppMessages.unableLogin);
+        }
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      console.log('Error arises on login ', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onSelectRole = (role: IRole) => {
+    setSelectedrole(role);
+  };
+  const onpressGoogle = async () => {
+    try {
+      const result: SignInResponse = await handleGoogleLogin();
+      console.log('reult', result);
+    } catch (error: any) {
+      if (
+        !(
+          isErrorWithCode(error) && error.code === statusCodes.SIGN_IN_CANCELLED
+        )
+      ) {
+        // showErrorMessage(AppMessages.loginWentWrong);
+      } else {
+        // something went wrong
+      }
+      console.warn('Google sign-in error', error);
+    }
+  };
+  const onPressForget = () => {
+    navigation.navigate('ForgetPassword');
+  };
+  return (
+    <Login
+      loading={loading}
+      roles={roles}
+      selectedRole={selectedRole}
+      userInfo={userInfo}
+      errors={errors}
+      onChange={onChange}
+      onSelectRole={onSelectRole}
+      onPressLogin={onPressLogin}
+      onpressGoogle={onpressGoogle}
+      onPressForget={onPressForget}
+    />
+  );
+};
+export default LoginScreen;

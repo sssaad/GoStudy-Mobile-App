@@ -1,9 +1,12 @@
-import React from 'react';
-import {View, Text, StyleSheet, Image, TouchableOpacity} from 'react-native';
+import React, {memo} from 'react';
+import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
 import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
 import CustomText from '../common/reuseable/CustomText';
+import {activeOpacity} from '../../constants/AppConstants';
 
-interface IProps {}
+interface IProps {
+  onpressGoogle: () => void;
+}
 const RenderLoginMethod = (props: IProps) => {
   return (
     <View>
@@ -11,7 +14,10 @@ const RenderLoginMethod = (props: IProps) => {
         source={require('../../assets/images/subscription/loginImage.webp')}
         style={{width: normalizeWidth(289), height: normalizeHeight(35)}}
       />
-      <TouchableOpacity style={styles.btnStyling}>
+      <TouchableOpacity
+        style={styles.btnStyling}
+        activeOpacity={activeOpacity}
+        onPress={props.onpressGoogle}>
         <View style={styles.innerBtn}>
           <Image
             source={require('../../assets/images/subscription/googleIcon.png')}
@@ -27,7 +33,7 @@ const RenderLoginMethod = (props: IProps) => {
         </View>
       </TouchableOpacity>
       {/* facebook */}
-      <TouchableOpacity style={styles.btnStyling}>
+      {/* <TouchableOpacity style={styles.btnStyling}>
         <View style={styles.innerBtn}>
           <Image
             source={require('../../assets/images/subscription/facebookIcon.png')}
@@ -41,7 +47,7 @@ const RenderLoginMethod = (props: IProps) => {
             style={{marginLeft: normalizeWidth(16)}}
           />
         </View>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 };
@@ -65,4 +71,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default RenderLoginMethod;
+export default memo(RenderLoginMethod);

@@ -1,1 +1,4 @@
-export interface abc {}
+export interface ILoader {
+  loading: boolean;
+  isnotTransparent?: boolean;
+}

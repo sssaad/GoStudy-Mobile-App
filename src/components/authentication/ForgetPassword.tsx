@@ -3,7 +3,6 @@ import {
   ImageBackground,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
@@ -16,19 +15,25 @@ import {
 } from '../../utils/CommonFunctions';
 import {Fonts} from '../../constants/AppFonts';
 import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {AppColors} from '../../constants/AppColors';
+import {ILoader} from '../../@types/CommonTypes';
+import Loader from '../common/reuseable/Loader';
 
-import {memo} from 'react';
-import RenderLoginMethod from '../resuableComponents/RenderLoginMethod';
+interface IProps extends ILoader {
+  userInfo: IUserInfo;
+  errors: IUserInfo;
+  onChange: (key: string, value: string) => void;
+  onPressRecovery: () => void;
+}
 
-const LoginCard = memo(() => {
-  return <RenderLoginMethod />;
-});
+interface IUserInfo {
+  email: string;
+}
 
-const Authentication = () => {
+const ForgetPassword = (props: IProps) => {
   return (
     <View style={styles.mainContainer}>
+      <Loader loading={props.loading} />
       <ScrollView
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
@@ -42,15 +47,11 @@ const Authentication = () => {
             width: '100%',
           }}>
           <Image
-            source={require('../../assets/images/subscription/Banner.webp')}
+            source={require('../../assets/images/subscription/password.webp')}
             style={{
               width: normalizeWidth(332),
-              height: imageAspectHeight(302, 298),
+              height: imageAspectHeight(332, 298),
             }}
-          />
-          <Image
-            source={require('../../assets/images/subscription/studentFocused.webp')}
-            style={styles.studentImage}
           />
         </ImageBackground>
 
@@ -68,58 +69,43 @@ const Authentication = () => {
           <View style={styles.registerInnerContainer}>
             <CustomText
               fontSize={20}
-              text={'Register Your Account '}
+              text={'Forgot Password '}
               fontType={'semiBold'}
             />
 
             <TextInput
-              style={[
-                styles.textInputStyling,
-                {marginTop: normalizeHeight(21.6)},
-              ]}
-              placeholderTextColor={'grey'}
-              placeholder="Your Name"
+              style={styles.textInputStyling}
+              value={props.userInfo.email}
+              placeholderTextColor={AppColors.placeholder}
+              keyboardType="email-address"
+              placeholder="Your Email"
+              onChangeText={text => props.onChange('email', text)}
+            />
+            <CustomText
+              fontSize={12}
+              text={props.errors.email}
+              fontType={'light'}
+              style={{
+                width: normalizeWidth(292),
+                color: AppColors.danger,
+                marginTop: normalizeHeight(-3),
+              }}
             />
 
-            <TextInput
-              style={styles.textInputStyling}
-              placeholderTextColor={'grey'}
-              placeholder="Your Email"
-            />
-            <TextInput
-              style={styles.textInputStyling}
-              placeholderTextColor={'grey'}
-              placeholder="Password"
-            />
-            <TextInput
-              style={styles.textInputStyling}
-              placeholderTextColor={'grey'}
-              placeholder="Confirm Password"
-            />
-            <TextInput
-              style={styles.textInputStyling}
-              placeholderTextColor={'grey'}
-              placeholder="Phone Number"
-            />
             <CustomTouchableOpacity
-              style={{marginTop: normalizeHeight(28.1)}}
-              text={'Register'}
+              style={{
+                marginTop: normalizeHeight(28.1),
+                width: normalizeWidth(292),
+              }}
+              text={'Send Recovery Link'}
               fontSize={16}
               textColor={AppColors.white}
-              paddingHorizontal={120}
+              paddingHorizontal={12}
               paddingVertical={11}
               backgroundColor={AppColors.primaryColor}
               fontType={'bold'}
+              onPress={props.onPressRecovery}
             />
-            <Text style={styles.loginText}>
-              Already have an account?{' '}
-              <Text style={[styles.loginText, {color: AppColors.primaryColor}]}>
-                Login Now!{' '}
-              </Text>
-            </Text>
-            <View style={{marginTop: normalizeHeight(16)}}>
-              <LoginCard />
-            </View>
           </View>
         </View>
         {/* Copyright */}
@@ -137,30 +123,29 @@ const Authentication = () => {
     </View>
   );
 };
-export default Authentication;
+export default ForgetPassword;
 
 const styles = StyleSheet.create({
   loginText: {
     marginTop: normalizeHeight(10),
     fontFamily: Fonts.medium,
     fontSize: normalizeFont(16),
-    color: 'black',
+    color: AppColors.black,
   },
   textInputStyling: {
     width: normalizeWidth(292),
     paddingRight: normalizeWidth(12),
     paddingVertical: normalizeHeight(12),
-    borderColor: 'lightgrey',
+    borderColor: AppColors.borderColor,
     borderWidth: 1,
     borderRadius: 5,
     fontSize: normalizeFont(14),
-    color: 'black',
+    color: AppColors.black,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
   },
   registerInnerContainer: {
     alignItems: 'center',
-
     marginTop: normalizeHeight(16),
   },
   registerContainer: {
@@ -170,11 +155,11 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   mainContainer: {
-    backgroundColor: 'red',
     flex: 1,
   },
   innerContainer: {
-    backgroundColor: 'white',
+    width: '100%',
+    backgroundColor: AppColors.white,
   },
   studentImage: {
     width: normalizeWidth(175),

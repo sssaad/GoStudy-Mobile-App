@@ -1,0 +1,256 @@
+import {
+  FlatList,
+  Image,
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import CustomText from '../common/reuseable/CustomText';
+import {
+  imageAspectHeight,
+  normalizeFont,
+  normalizeHeight,
+  normalizeWidth,
+} from '../../utils/CommonFunctions';
+import {Fonts} from '../../constants/AppFonts';
+import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
+import {AppColors} from '../../constants/AppColors';
+
+import RenderLoginMethod from '../resuableComponents/RenderLoginMethod';
+import {ILoader} from '../../@types/CommonTypes';
+import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
+import {activeOpacity} from '../../constants/AppConstants';
+import Loader from '../common/reuseable/Loader';
+
+interface IProps extends ILoader {
+  roles: IRole[];
+  userInfo: IUserInfo;
+  errors: IUserInfo;
+  selectedRole: IRole | null;
+  onSelectRole: (role: IRole) => void;
+  onChange: (key: string, value: string) => void;
+  onPressLogin: () => void;
+  onpressGoogle: () => void;
+  onPressForget: () => void;
+}
+
+interface IUserInfo {
+  email: string;
+  password: string;
+}
+
+const Login = (props: IProps) => {
+  return (
+    <View style={styles.mainContainer}>
+      <Loader loading={props.loading} />
+      <ScrollView
+        style={styles.innerContainer}
+        showsVerticalScrollIndicator={false}>
+        <ImageBackground
+          source={require('../../assets/images/subscription/bgImage.webp')}
+          resizeMode="stretch"
+          style={{
+            height: imageAspectHeight(402, 407),
+            paddingVertical: normalizeHeight(46),
+            alignItems: 'center',
+            width: '100%',
+          }}>
+          <Image
+            source={
+              props.selectedRole?.rolename.includes('student')
+                ? require('../../assets/images/subscription/Banner.webp')
+                : props.selectedRole?.rolename.includes('teacher')
+                ? require('../../assets/images/subscription/teacherImg.webp')
+                : require('../../assets/images/subscription/parent.webp')
+            }
+            style={{
+              width: normalizeWidth(332),
+              height: imageAspectHeight(332, 298),
+            }}
+          />
+
+          <FlatList
+            data={props.roles}
+            horizontal
+            contentContainerStyle={{
+              minWidth: normalizeWidth(330),
+              justifyContent: 'space-around',
+              marginTop: normalizeHeight(10),
+            }}
+            renderItem={({item}) => {
+              return (
+                <TouchableOpacity
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onSelectRole(item);
+                  }}>
+                  <CustomText
+                    fontSize={20}
+                    text={item.rolename}
+                    fontType={'regular'}
+                    color={
+                      props.selectedRole &&
+                      props.selectedRole.roleid === item.roleid
+                        ? AppColors.yellow
+                        : AppColors.white
+                    }
+                  />
+                  {props.selectedRole &&
+                    props.selectedRole.roleid === item.roleid && (
+                      <Text
+                        style={{
+                          height: 1,
+                          backgroundColor: AppColors.yellow,
+                          marginTop: normalizeHeight(3),
+                        }}></Text>
+                    )}
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </ImageBackground>
+
+        <View style={styles.registerContainer}>
+          <Image
+            source={require('../../assets/images/subscription/learnImage.webp')}
+            style={{
+              alignSelf: 'center',
+              width: normalizeWidth(177),
+              height: normalizeWidth(106),
+              marginTop: normalizeHeight(18),
+            }}
+            resizeMode="contain"
+          />
+          <View style={styles.registerInnerContainer}>
+            <CustomText
+              fontSize={20}
+              text={'Login Your Account '}
+              fontType={'semiBold'}
+            />
+
+            <TextInput
+              style={styles.textInputStyling}
+              value={props.userInfo.email}
+              placeholderTextColor={AppColors.placeholder}
+              keyboardType="email-address"
+              placeholder="Your Email"
+              onChangeText={text => props.onChange('email', text)}
+            />
+            <CustomText
+              fontSize={12}
+              text={props.errors.email}
+              fontType={'light'}
+              style={{
+                width: normalizeWidth(292),
+                color: AppColors.danger,
+                marginTop: normalizeHeight(-3),
+              }}
+            />
+            <TextInput
+              style={styles.textInputStyling}
+              value={props.userInfo.password}
+              placeholderTextColor={AppColors.placeholder}
+              secureTextEntry={true}
+              placeholder="Password"
+              onChangeText={text => props.onChange('password', text)}
+            />
+            <CustomText
+              fontSize={12}
+              text={props.errors.password}
+              fontType={'light'}
+              style={{
+                width: normalizeWidth(292),
+                color: AppColors.danger,
+                marginTop: normalizeHeight(-3),
+              }}
+            />
+
+            <CustomTouchableOpacity
+              style={{marginTop: normalizeHeight(28.1)}}
+              text={'Login'}
+              fontSize={16}
+              textColor={AppColors.white}
+              paddingHorizontal={120}
+              paddingVertical={11}
+              backgroundColor={AppColors.primaryColor}
+              fontType={'bold'}
+              onPress={props.onPressLogin}
+            />
+            <Text style={styles.loginText}>
+              Trouble logging in?{' '}
+              <Text
+                style={[styles.loginText, {color: AppColors.primaryColor}]}
+                onPress={props.onPressForget}>
+                Forgot Password!{' '}
+              </Text>
+            </Text>
+
+            <View style={{marginTop: normalizeHeight(16)}}>
+              <RenderLoginMethod onpressGoogle={props.onpressGoogle} />
+            </View>
+          </View>
+        </View>
+        {/* Copyright */}
+        <CustomText
+          fontSize={14}
+          text={'© 2024 Learn Your Language. All Rights Reserved'}
+          fontType={'regular'}
+          color="grey"
+          style={{
+            textAlign: 'center',
+            marginBottom: normalizeHeight(10),
+          }}
+        />
+      </ScrollView>
+    </View>
+  );
+};
+export default Login;
+
+const styles = StyleSheet.create({
+  loginText: {
+    marginTop: normalizeHeight(10),
+    fontFamily: Fonts.medium,
+    fontSize: normalizeFont(16),
+    color: AppColors.black,
+  },
+  textInputStyling: {
+    width: normalizeWidth(292),
+    paddingRight: normalizeWidth(12),
+    paddingVertical: normalizeHeight(12),
+    borderColor: AppColors.borderColor,
+    borderWidth: 1,
+    borderRadius: 5,
+    fontSize: normalizeFont(14),
+    color: AppColors.black,
+    fontFamily: Fonts.regular,
+    marginVertical: normalizeHeight(12.51),
+  },
+  registerInnerContainer: {
+    alignItems: 'center',
+    marginTop: normalizeHeight(16),
+  },
+  registerContainer: {
+    marginTop: normalizeHeight(35),
+    marginBottom: 10,
+    paddingHorizontal: normalizeWidth(36),
+    width: '100%',
+  },
+  mainContainer: {
+    flex: 1,
+  },
+  innerContainer: {
+    width: '100%',
+    backgroundColor: AppColors.white,
+  },
+  studentImage: {
+    width: normalizeWidth(175),
+    height: normalizeWidth(88.1),
+    position: 'absolute',
+    bottom: normalizeHeight(-25),
+  },
+});

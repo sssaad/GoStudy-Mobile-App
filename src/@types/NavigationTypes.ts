@@ -1,7 +1,13 @@
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 
 export type RootStackParamList = {
-  Authentication: undefined;
+  Walkthrough: undefined;
+  Register: undefined;
+  Login: undefined;
+  ForgetPassword: undefined;
+  ResetPassword: {
+    email: string;
+  };
 };
 
 export type MainStackScreenProps<T extends keyof RootStackParamList> =

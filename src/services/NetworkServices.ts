@@ -22,8 +22,10 @@ export const getRequest = async (endPoint: string) => {
 };
 
 export const postRequest = async (endPoint: string, data: {}) => {
-  console.log('URL', baseUrl + endPoint);
-
+  let update = {
+    ...data,
+    token: global.token,
+  };
   const response = await axios({
     url: `${baseUrl}${endPoint}`,
     method: 'POST',
@@ -35,32 +37,53 @@ export const postRequest = async (endPoint: string, data: {}) => {
       password: 'test',
       projectid: '1',
     },
-    data: data,
+    data: update,
     timeout: requestTimeout,
   });
 
   return response;
 };
 
+// export const postRequestFormData = async (endPoint: string, data: any) => {
+//   const formData = new URLSearchParams();
+//   Object.keys(data).forEach(key => {
+//     formData.append(key, data[key]);
+//   });
+
+//   const response = await axios({
+//     url: `${baseUrl}${endPoint}`,
+//     method: 'POST',
+//     headers: {
+//       'Content-Type': 'application/x-www-form-urlencoded',
+//       Connection: 'close',
+//       Authorization: 'Bearer ' + global.token,
+//       'x-api-key': 'abc123456789',
+//       userid: 'test',
+//       password: 'test',
+//       projectid: '1',
+//     },
+//     data: formData.toString(),
+//     timeout: requestTimeout,
+//   });
+
+//   return response;
+// };
+
 export const postRequestFormData = async (endPoint: string, data: any) => {
-  const formData = new URLSearchParams();
+  const formData = new FormData();
   Object.keys(data).forEach(key => {
     formData.append(key, data[key]);
   });
 
-  const response = await axios({
-    url: `${baseUrl}${endPoint}`,
-    method: 'POST',
+  const response = await axios.post(`${baseUrl}${endPoint}`, formData, {
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Connection: 'close',
-      Authorization: 'Bearer ' + global.authToken,
+      'Content-Type': 'multipart/form-data',
+      Authorization: 'Bearer ' + global.token,
       'x-api-key': 'abc123456789',
       userid: 'test',
       password: 'test',
       projectid: '1',
     },
-    data: formData.toString(),
     timeout: requestTimeout,
   });
 
