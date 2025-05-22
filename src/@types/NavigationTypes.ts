@@ -1,3 +1,4 @@
+import {NavigatorScreenParams} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 
 export type RootStackParamList = {
@@ -8,7 +9,19 @@ export type RootStackParamList = {
   ResetPassword: {
     email: string;
   };
+  bottomTabs: NavigatorScreenParams<BottomStackParamList>;
 };
 
+export type BottomStackParamList = {
+  Dashboard: undefined;
+  Schedule: undefined;
+  Courses: undefined;
+  Assignments: undefined;
+};
 export type MainStackScreenProps<T extends keyof RootStackParamList> =
   NativeStackScreenProps<RootStackParamList, T>;
+
+type AppStack = BottomStackParamList & RootStackParamList;
+export type AppScreenProps<T extends keyof AppStack> = Readonly<
+  NativeStackScreenProps<AppStack, T>
+>;

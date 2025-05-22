@@ -1,4 +1,7 @@
-import {RootStackParamList} from '../@types/NavigationTypes';
+import {
+  BottomStackParamList,
+  RootStackParamList,
+} from '../@types/NavigationTypes';
 
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import RegisterScreen from '../screens/Authentication/RegisterScreen';
@@ -6,8 +9,15 @@ import WalkThroughScreen from '../screens/Authentication/WalkThroughScreen';
 import LoginScreen from '../screens/Authentication/LoginScreen';
 import ForgetPasswordScreen from '../screens/Authentication/ForgetPasswordScreen';
 import ResetPasswordScreen from '../screens/Authentication/ResetPasswordScreen';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import BottomTabBar from './CustomBottomTab';
+import DashBoardScreen from '../screens/BottomTab/DashBoardScreen';
+import ScheduleScreen from '../screens/BottomTab/ScheduleScreen';
+import CoursesScreen from '../screens/BottomTab/CoursesScreen';
+import AssignmentScreen from '../screens/BottomTab/AssignmentScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const Bottom = createBottomTabNavigator<BottomStackParamList>();
 export const StackNavigation = () => {
   return (
     <Stack.Navigator
@@ -16,12 +26,34 @@ export const StackNavigation = () => {
         headerShown: false,
         animation: 'slide_from_right',
       }}>
+      <Stack.Screen
+        name="bottomTabs"
+        component={BottomNavigation}
+        options={{headerShown: false}}
+      />
       <Stack.Screen name="Walkthrough" component={WalkThroughScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="ForgetPassword" component={ForgetPasswordScreen} />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
     </Stack.Navigator>
+  );
+};
+export const BottomNavigation = () => {
+  return (
+    <Bottom.Navigator
+      initialRouteName="Dashboard"
+      backBehavior="initialRoute"
+      screenOptions={{
+        headerShown: false,
+        animation: 'none',
+      }}
+      tabBar={props => <BottomTabBar {...props} />}>
+      <Bottom.Screen name="Dashboard" component={DashBoardScreen} />
+      <Bottom.Screen name="Schedule" component={ScheduleScreen} />
+      <Bottom.Screen name="Courses" component={CoursesScreen} />
+      <Bottom.Screen name="Assignments" component={AssignmentScreen} />
+    </Bottom.Navigator>
   );
 };
 
