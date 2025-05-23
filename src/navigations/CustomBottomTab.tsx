@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     alignSelf: 'center',
-    backgroundColor: '#0097EE',
     paddingBottom: normalizeHeight(3),
     width: '100%',
   },

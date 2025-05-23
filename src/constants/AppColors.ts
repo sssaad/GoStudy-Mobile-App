@@ -10,4 +10,18 @@ export const AppColors = {
   danger: 'red',
   yellow: '#FFD21C',
   mainHeading: '#121212',
+  upCommingCard: {
+    darkBlueIcon: '#4D56A2',
+    orangeIcon: '#EB7340',
+    pinkIcon: '#F37AB4',
+    greenIcon: '#00B1A8',
+    yellowIcon: '#FAB41E',
+  },
+  upCommingCardBg: {
+    darkBlueIcon: '#D5D8F2',
+    orangeIcon: '#FFE6E1',
+    pinkIcon: '#FFE1F5',
+    greenIcon: '#CDF2EC',
+    yellowIcon: '#FFF1D1',
+  },
 };

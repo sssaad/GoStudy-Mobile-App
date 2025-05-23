@@ -1,8 +1,8 @@
 export const Fonts = {
-  thin: 'Lato-Thin',
-  light: 'Lato-Light',
-  regular: 'Lato-Regular',
-  bold: 'Lato-Bold',
-  medium: 'Lato-Medium',
-  semiBold: 'Lato-Semibold',
+  thin: 'Poppins-Thin',
+  light: 'Poppins-Light',
+  regular: 'Poppins-Regular',
+  bold: 'Poppins-Bold',
+  medium: 'Poppins-Medium',
+  semiBold: 'Poppins-SemiBold',
 };
