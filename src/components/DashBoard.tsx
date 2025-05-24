@@ -6,6 +6,7 @@ import {
   ImageBackground,
   FlatList,
   ScrollView,
+  Text,
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -14,13 +15,32 @@ import {
   shadowProperties,
 } from '../utils/CommonFunctions';
 import CustomText from './common/reuseable/CustomText';
-import {
-  staticAssigment,
-  staticImage,
-  staticUpcommingSlots,
-} from '../constants/StaticData';
 import CustomTouchableOpacity from './common/reuseable/CustomTouchable';
 import {CardColors} from '../constants/Config';
+import {IUser} from '../@types/ApiInterfaces/IAuthentication';
+import moment from 'moment';
+import {
+  ICount,
+  ITeacher,
+  IUpcommingSession,
+} from '../@types/ApiInterfaces/IDashBoard';
+import {AppColors} from '../constants/AppColors';
+import {AppMessages} from '../constants/AppMessages';
+interface IProps extends IBanner, IUpcommingCard, IInfo, ITeachers {
+  loading: boolean;
+}
+interface IBanner {
+  userInfo: IUser | null;
+}
+interface IUpcommingCard {
+  upcommingSessions: IUpcommingSession[];
+}
+interface IInfo {
+  counts: ICount | null;
+}
+interface ITeachers {
+  teachersList: ITeacher[];
+}
 
 const Header = memo(() => (
   <View style={styles.headerConatiner}>
@@ -45,152 +65,224 @@ const Header = memo(() => (
   </View>
 ));
 
-const UpCommingCard = memo(({item, index}: {item: any; index: number}) => {
-  const themeIndex = index % CardColors.upCommingCardThemes.length;
-  const theme = CardColors.upCommingCardThemes[themeIndex];
+const UpCommingCard = memo(
+  ({item, index}: {item: IUpcommingSession; index: number}) => {
+    const themeIndex = index % CardColors.upCommingCardThemes.length;
+    const theme = CardColors.upCommingCardThemes[themeIndex];
 
-  return (
-    <View style={styles.upcommingCardMainConatiner}>
-      <View style={styles.timeContainer}>
-        <CustomText
-          fontSize={14}
-          text={item.time}
-          fontType={'semiBold'}
-          color="#908F8C"
-        />
-        <View
-          style={[styles.dotContainer, {backgroundColor: theme.iconColor}]}
-        />
-      </View>
-
-      <View
-        style={[styles.upcommingInnerCard, {backgroundColor: theme.bgColor}]}>
-        <Image
-          source={theme.icon}
-          style={{width: normalizeWidth(24), height: normalizeWidth(24)}}
-          resizeMode="contain"
-        />
-        <View style={styles.subjectContainer}>
+    return (
+      <View style={styles.upcommingCardMainConatiner}>
+        <View style={styles.timeContainer}>
           <CustomText
-            fontSize={11}
-            text={item.subject}
-            fontType={'bold'}
-            color={theme.iconColor}
+            fontSize={14}
+            text={moment(item.slot_start, 'HH:mm:ss').format('HH:mm')}
+            fontType={'semiBold'}
+            color="#908F8C"
           />
-          <CustomText
-            fontSize={11}
-            text={item.duration}
-            style={{marginTop: 2}}
-            fontType={'bold'}
-            color={theme.iconColor}
+          <View
+            style={[styles.dotContainer, {backgroundColor: theme.iconColor}]}
           />
         </View>
-        <CustomTouchableOpacity
-          text={'Join Now'}
-          style={{position: 'absolute', right: 15}}
-          fontSize={7}
-          backgroundColor={theme.iconColor}
-          textColor={'white'}
-          paddingHorizontal={10}
-          paddingVertical={4}
-          fontType={'medium'}
+
+        <View
+          style={[styles.upcommingInnerCard, {backgroundColor: theme.bgColor}]}>
+          <Image
+            source={theme.icon}
+            style={{width: normalizeWidth(24), height: normalizeWidth(24)}}
+            resizeMode="contain"
+          />
+          <View style={styles.subjectContainer}>
+            <CustomText
+              fontSize={11}
+              text={item.subjectname}
+              fontType={'bold'}
+              color={theme.iconColor}
+            />
+            <CustomText
+              fontSize={11}
+              text={`${moment(item.slot_start, 'HH:mm:ss').format(
+                'HH:mm',
+              )}-${moment(item.slot_end, 'HH:mm:ss').format('HH:mm')}`}
+              style={{marginTop: 2}}
+              fontType={'bold'}
+              color={theme.iconColor}
+            />
+          </View>
+          <CustomTouchableOpacity
+            text={'Join Now'}
+            style={{position: 'absolute', right: 15}}
+            fontSize={7}
+            disabled
+            backgroundColor={theme.iconColor}
+            textColor={'white'}
+            paddingHorizontal={10}
+            paddingVertical={4}
+            fontType={'medium'}
+          />
+        </View>
+      </View>
+    );
+  },
+);
+
+const InfoCard = memo((props: IInfo) => (
+  <>
+    <View style={styles.infoCardContainer}>
+      <Image
+        source={require('../assets/images/home/Assignment.webp')}
+        style={{
+          width: normalizeWidth(61),
+          height: normalizeWidth(61),
+          right: 0,
+          position: 'absolute',
+        }}
+      />
+      <View style={{bottom: 11, position: 'absolute'}}>
+        <CustomText
+          fontSize={25}
+          text={props.counts?.totalassignment ?? ''}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.pinkIcon}
+          style={{marginLeft: normalizeWidth(13)}}
+        />
+        <CustomText
+          fontSize={9}
+          text={'My Assignments'}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.lightBlue}
+          style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
     </View>
+    <View style={styles.infoCardContainer}>
+      <Image
+        source={require('../assets/images/home/recordedSession.webp')}
+        style={{
+          width: normalizeWidth(61),
+          height: normalizeWidth(61),
+          right: 0,
+          position: 'absolute',
+        }}
+      />
+      <View style={{bottom: 11, position: 'absolute'}}>
+        <CustomText
+          fontSize={25}
+          text={props.counts?.totalrecordings ?? ''}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.darkBlueIcon}
+          style={{marginLeft: normalizeWidth(13)}}
+        />
+        <CustomText
+          fontSize={9}
+          text={'Recorded Sessions'}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.lightBlue}
+          style={{marginLeft: normalizeWidth(13)}}
+        />
+      </View>
+    </View>
+
+    <View style={styles.infoCardContainer}>
+      <Image
+        source={require('../assets/images/home/EnrolledIcon.webp')}
+        style={{
+          width: normalizeWidth(61),
+          height: normalizeWidth(61),
+          right: 0,
+          position: 'absolute',
+        }}
+      />
+      <View style={{bottom: 11, position: 'absolute'}}>
+        <CustomText
+          fontSize={25}
+          text={props.counts?.totalbooking ?? ''}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.yellowIcon}
+          style={{marginLeft: normalizeWidth(13)}}
+        />
+        <CustomText
+          fontSize={9}
+          text={'Total bookings'}
+          fontType={'bold'}
+          color={AppColors.upCommingCard.lightBlue}
+          style={{marginLeft: normalizeWidth(13)}}
+        />
+      </View>
+    </View>
+  </>
+));
+const MainBanner = memo((props: IBanner) => {
+  return (
+    <ImageBackground
+      source={require('../assets/images/home/HomeBanner.webp')}
+      style={{
+        width: normalizeWidth(392),
+        height: imageAspectHeight(392, 291),
+        alignSelf: 'center',
+        marginTop: normalizeHeight(16),
+        paddingHorizontal: normalizeWidth(20),
+        paddingTop: normalizeHeight(26),
+      }}
+      resizeMode="stretch">
+      <View style={styles.infoConatiner}>
+        <Image
+          source={
+            props.userInfo?.imagepath
+              ? {uri: props.userInfo?.imagepath}
+              : require('../assets/images/home/profileImage.webp')
+          }
+          style={{
+            width: normalizeWidth(70),
+            height: normalizeWidth(70),
+            borderRadius: 100,
+          }}
+          resizeMode="contain"
+        />
+        <View style={styles.innerInfoContainer}>
+          <CustomText
+            fontSize={11}
+            text={moment(props.userInfo?.createddate).format('MMMM D, YYYY')}
+            fontType={'regular'}
+            color="white"
+          />
+          <CustomText
+            fontSize={18}
+            text={`Welcome back, ${props.userInfo?.fullname ?? 'User'}!`}
+            fontType={'semiBold'}
+            color="white"
+            style={{marginTop: normalizeHeight(11)}}
+          />
+          <CustomText
+            fontSize={11}
+            text={'Always stay updated in your student portal'}
+            fontType={'regular'}
+            color="white"
+            style={{marginTop: normalizeHeight(3)}}
+          />
+        </View>
+      </View>
+    </ImageBackground>
   );
 });
 
-const InfoCard = memo(({item}: {item: any}) => (
-  <View style={styles.infoCardContainer}>
-    <Image
-      source={item.image}
-      style={{
-        width: normalizeWidth(61),
-        height: normalizeWidth(61),
-        right: 0,
-        position: 'absolute',
-      }}
-    />
-    <View style={{bottom: 11, position: 'absolute'}}>
-      <CustomText
-        fontSize={25}
-        text={item.number}
-        fontType={'bold'}
-        style={{marginLeft: normalizeWidth(13)}}
-      />
-      <CustomText
-        fontSize={9}
-        text={item.title}
-        fontType={'bold'}
-        color="#575A89"
-        style={{marginLeft: normalizeWidth(13)}}
-      />
-    </View>
-  </View>
-));
-
-const DashBoard = () => {
+const DashBoard = (props: IProps) => {
   return (
     <View style={styles.mainConatiner}>
       <Header />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>
-          <ImageBackground
-            source={require('../assets/images/home/HomeBanner.webp')}
-            style={{
-              width: normalizeWidth(392),
-              height: imageAspectHeight(392, 291),
-              alignSelf: 'center',
-              marginTop: normalizeHeight(16),
-              paddingHorizontal: normalizeWidth(20),
-              paddingTop: normalizeHeight(26),
-            }}
-            resizeMode="stretch">
-            <View style={styles.infoConatiner}>
-              <Image
-                source={require('../assets/images/home/profileImage.webp')}
-                style={{width: normalizeWidth(70), height: normalizeWidth(70)}}
-                resizeMode="contain"
-              />
-              <View style={styles.innerInfoContainer}>
-                <CustomText
-                  fontSize={11}
-                  text={'September 4, 2023'}
-                  fontType={'regular'}
-                  color="white"
-                />
-                <CustomText
-                  fontSize={18}
-                  text={'Welcome back, Sarah!'}
-                  fontType={'semiBold'}
-                  color="white"
-                  style={{marginTop: normalizeHeight(11)}}
-                />
-                <CustomText
-                  fontSize={11}
-                  text={'Always stay updated in your student portal'}
-                  fontType={'regular'}
-                  color="white"
-                  style={{marginTop: normalizeHeight(3)}}
-                />
-              </View>
-            </View>
-          </ImageBackground>
+          <MainBanner userInfo={props.userInfo} />
 
-          <FlatList
-            style={{marginTop: normalizeHeight(22)}}
-            horizontal
-            data={staticAssigment}
-            contentContainerStyle={{
-              width: '100%',
+          <View
+            style={{
+              marginTop: normalizeHeight(22),
+              flexDirection: 'row',
               justifyContent: 'space-between',
-            }}
-            keyExtractor={(_, index) => index.toString()}
-            showsVerticalScrollIndicator={false}
-            renderItem={({item}) => {
-              return <InfoCard item={item} />;
-            }}
-          />
+              marginHorizontal: normalizeWidth(10),
+            }}>
+            <InfoCard counts={props.counts} />
+          </View>
+
           {/* upcomming */}
           <View style={styles.upComingContainer}>
             <View style={styles.upCommingInnerContainer}>
@@ -199,32 +291,55 @@ const DashBoard = () => {
                   fontSize={14}
                   text={'Upcoming Sessions'}
                   fontType={'bold'}
-                  color="black"
+                  color={AppColors.black}
                 />
 
-                <CustomText
-                  fontSize={14}
-                  text={'25 Dec 2024, Wednesday'}
-                  fontType={'bold'}
-                  color="#908F8C"
-                  style={{marginTop: normalizeHeight(5)}}
-                />
+                {props.upcommingSessions.length > 0 && (
+                  <CustomText
+                    fontSize={14}
+                    text={moment(
+                      props.upcommingSessions[0]?.bookdate,
+                      'YYYY-MM-DD',
+                    ).format('D MMM YYYY, dddd')}
+                    fontType={'bold'}
+                    color="#908F8C"
+                    style={{marginTop: normalizeHeight(5)}}
+                  />
+                )}
               </View>
-              <Image
+              {/* <Image
                 source={require('../assets/images/home/calender.webp')}
                 style={{
                   width: normalizeWidth(115),
                   height: normalizeHeight(24),
                 }}
-              />
+              /> */}
             </View>
             <FlatList
-              data={staticUpcommingSlots}
+              data={props.upcommingSessions}
               contentContainerStyle={{marginTop: normalizeHeight(24)}}
               renderItem={({item, index}) => (
                 <UpCommingCard item={item} index={index} />
               )}
               keyExtractor={(item, index) => index.toString()}
+              ListEmptyComponent={() => {
+                return (
+                  <View
+                    style={{
+                      width: '100%',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minHeight: normalizeHeight(300),
+                    }}>
+                    <CustomText
+                      fontSize={14}
+                      text={AppMessages.noSession}
+                      fontType={'bold'}
+                      color={AppColors.placeholder}
+                    />
+                  </View>
+                );
+              }}
             />
           </View>
           {/*  Course Instrucutor*/}
@@ -236,24 +351,27 @@ const DashBoard = () => {
                 fontType={'semiBold'}
                 color="#2B3034"
               />
-              <CustomText
-                fontSize={12}
-                text={'See All'}
-                fontType={'semiBold'}
-                color="#0097EE"
-              />
+              {props.teachersList.length > 0 && (
+                <CustomText
+                  fontSize={12}
+                  text={'See All'}
+                  fontType={'semiBold'}
+                  color="#0097EE"
+                />
+              )}
             </View>
             <FlatList
               style={{marginTop: normalizeHeight(15)}}
               horizontal
-              data={staticImage}
+              data={props.teachersList}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_, index) => index.toString()}
               showsVerticalScrollIndicator={false}
-              renderItem={({item}) => {
+              renderItem={({item}: {item: ITeacher}) => {
                 return (
                   <Image
-                    source={item.image}
+                    source={{uri: item.thumbnails}}
+                    resizeMode="contain"
                     style={{
                       width: normalizeWidth(86),
                       height: normalizeWidth(86),
@@ -263,6 +381,25 @@ const DashBoard = () => {
                       marginHorizontal: normalizeWidth(11),
                     }}
                   />
+                );
+              }}
+              ListEmptyComponent={() => {
+                return (
+                  <View
+                    style={{
+                      width: '100%',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minHeight: normalizeHeight(100),
+                    }}>
+                    <CustomText
+                      fontSize={14}
+                      text={AppMessages.noTeachers}
+                      fontType={'bold'}
+                      color={AppColors.placeholder}
+                      style={{textAlign: 'center', width: '100%'}}
+                    />
+                  </View>
                 );
               }}
             />

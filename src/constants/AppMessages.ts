@@ -15,10 +15,16 @@ export const AppMessages = {
   unableRegister:
     "We're sorry, but we couldn't complete your registration. Please check your details and try again.",
   emailExist: 'This email is already registered.',
+  invalidName: 'Please enter a valid name.',
+  numberLength: 'Please enter a complete number.',
   invalidEmail: 'Please enter a valid email address.',
+  invalidNumber: 'Please enter a valid number.',
   weakPassword: 'Use 8+ chars with a letter, number & uppercase.',
   failedReset: 'Failed to reset password. Please try again later.',
   passordLength:
     'Password must be at least 8 characters and include a letter, a number, and an uppercase letter.',
   invalidCreds: 'Email or password is incorrect.',
+  wentWrong: 'Something went wrong, Please try again.',
+  noSession: 'No upcoming sessions available.',
+  noTeachers: 'No teachers available.',
 };

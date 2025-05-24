@@ -14,6 +14,12 @@ import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import {
+  alphabetsOnlyRegex,
+  emailRegexSecond,
+  phoneNumberRegex,
+  simplePasswordRegex,
+} from '../../constants/Regex';
 
 GoogleSignin.configure({
   webClientId: webClientId,
@@ -51,35 +57,48 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   };
   const handleValidateFields = () => {
     const newErrors: any = {};
-    if (!userInfo.name.trim()) newErrors.name = AppMessages.nameRequired;
-    if (!userInfo.email.trim()) newErrors.email = AppMessages.emailRequired;
-    if (!userInfo.password.trim())
+    const {name, email, password, confirmPassword, phoneNumber} = userInfo;
+
+    if (!name.trim()) {
+      newErrors.name = AppMessages.nameRequired;
+    } else if (!alphabetsOnlyRegex.test(name)) {
+      newErrors.name = AppMessages.invalidName;
+    }
+
+    if (!email.trim()) {
+      newErrors.email = AppMessages.emailRequired;
+    } else if (!emailRegexSecond.test(email)) {
+      newErrors.email = AppMessages.invalidEmail;
+    }
+
+    if (!password.trim()) {
       newErrors.password = AppMessages.passwordRequired;
-    if (!userInfo.confirmPassword.trim())
+    } else if (!simplePasswordRegex.test(password)) {
+      newErrors.password = AppMessages.weakPassword;
+    }
+
+    if (!confirmPassword.trim()) {
       newErrors.confirmPassword = AppMessages.confirmPassRequired;
-    if (!userInfo.phoneNumber.trim())
-      newErrors.phoneNumber = AppMessages.phoneNumRequired;
-    if (userInfo.password !== userInfo.confirmPassword) {
+    } else if (!simplePasswordRegex.test(confirmPassword)) {
+      newErrors.confirmPassword = AppMessages.weakPassword;
+    } else if (password !== confirmPassword) {
       newErrors.confirmPassword = AppMessages.passwordNotMatch;
+    }
+    if (!phoneNumber.trim()) {
+      newErrors.phoneNumber = AppMessages.phoneNumRequired;
+    } else if (!phoneNumberRegex.test(phoneNumber)) {
+      newErrors.phoneNumber = AppMessages.invalidNumber;
+    } else if (phoneNumber.length !== 11) {
+      newErrors.phoneNumber = AppMessages.numberLength;
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-
-    // if (key === 'name' && !alphabetsOnlyRegex.test(value)) {
-    //   return;
-    // } else if (key === 'email' && emailRegex.test(value)) {
-    //   return;
-    // }
-    // else if (key === 'password' && !strongPasswordRegex.test(value)) {
-    // }
-    //  else if (key === 'confirmPassword' && !strongPasswordRegex.test(value)) {
-    // }
-    // else if (key === 'phoneNumber' && !phoneNumberRegex.test(value)) {
-    //   return;
-    // }
   };
+
   const onPressRegister = () => {
+    navigation.replace('bottomTabs', {screen: 'Dashboard'});
+    return;
     if (!isInternetConnected) {
       showToast(AppMessages.internet);
       return;
@@ -110,6 +129,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       const response = await addUserService(data);
       if (response.statusCode === 200) {
         // navigation to dashboard
+        navigation.navigate('bottomTabs', {screen: 'Dashboard'});
       } else {
         if (response.message.includes('Duplicate entry')) {
           showToast(AppMessages.emailExist);
@@ -138,9 +158,10 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
           isErrorWithCode(error) && error.code === statusCodes.SIGN_IN_CANCELLED
         )
       ) {
-        // showErrorMessage(AppMessages.loginWentWrong);
+        showToast(AppMessages.loginWentWrong);
       } else {
         // something went wrong
+        showToast(AppMessages.wentWrong);
       }
       console.warn('Google sign-in error', error);
     }

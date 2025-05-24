@@ -8,8 +8,6 @@ import {AxiosError} from 'axios';
 import {
   GoogleSignin,
   SignInResponse,
-  isErrorWithCode,
-  statusCodes,
 } from '@react-native-google-signin/google-signin';
 import {
   GoogleAuthProvider,
@@ -111,9 +109,9 @@ export const handleGoogleLogin = async () => {
 
     const googleCredential = GoogleAuthProvider.credential(idToken);
     await signInWithCredential(getAuth(), googleCredential);
-    console.log('Firebase sign-in successful');
     return userInfo;
   } catch (error: any) {
+    console.log('error :::', error);
     throw error;
   }
 };

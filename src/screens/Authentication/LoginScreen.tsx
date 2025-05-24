@@ -14,9 +14,13 @@ import {userLoginService} from '../../services/AuthenticatonServices';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 
 const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
-  const {isInternetConnected, roles} = useUserContext();
+  const {isInternetConnected, roles, updateUserInfo} = useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  // const [userInfo, setUserInfo] = useState({
+  //   email: 'aakashrokas17@gmail.com',
+  //   password: 'Bismahaps@17',
+  // });
   const [userInfo, setUserInfo] = useState({
     email: '',
     password: '',
@@ -59,10 +63,10 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
         showToast(AppMessages.internet);
         return;
       }
-      if (!selectedRole) {
-        showToast(AppMessages.selectRole);
-        return;
-      }
+      // if (!selectedRole) {
+      //   showToast(AppMessages.selectRole);
+      //   return;
+      // }
       if (handleValidateFields()) {
         setLoading(true);
         handleLogin();
@@ -78,7 +82,9 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       const response = await userLoginService(data);
       console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
-        console.log('Navigation+++');
+        updateUserInfo(response.data.userdata[0]);
+        navigation.pop();
+        navigation.replace('bottomTabs', {screen: 'Dashboard'});
       } else {
         if (response.message.includes('Invalid Login')) {
           showToast(AppMessages.invalidCreds);

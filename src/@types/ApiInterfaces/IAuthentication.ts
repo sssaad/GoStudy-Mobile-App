@@ -1,4 +1,4 @@
-interface Icommon {
+export interface Icommon {
   statusCode: number;
   message: string;
 }
@@ -36,7 +36,7 @@ export interface IResetPassword extends Icommon {
 
 export interface ILoginResponse extends Icommon {
   data: {
-    userdata: IUser;
+    userdata: IUser[];
     other_data: boolean;
   };
 }

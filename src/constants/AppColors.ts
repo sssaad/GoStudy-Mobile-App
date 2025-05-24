@@ -16,6 +16,7 @@ export const AppColors = {
     pinkIcon: '#F37AB4',
     greenIcon: '#00B1A8',
     yellowIcon: '#FAB41E',
+    lightBlue: '#575A89',
   },
   upCommingCardBg: {
     darkBlueIcon: '#D5D8F2',

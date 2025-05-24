@@ -6,7 +6,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  Touchable,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -19,10 +18,7 @@ import {
 } from '../../utils/CommonFunctions';
 import {Fonts} from '../../constants/AppFonts';
 import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {AppColors} from '../../constants/AppColors';
-
-import {memo} from 'react';
 import RenderLoginMethod from '../resuableComponents/RenderLoginMethod';
 import {ILoader} from '../../@types/CommonTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
@@ -137,6 +133,7 @@ const Register = (props: IProps) => {
                 styles.textInputStyling,
                 {marginTop: normalizeHeight(21.6)},
               ]}
+              maxLength={27}
               value={props.userInfo.name}
               keyboardType="name-phone-pad"
               placeholderTextColor={AppColors.placeholder}
@@ -159,6 +156,7 @@ const Register = (props: IProps) => {
               style={styles.textInputStyling}
               value={props.userInfo.email}
               placeholderTextColor={AppColors.placeholder}
+              maxLength={255}
               keyboardType="email-address"
               placeholder="Your Email"
               onChangeText={text => props.onChange('email', text)}
@@ -176,6 +174,7 @@ const Register = (props: IProps) => {
             <TextInput
               style={styles.textInputStyling}
               value={props.userInfo.password}
+              maxLength={27}
               placeholderTextColor={AppColors.placeholder}
               secureTextEntry={true}
               placeholder="Password"
@@ -193,6 +192,7 @@ const Register = (props: IProps) => {
             />
             <TextInput
               style={styles.textInputStyling}
+              maxLength={27}
               value={props.userInfo.confirmPassword}
               placeholderTextColor={AppColors.placeholder}
               secureTextEntry={true}
