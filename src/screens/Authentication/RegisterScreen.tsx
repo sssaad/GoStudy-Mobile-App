@@ -97,21 +97,18 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   };
 
   const onPressRegister = () => {
-    navigation.replace('bottomTabs', {screen: 'Dashboard'});
-    return;
     if (!isInternetConnected) {
       showToast(AppMessages.internet);
       return;
     }
-    // if (!selectedRole) {
-    //   showToast(AppMessages.selectRole);
-    //   return;
-    // }
-    // if (handleValidateFields()) {
-    //   setLoading(true);
-    //   handleAddUser();
-    // }
-    navigation.navigate('bottomTabs', {screen: 'Dashboard'});
+    if (!selectedRole) {
+      showToast(AppMessages.selectRole);
+      return;
+    }
+    if (handleValidateFields()) {
+      setLoading(true);
+      handleAddUser();
+    }
   };
   const handleAddUser = async () => {
     try {
@@ -145,6 +142,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     }
   };
   const onSelectRole = (role: IRole) => {
+    console.log('role', role);
     setSelectedrole(role);
   };
 
@@ -152,6 +150,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     try {
       const result: SignInResponse = await handleGoogleLogin();
       console.log('reult', result);
+      navigation.navigate('bottomTabs', {screen: 'Dashboard'});
     } catch (error: any) {
       if (
         !(

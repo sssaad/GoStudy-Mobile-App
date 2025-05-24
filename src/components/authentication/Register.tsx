@@ -57,7 +57,7 @@ const Register = (props: IProps) => {
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
-            paddingVertical: normalizeHeight(46),
+            paddingTop: normalizeHeight(46),
             alignItems: 'center',
             width: '100%',
           }}>
@@ -87,7 +87,12 @@ const Register = (props: IProps) => {
                   <CustomText
                     fontSize={20}
                     text={item.rolename}
-                    fontType={'regular'}
+                    fontType={
+                      props.selectedRole &&
+                      props.selectedRole.roleid === item.roleid
+                        ? 'bold'
+                        : 'regular'
+                    }
                     color={
                       props.selectedRole &&
                       props.selectedRole.roleid === item.roleid
@@ -101,7 +106,7 @@ const Register = (props: IProps) => {
                         style={{
                           height: 1,
                           backgroundColor: AppColors.yellow,
-                          marginTop: normalizeHeight(3),
+                          marginTop: normalizeHeight(2),
                         }}></Text>
                     )}
                 </TouchableOpacity>

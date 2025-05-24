@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import DashBoard from '../../components/DashBoard';
 import {useUserContext} from '../../context/Context';
 import {
   countSerivice,
@@ -8,6 +7,7 @@ import {
 } from '../../services/DashBoardServices';
 import {ICount, IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
+import DashBoard from '../../components/BottomTab/DashBoard';
 
 const DashBoardScreen = () => {
   const {userInfo, teachersList, updateTeachersList} = useUserContext();
