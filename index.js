@@ -10,9 +10,9 @@ Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
 TextInput.defaultProps = TextInput.defaultProps || {};
 TextInput.defaultProps.allowFontScaling = false;
-// console.log = function () {};
-// console.error = function () {};
-// console.warn = function () {};
-// console.info = function () {};
+console.log = function () {};
+console.error = function () {};
+console.warn = function () {};
+console.info = function () {};
 
 AppRegistry.registerComponent(appName, () => App);

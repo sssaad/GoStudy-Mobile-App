@@ -105,7 +105,8 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const onpressGoogle = async () => {
     try {
       const result: SignInResponse = await handleGoogleLogin();
-      console.log('reult', result);
+      // console.log('reult', result);
+      navigation.navigate('bottomTabs', {screen: 'Dashboard'});
     } catch (error: any) {
       if (
         !(
