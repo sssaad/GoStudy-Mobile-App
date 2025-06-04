@@ -27,4 +27,22 @@ export const AppMessages = {
   wentWrong: 'Something went wrong, Please try again.',
   noSession: 'No upcoming sessions available.',
   noTeachers: 'No teachers available.',
+  permissionsRequire:
+    'Permission Required. Camera and microphone permissions are needed to use video calling.',
+  sessionEnding: 'Session is ending in ',
+  sessionEnded: 'Session has been ended.',
+  sessionNotStart:
+    'Session has not been started. Please wait a while and try again',
+  waitingForTeacher: 'Waiting for expert to reconnect...',
+  joinFromOneDevice:
+    'You can only join the session from one device at a time. Please log out from the other devices and try again',
+  agoraSuccess:
+    'Session Completed !\n Great job. Keep learning & explore more!',
+  agoraleaveMessage:
+    'Are you sure you want to leave? Stay to gain full insights or exit now',
+  otmMicOn: 'To speak please raise your hand and expert will allow',
+  otmVideoOn: 'To enable video please raise your hand and expert will allow',
+  requestFailed:
+    'We are unable to process your request at this time. Please check your network connection',
+  controlsEnabled: 'Mic Enabled',
 };

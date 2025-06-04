@@ -10,6 +10,7 @@ export type RootStackParamList = {
     email: string;
   };
   bottomTabs: NavigatorScreenParams<BottomStackParamList>;
+  Video: {uniqueId: number};
 };
 
 export type BottomStackParamList = {

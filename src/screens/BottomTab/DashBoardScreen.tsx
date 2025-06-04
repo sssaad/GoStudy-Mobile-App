@@ -8,8 +8,9 @@ import {
 import {ICount, IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
 import DashBoard from '../../components/BottomTab/DashBoard';
+import {AppScreenProps} from '../../@types/NavigationTypes';
 
-const DashBoardScreen = () => {
+const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const {userInfo, teachersList, updateTeachersList} = useUserContext();
   const [loading, setLoading] = useState(false);
   const [counts, setCounts] = useState<ICount | null>(null);
@@ -75,6 +76,11 @@ const DashBoardScreen = () => {
       console.log('Error arises on getting teachers list', error);
     }
   };
+  const onpressVideo = (id: number) => {
+    navigation.navigate('Video', {
+      uniqueId: id,
+    });
+  };
   return (
     <DashBoard
       loading={loading}
@@ -82,6 +88,7 @@ const DashBoardScreen = () => {
       userInfo={userInfo}
       teachersList={teachersList}
       upcommingSessions={upcommingSessions}
+      onpressVideo={onpressVideo}
     />
   );
 };

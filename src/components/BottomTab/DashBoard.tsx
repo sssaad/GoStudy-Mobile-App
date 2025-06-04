@@ -7,6 +7,8 @@ import {
   FlatList,
   ScrollView,
   Text,
+  Touchable,
+  TouchableOpacity,
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -28,6 +30,7 @@ import {AppColors} from '../../constants/AppColors';
 import {AppMessages} from '../../constants/AppMessages';
 interface IProps extends IBanner, IUpcommingCard, IInfo, ITeachers {
   loading: boolean;
+  onpressVideo: (id: number) => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -268,6 +271,35 @@ const MainBanner = memo((props: IBanner) => {
 const DashBoard = (props: IProps) => {
   return (
     <View style={styles.mainConatiner}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginVertical: 20,
+        }}>
+        <TouchableOpacity
+          onPress={() => {
+            props.onpressVideo(1);
+          }}>
+          <Text
+            style={{
+              fontSize: 30,
+            }}>
+            Teacher call
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            props.onpressVideo(2);
+          }}>
+          <Text
+            style={{
+              fontSize: 30,
+            }}>
+            Student call
+          </Text>
+        </TouchableOpacity>
+      </View>
       <Header />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>
