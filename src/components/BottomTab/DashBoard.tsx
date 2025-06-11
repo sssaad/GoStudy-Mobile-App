@@ -22,15 +22,25 @@ import {CardColors} from '../../constants/Config';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import moment from 'moment';
 import {
+  IAllAssignment,
+  IBookingTeacher,
   ICount,
   ITeacher,
+  IUpcomminAssignment,
   IUpcommingSession,
 } from '../../@types/ApiInterfaces/IDashBoard';
 import {AppColors} from '../../constants/AppColors';
 import {AppMessages} from '../../constants/AppMessages';
-interface IProps extends IBanner, IUpcommingCard, IInfo, ITeachers {
+interface IProps
+  extends IBanner,
+    IUpcommingCard,
+    IInfo,
+    IUpcomingAssingment,
+    ICourseInstrucotrs,
+    IUpcomingDeadlines {
   loading: boolean;
   onpressVideo: (id: number) => void;
+  onPressJoinSession: (item: IUpcommingSession) => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -41,8 +51,15 @@ interface IUpcommingCard {
 interface IInfo {
   counts: ICount | null;
 }
-interface ITeachers {
-  teachersList: ITeacher[];
+
+interface IUpcomingAssingment {
+  upcomingAssignments: IUpcomminAssignment | null;
+}
+interface IUpcomingDeadlines {
+  allAssignments: IAllAssignment[];
+}
+interface ICourseInstrucotrs {
+  bookedteachersList: IBookingTeacher[];
 }
 
 const Header = memo(() => (
@@ -68,8 +85,16 @@ const Header = memo(() => (
   </View>
 ));
 
-const UpCommingCard = memo(
-  ({item, index}: {item: IUpcommingSession; index: number}) => {
+const UpCommingsessionCard = memo(
+  ({
+    item,
+    index,
+    onPressJoinSession,
+  }: {
+    item: IUpcommingSession;
+    index: number;
+    onPressJoinSession: (item: IUpcommingSession) => void;
+  }) => {
     const themeIndex = index % CardColors.upCommingCardThemes.length;
     const theme = CardColors.upCommingCardThemes[themeIndex];
 
@@ -113,9 +138,12 @@ const UpCommingCard = memo(
           </View>
           <CustomTouchableOpacity
             text={'Join Now'}
+            onPress={() => {
+              onPressJoinSession(item);
+            }}
             style={{position: 'absolute', right: 15}}
             fontSize={7}
-            disabled
+            // disabled
             backgroundColor={theme.iconColor}
             textColor={'white'}
             paddingHorizontal={10}
@@ -267,6 +295,164 @@ const MainBanner = memo((props: IBanner) => {
     </ImageBackground>
   );
 });
+const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
+  return (
+    <View style={styles.instructorContainer}>
+      <View style={styles.instructorTextConatiner}>
+        <CustomText
+          fontSize={18}
+          text={'Upcoming Deadlines'}
+          fontType={'semiBold'}
+          color="#2B3034"
+        />
+      </View>
+      <FlatList
+        style={{marginTop: normalizeHeight(15)}}
+        data={props.allAssignments}
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(_, index) => index.toString()}
+        showsVerticalScrollIndicator={false}
+        renderItem={({item}: {item: IAllAssignment}) => {
+          return (
+            <View style={{width: '100%', marginTop: normalizeHeight(10)}}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                <View
+                  style={{
+                    width: normalizeWidth(11),
+                    height: normalizeWidth(11),
+                    backgroundColor: AppColors.danger,
+                    borderRadius: 100,
+                    marginRight: normalizeWidth(10),
+                  }}></View>
+                <CustomText
+                  fontSize={14}
+                  fontType="medium"
+                  text={`${item.subjectname} Assignment`}
+                  lineHeight={14}
+                />
+              </View>
+              <CustomText
+                fontSize={11}
+                fontType="regular"
+                text={item.duedate}
+                style={{
+                  marginTop: normalizeHeight(14),
+                  backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                  borderRadius: normalizeWidth(32),
+                  paddingHorizontal: normalizeWidth(10),
+                  paddingTop: normalizeHeight(7),
+                  paddingBottom: normalizeHeight(5),
+                  color: AppColors.white,
+                }}
+              />
+            </View>
+          );
+        }}
+        ListEmptyComponent={() => {
+          return (
+            <View
+              style={{
+                width: '100%',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: normalizeHeight(100),
+              }}>
+              <CustomText
+                fontSize={14}
+                text={AppMessages.noAssignments}
+                fontType={'bold'}
+                color={AppColors.placeholder}
+                style={{textAlign: 'center', width: '100%'}}
+              />
+            </View>
+          );
+        }}
+      />
+    </View>
+  );
+});
+const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
+  return (
+    <View style={styles.instructorContainer}>
+      <View style={styles.instructorTextConatiner}>
+        <CustomText
+          fontSize={18}
+          text={'Course Instructors'}
+          fontType={'semiBold'}
+          color="#2B3034"
+        />
+        {props.bookedteachersList.length > 0 && (
+          <CustomText
+            fontSize={12}
+            text={'See All'}
+            fontType={'semiBold'}
+            color="#0097EE"
+          />
+        )}
+      </View>
+      <FlatList
+        style={{marginTop: normalizeHeight(15)}}
+        horizontal
+        data={props.bookedteachersList}
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(_, index) => index.toString()}
+        showsVerticalScrollIndicator={false}
+        renderItem={({item}: {item: IBookingTeacher}) => {
+          return (
+            <View
+              style={{
+                alignItems: 'center',
+              }}>
+              <Image
+                source={{uri: item.teacherimage}}
+                resizeMode="contain"
+                style={{
+                  width: normalizeWidth(86),
+                  height: normalizeWidth(86),
+                  borderRadius: normalizeWidth(86),
+                  borderWidth: 3,
+                  borderColor: '#0097EE',
+                  marginHorizontal: normalizeWidth(11),
+                }}
+              />
+              <CustomText
+                fontSize={10}
+                fontType="regular"
+                text={item.teachername}
+                style={{
+                  marginTop: normalizeHeight(8),
+                }}
+              />
+            </View>
+          );
+        }}
+        ListEmptyComponent={() => {
+          return (
+            <View
+              style={{
+                width: '100%',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: normalizeHeight(100),
+              }}>
+              <CustomText
+                fontSize={14}
+                text={AppMessages.noTeachers}
+                fontType={'bold'}
+                color={AppColors.placeholder}
+                style={{textAlign: 'center', width: '100%'}}
+              />
+            </View>
+          );
+        }}
+      />
+    </View>
+  );
+});
 
 const DashBoard = (props: IProps) => {
   return (
@@ -351,7 +537,11 @@ const DashBoard = (props: IProps) => {
               data={props.upcommingSessions}
               contentContainerStyle={{marginTop: normalizeHeight(24)}}
               renderItem={({item, index}) => (
-                <UpCommingCard item={item} index={index} />
+                <UpCommingsessionCard
+                  item={item}
+                  index={index}
+                  onPressJoinSession={props.onPressJoinSession}
+                />
               )}
               keyExtractor={(item, index) => index.toString()}
               ListEmptyComponent={() => {
@@ -374,68 +564,10 @@ const DashBoard = (props: IProps) => {
               }}
             />
           </View>
+          {/* upcoming deadlines  */}
+          <UpcomingDeadlines allAssignments={props.allAssignments} />
           {/*  Course Instrucutor*/}
-          <View style={styles.instructorContainer}>
-            <View style={styles.instructorTextConatiner}>
-              <CustomText
-                fontSize={18}
-                text={'Course Instructors'}
-                fontType={'semiBold'}
-                color="#2B3034"
-              />
-              {props.teachersList.length > 0 && (
-                <CustomText
-                  fontSize={12}
-                  text={'See All'}
-                  fontType={'semiBold'}
-                  color="#0097EE"
-                />
-              )}
-            </View>
-            <FlatList
-              style={{marginTop: normalizeHeight(15)}}
-              horizontal
-              data={props.teachersList}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_, index) => index.toString()}
-              showsVerticalScrollIndicator={false}
-              renderItem={({item}: {item: ITeacher}) => {
-                return (
-                  <Image
-                    source={{uri: item.thumbnails}}
-                    resizeMode="contain"
-                    style={{
-                      width: normalizeWidth(86),
-                      height: normalizeWidth(86),
-                      borderRadius: normalizeWidth(86),
-                      borderWidth: 3,
-                      borderColor: '#0097EE',
-                      marginHorizontal: normalizeWidth(11),
-                    }}
-                  />
-                );
-              }}
-              ListEmptyComponent={() => {
-                return (
-                  <View
-                    style={{
-                      width: '100%',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      minHeight: normalizeHeight(100),
-                    }}>
-                    <CustomText
-                      fontSize={14}
-                      text={AppMessages.noTeachers}
-                      fontType={'bold'}
-                      color={AppColors.placeholder}
-                      style={{textAlign: 'center', width: '100%'}}
-                    />
-                  </View>
-                );
-              }}
-            />
-          </View>
+          <CourseInsctructor bookedteachersList={props.bookedteachersList} />
           {/*  Banner Instrucutor*/}
           <Image
             source={require('../../assets/images/home/AssignmentDeadlineBanner.webp')}

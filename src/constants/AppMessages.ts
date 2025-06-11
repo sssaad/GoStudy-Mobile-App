@@ -45,4 +45,6 @@ export const AppMessages = {
   requestFailed:
     'We are unable to process your request at this time. Please check your network connection',
   controlsEnabled: 'Mic Enabled',
+  invalidOtp: 'Please enter a valid Otp.',
+  noAssignments: 'No Assignments',
 };

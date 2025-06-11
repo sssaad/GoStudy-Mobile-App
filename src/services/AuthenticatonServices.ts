@@ -1,9 +1,12 @@
 import {
   IAddUser,
+  ICheckEailReponse,
+  Icommon,
   ILoginResponse,
   IResetPassword,
   IRolesResponse,
   IToken,
+  IUser,
 } from '../@types/ApiInterfaces/IAuthentication';
 import {Apinames} from '../constants/Apinames';
 import {getRequest, postRequest, postRequestFormData} from './NetworkServices';
@@ -47,6 +50,15 @@ export const getRoleService = async () => {
   const {data: response}: {data: IRolesResponse} = await postRequest(
     Apinames.getRole,
     {},
+  );
+
+  return response;
+};
+
+export const checkEmailService = async (data: {email: string}) => {
+  const {data: response}: {data: ICheckEailReponse} = await postRequest(
+    Apinames.sendOtp,
+    data,
   );
 
   return response;

@@ -3,8 +3,10 @@ export const baseUrl =
 
 export const webClientId: string =
   '651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com';
-export const agoraAppId = 'e7f6e9aeecf14b2ba10e3f40be9f56e7';
-export const chatAppId = '411349275#1555332';
+// export const agoraAppId = 'e7f6e9aeecf14b2ba10e3f40be9f56e7';
+export const agoraAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
+// export const chatAppId = '411349275#1555332';
+export const chatAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
 
 export const requestTimeout = 60 * 1000;
 

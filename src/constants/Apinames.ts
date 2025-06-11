@@ -7,4 +7,10 @@ export const Apinames = {
   getCount: 'get_counts',
   getSessions: 'get_session',
   teachersList: 'teacher_profile_all',
+  sendOtp: 'sendotp',
+  upcomingAssignment: 'getupcomingassignements',
+  bookTeachers: 'getallbookingteachers',
+  allAssignments: 'getallassignmentbystudentid',
+  teacherProfile: 'teacher_profile',
+  getLookUpData: 'get_lookup_data',
 };

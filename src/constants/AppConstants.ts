@@ -8,6 +8,7 @@ export const buttonBorderRadius = 40;
 //Add this to the FlatList to prevent shadow clipping/cutting on item edges. only if items contain shadowProperties
 export const flatlistShaowPadding = 5;
 export const borderColor = AppColors.borderColor;
+export const otpTimer = 30;
 // export const appPaddingHorizontal = normalizeWidth(26);
 // export const componentPaddingVertical = normalizeHeight(20);
 // export const componentPaddingHorizontal = normalizeWidth(15);

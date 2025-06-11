@@ -18,10 +18,13 @@ import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
 import {AppColors} from '../../constants/AppColors';
 import {ILoader} from '../../@types/CommonTypes';
 import Loader from '../common/reuseable/Loader';
+import {Dispatch, SetStateAction} from 'react';
 
-interface IProps extends ILoader {
+interface IProps extends ILoader, IOtpSection {
   userInfo: IUserInfo;
   errors: IUserInfo;
+  timer: number;
+  isotpScreen: boolean;
   onChange: (key: string, value: string) => void;
   onPressRecovery: () => void;
 }
@@ -29,7 +32,56 @@ interface IProps extends ILoader {
 interface IUserInfo {
   email: string;
 }
+interface IOtpSection {
+  otp: string[];
+  otpRefs: React.RefObject<TextInput | null>[];
+  onChangeOtp: (value: string, index: number) => void;
+  handleBackspace: (index: number) => void;
+  onPressVerify: () => void;
+}
 
+const OtpSection = (props: IOtpSection) => {
+  return (
+    <View style={{width: '100%'}}>
+      <View style={styles.otpConntainer}>
+        {props.otp.map((digit, index) => (
+          <TextInput
+            key={index}
+            ref={props.otpRefs[index]}
+            value={digit}
+            onChangeText={value => props.onChangeOtp(value, index)}
+            onKeyPress={({nativeEvent}) => {
+              if (nativeEvent.key === 'Backspace') {
+                props.handleBackspace(index);
+              }
+            }}
+            keyboardType="number-pad"
+            maxLength={1}
+            style={[
+              styles.input,
+              digit ? styles.filledInput : styles.emptyInput,
+            ]}
+            returnKeyType="done"
+          />
+        ))}
+      </View>
+      <CustomTouchableOpacity
+        style={{
+          marginTop: normalizeHeight(40),
+          width: '100%',
+        }}
+        text={'Send Recovery Link'}
+        fontSize={16}
+        textColor={AppColors.white}
+        paddingHorizontal={12}
+        paddingVertical={11}
+        backgroundColor={AppColors.primaryColor}
+        fontType={'bold'}
+        onPress={props.onPressVerify}
+      />
+    </View>
+  );
+};
 const ForgetPassword = (props: IProps) => {
   return (
     <View style={styles.mainContainer}>
@@ -72,40 +124,51 @@ const ForgetPassword = (props: IProps) => {
               text={'Forgot Password '}
               fontType={'semiBold'}
             />
+            {!props.isotpScreen ? (
+              <>
+                <TextInput
+                  style={styles.textInputStyling}
+                  value={props.userInfo.email}
+                  placeholderTextColor={AppColors.placeholder}
+                  keyboardType="email-address"
+                  placeholder="Your Email"
+                  onChangeText={text => props.onChange('email', text)}
+                />
+                <CustomText
+                  fontSize={12}
+                  text={props.errors.email}
+                  fontType={'light'}
+                  style={{
+                    width: normalizeWidth(292),
+                    color: AppColors.danger,
+                    marginTop: normalizeHeight(-3),
+                  }}
+                />
 
-            <TextInput
-              style={styles.textInputStyling}
-              value={props.userInfo.email}
-              placeholderTextColor={AppColors.placeholder}
-              keyboardType="email-address"
-              placeholder="Your Email"
-              onChangeText={text => props.onChange('email', text)}
-            />
-            <CustomText
-              fontSize={12}
-              text={props.errors.email}
-              fontType={'light'}
-              style={{
-                width: normalizeWidth(292),
-                color: AppColors.danger,
-                marginTop: normalizeHeight(-3),
-              }}
-            />
-
-            <CustomTouchableOpacity
-              style={{
-                marginTop: normalizeHeight(28.1),
-                width: normalizeWidth(292),
-              }}
-              text={'Send Recovery Link'}
-              fontSize={16}
-              textColor={AppColors.white}
-              paddingHorizontal={12}
-              paddingVertical={11}
-              backgroundColor={AppColors.primaryColor}
-              fontType={'bold'}
-              onPress={props.onPressRecovery}
-            />
+                <CustomTouchableOpacity
+                  style={{
+                    marginTop: normalizeHeight(28.1),
+                    width: normalizeWidth(292),
+                  }}
+                  text={'Send Recovery Link'}
+                  fontSize={16}
+                  textColor={AppColors.white}
+                  paddingHorizontal={12}
+                  paddingVertical={11}
+                  backgroundColor={AppColors.primaryColor}
+                  fontType={'bold'}
+                  onPress={props.onPressRecovery}
+                />
+              </>
+            ) : (
+              <OtpSection
+                otp={props.otp}
+                otpRefs={props.otpRefs}
+                onChangeOtp={props.onChangeOtp}
+                handleBackspace={props.handleBackspace}
+                onPressVerify={props.onPressVerify}
+              />
+            )}
           </View>
         </View>
         {/* Copyright */}
@@ -166,5 +229,27 @@ const styles = StyleSheet.create({
     height: normalizeWidth(88.1),
     position: 'absolute',
     bottom: normalizeHeight(-25),
+  },
+  input: {
+    width: normalizeWidth(60),
+    height: normalizeWidth(60),
+    borderWidth: 0.8,
+    borderRadius: 10,
+    textAlign: 'center',
+    fontSize: normalizeFont(16),
+    color: AppColors.black,
+  },
+  filledInput: {
+    borderColor: AppColors.primaryColor,
+  },
+  emptyInput: {
+    borderColor: AppColors.borderColor,
+  },
+  otpConntainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: normalizeHeight(30),
   },
 });

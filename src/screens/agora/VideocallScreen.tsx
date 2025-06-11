@@ -58,24 +58,6 @@ const AgoraCallScreen = ({navigation, route}: AppScreenProps<'Video'>) => {
   // const { channelName, studentUid, token, tutorUid, chatToken, chatId } =
   //   subscriberData;
 
-  // let channelName = "Testing";
-  // let studentUid = 123;
-  // let tutorUid = 101;
-  // let sessionData: IOTMData = {
-  //   topic: "aa",
-  //   tutor: {
-  //     title: "aa",
-  //   },
-  //   subject: {
-  //     title: "aa",
-  //   },
-  // };
-  // let sessionId = 1;
-  // let isOtm = false;
-  // let chatToken = "";
-  // let token =
-  //   "007eJxTYHj27N06bqklcrJSU34lbVy+99P3uBw+SUO+s5dcuJ5cvJevwGCWYmyQmphskJySkmhiYGlukWZokmxmbJJikJxoYWpm6LlvbXpDICODVtUlFkYGCATx2RlCUotLMvPSGRgAFlsh2w==";
-
   // IRtcEngine instance
   const agoraEngineRef = useRef<IRtcEngine | null>(null);
   // Whether the local user has joined the channel
@@ -248,7 +230,7 @@ const AgoraCallScreen = ({navigation, route}: AppScreenProps<'Video'>) => {
     console.log('first check');
     try {
       if (route.params.uniqueId === 2) {
-        await chatClient?.presenceManager?.publishPresence('handLowered');
+        // await chatClient?.presenceManager?.publishPresence('handLowered');
       }
 
       console.warn('presence published');

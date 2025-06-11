@@ -1,5 +1,6 @@
 import {NavigatorScreenParams} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {IUpcommingSession} from './ApiInterfaces/IDashBoard';
 
 export type RootStackParamList = {
   Walkthrough: undefined;
@@ -10,7 +11,9 @@ export type RootStackParamList = {
     email: string;
   };
   bottomTabs: NavigatorScreenParams<BottomStackParamList>;
-  Video: {uniqueId: number};
+  Video: {
+    information: IUpcommingSession;
+  };
 };
 
 export type BottomStackParamList = {

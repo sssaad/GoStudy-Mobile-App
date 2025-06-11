@@ -92,3 +92,159 @@ export interface ITeacher {
 export interface ITeachersListResponse extends Icommon {
   data: ITeacher[];
 }
+
+export interface IUpcoomingAssignmentResponse extends Icommon {
+  data: IAssignmentData;
+}
+export interface IAssignmentData {
+  upcoming_assignment_data: IUpcomminAssignment[];
+}
+
+export interface IUpcomminAssignment {
+  id: number;
+  assignmentpath: string;
+  title: string;
+  studentid: number;
+  status: string;
+  duedate: string;
+  createddate: string;
+  description: string;
+  teacherid: number;
+  teachername: string;
+  studentname: string;
+  teacherimage: string;
+  subjectid: number;
+  subjectname: string;
+  studentimage: string;
+}
+
+export interface IBookingTeachersResponse extends Icommon {
+  data: IBookingTeachersData;
+}
+
+export interface IBookingTeachersData {
+  bookingteachers: IBookingTeacher[];
+}
+
+export interface IBookingTeacher {
+  bookingid: number;
+  bookdate: string;
+  slot_start: string;
+  slot_end: string;
+  payment_status: string;
+  trail_done: number;
+  studentid: number;
+  teacherid: number;
+  teachername: string;
+  studentname: string;
+  subjectid: number;
+  subjectname: string;
+  teacherimage: string;
+}
+
+export interface IallAssignmentResponse extends Icommon {
+  data: IallAssignmentData;
+}
+export interface IallAssignmentData {
+  assignment_data: IAllAssignment[];
+}
+
+export interface IAllAssignment {
+  id: number;
+  assignmentpath: string;
+  teacherid: number;
+  studentid: number;
+  title: string;
+  duedate: string;
+  status: string;
+  subjectid: number;
+  subjectname: string;
+  createddate: string;
+  teachername: string;
+  marks_obtained: number | null;
+}
+
+export interface IUserProfileResponse extends Icommon {
+  data: IUserProfileData;
+}
+export interface IUserProfileData {
+  profile: IUserProfile[];
+  educationdeails: IEducationDetail[];
+  certifications: any[];
+  teacheravailability: any[];
+  teachingprofile: any[];
+  video: any[];
+}
+
+export interface IUserProfile {
+  id: number;
+  userid: number;
+  firstname: string;
+  lastname: string;
+  email: string;
+  phonenumber: string;
+  country: string;
+  city: string;
+  dob: string;
+  gender: string;
+  recoveryemail: string;
+  recoveryphonenumber: string;
+  imagepath: string;
+  levelid: number;
+  languageid: number;
+  nationalityid: number;
+  createdby: number;
+  createddate: string;
+  modifiedby: number;
+  modifieddate: string;
+  deleted: number;
+  fees: number | null;
+  subjectid: number | null;
+  subjectname: string | null;
+  intro: string | null;
+  teachexp: string | null;
+  motivedesc: string | null;
+  headline: string | null;
+  description: string | null;
+  thumbnails: string | null;
+  videolink: string | null;
+  videopath: string | null;
+  certified_flag: boolean | null;
+  average_rating: number | null;
+  total_review: number;
+  total_booking: number;
+  lasttwodaybooking: number;
+  availability: string | null;
+}
+
+export interface IEducationDetail {
+  id: string;
+  userid: string;
+  university: string;
+  degree: string;
+  degreetype: string;
+  specialization: string;
+  startdate: string;
+  enddate: string;
+  docpath: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string;
+  modifieddate: string;
+  deleted: string;
+}
+
+export interface IMessageListResponse extends Icommon {
+  data: IMessage[];
+}
+export interface IMessage {
+  id: string;
+  teacherid: string;
+  studentid: string;
+  studentname: string;
+  teachername: string;
+  status: string;
+  studentimage: string;
+  teacherimage: string;
+  timestamp: string | null;
+}

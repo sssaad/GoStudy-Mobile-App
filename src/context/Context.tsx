@@ -1,30 +1,42 @@
 import React from 'react';
 import {ReactNode, createContext, useState, useContext} from 'react';
 import {IRole, IUser} from '../@types/ApiInterfaces/IAuthentication';
-import {ITeacher} from '../@types/ApiInterfaces/IDashBoard';
+import {
+  IBookingTeacher,
+  IMessage,
+  IUserProfileData,
+} from '../@types/ApiInterfaces/IDashBoard';
 
 export interface ContextType {
   isInternetConnected: boolean;
   roles: IRole[];
   userInfo: null | IUser;
-  teachersList: ITeacher[];
+  userProfile: null | IUserProfileData;
+  bookedteachersList: IBookingTeacher[];
+  messages: IMessage[];
   updateIsInternetConnected: (
     value: ContextType['isInternetConnected'],
   ) => void;
   updateRoles: (value: ContextType['roles']) => void;
   updateUserInfo: (value: ContextType['userInfo']) => void;
-  updateTeachersList: (value: ContextType['teachersList']) => void;
+  updateBookedTeachersList: (value: ContextType['bookedteachersList']) => void;
+  updateUserProfile: (value: ContextType['userProfile']) => void;
+  updateMessages: (state: ContextType['messages']) => void;
 }
 
 const initialContextValue: ContextType = {
   isInternetConnected: false,
   roles: [],
   userInfo: null,
-  teachersList: [],
+  userProfile: null,
+  bookedteachersList: [],
+  messages: [],
   updateIsInternetConnected: () => {},
   updateRoles: () => {},
   updateUserInfo: () => {},
-  updateTeachersList: () => {},
+  updateBookedTeachersList: () => {},
+  updateUserProfile: () => {},
+  updateMessages: () => {},
 };
 
 const userContext = createContext<ContextType>(initialContextValue);
@@ -38,8 +50,14 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const [userInfo, setUserInfo] = useState<ContextType['userInfo']>(
     initialContextValue.userInfo,
   );
-  const [teachersList, setTeachersList] = useState<ContextType['teachersList']>(
-    initialContextValue.teachersList,
+  const [bookedteachersList, setBookedteachersList] = useState<
+    ContextType['bookedteachersList']
+  >(initialContextValue.bookedteachersList);
+  const [userProfile, setUserProfile] = useState<ContextType['userProfile']>(
+    initialContextValue.userProfile,
+  );
+  const [messages, setMessages] = useState<ContextType['messages']>(
+    initialContextValue.messages,
   );
 
   const updateIsInternetConnected = (
@@ -53,21 +71,33 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const updateUserInfo = (state: ContextType['userInfo']) => {
     setUserInfo(state);
   };
-  const updateTeachersList = (state: ContextType['teachersList']) => {
-    setTeachersList(state);
+  const updateBookedTeachersList = (
+    state: ContextType['bookedteachersList'],
+  ) => {
+    setBookedteachersList(state);
+  };
+  const updateUserProfile = (state: ContextType['userProfile']) => {
+    setUserProfile(state);
   };
 
+  const updateMessages = (state: ContextType['messages']) => {
+    setMessages(state);
+  };
   return (
     <userContext.Provider
       value={{
         isInternetConnected,
         roles,
         userInfo,
-        teachersList,
+        userProfile,
+        bookedteachersList,
+        messages,
         updateIsInternetConnected,
         updateRoles,
         updateUserInfo,
-        updateTeachersList,
+        updateBookedTeachersList,
+        updateUserProfile,
+        updateMessages,
       }}>
       {children}
     </userContext.Provider>

@@ -55,3 +55,11 @@ export interface IUser {
   active: number;
   imagepath: string;
 }
+
+export interface ICheckEailReponse extends Icommon {
+  data?: {
+    id: number;
+    otp: string;
+    email_return: string;
+  };
+}
