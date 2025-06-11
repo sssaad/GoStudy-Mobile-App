@@ -53,7 +53,7 @@ const Register = (props: IProps) => {
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
         <ImageBackground
-          source={require('../../assets/images/subscription/bgImage.webp')}
+          source={require('../../assets/images/subscription/bgImage.png')}
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
@@ -62,10 +62,21 @@ const Register = (props: IProps) => {
             width: '100%',
           }}>
           <Image
-            source={require('../../assets/images/subscription/Banner.webp')}
+            source={
+              props.selectedRole?.rolename.includes('student')
+                ? require('../../assets/images/subscription/Banner.webp')
+                : props.selectedRole?.rolename.includes('teacher')
+                ? require('../../assets/images/subscription/teacherImg.webp')
+                : require('../../assets/images/subscription/parent.webp')
+            }
             style={{
-              width: normalizeWidth(332),
-              height: imageAspectHeight(332, 298),
+              width: normalizeWidth(
+                props.selectedRole?.rolename.includes('student') ? 354.53 : 332,
+              ),
+              height: imageAspectHeight(
+                props.selectedRole?.rolename.includes('student') ? 354.53 : 332,
+                298,
+              ),
             }}
           />
 
@@ -234,7 +245,7 @@ const Register = (props: IProps) => {
               }}
             />
             <CustomTouchableOpacity
-              style={{marginTop: normalizeHeight(28.1)}}
+              style={{marginTop: normalizeHeight(28.1), borderRadius: 30}}
               text={'Register'}
               fontSize={16}
               textColor={AppColors.white}
@@ -283,11 +294,11 @@ const styles = StyleSheet.create({
   },
   textInputStyling: {
     width: normalizeWidth(292),
-    paddingRight: normalizeWidth(12),
+    paddingLeft: normalizeWidth(13),
     paddingVertical: normalizeHeight(12),
     borderColor: AppColors.borderColor,
     borderWidth: 1,
-    borderRadius: 5,
+    borderRadius: 30,
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,

@@ -667,7 +667,7 @@ const styles = StyleSheet.create({
     marginLeft: normalizeWidth(15),
   },
   headerConatiner: {
-    backgroundColor: '#E1F3FF',
+    backgroundColor: '#D0EBCB',
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),

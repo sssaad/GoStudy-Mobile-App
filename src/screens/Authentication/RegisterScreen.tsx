@@ -101,16 +101,14 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       showToast(AppMessages.internet);
       return;
     }
-    // if (!selectedRole) {
-    //   showToast(AppMessages.selectRole);
-    //   return;
-    // }
-    // if (handleValidateFields()) {
-    //   setLoading(true);
-    //   handleAddUser();
-    // }
-
-    navigation.navigate('bottomTabs', {screen: 'Dashboard'});
+    if (!selectedRole) {
+      showToast(AppMessages.selectRole);
+      return;
+    }
+    if (handleValidateFields()) {
+      setLoading(true);
+      handleAddUser();
+    }
   };
   const handleAddUser = async () => {
     try {

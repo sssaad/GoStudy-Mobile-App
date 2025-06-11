@@ -51,11 +51,11 @@ const Login = (props: IProps) => {
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
         <ImageBackground
-          source={require('../../assets/images/subscription/bgImage.webp')}
+          source={require('../../assets/images/subscription/bgImage.png')}
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
-            paddingVertical: normalizeHeight(46),
+            paddingTop: normalizeHeight(46),
             alignItems: 'center',
             width: '100%',
           }}>
@@ -68,8 +68,13 @@ const Login = (props: IProps) => {
                 : require('../../assets/images/subscription/parent.webp')
             }
             style={{
-              width: normalizeWidth(332),
-              height: imageAspectHeight(332, 298),
+              width: normalizeWidth(
+                props.selectedRole?.rolename.includes('student') ? 354.53 : 332,
+              ),
+              height: imageAspectHeight(
+                props.selectedRole?.rolename.includes('student') ? 354.53 : 332,
+                298,
+              ),
             }}
           />
 
@@ -119,7 +124,7 @@ const Login = (props: IProps) => {
             source={require('../../assets/images/subscription/learnImage.webp')}
             style={{
               alignSelf: 'center',
-              width: normalizeWidth(177),
+              width: normalizeWidth(164),
               height: normalizeWidth(106),
               marginTop: normalizeHeight(18),
             }}
@@ -170,13 +175,13 @@ const Login = (props: IProps) => {
             />
 
             <CustomTouchableOpacity
-              style={{marginTop: normalizeHeight(28.1)}}
+              style={{marginTop: normalizeHeight(28.1), borderRadius: 40}}
               text={'Login'}
               fontSize={16}
               textColor={AppColors.white}
               paddingHorizontal={120}
               paddingVertical={11}
-              backgroundColor={AppColors.primaryColor}
+              backgroundColor={'#EA9F4A'}
               fontType={'bold'}
               onPress={props.onPressLogin}
             />
@@ -220,11 +225,11 @@ const styles = StyleSheet.create({
   },
   textInputStyling: {
     width: normalizeWidth(292),
-    paddingRight: normalizeWidth(12),
-    paddingVertical: normalizeHeight(12),
+    paddingLeft: normalizeWidth(13),
+    paddingVertical: normalizeHeight(10),
     borderColor: AppColors.borderColor,
     borderWidth: 1,
-    borderRadius: 5,
+    borderRadius: 20,
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,

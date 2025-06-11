@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
   },
   innerAssignmentContainer: {},
   headerConatiner: {
-    backgroundColor: '#E1F3FF',
+    backgroundColor: '#D0EBCB',
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),

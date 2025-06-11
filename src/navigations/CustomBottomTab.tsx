@@ -8,6 +8,7 @@ import {
 } from '../utils/CommonFunctions';
 import {Fonts} from '../constants/AppFonts';
 import CustomText from '../components/common/reuseable/CustomText';
+import {AppColors} from '../constants/AppColors';
 
 function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   return (
@@ -63,7 +64,7 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
                   <View
                     style={{
                       alignItems: 'center',
-                      backgroundColor: '#EFC35D',
+                      backgroundColor: '#8DC247',
                       width: normalizeWidth(72),
                       height: normalizeWidth(72),
                       justifyContent: 'center',
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: normalizeWidth(32),
-    backgroundColor: '#0097EE',
+    backgroundColor: AppColors.primaryColor,
   },
   tabTextActive: {
     fontSize: normalizeFont(12),

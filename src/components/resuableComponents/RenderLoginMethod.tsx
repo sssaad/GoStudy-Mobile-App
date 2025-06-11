@@ -56,12 +56,12 @@ const styles = StyleSheet.create({
   btnStyling: {
     width: normalizeWidth(290),
     backgroundColor: 'white',
-    borderColor: 'grey',
+    borderColor: 'lightgrey',
     borderWidth: 1,
-    height: normalizeHeight(43),
+    height: normalizeHeight(50),
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 5,
+    borderRadius: 30,
     marginVertical: normalizeHeight(12),
   },
   innerBtn: {
