@@ -1,9 +1,19 @@
-import React from 'react';
-import {View, Text} from 'react-native';
+import React, {useState} from 'react';
 import Assignment from '../../components/BottomTab/Assignment';
 
 const AssignmentScreen = () => {
-  return <Assignment />;
+  const [selectedSubject, setSelectedSubject] = useState(0);
+
+  const onPressSubject = (val: number) => {
+    setSelectedSubject(val);
+  };
+
+  return (
+    <Assignment
+      selectedSubject={selectedSubject}
+      onPressSubject={onPressSubject}
+    />
+  );
 };
 
 export default AssignmentScreen;

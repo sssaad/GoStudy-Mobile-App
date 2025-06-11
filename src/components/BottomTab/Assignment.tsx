@@ -1,19 +1,244 @@
-import React from 'react';
-import {View, Text} from 'react-native';
+import React, {FC, memo} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  FlatList,
+  ScrollView,
+} from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
+import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
+import {assignmentResponse, staticSubject} from '../../constants/StaticData';
+import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
+import {IAssignment} from '../../@types/CommonTypes';
 
-const Assignment = () => {
+interface IProps {
+  selectedSubject: number;
+  onPressSubject: (val: number) => void;
+}
+
+const Header = memo(() => (
+  <View style={styles.headerConatiner}>
+    <View style={styles.iconConatiner}>
+      <Image
+        source={require('../../assets/images/home/navigationIcon.webp')}
+        style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+        resizeMode="contain"
+      />
+      <CustomText
+        fontSize={20}
+        text={'Assignments'}
+        fontType={'medium'}
+        style={{marginLeft: normalizeWidth(16)}}
+      />
+    </View>
+    <Image
+      source={require('../../assets/images/home/notificationIcon.webp')}
+      style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+      resizeMode="contain"
+    />
+  </View>
+));
+
+const SubjectCard = memo(
+  ({
+    item,
+    selectedSubject,
+    onPress,
+  }: {
+    item: {id: number; title: string};
+    selectedSubject: number;
+    onPress: (val: number) => void;
+  }) => (
+    <TouchableOpacity
+      style={[
+        styles.innerSelectConatiner,
+        {
+          borderBottomColor: '#00463B',
+          borderBottomWidth: item.id === selectedSubject ? 2 : 0,
+        },
+      ]}
+      onPress={() => onPress(item.id)}>
+      <CustomText
+        fontSize={12}
+        text={item.title}
+        fontType={'semiBold'}
+        color="#00463B"
+      />
+    </TouchableOpacity>
+  ),
+);
+
+const AssignmentCard = memo(({item}: {item: IAssignment}) => (
+  <View style={styles.assignmentCardConatiner}>
+    <View style={styles.innerAssignmentCardConatiner}>
+      <View>
+        <CustomText
+          fontSize={16}
+          text={item.title}
+          fontType={'semiBold'}
+          color="#2B3034"
+        />
+        <CustomText
+          fontSize={7}
+          text={`Course: ${item.subjectname}`}
+          fontType={'semiBold'}
+          color="#7FA26C"
+        />
+      </View>
+      <Image
+        source={
+          item.status === 'Pending'
+            ? require('../../assets/images/assignment/pendingIcon.webp')
+            : item.status === 'Progress'
+            ? require('../../assets/images/assignment/progressIcon.webp')
+            : require('../../assets/images/assignment/DoneIcon.webp')
+        }
+        style={{width: normalizeWidth(55.54), height: normalizeWidth(17)}}
+      />
+    </View>
+    <View style={styles.dateContainer}>
+      <CustomText
+        fontSize={8}
+        text={`Due Date : ${item.duedate}`}
+        fontType={'semiBold'}
+        color="#2B3034"
+      />
+      <CustomTouchableOpacity
+        text={'Submit Now'}
+        fontSize={7}
+        backgroundColor={'#EA9F4A'}
+        textColor={'white'}
+        fontType={'bold'}
+        paddingHorizontal={10.5}
+        paddingVertical={6}
+        style={{borderRadius: 10}}
+      />
+    </View>
+  </View>
+));
+
+const Assignment: FC<IProps> = props => {
   return (
     <View
       style={{
         flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'white',
       }}>
-      <CustomText fontSize={30} text={'Coming Soon !'} fontType={'bold'} />
+      <Header />
+      <View style={styles.innerConatiner}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.assignmentMainContainer}>
+            {/* Assignment Container */}
+            <View style={styles.innerAssignmentContainer}>
+              <View
+                style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                <CustomText
+                  fontSize={16}
+                  text={'My Assignment'}
+                  fontType={'semiBold'}
+                  color="#2B3034"
+                />
+                <Image
+                  source={require('../../assets/images/assignment/filterImage.png')}
+                  style={{
+                    width: normalizeWidth(146),
+                    height: normalizeWidth(29.8),
+                  }}
+                  resizeMode="contain"
+                />
+              </View>
+              {/* Select Container */}
+              <View style={styles.selectConatiner}>
+                <FlatList
+                  style={{marginTop: normalizeHeight(15)}}
+                  data={staticSubject}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_, index) => index.toString()}
+                  showsVerticalScrollIndicator={false}
+                  renderItem={({item}: {item: {id: number; title: string}}) => {
+                    return (
+                      <SubjectCard
+                        item={item}
+                        selectedSubject={props.selectedSubject}
+                        onPress={props.onPressSubject}
+                      />
+                    );
+                  }}
+                />
+              </View>
+            </View>
+
+            <FlatList
+              style={{marginTop: normalizeHeight(24)}}
+              data={assignmentResponse.data.assignment_data}
+              scrollEnabled={false}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_, index) => index.toString()}
+              showsVerticalScrollIndicator={false}
+              renderItem={({item}: {item: IAssignment}) => {
+                return <AssignmentCard item={item} />;
+              }}
+            />
+          </View>
+        </ScrollView>
+      </View>
     </View>
   );
 };
 
 export default Assignment;
+const styles = StyleSheet.create({
+  innerAssignmentCardConatiner: {
+    flexDirection: 'row',
+
+    justifyContent: 'space-between',
+  },
+  assignmentCardConatiner: {
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingVertical: normalizeHeight(16),
+    paddingHorizontal: normalizeWidth(20),
+    marginBottom: normalizeHeight(15),
+  },
+  innerSelectConatiner: {
+    paddingHorizontal: normalizeWidth(11.45),
+    paddingVertical: normalizeHeight(16.18),
+  },
+  selectConatiner: {
+    marginTop: normalizeHeight(5),
+  },
+  innerAssignmentContainer: {},
+  headerConatiner: {
+    backgroundColor: '#E1F3FF',
+    width: '100%',
+    flexDirection: 'row',
+    paddingVertical: normalizeHeight(10),
+    paddingHorizontal: normalizeWidth(20),
+    justifyContent: 'space-between',
+  },
+  innerConatiner: {
+    paddingHorizontal: normalizeWidth(20),
+  },
+  iconConatiner: {
+    flexDirection: 'row',
+
+    alignItems: 'center',
+  },
+  assignmentMainContainer: {
+    paddingHorizontal: normalizeWidth(17),
+    paddingVertical: normalizeHeight(20),
+    marginTop: normalizeHeight(19),
+
+    backgroundColor: '#DDEADE',
+    marginBottom: normalizeHeight(180),
+    borderRadius: 10,
+  },
+  dateContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: normalizeHeight(8),
+  },
+});
