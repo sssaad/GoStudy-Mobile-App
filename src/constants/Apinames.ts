@@ -10,7 +10,10 @@ export const Apinames = {
   sendOtp: 'sendotp',
   upcomingAssignment: 'getupcomingassignements',
   bookTeachers: 'getallbookingteachers',
-  allAssignments: 'getallassignmentbystudentid',
+  allAssignmentsStudent: 'getallassignmentbystudentid',
   teacherProfile: 'teacher_profile',
   getLookUpData: 'get_lookup_data',
+  allAssignmentTeacher: 'getallassignmentbyteacherid',
+  enrolledStudents: 'getallenrolledstudents',
+  teacherCounts: 'get_counts_teacher',
 };

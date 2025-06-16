@@ -13,4 +13,5 @@ export const emailRegex = new RegExp(
 export const emailRegexSecond =
   /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-export const simplePasswordRegex = /^(?=.*[A-Z])(?=.*[a-zA-Z])(?=.*\d).{8,}$/;
+// export const simplePasswordRegex = /^(?=.*[A-Z])(?=.*[a-zA-Z])(?=.*\d).{8,}$/;
+export const simplePasswordRegex = /^(?=.*[a-zA-Z])(?=.*\d).{8,}$/;

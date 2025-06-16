@@ -60,6 +60,7 @@ interface IUpcomingDeadlines {
 }
 interface ICourseInstrucotrs {
   bookedteachersList: IBookingTeacher[];
+  userInfo: IUser | null;
 }
 
 const Header = memo(() => (
@@ -381,7 +382,11 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
       <View style={styles.instructorTextConatiner}>
         <CustomText
           fontSize={18}
-          text={'Course Instructors'}
+          text={
+            props.userInfo?.roleid === 3
+              ? 'Course Instructors'
+              : 'Enrolled Sessions'
+          }
           fontType={'semiBold'}
           color="#2B3034"
         />
@@ -408,7 +413,12 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
                 alignItems: 'center',
               }}>
               <Image
-                source={{uri: item.teacherimage}}
+                source={{
+                  uri:
+                    props.userInfo?.roleid === 3
+                      ? item.teacherimage
+                      : item.studentimage,
+                }}
                 resizeMode="contain"
                 style={{
                   width: normalizeWidth(86),
@@ -422,7 +432,11 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
               <CustomText
                 fontSize={10}
                 fontType="regular"
-                text={item.teachername}
+                text={
+                  props.userInfo?.roleid === 3
+                    ? item.teachername
+                    : item.studentname
+                }
                 style={{
                   marginTop: normalizeHeight(8),
                 }}
@@ -441,7 +455,11 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
               }}>
               <CustomText
                 fontSize={14}
-                text={AppMessages.noTeachers}
+                text={
+                  props.userInfo?.roleid === 3
+                    ? AppMessages.noTeachers
+                    : AppMessages.noassignedSession
+                }
                 fontType={'bold'}
                 color={AppColors.placeholder}
                 style={{textAlign: 'center', width: '100%'}}
@@ -457,7 +475,7 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
 const DashBoard = (props: IProps) => {
   return (
     <View style={styles.mainConatiner}>
-      <View
+      {/* <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
@@ -485,7 +503,7 @@ const DashBoard = (props: IProps) => {
             Student call
           </Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
       <Header />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>
@@ -555,7 +573,11 @@ const DashBoard = (props: IProps) => {
                     }}>
                     <CustomText
                       fontSize={14}
-                      text={AppMessages.noSession}
+                      text={
+                        props.userInfo?.roleid === 3
+                          ? AppMessages.noSession
+                          : AppMessages.noassignedSession
+                      }
                       fontType={'bold'}
                       color={AppColors.placeholder}
                     />
@@ -567,9 +589,16 @@ const DashBoard = (props: IProps) => {
           {/* upcoming deadlines  */}
           <UpcomingDeadlines allAssignments={props.allAssignments} />
           {/*  Course Instrucutor*/}
-          <CourseInsctructor bookedteachersList={props.bookedteachersList} />
+          <CourseInsctructor
+            bookedteachersList={props.bookedteachersList}
+            userInfo={props.userInfo}
+          />
+          <View
+            style={{
+              marginTop: 20,
+            }}></View>
           {/*  Banner Instrucutor*/}
-          <Image
+          {/* <Image
             source={require('../../assets/images/home/AssignmentDeadlineBanner.webp')}
             style={{
               width: normalizeWidth(359),
@@ -577,7 +606,7 @@ const DashBoard = (props: IProps) => {
               alignSelf: 'center',
               marginTop: normalizeHeight(40),
             }}
-          />
+          /> */}
         </View>
       </ScrollView>
     </View>

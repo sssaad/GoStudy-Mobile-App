@@ -13,6 +13,7 @@ export type RootStackParamList = {
   bottomTabs: NavigatorScreenParams<BottomStackParamList>;
   Video: {
     information: IUpcommingSession;
+    // id: number;
   };
 };
 

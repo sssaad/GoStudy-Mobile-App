@@ -13,8 +13,10 @@ import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
 import {assignmentResponse, staticSubject} from '../../constants/StaticData';
 import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
 import {IAssignment} from '../../@types/CommonTypes';
+import {IAllAssignment} from '../../@types/ApiInterfaces/IDashBoard';
 
 interface IProps {
+  allAssignments: IAllAssignment[];
   selectedSubject: number;
   onPressSubject: (val: number) => void;
 }
@@ -71,7 +73,7 @@ const SubjectCard = memo(
   ),
 );
 
-const AssignmentCard = memo(({item}: {item: IAssignment}) => (
+const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
   <View style={styles.assignmentCardConatiner}>
     <View style={styles.innerAssignmentCardConatiner}>
       <View>
@@ -106,16 +108,18 @@ const AssignmentCard = memo(({item}: {item: IAssignment}) => (
         fontType={'semiBold'}
         color="#2B3034"
       />
-      <CustomTouchableOpacity
-        text={'Submit Now'}
-        fontSize={7}
-        backgroundColor={'#EA9F4A'}
-        textColor={'white'}
-        fontType={'bold'}
-        paddingHorizontal={10.5}
-        paddingVertical={6}
-        style={{borderRadius: 10}}
-      />
+      {(item.status === 'Pending' || item.status === 'Progress') && (
+        <CustomTouchableOpacity
+          text={'Submit Now'}
+          fontSize={7}
+          backgroundColor={'#EA9F4A'}
+          textColor={'white'}
+          fontType={'bold'}
+          paddingHorizontal={10.5}
+          paddingVertical={6}
+          style={{borderRadius: 10}}
+        />
+      )}
     </View>
   </View>
 ));
@@ -173,12 +177,12 @@ const Assignment: FC<IProps> = props => {
 
             <FlatList
               style={{marginTop: normalizeHeight(24)}}
-              data={assignmentResponse.data.assignment_data}
+              data={props.allAssignments}
               scrollEnabled={false}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_, index) => index.toString()}
               showsVerticalScrollIndicator={false}
-              renderItem={({item}: {item: IAssignment}) => {
+              renderItem={({item}: {item: IAllAssignment}) => {
                 return <AssignmentCard item={item} />;
               }}
             />

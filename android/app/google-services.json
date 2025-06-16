@@ -1,41 +1,34 @@
 {
   "project_info": {
-    "project_number": "651458289969",
-    "project_id": "gostudy-5bcf8",
-    "storage_bucket": "gostudy-5bcf8.firebasestorage.app"
+    "project_number": "152661386565",
+    "firebase_url": "https://learnyourlanguage-13ef4-default-rtdb.firebaseio.com",
+    "project_id": "learnyourlanguage-13ef4",
+    "storage_bucket": "learnyourlanguage-13ef4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:651458289969:android:692d26e816c229b6475010",
+        "mobilesdk_app_id": "1:152661386565:android:7e40b705c27f74e8d88a2c",
         "android_client_info": {
           "package_name": "com.gostudy"
         }
       },
       "oauth_client": [
         {
-          "client_id": "651458289969-9okvnh2odrfqg83livcnfkicqep0h7qi.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gostudy",
-            "certificate_hash": "51e30829e4310ebb2ba08c02d6c9fc6dcb832a7d"
-          }
-        },
-        {
-          "client_id": "651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com",
+          "client_id": "152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBfWGkSojH5RYRXjP886vb4ezo_8wET2_A"
+          "current_key": "AIzaSyBwoRHB1iZ1dyNfuUlaPmBsU3QHgNevjzk"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com",
+              "client_id": "152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

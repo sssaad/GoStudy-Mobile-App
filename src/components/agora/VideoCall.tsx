@@ -1,590 +1,297 @@
 import React, {memo} from 'react';
 import {
   View,
-  StyleSheet,
-  TouchableOpacity,
-  SafeAreaView,
   Text,
-  Image,
-  Pressable,
-  ImageBackground,
+  StyleSheet,
+  FlatList,
+  Dimensions,
+  TouchableOpacity,
 } from 'react-native';
-import {
-  RenderModeType,
-  RtcSurfaceView,
-  RtcTextureView,
-} from 'react-native-agora';
-import {AppMessages} from '../../constants/AppMessages';
-import CustomText from '../common/reuseable/CustomText';
+import {RtcSurfaceView} from 'react-native-agora';
+import Loader from '../common/reuseable/Loader';
 import {
   normalizeFont,
   normalizeHeight,
   normalizeWidth,
 } from '../../utils/CommonFunctions';
-import {AppColors} from '../../constants/AppColors';
-import Loader from '../common/reuseable/Loader';
-import {Fonts} from '../../constants/AppFonts';
-import {widthPercentageToDP} from 'react-native-responsive-screen';
-// import { IRemoteUser } from "../screen/AgoraCallScreen";
-export type Nullable<T> = T | null;
+import Feather from 'react-native-vector-icons/Feather';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {activeOpacity} from '../../constants/AppConstants';
+import {normalizeUnits} from 'moment';
+import MessagePopUp from '../common/popups/MessagePopUp';
+import {
+  IMessageCommon,
+  IMessagePopUp,
+  IStudentsOnlineList,
+  IStudentsRecord,
+} from '../../@types/CommonTypes';
+import StudentsListPopUp from '../common/popups/StudentsListPopUp';
 
-interface IProps extends IHostProps, ILocalUserViewProps, IControlsProps {
-  isTeacher: boolean;
+interface Iprops extends Icontrols, IMessagePopUp, IStudentsOnlineList {
+  localUid: number;
+  joined: boolean;
+  remoteUserIds: number[];
+}
+interface Icontrols extends IMessageCommon {
+  isVideoOn: boolean;
   isMuted: boolean;
-  refresh: boolean;
-  isJoined: boolean;
-  showPopup: boolean;
-  errorMessage: string;
-  successPopup: boolean;
-  sessionEndingTime: string;
-  isControlsVisible: boolean;
-  showRemoteUsersPopup: boolean;
-  // selectedTabId: number;
-  onLeave: () => void;
-  onAlertPopupCancel: () => void;
-  onTogglePrimaryView: () => void;
-  onCloseSuccessPopup: () => void;
-  onAlertPopupConfirm: () => void;
-  onParticipantsPressed: () => void;
-  onSessionPlayerPressed: () => void;
-  onCloseRemoteUsersPopup: () => void;
-  onTabPressed: (tabId: number) => void;
-}
-
-interface IHostProps {
-  remoteUid: number;
-  isRemoteVideoOff: boolean;
-  isRemoteAudioOff: boolean;
-  // expertData?: IAgoraExpertData;
-  togglePrimaryView: boolean;
-}
-
-interface ILocalUserViewProps {
-  isVideoEnabled: boolean;
-  profilePic: Nullable<string>;
-  username: Nullable<string>;
-  togglePrimaryView: boolean;
-}
-
-interface IControlsProps {
-  remoteUid: number;
-  isMuted: boolean;
-  isVideoEnabled: boolean;
-  enableControls: boolean;
+  isScreenSharing: boolean;
   isTeacher: boolean;
-  handRaised: boolean;
-  disableHandRaiseTime: number;
-  onAnimationComplete: () => void;
-  onRaiseHand: () => void;
-  onHideShowVideo: () => void;
-  onMuteUnmute: () => void;
-  onLeave: () => void;
+  isShowStudentPopup: boolean;
+  onPressVideo: () => void;
+  onPressAudio: () => void;
+  onpressScreenShare: () => void;
+  onPressChat: () => void;
+  endCall: () => void;
+  onpressStudentListpopUp: () => void;
+}
+interface IRemoteUsers {
+  item: IStudentsRecord;
+  length: number;
 }
 
-interface ITeacherLeftProps {
-  remoteUid: number;
-  errorMessage: string;
-}
-
-const HostView = memo((props: IHostProps) => {
+const controlIconColor = '#fff';
+const controlIconSize = normalizeFont(25);
+const Controls = memo((props: Icontrols) => {
   return (
-    <View style={{flex: 1}}>
-      {props.remoteUid <= 0 || props.isRemoteVideoOff ? (
-        <View style={styles.innerContainer}>
-          <ImageBackground
-            resizeMode="stretch"
-            style={styles.tchrJoiningView}
-            source={require('../../assets/images/agora/tchrBg.webp')}>
-            {!props.togglePrimaryView && props.remoteUid <= 0 ? (
-              <>
-                <Image
-                  resizeMode="contain"
-                  style={styles.timerImage}
-                  source={require('../../assets/images/agora/timeIcon.webp')}
-                />
-                <CustomText
-                  text={
-                    props.remoteUid === 0
-                      ? AppMessages.waitingForTeacher
-                      : 'Expert is Joining Soon!'
-                  }
-                  fontSize={normalizeFont(20)}
-                  color={AppColors.white}
-                  fontType="regular"
-                  style={styles.primaryDesc}
-                />
-                {props.remoteUid !== 0 && (
-                  <CustomText
-                    text={
-                      'Expert is running a bit late. Please stay on the screen, the session will begin shortly.'
-                    }
-                    fontSize={20}
-                    color={AppColors.white}
-                    fontType="regular"
-                    style={{
-                      textAlign: 'center',
-                    }}
-                  />
-                )}
-              </>
-            ) : (
-              <Image
-                source={
-                  // props.expertData?.image
-                  //   ? {uri: props.expertData?.image}
-                  // :
-                  require('../../assets/images/agora/avatar.webp')
-                }
-                style={{
-                  height: props.togglePrimaryView
-                    ? normalizeWidth(120)
-                    : normalizeWidth(170),
-                  width: props.togglePrimaryView
-                    ? normalizeWidth(120)
-                    : normalizeWidth(170),
-                  borderRadius: 100,
-                }}
-              />
-            )}
-          </ImageBackground>
-        </View>
-      ) : (
-        <RtcSurfaceView
-          id="host"
-          canvas={{
-            uid: props.remoteUid,
-            renderMode: RenderModeType.RenderModeFit,
-          }}
-          style={styles.videoView}
-          zOrderMediaOverlay={props.togglePrimaryView}
-        />
-      )}
-    </View>
-  );
-});
-
-const LocalUserView = memo((props: ILocalUserViewProps) => {
-  return (
-    <View style={{flex: 1}}>
-      {props.isVideoEnabled ? (
-        <RtcTextureView
-          key="audience"
-          canvas={{
-            uid: 0,
-            renderMode: props.togglePrimaryView
-              ? RenderModeType.RenderModeFit
-              : RenderModeType.RenderModeHidden,
-          }}
-          style={styles.videoView}
-        />
-      ) : props.togglePrimaryView ? (
-        <ImageBackground
-          resizeMode="stretch"
-          style={styles.tchrJoiningView}
-          source={require('../../assets/images/agora/tchrBg.webp')}>
-          <View style={styles.localViewContainer}>
-            {props.profilePic ? (
-              <Image
-                source={{uri: props.profilePic}}
-                style={{
-                  height: normalizeWidth(170),
-                  width: normalizeWidth(170),
-                  borderRadius: normalizeWidth(170),
-                }}
-              />
-            ) : (
-              <Text style={styles.desc}>
-                {props.username?.trim()?.slice(0, 1)?.toLowerCase()}
-              </Text>
-            )}
-          </View>
-        </ImageBackground>
-      ) : (
-        <View style={styles.innerContainer}>
-          {props.profilePic ? (
-            <Image
-              source={{uri: props.profilePic}}
-              style={{
-                height: normalizeWidth(120),
-                width: normalizeWidth(120),
-                borderRadius: normalizeWidth(170),
-              }}
+    <>
+      <View style={styles.controlMainView}>
+        {/* video */}
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={props.onPressVideo}>
+          {props.isVideoOn ? (
+            <Feather
+              name="video"
+              color={controlIconColor}
+              size={controlIconSize}
             />
           ) : (
-            <Text style={styles.desc}>
-              {props.username?.trim()?.slice(0, 1)?.toLowerCase()}
-            </Text>
+            <Feather
+              name="video-off"
+              color={controlIconColor}
+              size={controlIconSize}
+            />
           )}
-        </View>
-      )}
-    </View>
-  );
-});
+        </TouchableOpacity>
+        {/* mic */}
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={props.onPressAudio}>
+          {props.isMuted ? (
+            <Feather
+              name="mic-off"
+              color={controlIconColor}
+              size={controlIconSize}
+            />
+          ) : (
+            <Feather
+              name="mic"
+              color={controlIconColor}
+              size={controlIconSize}
+            />
+          )}
+        </TouchableOpacity>
+        {/* recording screen */}
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={props.onpressScreenShare}>
+          {props.isScreenSharing ? (
+            <MaterialCommunityIcons
+              name="record-circle"
+              color={controlIconColor}
+              size={controlIconSize}
+            />
+          ) : (
+            <MaterialCommunityIcons
+              name="record-circle-outline"
+              color={controlIconColor}
+              size={controlIconSize}
+            />
+          )}
+        </TouchableOpacity>
+        {/* chat icon */}
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={props.onPressChat}>
+          <Ionicons
+            name="chatbox-ellipses-outline"
+            color={controlIconColor}
+            size={controlIconSize}
+          />
+        </TouchableOpacity>
 
-const VideoControls = memo((props: IControlsProps) => {
-  let isRaiseHandDisabled =
-    props.enableControls ||
-    props.disableHandRaiseTime > 0 ||
-    props.remoteUid < 0;
-  return (
-    <View style={styles.controlsView}>
-      <TouchableOpacity
-        style={{
-          ...styles.actionToucable,
-          opacity: !props.enableControls ? 0.6 : 1,
-        }}
-        disabled={!props.enableControls}
-        onPress={props.onMuteUnmute}>
-        <Image
-          style={styles.actionImage}
-          source={
-            props.isMuted
-              ? require('../../assets/images/agora/sessionVoiceMute.webp')
-              : require('../../assets/images/agora/sessionVoiceUnMute.webp')
-          }
-        />
-        <CustomText
-          text={'Mute'}
-          fontSize={normalizeFont(10)}
-          color={AppColors.white}
-          fontType="regular"
-        />
-      </TouchableOpacity>
-
+        {/* cancel */}
+        <TouchableOpacity activeOpacity={activeOpacity} onPress={props.endCall}>
+          <MaterialIcons
+            name="cancel"
+            color={controlIconColor}
+            size={controlIconSize}
+          />
+        </TouchableOpacity>
+      </View>
       {props.isTeacher && (
         <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={props.onpressStudentListpopUp}
           style={{
-            ...styles.actionToucable,
-            opacity: isRaiseHandDisabled ? 0.6 : 1,
-          }}
-          disabled={isRaiseHandDisabled}
-          onPress={props.onRaiseHand}>
-          {/* <AnimatedCircularProgress
-            size={normalizeWidth(46)}
-            prefill={0}
-            rotation={0}
-            width={3}
-            fill={props.disableHandRaiseTime}
-            tintColor="#ffff"
-            onAnimationComplete={props.onAnimationComplete}
-            backgroundColor="rgba(255,255,255,0.16)">
-            {fill => (
-              <Image
-                style={{...styles.actionImage}}
-                source={
-                  props.handRaised
-                    ? require('../../../assets/images/agora/hardRaised.webp')
-                    : require('../../../assets/images/agora/handLower.webp')
-                }
-              />
-            )}
-          </AnimatedCircularProgress> */}
-
-          <CustomText
-            text={props.handRaised ? 'Hand Raised' : 'Raise Hand'}
-            fontSize={normalizeFont(10)}
-            color={AppColors.white}
-            fontType="regular"
-            // style={{marginTop: normalizeHeight(10)}}
+            position: 'absolute',
+            right: normalizeWidth(20),
+            top: normalizeHeight(30),
+          }}>
+          <MaterialCommunityIcons
+            name="dots-horizontal-circle-outline"
+            color={controlIconColor}
+            size={controlIconSize}
           />
         </TouchableOpacity>
       )}
-
-      {/* <TouchableOpacity
-        style={{
-          ...styles.actionToucable,
-          opacity: !props.enableControls ? 0.6 : 1,
-        }}
-        disabled={!props.enableControls}
-        onPress={props.onHideShowVideo}
-      >
-        <Image
-          style={styles.actionImage}
-          source={
-            props.isVideoEnabled
-              ? require("../../../assets/images/agora/sessionVideoActive.webp")
-              : require("../../../assets/images/agora/sessionVideoInActive.webp")
-          }
-        />
-        <CustomText
-          text={"Video"}
-          fontSize={normalizeFont(10)}
-          color={AppColors.white}
-          fontType="regular"
-        />
-      </TouchableOpacity> */}
-
-      <TouchableOpacity style={styles.actionToucable} onPress={props.onLeave}>
-        <Image
-          style={styles.actionImage}
-          source={require('../../assets/images/agora/sessionVideoEnd.webp')}
-        />
-        <CustomText
-          text={'End'}
-          fontSize={normalizeFont(10)}
-          color={AppColors.white}
-          fontType="regular"
-        />
-      </TouchableOpacity>
-    </View>
+    </>
   );
 });
-
-const TeacherLeftOrLoading = memo((props: ITeacherLeftProps) => (
-  <ImageBackground
-    resizeMode="stretch"
-    style={styles.tchrJoiningView}
-    source={require('../../assets/images/agora/tchrBg.webp')}>
-    {props.remoteUid === -2 ? (
-      <CustomText
-        text={
-          props.errorMessage ? props.errorMessage : AppMessages.sessionEnded
-        }
-        fontSize={normalizeFont(20)}
-        color={AppColors.white}
-        fontType="regular"
-        style={{
-          textAlign: 'center',
-          marginTop: normalizeHeight(14),
-        }}
-      />
-    ) : (
-      <Loader loading={true} />
-      // <LottieView
-      //   speed={2.5}
-      //   source={require('../../../assets/loader/Loader.json')}
-      //   autoPlay
-      //   style={{
-      //     height: widthPercentageToDP(40),
-      //     width: widthPercentageToDP(40),
-      //   }}
-      //   loop
-      // />
-    )}
-  </ImageBackground>
-));
-const VideoCall = (props: IProps) => {
-  const checkIsUserJoined = () => {
-    return props.isJoined && props.remoteUid >= -1;
-  };
+const RenderRemoteItem = (props: IRemoteUsers) => {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* <AgoraAlertPopup
-        title="Leaving so soon ?"
-        messageText={AppMessages.agoraleaveMessage}
-        isAlertPopupVisible={props.showPopup}
-        cancelText="Exit Anyway"
-        confirmText="Stay & Continue"
-        onAlertPopupClose={props.onAlertPopupCancel}
-        onAlertPopupCancel={props.onAlertPopupConfirm}
-        onAlertPopupConfirm={props.onAlertPopupCancel}
-      /> */}
-      {/* <SuccessPopup
-        isSuccessPopupVisible={props.successPopup}
-        messageText={AppMessages.agoraSuccess}
-        buttonText="Okay"
-        onSuccessPopupButtonPress={props.onCloseSuccessPopup}
-      /> */}
-      {/* <ParticipantsPopup
-        showRemoteUsersPopup={props.showRemoteUsersPopup}
-        selectedTabId={props.selectedTabId}
-        onTabPressed={props.onTabPressed}
-        onCloseRemoteUsersPopup={props.onCloseRemoteUsersPopup}
-      /> */}
-      {checkIsUserJoined() ? (
-        <>
-          <Pressable
-            style={styles.hostView}
-            onPress={props.onSessionPlayerPressed}>
-            {props.remoteUid >= 0 &&
-              props.enableControls &&
-              props.isTeacher && (
-                <View style={styles.controlsEnabledTextView}>
-                  <CustomText
-                    text={AppMessages.controlsEnabled}
-                    fontSize={normalizeFont(16)}
-                    color={AppColors.black}
-                    fontType="regular"
-                    style={{
-                      textAlign: 'center',
-                    }}
-                  />
-                </View>
-              )}
-            {props.remoteUid > 0 && props.isRemoteAudioOff && (
-              <View style={styles.muteView}>
-                <Image
-                  style={styles.tchrMuteImage}
-                  source={require('../../assets/images/agora/tchrMuteIcon.webp')}
-                />
-                <CustomText
-                  text={'Expert is Muted'}
-                  fontSize={normalizeFont(16)}
-                  color={AppColors.black}
-                  fontType="regular"
-                />
-              </View>
-            )}
-            {props.togglePrimaryView ? (
-              <LocalUserView
-                isVideoEnabled={props.isVideoEnabled}
-                togglePrimaryView={props.togglePrimaryView}
-                username={props.username}
-                profilePic={props.profilePic}
-              />
-            ) : (
-              <HostView
-                isRemoteVideoOff={props.isRemoteVideoOff}
-                isRemoteAudioOff={props.isRemoteAudioOff}
-                remoteUid={props.remoteUid}
-                // expertData={props.expertData}
-                togglePrimaryView={props.togglePrimaryView}
-              />
-            )}
-          </Pressable>
-          <Pressable
-            style={styles.selfView}
-            onPress={props.onTogglePrimaryView}>
-            {!props.togglePrimaryView ? (
-              <LocalUserView
-                isVideoEnabled={props.isVideoEnabled}
-                togglePrimaryView={props.togglePrimaryView}
-                username={props.username}
-                profilePic={props.profilePic}
-              />
-            ) : (
-              <HostView
-                isRemoteVideoOff={props.isRemoteVideoOff}
-                isRemoteAudioOff={props.isRemoteAudioOff}
-                remoteUid={props.remoteUid}
-                // expertData={props.expertData}
-                togglePrimaryView={props.togglePrimaryView}
-              />
-            )}
-          </Pressable>
-          {props.isControlsVisible && (
-            <Pressable style={styles.bottomView}>
-              <VideoControls
-                isMuted={props.isMuted}
-                isVideoEnabled={props.isVideoEnabled}
-                enableControls={props.enableControls}
-                isTeacher={true}
-                handRaised={props.handRaised}
-                remoteUid={props.remoteUid}
-                onRaiseHand={props.onRaiseHand}
-                disableHandRaiseTime={props.disableHandRaiseTime}
-                onHideShowVideo={props.onHideShowVideo}
-                onMuteUnmute={props.onMuteUnmute}
-                onLeave={props.onLeave}
-                onAnimationComplete={props.onAnimationComplete}
-              />
-            </Pressable>
-          )}
-        </>
-      ) : (
-        <TeacherLeftOrLoading
-          errorMessage={props.errorMessage}
-          remoteUid={props.remoteUid}
-        />
-      )}
-    </SafeAreaView>
+    <View
+      style={{
+        ...styles.remoteTile,
+        width:
+          props.length > 1
+            ? Dimensions.get('window').width / 2 - 10
+            : Dimensions.get('window').width,
+        height:
+          props.length > 1
+            ? Dimensions.get('window').height / 3
+            : Dimensions.get('window').height / 2.2,
+        borderRadius: props.length > 1 ? 8 : 0,
+      }}>
+      <RtcSurfaceView
+        style={styles.video}
+        canvas={{uid: props.item.remoteUid}}
+        zOrderMediaOverlay={true}
+      />
+      <Text style={styles.uidLabel}>{`User ${props.item}`}</Text>
+    </View>
   );
 };
+
+const VideoCall = (props: Iprops) => {
+  const {width, height} = Dimensions.get('window');
+
+  return (
+    <View style={styles.container}>
+      <Loader loading={!props.joined} isnotTransparent={true} />
+      <MessagePopUp
+        isShowChat={props.isShowChat}
+        message={props.message}
+        chatMessages={props.chatMessages}
+        onPressHideChat={props.onPressHideChat}
+        onChangeMessage={props.onChangeMessage}
+        onpressSentMessage={props.onpressSentMessage}
+      />
+      <StudentsListPopUp
+        isShowStudentPopup={props.isShowStudentPopup}
+        studentsList={props.studentsList}
+        onPressHideStudentlistPopUp={props.onPressHideStudentlistPopUp}
+        onAllowTeacherControl={props.onAllowTeacherControl}
+      />
+
+      {/* Local user full-width */}
+      {props.joined && (
+        <View style={styles.localTile}>
+          <RtcSurfaceView
+            style={styles.video}
+            canvas={{uid: 0}}
+            // zOrderMediaOverlay={true}
+          />
+          <Text style={styles.uidLabel}>You</Text>
+        </View>
+      )}
+      {/* Remote users in grid */}
+      {props.studentsList.length === 0 ? (
+        <View style={styles.centerMessage}>
+          <Text style={{color: '#ccc'}}>Waiting for remote users...</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={props.studentsList}
+          renderItem={({item}) => {
+            return (
+              <RenderRemoteItem
+                item={item}
+                length={props.remoteUserIds.length}
+              />
+            );
+          }}
+          keyExtractor={item => item.toString()}
+          numColumns={2}
+          contentContainerStyle={styles.grid}
+        />
+      )}
+      <Controls
+        isTeacher={props.isTeacher}
+        isMuted={props.isMuted}
+        isShowStudentPopup={props.isShowStudentPopup}
+        isScreenSharing={props.isScreenSharing}
+        isShowChat={props.isShowChat}
+        isVideoOn={props.isVideoOn}
+        onPressAudio={props.onPressAudio}
+        onPressChat={props.onPressChat}
+        onPressVideo={props.onPressVideo}
+        onpressScreenShare={props.onpressScreenShare}
+        endCall={props.endCall}
+        onpressStudentListpopUp={props.onpressStudentListpopUp}
+      />
+    </View>
+  );
+};
+
+export default VideoCall;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // backgroundColor: '#000',
+    backgroundColor: '#000',
   },
-  innerContainer: {
+  localTile: {
+    width: '100%',
+    height: Dimensions.get('window').height / 3,
+    backgroundColor: '#111',
+    marginBottom: 8,
+  },
+  remoteTile: {
+    margin: 5,
+    backgroundColor: '#111',
+    overflow: 'hidden',
+  },
+  video: {
+    width: '100%',
+    height: '100%',
+  },
+  uidLabel: {
+    position: 'absolute',
+    bottom: 4,
+    right: 8,
+    color: '#fff',
+    fontSize: 12,
+    backgroundColor: '#000a',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  centerMessage: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  innerCont: {
-    flex: 1,
-    paddingVertical: normalizeHeight(28),
-    paddingHorizontal: normalizeWidth(32),
-  },
-  videoView: {
-    flex: 1,
-    borderRadius: 100,
-    overflow: 'hidden',
-  },
-  hostView: {
-    flex: 1,
-    backgroundColor: 'black',
-  },
-  hostText: {
-    color: 'white',
-    fontSize: 18,
-  },
-  desc: {
-    color: '#DD9924',
-    fontFamily: Fonts.regular,
-    fontSize: normalizeFont(56),
-    lineHeight: normalizeFont(56),
-  },
-  selfView: {
-    position: 'absolute',
-    bottom: normalizeHeight(150),
-    right: normalizeWidth(22),
-    width: normalizeWidth(120),
-    height: normalizeWidth(120),
-    backgroundColor: '#F9F9F9',
-    zIndex: 99,
-    borderRadius: 100,
-    overflow: 'hidden',
-    borderColor: '#333',
-    borderWidth: 2,
-  },
-  selfText: {
-    color: 'white',
-    fontSize: 14,
-  },
-  tutorImage: {
-    height: normalizeWidth(180),
-    width: normalizeWidth(180),
-  },
-  bottomView: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-  },
-  controls: {
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
+  grid: {
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  controlButton: {
-    backgroundColor: '#555',
-    padding: 15,
-    borderRadius: 50,
-  },
-  teacherLeftView: {flex: 1, justifyContent: 'center', alignItems: 'center'},
-  partnerContainer: {
-    width: '100%',
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  sessionPlayerView: {
-    marginVertical: normalizeHeight(30),
-    width: '100%',
-    borderRadius: 10,
-    resizeMode: 'cover',
-    justifyContent: 'flex-end',
-    height: widthPercentageToDP(90) / 1.77,
-    backgroundColor: 'black',
-  },
-  sessionBgImage: {
-    width: '100%',
-    borderRadius: 10,
-    resizeMode: 'cover',
-    justifyContent: 'flex-end',
-    height: normalizeHeight(250),
-  },
-  controlsView: {
+
+  // -------------------
+  controlMainView: {
     position: 'absolute',
     right: 0,
     left: 0,
@@ -594,143 +301,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     justifyContent: 'space-evenly',
-    paddingVertical: normalizeHeight(37),
+    paddingVertical: normalizeHeight(45),
     paddingHorizontal: normalizeHeight(15),
-    backgroundColor: 'rgba(30, 30, 30, 0.7)',
-  },
-  actionToucable: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  actionImage: {
-    resizeMode: 'contain',
-    width: normalizeWidth(46),
-    height: normalizeWidth(46),
-    borderRadius: normalizeWidth(46),
-    marginBottom: normalizeHeight(5),
-  },
-  handRaiseContainer: {
-    width: normalizeWidth(46),
-    marginBottom: 3,
-    height: normalizeWidth(46),
-    borderRadius: normalizeWidth(46),
-    backgroundColor: 'rgba(60, 60, 60, 0.7)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nameRatingView: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  nameView: {
-    minWidth: '30%',
-    maxWidth: '50%',
-  },
-  gradeContainer: {
-    flexDirection: 'row',
-    marginBottom: normalizeHeight(12),
-  },
-  gradeTag: {
-    // backgroundColor: AppColors.appBackground,
-    backgroundColor: AppColors.primaryColor,
-    paddingHorizontal: normalizeWidth(8),
-    paddingVertical: normalizeHeight(4),
-    borderRadius: 4,
-    marginRight: normalizeWidth(6),
-    borderWidth: 1,
-    borderColor: AppColors.black,
-    minWidth: '20%',
-  },
-  subjectTag: {
-    // backgroundColor: AppColors.appBackground,
-    backgroundColor: AppColors.primaryColor,
-    paddingHorizontal: normalizeWidth(8),
-    paddingVertical: normalizeHeight(4),
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: AppColors.black,
-    minWidth: '30%',
-  },
-  instructionMainView: {
-    flex: 1,
-  },
-  instructionView: {
-    flex: 1,
-    borderRadius: 10,
-    backgroundColor: AppColors.white,
-    marginTop: normalizeHeight(12),
-    paddingTop: normalizeHeight(20),
-    paddingBottom: normalizeHeight(16),
-    paddingHorizontal: normalizeWidth(16.5),
-  },
-  renderInstructionContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: normalizeHeight(10),
-  },
-  flatlistInstructionView: {
-    flex: 1,
-    // paddingHorizontal: normalizeWidth(16.5),
-    marginTop: normalizeHeight(27),
-  },
-  tchrJoiningView: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: normalizeWidth(48),
-    width: widthPercentageToDP(100),
-  },
-  localViewContainer: {
-    height: normalizeWidth(170),
-    width: normalizeWidth(170),
-    backgroundColor: '#F9F9F9',
-    borderRadius: normalizeWidth(170),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  timerImage: {
-    width: normalizeWidth(62),
-    height: normalizeWidth(62),
-  },
-  muteView: {
-    zIndex: 1,
-    top: 69,
-    borderRadius: 5,
-    alignSelf: 'center',
-    position: 'absolute',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(225, 225, 225, 0.6)',
-    paddingHorizontal: normalizeWidth(16),
-    paddingVertical: normalizeWidth(10),
-  },
-  controlsEnabledTextView: {
-    zIndex: 1,
-    top: 30,
-    borderRadius: 5,
-    alignSelf: 'center',
-    position: 'absolute',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(225, 225, 225, 0.6)',
-    paddingHorizontal: normalizeWidth(16),
-    paddingVertical: normalizeWidth(10),
-  },
-  tchrMuteImage: {
-    resizeMode: 'contain',
-    width: normalizeWidth(12),
-    height: normalizeWidth(16),
-    marginTop: normalizeWidth(3),
-    marginRight: normalizeWidth(7),
-  },
-  primaryDesc: {
-    textAlign: 'center',
-    marginTop: normalizeHeight(14),
-    // lineHeight: normalizeFont(22),
+    backgroundColor: 'rgba(30, 30, 30, 0.8)',
   },
 });
-
-export default VideoCall;

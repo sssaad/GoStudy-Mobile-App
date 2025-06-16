@@ -17,9 +17,13 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const {isInternetConnected, roles, updateUserInfo} = useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  // const [userInfo, setUserInfo] = useState({
+  //   email: 'aakashrokas17@gmail.com',
+  //   password: 'Bismahaps@17',
+  // });
   const [userInfo, setUserInfo] = useState({
-    email: 'aakashrokas17@gmail.com',
-    password: 'Bismahaps@17',
+    email: 'aakashde@gmail.com',
+    password: 'aakashde123',
   });
   // const [userInfo, setUserInfo] = useState({
   //   email: '',
@@ -80,7 +84,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
         password: userInfo.password,
       };
       const response = await userLoginService(data);
-      console.log('Rep of login ::', response);
+      // console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
         updateUserInfo(response.data.userdata[0]);
         navigation.pop();

@@ -330,3 +330,96 @@ export const assignmentResponse: IAssignmentResponse = {
     ],
   },
 };
+
+// export const chatMessages = [
+//   {
+//     name: 'Ali Khan',
+//     message: 'Hello everyone!',
+//     time: '10:01 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Sara Ahmed',
+//     message: 'Good morning, teacher.',
+//     time: '10:02 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Teacher',
+//     message: "Good morning! Let's begin the session.",
+//     time: '10:03 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Hamza Sheikh',
+//     message: "I'm ready.",
+//     time: '10:03 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Zara Ali',
+//     message: 'Can we go over yesterday’s topic again?',
+//     time: '10:04 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Teacher',
+//     message: 'Sure, we’ll do a quick recap.',
+//     time: '10:05 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Usman Javed',
+//     message: 'I have a question on exercise 3.',
+//     time: '10:06 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Teacher',
+//     message: 'Go ahead, Usman.',
+//     time: '10:07 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Usman Javed',
+//     message: 'I didn’t understand the formula part.',
+//     time: '10:08 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Ayesha Siddiqui',
+//     message: 'Can you share the worksheet again?',
+//     time: '10:08 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Teacher',
+//     message: 'Sure, uploading it now.',
+//     time: '10:09 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Bilal Mehmood',
+//     message: 'Thank you!',
+//     time: '10:09 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Zainab Riaz',
+//     message: 'Audio is a bit low. Anyone else?',
+//     time: '10:10 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Sara Ahmed',
+//     message: 'Yes, same here.',
+//     time: '10:10 AM',
+//     image: '',
+//   },
+//   {
+//     name: 'Teacher',
+//     message: 'Let me fix the mic. Is it better now?',
+//     time: '10:11 AM',
+//     image: '',
+//   },
+// ];

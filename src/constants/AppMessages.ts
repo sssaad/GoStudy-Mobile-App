@@ -47,4 +47,8 @@ export const AppMessages = {
   controlsEnabled: 'Mic Enabled',
   invalidOtp: 'Please enter a valid Otp.',
   noAssignments: 'No Assignments',
+  noassignedSession: 'No assigned sessions',
+  teacheronMices:
+    'The teacher has turned on your mic. Please speak to the teacher.',
+  teacherturnVideoon: 'The teacher has turned on your camera.',
 };

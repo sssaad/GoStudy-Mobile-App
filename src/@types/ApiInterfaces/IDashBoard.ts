@@ -123,7 +123,8 @@ export interface IBookingTeachersResponse extends Icommon {
 }
 
 export interface IBookingTeachersData {
-  bookingteachers: IBookingTeacher[];
+  bookingteachers?: IBookingTeacher[];
+  student_data?: IBookingTeacher[];
 }
 
 export interface IBookingTeacher {
@@ -139,7 +140,8 @@ export interface IBookingTeacher {
   studentname: string;
   subjectid: number;
   subjectname: string;
-  teacherimage: string;
+  teacherimage?: string;
+  studentimage?: string;
 }
 
 export interface IallAssignmentResponse extends Icommon {
@@ -160,8 +162,9 @@ export interface IAllAssignment {
   subjectid: number;
   subjectname: string;
   createddate: string;
-  teachername: string;
+  teachername?: string;
   marks_obtained: number | null;
+  studentname?: string;
 }
 
 export interface IUserProfileResponse extends Icommon {

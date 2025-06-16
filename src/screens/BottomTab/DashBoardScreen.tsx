@@ -24,9 +24,11 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const {
     userInfo,
     bookedteachersList,
+    allAssignments,
     updateBookedTeachersList,
     updateUserProfile,
     updateMessages,
+    updateAllAssignments,
   } = useUserContext();
   const [loading, setLoading] = useState(false);
   const [counts, setCounts] = useState<ICount | null>(null);
@@ -35,7 +37,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   >([]);
   const [upcomingAssignments, setUpcomingAssignments] =
     useState<IUpcomminAssignment | null>(null);
-  const [allAssignments, setAllAssignments] = useState<IAllAssignment[]>([]);
+
   useEffect(() => {
     setLoading(true);
     let promise: Promise<any>[] = [];
@@ -76,10 +78,21 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   };
   const getCounts = async () => {
     try {
-      let data = {
-        studentid: userInfo?.id!,
-      };
-      const response = await countSerivice(data);
+      let data = {};
+      if (userInfo?.roleid === 2) {
+        data = {
+          teacherid: userInfo?.id!,
+        };
+      } else {
+        data = {
+          studentid: userInfo?.id!,
+        };
+      }
+
+      const response = await countSerivice(
+        data,
+        userInfo?.roleid === 3 ? true : false,
+      );
       if (response.statusCode === 200) {
         setCounts(response.data.tablecounts);
       } else {
@@ -94,9 +107,17 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     }
   };
   const getUpcomingSessions = async () => {
-    let data = {
-      studentid: userInfo?.id!,
-    };
+    let data = {};
+    if (userInfo?.roleid === 2) {
+      data = {
+        teacherid: userInfo?.id!,
+      };
+    } else {
+      data = {
+        studentid: userInfo?.id!,
+      };
+    }
+
     const response = await sessionService(data);
     if (response.statusCode === 200) {
       // console.log('sessionn resp::', response);
@@ -112,21 +133,47 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   };
   const getbookedTeachersList = async () => {
     try {
-      let data = {
-        studentid: userInfo?.id!,
-      };
-      const response = await bookTeacherService(data);
-      // console.log('booked Teachers list response :::', response);
+      let data = {};
+      if (userInfo?.roleid === 2) {
+        data = {
+          teacherid: userInfo?.id!,
+        };
+      } else {
+        data = {
+          studentid: userInfo?.id!,
+        };
+      }
+
+      const response = await bookTeacherService(
+        data,
+        userInfo?.roleid === 3 ? true : false,
+      );
+      // console.log('USer inof roles ::::', userInfo?.roleid);
+      // console.log('+++++', userInfo?.roleid === 3 ? true : false);
+
+      // console.log('booked Teachers list response :', response);
       if (response.statusCode === 200) {
         let update: IBookingTeacher[] = [];
-        response.data.bookingteachers.forEach(item => {
-          const result = update.some(
-            subItem => subItem.teacherid === item.teacherid,
-          );
-          if (!result) {
-            update.push(item);
-          }
-        });
+        if (userInfo?.roleid === 3) {
+          response.data.bookingteachers!.forEach(item => {
+            const result = update.some(
+              subItem => subItem.teacherid === item.teacherid,
+            );
+            if (!result) {
+              update.push(item);
+            }
+          });
+        } else {
+          response.data.student_data!.forEach(item => {
+            const result = update.some(
+              subItem => subItem.studentname === item.studentname,
+            );
+            if (!result) {
+              update.push(item);
+            }
+          });
+        }
+
         updateBookedTeachersList(update);
       }
     } catch (error) {
@@ -135,13 +182,23 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   };
   const getAllAssignments = async () => {
     try {
-      let data = {
-        studentid: userInfo?.id,
-      };
-      const response = await allAssignmentsService(data);
+      let data = {};
+      if (userInfo?.roleid === 2) {
+        data = {
+          teacherid: userInfo?.id!,
+        };
+      } else {
+        data = {
+          studentid: userInfo?.id!,
+        };
+      }
+      const response = await allAssignmentsService(
+        data,
+        userInfo?.roleid === 3 ? true : false,
+      );
       // console.log('Reposne of all assignments :::', response);
       if (response.statusCode === 200) {
-        setAllAssignments(response.data.assignment_data);
+        updateAllAssignments(response.data.assignment_data);
       }
     } catch (error) {
       console.log('error arises on getting all assignments ');
@@ -152,7 +209,6 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       let data = {
         teacherid: userInfo?.id!,
       };
-      console.log('Data ::::::', data);
       const response = await userProfileService(data);
       // console.log('Response of user  profile ', response);
       if (response.statusCode == 200) {
@@ -165,12 +221,21 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
 
   const getMessages = async () => {
     try {
-      let data = {
-        tablename: 'chatmessage',
-        conditions: [{studentid: userInfo?.id}],
-      };
+      let data = {};
+      if (userInfo?.roleid === 2) {
+        data = {
+          tablename: 'chatmessage',
+          conditions: [{teacherid: userInfo?.id}],
+        };
+      } else {
+        data = {
+          tablename: 'chatmessage',
+          conditions: [{studentid: userInfo?.id}],
+        };
+      }
+
       const response = await messagesServices(data);
-      console.log('Response of messages ::::', response);
+      // console.log('Response of messages ::::', response);
       if (response.statusCode === 200) {
         updateMessages(response.data);
       }
@@ -178,9 +243,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       console.log('Error arises on getting chat ');
     }
   };
+
   const onpressVideo = (id: number) => {
     // navigation.navigate('Video', {
-    //   uniqueId: id,
+    //   id: id,
     // });
   };
   const onPressJoinSession = (item: IUpcommingSession) => {

@@ -27,3 +27,44 @@ export interface IAssignmentResponse {
     assignment_data: IAssignment[];
   };
 }
+
+export interface IMessagePopUp extends IMessageCommon {
+  message: string;
+  chatMessages: IChatMessage[];
+  onPressHideChat: () => void;
+  onChangeMessage: (text: string) => void;
+  onpressSentMessage: () => void;
+}
+
+export interface IMessageCommon {
+  isShowChat: boolean;
+}
+
+export interface IChatMessage {
+  sender: string;
+  name: string;
+  timestamp: string;
+  image: string;
+  text: string;
+  userId: number;
+}
+
+export interface IStudentsOnlineList {
+  isShowStudentPopup: boolean;
+  studentsList: IStudentsRecord[];
+  onPressHideStudentlistPopUp: () => void;
+  onAllowTeacherControl: (item: IStudentsRecord, isVideo: boolean) => void;
+}
+
+// ====================
+export interface IStudentsRecord {
+  type: string;
+  remoteUid: number;
+  name: string;
+  image: string;
+  time: string;
+  userId: string;
+  role: string;
+  audioState: boolean;
+  videoState: boolean;
+}

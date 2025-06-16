@@ -2,6 +2,7 @@ import React from 'react';
 import {ReactNode, createContext, useState, useContext} from 'react';
 import {IRole, IUser} from '../@types/ApiInterfaces/IAuthentication';
 import {
+  IAllAssignment,
   IBookingTeacher,
   IMessage,
   IUserProfileData,
@@ -14,6 +15,7 @@ export interface ContextType {
   userProfile: null | IUserProfileData;
   bookedteachersList: IBookingTeacher[];
   messages: IMessage[];
+  allAssignments: IAllAssignment[];
   updateIsInternetConnected: (
     value: ContextType['isInternetConnected'],
   ) => void;
@@ -22,6 +24,7 @@ export interface ContextType {
   updateBookedTeachersList: (value: ContextType['bookedteachersList']) => void;
   updateUserProfile: (value: ContextType['userProfile']) => void;
   updateMessages: (state: ContextType['messages']) => void;
+  updateAllAssignments: (state: ContextType['allAssignments']) => void;
 }
 
 const initialContextValue: ContextType = {
@@ -30,6 +33,7 @@ const initialContextValue: ContextType = {
   userInfo: null,
   userProfile: null,
   bookedteachersList: [],
+  allAssignments: [],
   messages: [],
   updateIsInternetConnected: () => {},
   updateRoles: () => {},
@@ -37,6 +41,7 @@ const initialContextValue: ContextType = {
   updateBookedTeachersList: () => {},
   updateUserProfile: () => {},
   updateMessages: () => {},
+  updateAllAssignments: () => {},
 };
 
 const userContext = createContext<ContextType>(initialContextValue);
@@ -59,6 +64,10 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const [messages, setMessages] = useState<ContextType['messages']>(
     initialContextValue.messages,
   );
+
+  const [allAssignments, setAllAssignments] = useState<
+    ContextType['allAssignments']
+  >(initialContextValue.allAssignments);
 
   const updateIsInternetConnected = (
     state: ContextType['isInternetConnected'],
@@ -83,6 +92,9 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const updateMessages = (state: ContextType['messages']) => {
     setMessages(state);
   };
+  const updateAllAssignments = (state: ContextType['allAssignments']) => {
+    setAllAssignments(state);
+  };
   return (
     <userContext.Provider
       value={{
@@ -92,12 +104,14 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
         userProfile,
         bookedteachersList,
         messages,
+        allAssignments,
         updateIsInternetConnected,
         updateRoles,
         updateUserInfo,
         updateBookedTeachersList,
         updateUserProfile,
         updateMessages,
+        updateAllAssignments,
       }}>
       {children}
     </userContext.Provider>

@@ -3,7 +3,6 @@ import {
   IBookingTeachersResponse,
   ICountResponse,
   IMessageListResponse,
-  ITeachersListResponse,
   IUpCommingSessionResponse,
   IUpcoomingAssignmentResponse,
   IUserProfileResponse,
@@ -11,15 +10,15 @@ import {
 import {Apinames} from '../constants/Apinames';
 import {postRequest} from './NetworkServices';
 
-export const countSerivice = async (data: {studentid: number}) => {
+export const countSerivice = async (data: {}, isStudent: boolean) => {
   let {data: response}: {data: ICountResponse} = await postRequest(
-    Apinames.getCount,
+    isStudent ? Apinames.teacherCounts : Apinames.getCount,
     data,
   );
   return response;
 };
 
-export const sessionService = async (data: {studentid: number}) => {
+export const sessionService = async (data: {}) => {
   let {data: response}: {data: IUpCommingSessionResponse} = await postRequest(
     Apinames.getSessions,
     data,
@@ -27,9 +26,9 @@ export const sessionService = async (data: {studentid: number}) => {
   return response;
 };
 
-export const bookTeacherService = async (data: {}) => {
+export const bookTeacherService = async (data: {}, isStudent: boolean) => {
   let {data: response}: {data: IBookingTeachersResponse} = await postRequest(
-    Apinames.bookTeachers,
+    !isStudent ? Apinames.enrolledStudents : Apinames.bookTeachers,
     data,
   );
   return response;
@@ -44,9 +43,9 @@ export const upcomingAssignmentService = async (data: {
   return response;
 };
 
-export const allAssignmentsService = async (data: {}) => {
+export const allAssignmentsService = async (data: {}, isStudent: boolean) => {
   let {data: response}: {data: IallAssignmentResponse} = await postRequest(
-    Apinames.allAssignments,
+    isStudent ? Apinames.allAssignmentsStudent : Apinames.allAssignmentTeacher,
     data,
   );
   return response;

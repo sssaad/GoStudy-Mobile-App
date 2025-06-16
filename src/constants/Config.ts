@@ -2,11 +2,10 @@ export const baseUrl =
   'https://api.learnyourlanguage.org/RestController_Thirdparty.php?view=';
 
 export const webClientId: string =
-  '651458289969-hvvpvplfugqsufahq508n4dm1qui2nr5.apps.googleusercontent.com';
-// export const agoraAppId = 'e7f6e9aeecf14b2ba10e3f40be9f56e7';
-export const agoraAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
-// export const chatAppId = '411349275#1555332';
-export const chatAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
+  '152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com"';
+// export const agoraAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
+export const agoraAppId = '657a11665536414aa071877acb459a0e';
+// export const agoraAppId = '9875a76218284c9d8f2fe2bf20da901e';
 
 export const requestTimeout = 60 * 1000;
 

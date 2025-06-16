@@ -90,7 +90,7 @@ const ForgetPassword = (props: IProps) => {
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
         <ImageBackground
-          source={require('../../assets/images/subscription/bgImage.png')}
+          source={require('../../assets/images/subscription/bg_Image.png')}
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
