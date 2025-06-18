@@ -255,21 +255,25 @@ const Register = (props: IProps) => {
               fontType={'bold'}
               onPress={props.onPressRegister}
             />
-            <Text style={styles.loginText}>
+            {/* <Text style={styles.loginText}>
               Already have an account?{' '}
               <Text
                 style={[styles.loginText, {color: AppColors.primaryColor}]}
                 onPress={props.onPressLogin}>
                 Login Now!{' '}
               </Text>
-            </Text>
-            <View style={{marginTop: normalizeHeight(16)}}>
+            </Text> */}
+            <View
+              style={{
+                marginTop: normalizeHeight(16),
+                marginBottom: normalizeHeight(10),
+              }}>
               <RenderLoginMethod onpressGoogle={props.onpressGoogle} />
             </View>
           </View>
         </View>
         {/* Copyright */}
-        <CustomText
+        {/* <CustomText
           fontSize={14}
           text={'© 2024 Learn Your Language. All Rights Reserved'}
           fontType={'regular'}
@@ -278,7 +282,7 @@ const Register = (props: IProps) => {
             textAlign: 'center',
             marginBottom: normalizeHeight(10),
           }}
-        />
+        /> */}
       </ScrollView>
     </View>
   );

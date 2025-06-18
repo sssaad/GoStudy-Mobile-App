@@ -170,6 +170,7 @@ const ResetPassword = (props: IProps) => {
                 style={{
                   marginTop: normalizeHeight(28.1),
                   width: normalizeWidth(292),
+                  marginBottom: normalizeHeight(10),
                 }}
                 text={'Reset Password'}
                 fontSize={16}
@@ -184,7 +185,7 @@ const ResetPassword = (props: IProps) => {
           )}
         </View>
         {/* Copyright */}
-        <CustomText
+        {/* <CustomText
           fontSize={14}
           text={'© 2024 Learn Your Language. All Rights Reserved'}
           fontType={'regular'}
@@ -193,7 +194,7 @@ const ResetPassword = (props: IProps) => {
             textAlign: 'center',
             marginBottom: normalizeHeight(10),
           }}
-        />
+        /> */}
       </ScrollView>
     </View>
   );

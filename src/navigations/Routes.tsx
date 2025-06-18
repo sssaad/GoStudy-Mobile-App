@@ -16,6 +16,7 @@ import ScheduleScreen from '../screens/BottomTab/ScheduleScreen';
 import CoursesScreen from '../screens/BottomTab/CoursesScreen';
 import AssignmentScreen from '../screens/BottomTab/AssignmentScreen';
 import VideoCallScreen from '../screens/agora/VideocallScreen';
+import BookTeacherScreen from '../screens/BookTeacherScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -38,6 +39,7 @@ export const StackNavigation = () => {
       <Stack.Screen name="ForgetPassword" component={ForgetPasswordScreen} />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
       <Stack.Screen name="Video" component={VideoCallScreen} />
+      <Stack.Screen name="BookTeacher" component={BookTeacherScreen} />
     </Stack.Navigator>
   );
 };
@@ -53,8 +55,8 @@ export const BottomNavigation = () => {
       tabBar={props => <BottomTabBar {...props} />}>
       <Bottom.Screen name="Dashboard" component={DashBoardScreen} />
       <Bottom.Screen name="Schedule" component={ScheduleScreen} />
-      <Bottom.Screen name="Courses" component={CoursesScreen} />
       <Bottom.Screen name="Assignments" component={AssignmentScreen} />
+      <Bottom.Screen name="MyProfile" component={CoursesScreen} />
     </Bottom.Navigator>
   );
 };

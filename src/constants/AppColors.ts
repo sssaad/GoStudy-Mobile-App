@@ -9,6 +9,8 @@ export const AppColors = {
   transparentBg: 'rgba(0,0,0,0.5)',
   danger: 'red',
   yellow: '#FFD21C',
+  darkYellow: '#FAB41E',
+  green: '#D0EBCB',
   mainHeading: '#121212',
   upCommingCard: {
     darkBlueIcon: '#4D56A2',

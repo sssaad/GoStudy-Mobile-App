@@ -68,3 +68,10 @@ export interface IStudentsRecord {
   audioState: boolean;
   videoState: boolean;
 }
+
+export interface IsimpleHeader {
+  onPressBack: () => void;
+}
+export interface ISimpleHeaderProps extends IsimpleHeader {
+  title: string;
+}

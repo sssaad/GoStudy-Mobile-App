@@ -36,6 +36,7 @@ interface IProps extends ILoader {
   onPressLogin: () => void;
   onpressGoogle: () => void;
   onPressForget: () => void;
+  onPressRegister: () => void;
 }
 
 interface IUserInfo {
@@ -185,12 +186,27 @@ const Login = (props: IProps) => {
               fontType={'bold'}
               onPress={props.onPressLogin}
             />
-            <Text style={styles.loginText}>
+            {/* <Text style={styles.loginText}>
               Trouble logging in?{' '}
               <Text
                 style={[styles.loginText, {color: AppColors.primaryColor}]}
                 onPress={props.onPressForget}>
                 Forgot Password!{' '}
+              </Text>
+            </Text> */}
+            <Text style={styles.loginText}>
+              <Text
+                style={[styles.loginText, {color: AppColors.primaryColor}]}
+                onPress={props.onPressForget}>
+                Forgot Password!{' '}
+              </Text>
+              <Text>or</Text>
+
+              <Text
+                style={[styles.loginText, {color: AppColors.primaryColor}]}
+                onPress={props.onPressRegister}>
+                {' '}
+                Register Now
               </Text>
             </Text>
 
@@ -200,7 +216,7 @@ const Login = (props: IProps) => {
           </View>
         </View>
         {/* Copyright */}
-        <CustomText
+        {/* <CustomText
           fontSize={14}
           text={'© 2024 Learn Your Language. All Rights Reserved'}
           fontType={'regular'}
@@ -209,7 +225,7 @@ const Login = (props: IProps) => {
             textAlign: 'center',
             marginBottom: normalizeHeight(10),
           }}
-        />
+        /> */}
       </ScrollView>
     </View>
   );
@@ -220,7 +236,7 @@ const styles = StyleSheet.create({
   loginText: {
     marginTop: normalizeHeight(10),
     fontFamily: Fonts.medium,
-    fontSize: normalizeFont(16),
+    fontSize: normalizeFont(14),
     color: AppColors.black,
   },
   textInputStyling: {

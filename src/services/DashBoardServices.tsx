@@ -12,7 +12,7 @@ import {postRequest} from './NetworkServices';
 
 export const countSerivice = async (data: {}, isStudent: boolean) => {
   let {data: response}: {data: ICountResponse} = await postRequest(
-    isStudent ? Apinames.teacherCounts : Apinames.getCount,
+    !isStudent ? Apinames.teacherCounts : Apinames.getCount,
     data,
   );
   return response;

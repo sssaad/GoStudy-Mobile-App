@@ -237,6 +237,6 @@ const style = StyleSheet.create({
     borderTopRightRadius: normalizeWidth(22),
     borderTopLeftRadius: normalizeWidth(22),
     backgroundColor: AppColors.white,
-    height: normalizeHeight(700),
+    height: normalizeHeight(932 - 180),
   },
 });

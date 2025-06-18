@@ -9,6 +9,7 @@ import {
 import {Fonts} from '../constants/AppFonts';
 import CustomText from '../components/common/reuseable/CustomText';
 import {AppColors} from '../constants/AppColors';
+import Feather from 'react-native-vector-icons/Feather';
 
 function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   return (
@@ -37,7 +38,9 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             });
           };
 
-          const label = ['Home', 'Schedule', 'Courses', 'Assignments'][index];
+          const label = ['Home', 'Schedule', 'Assignments', 'My Profile'][
+            index
+          ];
 
           const icon = [
             require('../assets/images/bottomTab/DashBoard.png'),
@@ -121,7 +124,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     alignSelf: 'center',
-    paddingBottom: normalizeHeight(3),
+    // paddingBottom: normalizeHeight(3),
     width: '100%',
   },
   panelBg: {

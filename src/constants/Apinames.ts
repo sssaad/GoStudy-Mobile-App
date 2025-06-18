@@ -6,7 +6,7 @@ export const Apinames = {
   resetPassword: 'set_password',
   getCount: 'get_counts',
   getSessions: 'get_session',
-  teachersList: 'teacher_profile_all',
+  teacherProfiles: 'teacher_profile_all',
   sendOtp: 'sendotp',
   upcomingAssignment: 'getupcomingassignements',
   bookTeachers: 'getallbookingteachers',

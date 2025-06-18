@@ -63,7 +63,7 @@ const WalkThroughScreen = ({
         const result: IRole[] = handleFilterRoles(response.data) ?? [];
         updateRoles(result);
         // setLoading(false);
-        navigation.replace('Register');
+        navigation.replace('Login');
       } else {
         showError();
       }

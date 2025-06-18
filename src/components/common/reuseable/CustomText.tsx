@@ -1,6 +1,7 @@
 import {Text, TextProps} from 'react-native';
 import {Fonts} from '../../../constants/AppFonts';
 import {normalizeFont} from '../../../utils/CommonFunctions';
+import {AppColors} from '../../../constants/AppColors';
 
 interface IProps extends TextProps {
   color?: string;
@@ -25,7 +26,7 @@ const CustomText = ({
       style={[
         {
           fontSize: normalizeFont(fontSize),
-          color: color ? color : 'black',
+          color: color ? color : AppColors.black,
           lineHeight,
           fontFamily: Fonts[fontType] ?? Fonts['regular'],
         },

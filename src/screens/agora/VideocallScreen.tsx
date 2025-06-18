@@ -15,7 +15,6 @@ import {useUserContext} from '../../context/Context';
 import {IChatMessage, IStudentsRecord} from '../../@types/CommonTypes';
 import database from '@react-native-firebase/database';
 import {AppMessages} from '../../constants/AppMessages';
-import {FlatList} from 'react-native';
 
 let channelName = 'testchannel';
 
@@ -435,7 +434,7 @@ const VideoCallScreen = ({
           console.log('Response of ex channel ::::::::::', resp);
         } else {
           // Stop screen sharing
-          
+
           agoraEngineRef.current?.stopScreenCapture();
         }
 

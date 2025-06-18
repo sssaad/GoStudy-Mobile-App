@@ -15,12 +15,13 @@ export type RootStackParamList = {
     information: IUpcommingSession;
     // id: number;
   };
+  BookTeacher: undefined;
 };
 
 export type BottomStackParamList = {
   Dashboard: undefined;
   Schedule: undefined;
-  Courses: undefined;
+  MyProfile: undefined;
   Assignments: undefined;
 };
 export type MainStackScreenProps<T extends keyof RootStackParamList> =

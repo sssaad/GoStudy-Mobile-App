@@ -172,7 +172,7 @@ const ForgetPassword = (props: IProps) => {
           </View>
         </View>
         {/* Copyright */}
-        <CustomText
+        {/* <CustomText
           fontSize={14}
           text={'© 2024 Learn Your Language. All Rights Reserved'}
           fontType={'regular'}
@@ -181,7 +181,7 @@ const ForgetPassword = (props: IProps) => {
             textAlign: 'center',
             marginBottom: normalizeHeight(10),
           }}
-        />
+        /> */}
       </ScrollView>
     </View>
   );
@@ -210,6 +210,7 @@ const styles = StyleSheet.create({
   registerInnerContainer: {
     alignItems: 'center',
     marginTop: normalizeHeight(16),
+    // marginBottom: normalizeHeight(10),
   },
   registerContainer: {
     marginTop: normalizeHeight(35),

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import {
   imageAspectHeight,
+  normalizeFont,
   normalizeHeight,
   normalizeWidth,
   shadowProperties,
@@ -31,6 +32,8 @@ import {
 } from '../../@types/ApiInterfaces/IDashBoard';
 import {AppColors} from '../../constants/AppColors';
 import {AppMessages} from '../../constants/AppMessages';
+import {activeOpacity} from '../../constants/AppConstants';
+import {UserInfo} from 'react-native-agora';
 interface IProps
   extends IBanner,
     IUpcommingCard,
@@ -41,6 +44,7 @@ interface IProps
   loading: boolean;
   onpressVideo: (id: number) => void;
   onPressJoinSession: (item: IUpcommingSession) => void;
+  onPressBookTeacher: () => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -63,28 +67,59 @@ interface ICourseInstrucotrs {
   userInfo: IUser | null;
 }
 
-const Header = memo(() => (
-  <View style={styles.headerConatiner}>
-    <View style={styles.iconConatiner}>
-      <Image
-        source={require('../../assets/images/home/navigationIcon.webp')}
-        style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
-        resizeMode="contain"
-      />
-      <CustomText
-        fontSize={20}
-        text={'Dashboard'}
-        fontType={'medium'}
-        style={{marginLeft: normalizeWidth(16)}}
-      />
+const Header = memo(
+  ({
+    userInfo,
+    onPressBookTeacher,
+  }: {
+    userInfo: IUser | null;
+    onPressBookTeacher: () => void;
+  }) => (
+    <View style={styles.headerConatiner}>
+      <View style={styles.iconConatiner}>
+        <Image
+          source={require('../../assets/images/home/navigationIcon.webp')}
+          style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+          resizeMode="contain"
+        />
+        <CustomText
+          fontSize={20}
+          text={'Dashboard'}
+          fontType={'medium'}
+          style={{marginLeft: normalizeWidth(16)}}
+        />
+      </View>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        {userInfo?.roleid !== 2 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressBookTeacher}
+            style={{
+              width: normalizeWidth(110),
+              height: normalizeHeight(35),
+              backgroundColor: AppColors.darkYellow,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: normalizeFont(7),
+              marginRight: normalizeWidth(10),
+            }}>
+            <CustomText
+              fontSize={12}
+              fontType="medium"
+              text={'Book a Teacher'}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
+        )}
+        <Image
+          source={require('../../assets/images/home/notificationIcon.webp')}
+          style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+          resizeMode="contain"
+        />
+      </View>
     </View>
-    <Image
-      source={require('../../assets/images/home/notificationIcon.webp')}
-      style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
-      resizeMode="contain"
-    />
-  </View>
-));
+  ),
+);
 
 const UpCommingsessionCard = memo(
   ({
@@ -504,7 +539,10 @@ const DashBoard = (props: IProps) => {
           </Text>
         </TouchableOpacity>
       </View> */}
-      <Header />
+      <Header
+        userInfo={props.userInfo}
+        onPressBookTeacher={props.onPressBookTeacher}
+      />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>
           <MainBanner userInfo={props.userInfo} />
@@ -702,6 +740,7 @@ const styles = StyleSheet.create({
     paddingVertical: normalizeHeight(10),
     paddingHorizontal: normalizeWidth(20),
     justifyContent: 'space-between',
+    alignItems: 'center',
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

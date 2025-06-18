@@ -18,7 +18,7 @@ import {AppColors} from '../../../constants/AppColors';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {activeOpacity} from '../../../constants/AppConstants';
 import CustomText from '../reuseable/CustomText';
-4;
+import {Dimensions} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {memo} from 'react';
 import moment from 'moment';
@@ -215,6 +215,6 @@ const style = StyleSheet.create({
     borderTopRightRadius: normalizeWidth(22),
     borderTopLeftRadius: normalizeWidth(22),
     backgroundColor: AppColors.white,
-    height: normalizeHeight(700),
+    height: normalizeHeight(932 - 180),
   },
 });
