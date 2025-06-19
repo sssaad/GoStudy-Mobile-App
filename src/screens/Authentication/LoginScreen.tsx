@@ -17,14 +17,14 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const {isInternetConnected, roles, updateUserInfo} = useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
-  // const [userInfo, setUserInfo] = useState({
-  //   email: 'aakashrokas17@gmail.com',
-  //   password: 'Bismahaps@17',
-  // });
   const [userInfo, setUserInfo] = useState({
-    email: 'aakashde@gmail.com',
-    password: 'aakashde123',
+    email: 'aakashrokas17@gmail.com',
+    password: 'Bismahaps@17',
   });
+  // const [userInfo, setUserInfo] = useState({
+  //   email: 'aakashde@gmail.com',
+  //   password: 'aakashde123',
+  // });
   // const [userInfo, setUserInfo] = useState({
   //   email: '',
   //   password: '',

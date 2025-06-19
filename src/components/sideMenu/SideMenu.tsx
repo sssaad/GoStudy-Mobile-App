@@ -1,0 +1,119 @@
+import React from 'react';
+import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {AppColors} from '../../constants/AppColors';
+import {
+  normalizeFont,
+  normalizeHeight,
+  normalizeWidth,
+} from '../../utils/CommonFunctions';
+import CustomText from '../common/reuseable/CustomText';
+import {activeOpacity} from '../../constants/AppConstants';
+interface Iprops {
+  onPressBack: () => void;
+  onPressLogout: () => void;
+  onPressNotes: () => void;
+  onPressPayments: () => void;
+}
+const SideMenu = (props: Iprops) => {
+  return (
+    <View style={styles.container}>
+      {/* Back Button */}
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={props.onPressBack}>
+          <Icon name="arrow-left" size={normalizeFont(25)} color="#333" />
+        </TouchableOpacity>
+        <CustomText fontSize={20} fontType="semiBold" text={'Menu'} />
+      </View>
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        activeOpacity={activeOpacity}
+        onPress={props.onPressPayments}>
+        <Icon
+          name="credit-card-outline"
+          size={normalizeFont(25)}
+          color="#333"
+        />
+        <CustomText
+          fontSize={18}
+          fontType="medium"
+          text={'Payments'}
+          style={{
+            marginLeft: 15,
+          }}
+        />
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        activeOpacity={activeOpacity}
+        onPress={props.onPressNotes}>
+        <Icon name="note-text-outline" size={24} color="#333" />
+        <CustomText
+          fontSize={18}
+          fontType="medium"
+          text={'Notes'}
+          style={{
+            marginLeft: 15,
+          }}
+        />
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuItem}
+        activeOpacity={activeOpacity}
+        onPress={props.onPressLogout}>
+        <Icon name="logout" size={24} color="#333" />
+        <CustomText
+          fontSize={18}
+          fontType="medium"
+          text={'Logout'}
+          style={{
+            marginLeft: 15,
+          }}
+        />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#fff', // Light background
+    paddingTop: normalizeHeight(25),
+    paddingHorizontal: normalizeWidth(25),
+    flex: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 30,
+    justifyContent: 'center',
+  },
+  backButton: {
+    position: 'absolute',
+    left: 0,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: '#f2f2f2', // Light gray background for items
+  },
+  menuText: {
+    fontSize: 16,
+    color: '#333',
+    marginLeft: 15,
+  },
+});
+
+export default SideMenu;

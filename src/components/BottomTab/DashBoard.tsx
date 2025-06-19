@@ -45,6 +45,7 @@ interface IProps
   onpressVideo: (id: number) => void;
   onPressJoinSession: (item: IUpcommingSession) => void;
   onPressBookTeacher: () => void;
+  onPressSideMenu: () => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -71,17 +72,23 @@ const Header = memo(
   ({
     userInfo,
     onPressBookTeacher,
+    onPressSideMenu,
   }: {
     userInfo: IUser | null;
     onPressBookTeacher: () => void;
+    onPressSideMenu: () => void;
   }) => (
     <View style={styles.headerConatiner}>
       <View style={styles.iconConatiner}>
-        <Image
-          source={require('../../assets/images/home/navigationIcon.webp')}
-          style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
-          resizeMode="contain"
-        />
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={onPressSideMenu}>
+          <Image
+            source={require('../../assets/images/home/navigationIcon.webp')}
+            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
         <CustomText
           fontSize={20}
           text={'Dashboard'}
@@ -542,6 +549,7 @@ const DashBoard = (props: IProps) => {
       <Header
         userInfo={props.userInfo}
         onPressBookTeacher={props.onPressBookTeacher}
+        onPressSideMenu={props.onPressSideMenu}
       />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>

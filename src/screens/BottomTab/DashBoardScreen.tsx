@@ -257,6 +257,9 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const onPressBookTeacher = () => {
     navigation.navigate('BookTeacher');
   };
+  const onPressSideMenu = () => {
+    navigation.navigate('SideMenu');
+  };
   return (
     <DashBoard
       loading={loading}
@@ -269,6 +272,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       onpressVideo={onpressVideo}
       onPressJoinSession={onPressJoinSession}
       onPressBookTeacher={onPressBookTeacher}
+      onPressSideMenu={onPressSideMenu}
     />
   );
 };

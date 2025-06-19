@@ -1,0 +1,47 @@
+import {CommonActions} from '@react-navigation/native';
+import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import SideMenu from '../../components/sideMenu/SideMenu';
+import {useUserContext} from '../../context/Context';
+
+const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
+  const {
+    isInternetConnected,
+    updateRoles,
+    updateUserInfo,
+    updateBookedTeachersList,
+    updateUserProfile,
+    updateMessages,
+    updateAllAssignments,
+  } = useUserContext();
+  const onPressBack = () => {
+    navigation.goBack();
+  };
+
+  const onPressPayments = () => {
+    navigation.navigate('PaymentRecords');
+  };
+  const onPressNotes = () => {};
+  const onPressLogout = () => {
+    updateRoles([]);
+    updateUserInfo(null);
+    updateBookedTeachersList([]);
+    updateUserProfile(null);
+    updateMessages([]);
+    updateAllAssignments([]);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{name: 'Login'}],
+      }),
+    );
+  };
+  return (
+    <SideMenu
+      onPressBack={onPressBack}
+      onPressPayments={onPressPayments}
+      onPressNotes={onPressNotes}
+      onPressLogout={onPressLogout}
+    />
+  );
+};
+export default SideMenuScreen;
