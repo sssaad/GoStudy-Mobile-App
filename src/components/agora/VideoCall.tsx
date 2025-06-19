@@ -28,11 +28,13 @@ import {
   IStudentsRecord,
 } from '../../@types/CommonTypes';
 import StudentsListPopUp from '../common/popups/StudentsListPopUp';
+import CustomText from '../common/reuseable/CustomText';
+import {AppColors} from '../../constants/AppColors';
 
 interface Iprops extends Icontrols, IMessagePopUp, IStudentsOnlineList {
   localUid: number;
   joined: boolean;
-  remoteUserIds: number[];
+  screenShareId: number;
 }
 interface Icontrols extends IMessageCommon {
   isVideoOn: boolean;
@@ -97,6 +99,7 @@ const Controls = memo((props: Icontrols) => {
         {/* recording screen */}
         <TouchableOpacity
           activeOpacity={activeOpacity}
+          disabled={!props.isTeacher}
           onPress={props.onpressScreenShare}>
           {props.isScreenSharing ? (
             <MaterialCommunityIcons
@@ -165,20 +168,22 @@ const RenderRemoteItem = (props: IRemoteUsers) => {
             ? Dimensions.get('window').height / 3
             : Dimensions.get('window').height / 2.2,
         borderRadius: props.length > 1 ? 8 : 0,
+        backgroundColor: '#000',
       }}>
-      <RtcSurfaceView
-        style={styles.video}
-        canvas={{uid: props.item.remoteUid}}
-        zOrderMediaOverlay={true}
-      />
-      <Text style={styles.uidLabel}>{`User ${props.item}`}</Text>
+      {props.item.videoState && (
+        <RtcSurfaceView
+          style={styles.video}
+          canvas={{uid: props.item.remoteUid}}
+          zOrderMediaOverlay={true}
+        />
+      )}
+
+      <Text style={styles.uidLabel}>{`User ${props.item.name}`}</Text>
     </View>
   );
 };
 
 const VideoCall = (props: Iprops) => {
-  const {width, height} = Dimensions.get('window');
-
   return (
     <View style={styles.container}>
       <Loader loading={!props.joined} isnotTransparent={true} />
@@ -192,42 +197,74 @@ const VideoCall = (props: Iprops) => {
       />
       <StudentsListPopUp
         isShowStudentPopup={props.isShowStudentPopup}
-        studentsList={props.studentsList}
+        usersList={props.usersList}
         onPressHideStudentlistPopUp={props.onPressHideStudentlistPopUp}
         onAllowTeacherControl={props.onAllowTeacherControl}
       />
 
       {/* Local user full-width */}
       {props.joined && (
-        <View style={styles.localTile}>
-          <RtcSurfaceView
-            style={styles.video}
-            canvas={{uid: 0}}
-            // zOrderMediaOverlay={true}
-          />
-          <Text style={styles.uidLabel}>You</Text>
-        </View>
+        <>
+          {props.isScreenSharing && !props.isTeacher ? null : (
+            <View style={styles.localTile}>
+              {props.isVideoOn && (
+                <RtcSurfaceView
+                  style={styles.video}
+                  canvas={{uid: 0}}
+                  // zOrderMediaOverlay={true}
+                />
+              )}
+              <Text style={styles.uidLabel}>You</Text>
+            </View>
+          )}
+        </>
       )}
       {/* Remote users in grid */}
-      {props.studentsList.length === 0 ? (
+      {props.usersList.length === 0 ? (
         <View style={styles.centerMessage}>
-          <Text style={{color: '#ccc'}}>Waiting for remote users...</Text>
+          <CustomText
+            fontSize={15}
+            fontType="medium"
+            text={
+              'The meeting will start shortly. \n Waiting for participants...'
+            }
+            color={AppColors.white}
+            style={{
+              maxWidth: '80%',
+              alignSelf: 'center',
+              textAlign: 'center',
+            }}
+            lineHeight={normalizeFont(23)}
+          />
         </View>
       ) : (
-        <FlatList
-          data={props.studentsList}
-          renderItem={({item}) => {
-            return (
-              <RenderRemoteItem
-                item={item}
-                length={props.remoteUserIds.length}
+        <>
+          {props.isScreenSharing && !props.isTeacher ? (
+            <View style={styles.screenShareView}>
+              <RtcSurfaceView
+                style={styles.video}
+                canvas={{uid: props.screenShareId}}
+                // zOrderMediaOverlay={true}
               />
-            );
-          }}
-          keyExtractor={item => item.toString()}
-          numColumns={2}
-          contentContainerStyle={styles.grid}
-        />
+              <Text style={styles.uidLabel}>You</Text>
+            </View>
+          ) : (
+            <FlatList
+              data={props.usersList}
+              renderItem={({item}) => {
+                return (
+                  <RenderRemoteItem
+                    item={item}
+                    length={props.usersList.length}
+                  />
+                );
+              }}
+              keyExtractor={item => item.toString()}
+              numColumns={2}
+              contentContainerStyle={styles.grid}
+            />
+          )}
+        </>
       )}
       <Controls
         isTeacher={props.isTeacher}
@@ -304,5 +341,10 @@ const styles = StyleSheet.create({
     paddingVertical: normalizeHeight(45),
     paddingHorizontal: normalizeHeight(15),
     backgroundColor: 'rgba(30, 30, 30, 0.8)',
+  },
+  screenShareView: {
+    flex: 1,
+    backgroundColor: '#111',
+    marginBottom: 8,
   },
 });

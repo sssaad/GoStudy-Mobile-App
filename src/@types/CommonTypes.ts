@@ -51,7 +51,7 @@ export interface IChatMessage {
 
 export interface IStudentsOnlineList {
   isShowStudentPopup: boolean;
-  studentsList: IStudentsRecord[];
+  usersList: IStudentsRecord[];
   onPressHideStudentlistPopUp: () => void;
   onAllowTeacherControl: (item: IStudentsRecord, isVideo: boolean) => void;
 }

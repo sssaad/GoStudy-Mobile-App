@@ -189,7 +189,7 @@ const StudentsListPopUp = (props: IStudentsOnlineList) => {
               backgroundColor: 'rgba(175, 175, 175, 0.3)',
             }}
             scrollEnabled
-            data={props.studentsList}
+            data={props.usersList}
             renderItem={({item}) => (
               <RenderItem
                 item={item}

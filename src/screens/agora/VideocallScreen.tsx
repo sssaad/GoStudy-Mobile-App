@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {use, useEffect, useRef, useState} from 'react';
 import {
   createAgoraRtcEngine,
   IRtcEngine,
@@ -17,8 +17,8 @@ import database from '@react-native-firebase/database';
 import {AppMessages} from '../../constants/AppMessages';
 
 let channelName = 'testchannel';
-
-let studentsRecordList: IStudentsRecord[] = [];
+let screenShareVar = false;
+let usersListRecords: IStudentsRecord[] = [];
 const VideoCallScreen = ({
   navigation,
   route,
@@ -27,18 +27,16 @@ const VideoCallScreen = ({
   const agoraEngineRef = useRef<IRtcEngine | null>(null);
   const eventHandler = useRef<IRtcEngineEventHandler | null>(null);
   const [joined, setJoined] = useState(false);
-  const [remoteUsers, setRemoteUsers] = useState<number[]>([]);
   const [isMuted, setIsMuted] = useState(false);
   const [isVideoOn, setIsVideoOn] = useState(true);
   const [isScreenSharing, setIsScreenSharing] = useState(false);
   const [isShowChat, setIsShowChat] = useState(false);
   const [message, setMessage] = useState('');
   const [isShowStudentPopup, setIsShowStudentPopup] = useState(false);
-  const [localuserId, setLocalUserId] = useState(-1);
   const [isTeacher, setIsTeacher] = useState(false);
   const [chatMessages, setChatMessages] = useState<IChatMessage[]>([]);
-
-  const [studentsList, setStudentsList] = useState<IStudentsRecord[]>([]);
+  const [usersList, setUsersList] = useState<IStudentsRecord[]>([]);
+  const [screenShareId, setScreenShareId] = useState(19000);
 
   useEffect(() => {
     initialization();
@@ -172,10 +170,10 @@ const VideoCallScreen = ({
     try {
       const checkExist = checkUserExist(data.remoteUid);
       if (!checkExist) {
-        let update = [...studentsRecordList];
+        let update = [...usersListRecords];
         update.push(data);
-        studentsRecordList = update;
-        setStudentsList(studentsRecordList);
+        usersListRecords = update;
+        setUsersList(usersListRecords);
       } else {
         console.log('user already exist in list useEffect');
       }
@@ -213,24 +211,30 @@ const VideoCallScreen = ({
   const handleRegisterEvents = (agoraEngine: IRtcEngine) => {
     eventHandler.current = {
       onJoinChannelSuccess: (_connection, uid) => {
-        // console.log('Successfully joined channel');
-        // console.log('joinign uid :::', uid);
-        setJoined(true);
-        setLocalUserId(uid);
-        if (userInfo?.roleid === 3) {
-          sendJoinSignalToTeacher(uid);
-        } else {
-          sendJoinSignalToStudent(uid);
+        if (!screenShareVar) {
+          setJoined(true);
+          if (userInfo?.roleid === 3) {
+            sendJoinSignalToTeacher(uid);
+          } else {
+            sendJoinSignalToStudent(uid);
+          }
         }
       },
 
       onUserJoined: (_connection, uid) => {
-        console.log('👤 Remote user joined:', uid);
+        if (userInfo?.roleid !== 2 && uid === screenShareId) {
+          screenShareVar = true;
+          setIsScreenSharing(true);
+        }
       },
 
       onUserOffline: (_connection, uid) => {
-        console.log('Remote user left:', uid);
-        handleRemoveuser(uid);
+        if (screenShareVar && userInfo?.roleid !== 2 && uid === screenShareId) {
+          screenShareVar = false;
+          setIsScreenSharing(false);
+        } else {
+          handleRemoveuser(uid);
+        }
       },
       onUserMuteAudio: (_connection, uid, muted) => {
         console.log(` User ${uid} has ${muted ? 'muted' : 'unmuted'} audio`);
@@ -241,9 +245,9 @@ const VideoCallScreen = ({
 
       onUserMuteVideo: (_connection, uid, muted) => {
         console.log(` User ${uid} has ${muted ? 'muted' : 'unmuted'} video`);
-        if (userInfo?.roleid === 2) {
-          handleAudioVideoControlRemote(uid, true, muted);
-        }
+        // if (userInfo?.roleid === 2) {
+        handleAudioVideoControlRemote(uid, true, muted);
+        // }
       },
 
       onError: (errCode, errMsg) => {
@@ -257,11 +261,9 @@ const VideoCallScreen = ({
     try {
       const checkExist = checkUserExist(uid);
       if (checkExist) {
-        const filter = studentsRecordList.filter(
-          item => item.remoteUid !== uid,
-        );
-        studentsRecordList = filter;
-        setStudentsList(studentsRecordList);
+        const filter = usersListRecords.filter(item => item.remoteUid !== uid);
+        usersListRecords = filter;
+        setUsersList(usersListRecords);
       } else {
         console.log('user not exist in list ');
       }
@@ -315,7 +317,7 @@ const VideoCallScreen = ({
     state: boolean,
   ) => {
     try {
-      let update = [...studentsRecordList];
+      let update = [...usersListRecords];
       const findIndex = update.findIndex(item => item.remoteUid === uid);
       if (findIndex !== -1) {
         let updatedUser: IStudentsRecord;
@@ -331,9 +333,9 @@ const VideoCallScreen = ({
           };
         }
         update[findIndex] = updatedUser;
-        studentsRecordList = update;
-        setStudentsList(studentsRecordList);
-        console.log('check after updating :::::', studentsRecordList);
+        usersListRecords = update;
+        setUsersList(usersListRecords);
+        console.log('check after updating :::::', usersListRecords);
       } else {
         console.log('No user found in list audio video ');
       }
@@ -361,12 +363,8 @@ const VideoCallScreen = ({
     });
   };
   const showVideo = () => {
-    // if (agoraEngineRef.current) {
     agoraEngineRef.current!.enableVideo();
     agoraEngineRef.current!.enableAudio();
-    // agoraEngineRef.current!.muteLocalVideoStream(true);
-    // agoraEngineRef.current!.muteLocalAudioStream(true);
-    // }
   };
 
   const endCall = () => {
@@ -374,9 +372,9 @@ const VideoCallScreen = ({
     agoraEngineRef.current?.release();
     agoraEngineRef.current?.unregisterEventHandler(eventHandler.current!);
     agoraEngineRef.current = null;
+    screenShareVar = false;
     setJoined(false);
-    setRemoteUsers([]);
-    studentsRecordList = [];
+    usersListRecords = [];
     if (userInfo?.roleid === 2) {
       database().ref(`/signals/${channelName}/teacher`).remove();
     }
@@ -402,17 +400,15 @@ const VideoCallScreen = ({
   };
   const onpressScreenShare = () => {
     try {
-      setIsScreenSharing(prev => {
-        const newState = !prev;
+      try {
+        setIsScreenSharing(prev => !prev);
+        if (!screenShareVar) {
+          screenShareVar = !screenShareVar;
 
-        if (newState) {
-          // Start screen sharing
-          // agoraEngineRef.current?.startScreenCapture({
-          //   captureVideo: true,
-          // });
           ({
             captureVideo: true,
           });
+
           agoraEngineRef.current?.startScreenCapture({
             captureVideo: true,
           });
@@ -420,7 +416,7 @@ const VideoCallScreen = ({
           //@ts-ignore
           let resp = agoraEngineRef.current?.joinChannelEx(
             '',
-            {channelId: channelName, localUid: userInfo?.id},
+            {channelId: channelName, localUid: screenShareId},
             {
               autoSubscribeAudio: false,
               autoSubscribeVideo: false,
@@ -433,13 +429,17 @@ const VideoCallScreen = ({
           );
           console.log('Response of ex channel ::::::::::', resp);
         } else {
-          // Stop screen sharing
-
           agoraEngineRef.current?.stopScreenCapture();
-        }
+          (agoraEngineRef.current as any)?.leaveChannelEx({
+            channelId: channelName,
+            localUid: screenShareId,
+          });
 
-        return newState;
-      });
+          screenShareVar = !screenShareVar;
+        }
+      } catch (error) {
+        console.log('Eror arise som screen sharing ');
+      }
     } catch (e) {
       console.log('Screen share error:', e);
     }
@@ -497,8 +497,8 @@ const VideoCallScreen = ({
     }
   };
   const onAllowTeacherControl = (item: IStudentsRecord, isVideo: boolean) => {
-    const update = [...studentsRecordList];
-    const findIndex = studentsList.findIndex(
+    const update = [...usersListRecords];
+    const findIndex = usersList.findIndex(
       item => item.remoteUid === item.remoteUid,
     );
     if (findIndex !== -1) {
@@ -516,17 +516,15 @@ const VideoCallScreen = ({
       }
       console.log('Check update user :::', updatedUser);
       update[findIndex] = updatedUser;
-      studentsRecordList = update;
-
-      setStudentsList(studentsRecordList);
-
+      usersListRecords = update;
+      setUsersList(usersListRecords);
       sendAudioVideoSignaltoStudent(item, isVideo);
     }
   };
 
   const checkUserExist = (uid: number) => {
     try {
-      return studentsRecordList.some(item => item.remoteUid === uid);
+      return usersListRecords.some(item => item.remoteUid === uid);
     } catch (error) {
       console.log('eror arises on checking existence');
     }
@@ -557,12 +555,12 @@ const VideoCallScreen = ({
       joined={joined}
       isTeacher={isTeacher}
       message={message}
-      remoteUserIds={remoteUsers}
       isMuted={isMuted}
-      studentsList={studentsList}
+      usersList={usersList}
       chatMessages={chatMessages}
       isVideoOn={isVideoOn}
       isShowChat={isShowChat}
+      screenShareId={screenShareId}
       isShowStudentPopup={isShowStudentPopup}
       isScreenSharing={isScreenSharing}
       onPressVideo={onPressVideo}

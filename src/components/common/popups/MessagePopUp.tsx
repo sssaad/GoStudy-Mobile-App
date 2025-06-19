@@ -188,6 +188,8 @@ const MessagePopUp = (props: IMessagePopUp) => {
               onChangeText={text => {
                 props.onChangeMessage(text);
               }}
+              returnKeyType="send"
+              onSubmitEditing={props.onpressSentMessage}
             />
             <TouchableOpacity
               onPress={props.onpressSentMessage}
