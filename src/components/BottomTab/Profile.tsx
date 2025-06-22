@@ -1,0 +1,413 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+} from 'react-native';
+import CustomText from '../common/reuseable/CustomText';
+import {
+  normalizeFont,
+  normalizeHeight,
+  normalizeWidth,
+} from '../../utils/CommonFunctions';
+import {AppColors} from '../../constants/AppColors';
+import Loader from '../common/reuseable/Loader';
+import {Fonts} from '../../constants/AppFonts';
+import {activeOpacity} from '../../constants/AppConstants';
+import CustomTextInput from '../common/reuseable/CustomTextInput';
+import {IUserProfileData} from '../../@types/ApiInterfaces/IDashBoard';
+import moment from 'moment';
+interface IProps {
+  loading: boolean;
+  nationality: string;
+  language: string;
+  level: string;
+  userProfile: IUserProfileData | null;
+  onPressButton: () => void;
+}
+const Profile = (props: IProps) => {
+  return (
+    <View style={styles.container}>
+      <Loader loading={props.loading} isnotTransparent />
+      <View style={styles.innerContainer}>
+        <View style={styles.detailsView}>
+          <View style={styles.userImageShadowView}>
+            <TouchableOpacity
+              style={{...styles.userImageView}}
+              activeOpacity={activeOpacity}
+              disabled>
+              <Image
+                resizeMode="cover"
+                style={styles.userImage}
+                source={
+                  props.userProfile?.profile[0].imagepath
+                    ? {uri: props.userProfile?.profile[0].imagepath}
+                    : require('../../assets/images/bottomTab/userprofile.png')
+                }
+              />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.userInformationView}>
+            <CustomText
+              text="Personal Information"
+              fontSize={normalizeFont(18)}
+              color={AppColors.black}
+              fontType="medium"
+              style={{
+                marginBottom: normalizeHeight(28),
+              }}
+            />
+
+            <View style={styles.valuesView}>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{
+                  flex: 1,
+                }}>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.firstname}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.lastname}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.email}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.country}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.nationality}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={moment(
+                      moment().format(props.userProfile?.profile[0].dob),
+                    ).format('YYYY/MM/DD')}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0].gender}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.language}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder=""
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.level}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View
+                  style={{
+                    width: '100%',
+                    marginBottom: normalizeHeight(70),
+                    marginTop: normalizeHeight(15),
+                  }}>
+                  <TouchableOpacity
+                    onPress={props.onPressButton}
+                    activeOpacity={activeOpacity}
+                    style={{
+                      width: '100%',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: AppColors.darkGreen,
+                      paddingVertical: normalizeHeight(12),
+                      borderRadius: 100,
+                    }}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Update or see all'}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default Profile;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
+  },
+  innerContainer: {
+    flex: 1,
+    width: '90%',
+    alignSelf: 'center',
+    paddingVertical: normalizeHeight(16),
+    paddingHorizontal: normalizeWidth(16),
+    backgroundColor: AppColors.white,
+    borderRadius: 20,
+    marginTop: normalizeHeight(12),
+    marginBottom: normalizeHeight(9.6),
+  },
+  detailsView: {
+    flex: 1,
+    paddingBottom: 65,
+  },
+  userImageShadowView: {
+    alignItems: 'center',
+  },
+  userImageView: {},
+  userImage: {
+    height: normalizeWidth(145.35),
+    width: normalizeWidth(145.35),
+    borderRadius: normalizeWidth(145.35),
+  },
+  userInformationView: {
+    flex: 1,
+    marginTop: normalizeHeight(24),
+  },
+  valuesView: {
+    flex: 1,
+  },
+  textInpuViews: {
+    marginBottom: normalizeHeight(15),
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: '#E6E6E6',
+    paddingLeft: normalizeWidth(13),
+    paddingRight: normalizeWidth(13),
+    fontSize: normalizeFont(14),
+    color: AppColors.black,
+    fontFamily: Fonts.regular,
+  },
+  updateButton: {
+    alignSelf: 'center',
+    position: 'absolute',
+    bottom: 15,
+  },
+  genderMainView: {
+    borderWidth: 1,
+    borderRadius: 8,
+    borderColor: AppColors.borderColor,
+    marginBottom: 8,
+  },
+  genderView: {
+    borderWidth: 1,
+    borderRadius: 6,
+    borderColor: AppColors.borderColor,
+    paddingHorizontal: 10,
+    height: 45,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  iconView: {},
+  genderSelectionView: {
+    paddingVertical: normalizeHeight(13),
+    paddingLeft: normalizeWidth(12),
+  },
+  genderValueView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+  },
+  icon: {
+    marginRight: normalizeWidth(13),
+  },
+  titleView: {
+    marginBottom: normalizeHeight(12),
+  },
+});

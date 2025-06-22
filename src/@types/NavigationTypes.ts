@@ -18,6 +18,7 @@ export type RootStackParamList = {
   BookTeacher: undefined;
   PaymentRecords: undefined;
   SideMenu: undefined;
+  CompleteProfile: undefined;
 };
 
 export type BottomStackParamList = {

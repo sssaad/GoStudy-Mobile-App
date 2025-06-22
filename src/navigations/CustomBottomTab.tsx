@@ -46,7 +46,7 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             require('../assets/images/bottomTab/DashBoard.png'),
             require('../assets/images/bottomTab/Scheadule.png'),
             require('../assets/images/bottomTab/Courses.png'),
-            require('../assets/images/bottomTab/Assignment.png'),
+            require('../assets/images/bottomTab/profile-icon.png'),
           ];
 
           return (

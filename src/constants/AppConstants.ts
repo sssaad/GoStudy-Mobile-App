@@ -2,7 +2,7 @@ import {AppColors} from './AppColors';
 // import { normalizeHeight, normalizeWidth } from "../utils/CommonFunctions";
 
 export const borderWidth = 1;
-export const borderRadius = 20;
+export const borderRadius = 8;
 export const activeOpacity = 0.9;
 export const buttonBorderRadius = 40;
 //Add this to the FlatList to prevent shadow clipping/cutting on item edges. only if items contain shadowProperties

@@ -35,12 +35,16 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
       }),
     );
   };
+  const onpressProfile = () => {
+    navigation.navigate('CompleteProfile');
+  };
   return (
     <SideMenu
       onPressBack={onPressBack}
       onPressPayments={onPressPayments}
       onPressNotes={onPressNotes}
       onPressLogout={onPressLogout}
+      onpressProfile={onpressProfile}
     />
   );
 };

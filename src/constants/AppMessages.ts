@@ -51,4 +51,10 @@ export const AppMessages = {
   teacheronMices:
     'The teacher has turned on your mic. Please speak to the teacher.',
   teacherturnVideoon: 'The teacher has turned on your camera.',
+  imagePicker: 'Please select image option',
+  noCameraPermission:
+    "Please allow permission to access device's camera to use this feature",
+  imageUpdateSuccess: 'Image updated successfully',
+  imageUpdateFail: 'Image update fail, please try again later',
+  profileUpdateSuccess: 'Prfile updated successfully',
 };

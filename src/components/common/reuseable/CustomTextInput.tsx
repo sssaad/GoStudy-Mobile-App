@@ -3,10 +3,10 @@ import {AppColors} from '../../../constants/AppColors';
 import {borderRadius} from '../../../constants/AppConstants';
 import {TextInput, TextInputProps, StyleSheet} from 'react-native';
 import {normalizeFont, normalizeWidth} from '../../../utils/CommonFunctions';
-import {AppFonts} from '../../../constants/AppFonts';
+import {Fonts} from '../../../constants/AppFonts';
 
 interface IProps extends TextInputProps {
-  fontFamily: keyof typeof AppFonts;
+  fontFamily: keyof typeof Fonts;
   onChangeText: (val: string) => void;
 }
 
@@ -23,7 +23,7 @@ const CustomTextInput = forwardRef<TextInput, IProps>((props, ref) => {
         styles.input,
         {
           textAlign: props.textAlign || 'left',
-          fontFamily: AppFonts[fontFamily] ?? AppFonts['regular'],
+          fontFamily: Fonts[fontFamily] ?? Fonts['regular'],
         },
         props.maxLength === 1 && {textAlign: 'center'},
         props.style,

@@ -218,6 +218,10 @@ export interface IUserProfile {
   total_booking: number;
   lasttwodaybooking: number;
   availability: string | null;
+  language?: string;
+  nationality?: string;
+
+  level?: string;
 }
 
 export interface IEducationDetail {
@@ -251,3 +255,5 @@ export interface IMessage {
   teacherimage: string;
   timestamp: string | null;
 }
+
+// certifications interfaces

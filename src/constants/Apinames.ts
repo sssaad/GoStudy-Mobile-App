@@ -16,4 +16,6 @@ export const Apinames = {
   allAssignmentTeacher: 'getallassignmentbyteacherid',
   enrolledStudents: 'getallenrolledstudents',
   teacherCounts: 'get_counts_teacher',
+  uploadImage: 'upload_files_aws',
+  updateUserRecord: 'update_user_profile',
 };

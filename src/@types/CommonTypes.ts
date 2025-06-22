@@ -75,3 +75,8 @@ export interface IsimpleHeader {
 export interface ISimpleHeaderProps extends IsimpleHeader {
   title: string;
 }
+export interface IImagepickerCommon {
+  onChangeImagePressed: (flat: number) => void;
+  onImagePickerOpen: () => void;
+  onImagePickerPopupClose: () => void;
+}

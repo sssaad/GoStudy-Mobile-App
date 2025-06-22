@@ -269,13 +269,18 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
             style={{
               width: normalizeWidth(90),
               borderRadius: normalizeWidth(7),
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.darkGreen,
               alignItems: 'center',
               justifyContent: 'center',
               paddingVertical: normalizeHeight(4),
             }}
             activeOpacity={activeOpacity}>
-            <CustomText fontSize={14} fontType="semiBold" text={'Book Now'} />
+            <CustomText
+              fontSize={14}
+              fontType="semiBold"
+              text={'Book Now'}
+              color={AppColors.white}
+            />
           </TouchableOpacity>
         </View>
       </View>
@@ -285,7 +290,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
 const BookTeacher = (props: IBookTeachers) => {
   return (
     <View style={styles.parentView}>
-      <Loader loading={props.loading} />
+      <Loader loading={props.loading} isnotTransparent />
       <SimpleHeader title={'Book a Teacher'} onPressBack={props.onPressBack} />
       <FlatList
         data={props.teacherProfilesList}

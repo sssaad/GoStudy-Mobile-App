@@ -13,12 +13,13 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import BottomTabBar from './CustomBottomTab';
 import DashBoardScreen from '../screens/BottomTab/DashBoardScreen';
 import ScheduleScreen from '../screens/BottomTab/ScheduleScreen';
-import CoursesScreen from '../screens/BottomTab/CoursesScreen';
+import ProfileScreen from '../screens/BottomTab/ProfileScreen';
 import AssignmentScreen from '../screens/BottomTab/AssignmentScreen';
 import VideoCallScreen from '../screens/agora/VideocallScreen';
 import BookTeacherScreen from '../screens/BookTeacherScreen';
 import SideMenuScreen from '../screens/sideMenu/SideMenuScreen';
 import PaymentRecordScreen from '../screens/sideMenu/PaymentsRecordScreen';
+import CompleteProfileScreen from '../screens/sideMenu/CompleteProfileScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -44,6 +45,7 @@ export const StackNavigation = () => {
       <Stack.Screen name="BookTeacher" component={BookTeacherScreen} />
       <Stack.Screen name="SideMenu" component={SideMenuScreen} />
       <Stack.Screen name="PaymentRecords" component={PaymentRecordScreen} />
+      <Stack.Screen name="CompleteProfile" component={CompleteProfileScreen} />
     </Stack.Navigator>
   );
 };
@@ -60,7 +62,7 @@ export const BottomNavigation = () => {
       <Bottom.Screen name="Dashboard" component={DashBoardScreen} />
       <Bottom.Screen name="Schedule" component={ScheduleScreen} />
       <Bottom.Screen name="Assignments" component={AssignmentScreen} />
-      <Bottom.Screen name="MyProfile" component={CoursesScreen} />
+      <Bottom.Screen name="MyProfile" component={ProfileScreen} />
     </Bottom.Navigator>
   );
 };

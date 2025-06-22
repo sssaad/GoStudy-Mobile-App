@@ -9,12 +9,15 @@ import {
 } from '../../utils/CommonFunctions';
 import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
+import Ionic from 'react-native-vector-icons/Ionicons';
 interface Iprops {
   onPressBack: () => void;
   onPressLogout: () => void;
   onPressNotes: () => void;
   onPressPayments: () => void;
+  onpressProfile: () => void;
 }
+const greenColor = '#7ac66c';
 const SideMenu = (props: Iprops) => {
   return (
     <View style={styles.container}>
@@ -25,6 +28,21 @@ const SideMenu = (props: Iprops) => {
         </TouchableOpacity>
         <CustomText fontSize={20} fontType="semiBold" text={'Menu'} />
       </View>
+      <TouchableOpacity
+        style={styles.menuItem}
+        activeOpacity={activeOpacity}
+        onPress={props.onpressProfile}>
+        <Ionic name="person-outline" size={24} color={greenColor} />
+        <CustomText
+          fontSize={18}
+          fontType="medium"
+          text={'Profile'}
+          style={{
+            marginLeft: 15,
+          }}
+          color={greenColor}
+        />
+      </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.menuItem}
@@ -33,7 +51,7 @@ const SideMenu = (props: Iprops) => {
         <Icon
           name="credit-card-outline"
           size={normalizeFont(25)}
-          color="#333"
+          color={greenColor}
         />
         <CustomText
           fontSize={18}
@@ -42,6 +60,7 @@ const SideMenu = (props: Iprops) => {
           style={{
             marginLeft: 15,
           }}
+          color={greenColor}
         />
       </TouchableOpacity>
 
@@ -49,7 +68,7 @@ const SideMenu = (props: Iprops) => {
         style={styles.menuItem}
         activeOpacity={activeOpacity}
         onPress={props.onPressNotes}>
-        <Icon name="note-text-outline" size={24} color="#333" />
+        <Icon name="note-text-outline" size={24} color={greenColor} />
         <CustomText
           fontSize={18}
           fontType="medium"
@@ -57,6 +76,7 @@ const SideMenu = (props: Iprops) => {
           style={{
             marginLeft: 15,
           }}
+          color={greenColor}
         />
       </TouchableOpacity>
 
@@ -64,7 +84,7 @@ const SideMenu = (props: Iprops) => {
         style={styles.menuItem}
         activeOpacity={activeOpacity}
         onPress={props.onPressLogout}>
-        <Icon name="logout" size={24} color="#333" />
+        <Icon name="logout" size={24} color={greenColor} />
         <CustomText
           fontSize={18}
           fontType="medium"
@@ -72,6 +92,7 @@ const SideMenu = (props: Iprops) => {
           style={{
             marginLeft: 15,
           }}
+          color={greenColor}
         />
       </TouchableOpacity>
     </View>
@@ -80,7 +101,8 @@ const SideMenu = (props: Iprops) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff', // Light background
+    // backgroundColor: '#fff',
+    backgroundColor: '#f2f2f2',
     paddingTop: normalizeHeight(25),
     paddingHorizontal: normalizeWidth(25),
     flex: 1,
@@ -95,11 +117,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-  },
+
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -107,12 +125,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 10,
     borderRadius: 10,
-    backgroundColor: '#f2f2f2', // Light gray background for items
-  },
-  menuText: {
-    fontSize: 16,
-    color: '#333',
-    marginLeft: 15,
+    // backgroundColor: '#f2f2f2',
+    backgroundColor: '#fff',
   },
 });
 

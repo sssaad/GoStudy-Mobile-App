@@ -70,11 +70,13 @@ export const postRequest = async (endPoint: string, data: {}) => {
 // };
 
 export const postRequestFormData = async (endPoint: string, data: any) => {
+  console.log('Global token ::', global.token);
   const formData = new FormData();
   Object.keys(data).forEach(key => {
     formData.append(key, data[key]);
   });
 
+  console.log('Check form data ', formData);
   const response = await axios.post(`${baseUrl}${endPoint}`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
@@ -83,6 +85,7 @@ export const postRequestFormData = async (endPoint: string, data: any) => {
       userid: 'test',
       password: 'test',
       projectid: '1',
+      token: global.token,
     },
     timeout: requestTimeout,
   });

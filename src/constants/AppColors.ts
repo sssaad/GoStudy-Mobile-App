@@ -3,7 +3,7 @@ export const AppColors = {
   white: '#fff',
   borderColor: '#CECECE',
   shadowColor: '#a6a6a6',
-  placeholderColor: '',
+  placeholderColor: '#909090',
   primaryColor: '#00463B',
   placeholder: '#8A8A8A',
   transparentBg: 'rgba(0,0,0,0.5)',
@@ -11,6 +11,7 @@ export const AppColors = {
   yellow: '#FFD21C',
   darkYellow: '#FAB41E',
   green: '#D0EBCB',
+  darkGreen: '#8DC247',
   mainHeading: '#121212',
   upCommingCard: {
     darkBlueIcon: '#4D56A2',
