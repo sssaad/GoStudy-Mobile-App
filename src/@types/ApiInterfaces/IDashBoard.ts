@@ -173,10 +173,10 @@ export interface IUserProfileResponse extends Icommon {
 export interface IUserProfileData {
   profile: IUserProfile[];
   educationdeails: IEducationDetail[];
-  certifications: any[];
+  certifications: ICertification[];
   teacheravailability: any[];
-  teachingprofile: any[];
-  video: any[];
+  teachingprofile: ITeachingProfileinProfile[];
+  video: IVideoProfile[];
 }
 
 export interface IUserProfile {
@@ -223,6 +223,22 @@ export interface IUserProfile {
 
   level?: string;
 }
+export interface ICertification {
+  id: string;
+  teacherid: string;
+  subject: string;
+  type: string;
+  description: string;
+  issuedby: string;
+  startdate: string;
+  enddate: string;
+  docpath: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string;
+  modifieddate: string;
+  deleted: string;
+}
 
 export interface IEducationDetail {
   id: string;
@@ -256,4 +272,33 @@ export interface IMessage {
   timestamp: string | null;
 }
 
-// certifications interfaces
+export interface ITeachingProfileinProfile {
+  id: string;
+  teacherid: string;
+  subjectid: string;
+  intro: string;
+  teachexp: string;
+  motivedesc: string;
+  headline: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string;
+  modifieddate: string;
+  deleted: string;
+  certified_flag: string;
+  subjectName?: string;
+}
+
+export interface IVideoProfile {
+  id: string;
+  teacherid: string;
+  videopath: string;
+  videolink: string;
+  thumbnails: string;
+  description: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string;
+  modifieddate: string;
+  deleted: string;
+}

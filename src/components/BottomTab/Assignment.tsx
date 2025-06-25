@@ -129,8 +129,9 @@ const Assignment: FC<IProps> = props => {
     <View
       style={{
         flex: 1,
+        paddingTop: normalizeHeight(20),
       }}>
-      <Header />
+      {/* <Header /> */}
       <View style={styles.innerConatiner}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={styles.assignmentMainContainer}>

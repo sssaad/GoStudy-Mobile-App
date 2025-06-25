@@ -34,7 +34,20 @@ export interface IUpdateRecordReposne extends Icommon {
 }
 
 // certifications inetrfaces
-export interface ICertification {
+export interface ICertificationType {
   id: string;
   title: string;
+}
+
+export interface IProfileSubjectsResponse extends Icommon {
+  data: IsubjectProfile[];
+}
+
+export interface IsubjectProfile {
+  id: string;
+  subjectname: string;
+}
+
+export interface IUpdateImageResponse extends Icommon {
+  data: {file_path: string};
 }

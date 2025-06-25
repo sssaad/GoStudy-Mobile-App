@@ -6,13 +6,16 @@ import {
   languageService,
   levelService,
   nationalitiesService,
+  subjectsService,
   updateprofileRecordService,
   updateUserImageService,
 } from '../../services/ProfileServices';
 import {
+  ICertificationType,
   ILanguage,
   ILevel,
   INationnality,
+  IsubjectProfile,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {
   launchCamera,
@@ -24,9 +27,12 @@ import {requestCameraPermission} from '../../utils/PermissionUtils';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {
+  ICertification,
   IEducationDetail,
+  ITeachingProfileinProfile,
   IUserProfile,
   IUserProfileData,
+  IVideoProfile,
 } from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
 import {update} from '@react-native-firebase/database';
@@ -34,6 +40,8 @@ import {MainStackScreenProps} from '../../@types/NavigationTypes';
 
 let isImagePickerDisabled = false;
 let degreeIndex = -1;
+let certificationIndex = -1;
+let subjectIndex = -1;
 const deegreTypelist = [
   {
     id: '1',
@@ -89,11 +97,57 @@ const CompleteProfileScreen = ({
   const [showendDateCalender, setshowEndDateCalender] = useState(false);
 
   // certification Details -------------
+  const [isShowCertificationDropDown, setShowCertificationDropDown] =
+    useState(false);
+  const [certificationlist, setcertificationlist] = useState<ICertification[]>(
+    [],
+  );
+  const [selectedCertificationType, setselectedCertificationType] = useState({
+    id: '-1',
+    title: '',
+  });
+  const [certificationtypelist, setcertificationTypeList] = useState<
+    ICertificationType[]
+  >([
+    {
+      id: '1',
+      title: 'cert',
+    },
+  ]);
+  const [
+    showStartDateCertificationCalender,
+    setShowStartDateCertificationCalender,
+  ] = useState(false);
+  const [
+    showendDateCertificationCalender,
+    setshowEndDateCertificationCalender,
+  ] = useState(false);
+  const [startDateCertificationIndex, setStartCertificationDateIndex] =
+    useState(-1);
+  const [endDateCertificationIndex, setEndDateCertificationIndex] =
+    useState(-1);
+
+  // teacher profile
+  const [teachingProfilelist, setTeachingProfileList] = useState<
+    ITeachingProfileinProfile[]
+  >([]);
+  const [subjects, setSubjects] = useState<IsubjectProfile[]>([]);
+  const [selectedSubject, setSelectedsubject] = useState<IsubjectProfile>({
+    id: '1',
+    subjectname: '',
+  });
+  const [isShowTeacherDropDown, setiIsShowTeacherDropDown] = useState(false);
+
+  // video profile
+
+  const [videoInfoList, setVideoInfoList] = useState<IVideoProfile[]>([]);
 
   useEffect(() => {
     handleInitialization();
     return () => {
       degreeIndex = -1;
+      certificationIndex = -1;
+      subjectIndex = -1;
     };
   }, []);
   const handleInitialization = () => {
@@ -112,6 +166,32 @@ const CompleteProfileScreen = ({
         setLoading(false);
       });
     } catch (error) {}
+  };
+  const getSubjects = async () => {
+    try {
+      let data = {tablename: 'subjects'};
+      const response = await subjectsService(data);
+      // console.log('reposne of subjects ::::', response);
+      if (response.statusCode === 200) {
+        setSubjects(response.data);
+        const find = response.data.find(
+          item => item.id === userProfile?.teachingprofile[0].subjectid,
+        );
+        if (find) {
+          setTeachingProfileList(prev => {
+            let update = [...prev];
+            update[0] = {
+              ...update[0],
+              subjectName: find.subjectname,
+            };
+            return update;
+          });
+          setSelectedsubject(find);
+        }
+      }
+    } catch (error) {
+      console.log('Error arises on getting subjects ');
+    }
   };
 
   const handleUserInfo = () => {
@@ -139,7 +219,7 @@ const CompleteProfileScreen = ({
         tablename: 'languages',
       };
       const response = await languageService(data);
-      console.log('Reoosne of  languages::', response);
+      // console.log('Reoosne of  languages::', response);
       if (response.statusCode === 200) {
         const find = response.data.find(
           item => item.id === userProfile?.profile[0].languageid.toString(),
@@ -166,12 +246,12 @@ const CompleteProfileScreen = ({
         tablename: 'nationalities',
       };
       const response = await nationalitiesService(data);
-      console.log('Reoosne of  nationnalities::', response);
+      // console.log('Reoosne of  nationnalities::', response);
       if (response.statusCode === 200) {
         const find = response.data.find(
           item => item.id === userProfile?.profile[0].nationalityid?.toString(),
         );
-        console.log('check find ::::', find);
+        // console.log('check find ::::', find);
         if (find) {
           setPersonalDetails(prev => {
             if (!prev) return prev;
@@ -195,7 +275,7 @@ const CompleteProfileScreen = ({
         tablename: 'levels',
       };
       const response = await levelService(data);
-      console.log('Reoosne of  levels::', response);
+      // console.log('Reoosne of  levels::', response);
       if (response.statusCode === 200) {
         const find = response.data.find(
           item => item.id === userProfile?.profile[0].levelid.toString(),
@@ -255,7 +335,9 @@ const CompleteProfileScreen = ({
               console.log('response', res);
               if (res.assets) {
                 if (res.assets[0].base64) {
-                  let imageUri =
+                  const filename = res.assets[0].fileName;
+                  const filetype = res.assets[0].type;
+                  const imageUri =
                     'data:image/png;base64,' + res.assets[0].base64;
                   setTimeout(() => {
                     // const update: IUserProfileData = {...userProfile!};
@@ -265,7 +347,7 @@ const CompleteProfileScreen = ({
                     // };
                     // update.profile[0] = updateItem;
                     // updateUserProfile(update);
-                    updateProfileImage(imageUri);
+                    updateProfileImage(filename!, filetype!, imageUri);
                   }, timeoutDelay);
                 }
               }
@@ -285,6 +367,8 @@ const CompleteProfileScreen = ({
                 isImagePickerDisabled = false;
                 if (res.assets) {
                   if (res.assets[0].base64) {
+                    let filename = res.assets[0].fileName;
+                    const filetype = res.assets[0].type;
                     let imageUri =
                       'data:image/png;base64,' + res.assets[0].base64;
                     setTimeout(() => {
@@ -296,7 +380,7 @@ const CompleteProfileScreen = ({
                       // };
                       // update.profile[0] = updateItem;
                       // updateUserProfile(update);
-                      updateProfileImage(imageUri);
+                      updateProfileImage(filename!, filetype!, imageUri);
                     }, timeoutDelay);
                   }
                 }
@@ -316,25 +400,35 @@ const CompleteProfileScreen = ({
     }
   };
 
-  const updateProfileImage = async (imageUri: string) => {
+  const updateProfileImage = async (
+    filename: string,
+    fileType: string,
+    imageUri: string,
+  ) => {
     const data = {
       uri: imageUri,
-      type: 'image/png',
+      type: fileType,
       name: 'uploadfile',
-      filename: 'abc.png',
+      filename: filename,
     };
     try {
       setLoading(true);
       const response = await updateUserImageService(data);
-      console.log('image response', response);
-      if (response.status === 200) {
+      // console.log('image response', response);
+      // console.log('file pathn :::', response.data.file_path);
+      if (response.statusCode === 200) {
         const update: IUserProfileData = {...userProfile!};
 
         const updateItem = {
           ...update.profile[0],
-          imagepath: imageUri,
+          imagepath: response.data.file_path + '?t=' + Date.now(),
         };
         update.profile[0] = updateItem;
+
+        setPersonalDetails(prev => ({
+          ...prev!,
+          imagepath: response.data?.file_path + '?t=' + Date.now(),
+        }));
         updateUserProfile(update);
 
         showToast(AppMessages.imageUpdateSuccess);
@@ -516,49 +610,6 @@ const CompleteProfileScreen = ({
     }
   };
 
-  const onpressSave = () => {
-    if (screenShownumber === 1) {
-      if (
-        peronalDetails?.firstname &&
-        peronalDetails.lastname &&
-        peronalDetails.email &&
-        peronalDetails.country &&
-        peronalDetails.nationality &&
-        peronalDetails.dob &&
-        peronalDetails.gender &&
-        peronalDetails.language &&
-        peronalDetails.level
-      ) {
-        setEducationalDetails(userProfile?.educationdeails!);
-        setScreenShowNumber(screenShownumber + 1);
-      } else {
-        showToast('Please fill in all required fields before continuing.');
-      }
-    } else {
-      const check = educationalDetails.every(item => {
-        if (
-          (item.degree && item.degreetype,
-          item.enddate &&
-            item.startdate &&
-            item.specialization &&
-            item.university)
-        ) {
-          return true;
-        } else {
-          return false;
-        }
-      });
-      if (!check) {
-        showToast('Please fill in all required fields before continuing.');
-      } else {
-        if (userInfo?.roleid !== 2) {
-          updateRecord();
-        } else {
-          showToast('Under Development ');
-        }
-      }
-    }
-  };
   const updateRecord = async () => {
     try {
       setLoading(true);
@@ -566,10 +617,23 @@ const CompleteProfileScreen = ({
       result.nationality = peronalDetails?.nationalityid.toString();
       result.language = peronalDetails?.languageid.toString();
       result.level = peronalDetails?.levelid.toString();
-      let data = {
-        educationdetails: educationalDetails,
-        userdetail: [result],
-      };
+      let data = {};
+      if (userInfo?.roleid === 3) {
+        data = {
+          educationdetails: educationalDetails,
+          userdetail: [result],
+        };
+      } else {
+        data = {
+          educationdetails: educationalDetails,
+          userdetail: [result],
+          certifications: certificationlist,
+          teacheravailability: userProfile?.teacheravailability,
+          teachingprofile: teachingProfilelist,
+          video: videoInfoList,
+        };
+      }
+
       console.log('checking data while sedning ::::', peronalDetails);
       const resposne = await updateprofileRecordService(data);
       console.log('respsone of updating record :::', resposne);
@@ -613,9 +677,466 @@ const CompleteProfileScreen = ({
       setEducationalDetails(prev => [...prev, initialEducationDetail]);
     } catch (error) {}
   };
+
+  // certificationd details------------
+
+  const onChangeCertification = (
+    text: string,
+    index: number,
+    key: keyof ICertification,
+  ) => {
+    setcertificationlist(prev => {
+      const updated = [...prev];
+      updated[index] = {
+        ...updated[index],
+        [key]: text,
+      };
+      return updated;
+    });
+  };
+  const onshowcertificationDropDown = (index: number) => {
+    certificationIndex = index;
+    const find = certificationtypelist.find(
+      item => item.title === certificationlist[index].type,
+    );
+    if (find) {
+      setselectedCertificationType(find);
+    }
+
+    setShowCertificationDropDown(true);
+  };
+  const onhideCertificationDropDown = () => {
+    setShowCertificationDropDown(false);
+  };
+  const onSelectCertificationtype = (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country', // not used for now
+    item: any,
+  ) => {
+    if (certificationIndex == null) return;
+
+    setcertificationlist(prev => {
+      const updated = [...prev];
+
+      if (!updated[certificationIndex]) {
+        console.warn('Invalid degreeIndex:', degreeIndex);
+        return prev;
+      }
+
+      updated[certificationIndex] = {
+        ...updated[certificationIndex],
+        type: item.title,
+      };
+
+      return updated;
+    });
+    setShowCertificationDropDown(false);
+  };
+
+  const onPresCertificationtartDate = (index: number) => {
+    setStartCertificationDateIndex(index);
+    setShowStartDateCertificationCalender(true);
+  };
+  const onChangecertificationStartDate = (event: any, selectedDate: Date) => {
+    setShowStartDateCertificationCalender(false);
+    if (event.type !== 'set' || !selectedDate) {
+      return;
+    }
+    const formattedNewDate = moment(selectedDate).format('YYYY-MM-DD');
+    const existingDateStr = moment(
+      certificationlist[startDateCertificationIndex].startdate,
+    ).format('YYYY-MM-DD');
+
+    if (formattedNewDate === existingDateStr) {
+      return;
+    } else {
+      setcertificationlist(prev => {
+        const updated = [...prev];
+        updated[startDateCertificationIndex] = {
+          ...updated[startDateCertificationIndex],
+          startdate: formattedNewDate,
+        };
+        return updated;
+      });
+    }
+  };
+
+  const onPresCertificationEndDate = (index: number) => {
+    setEndDateCertificationIndex(index);
+    setshowEndDateCertificationCalender(true);
+  };
+  const onChangeCertificationEndDate = (event: any, selectedDate: Date) => {
+    setshowEndDateCertificationCalender(false);
+    if (event.type !== 'set' || !selectedDate) {
+      return;
+    }
+    const formattedNewDate = moment(selectedDate).format('YYYY-MM-DD');
+    const existingDateStr = moment(
+      certificationlist[endDateCertificationIndex].enddate,
+    ).format('YYYY-MM-DD');
+    if (formattedNewDate === existingDateStr) {
+      return;
+    } else {
+      setcertificationlist(prev => {
+        const updated = [...prev];
+        updated[endDateCertificationIndex] = {
+          ...updated[endDateCertificationIndex],
+          enddate: formattedNewDate,
+        };
+        return updated;
+      });
+    }
+  };
+  const onAddanotherCertification = () => {
+    try {
+      const initialCertificationDetail: ICertification = {
+        id: userInfo?.id.toString() as string,
+        teacherid: '',
+        subject: '',
+        type: '',
+        description: '',
+        issuedby: '',
+        startdate: '',
+        enddate: '',
+        docpath: '',
+        createdby: '',
+        createddate: '',
+        modifiedby: '',
+        modifieddate: '',
+        deleted: '',
+      };
+      setcertificationlist(prev => [...prev, initialCertificationDetail]);
+    } catch (error) {}
+  };
+
+  const onchangeTeacherProfileInputs = (
+    text: string,
+    index: number,
+    key: keyof ITeachingProfileinProfile,
+  ) => {
+    try {
+      setTeachingProfileList(prev => {
+        let update = [...prev];
+        update[index] = {
+          ...update[index],
+          [key]: text,
+        };
+        return update;
+      });
+    } catch (error) {}
+  };
+
+  const onSelectSubjectTProfile = (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country', // not used for now
+    item: any,
+  ) => {
+    if (subjectIndex == null) return;
+    console.log('Checing item:::', item);
+    setTeachingProfileList(prev => {
+      const updated = [...prev];
+
+      if (!updated[subjectIndex]) {
+        console.warn('Invalid degreeIndex:', degreeIndex);
+        return prev;
+      }
+
+      updated[subjectIndex] = {
+        ...updated[subjectIndex],
+        subjectid: item.id,
+        subjectName: item.subjectname,
+      };
+
+      return updated;
+    });
+    setiIsShowTeacherDropDown(false);
+  };
+  const onshowSubjectDropDown = (index: number) => {
+    subjectIndex = index;
+    const find = subjects.find(
+      item => item.id === teachingProfilelist[index].subjectid,
+    );
+    if (find) {
+      setSelectedsubject(find);
+    }
+
+    setiIsShowTeacherDropDown(true);
+  };
+  const onhideSubjectDropDown = () => {
+    setiIsShowTeacherDropDown(false);
+  };
+  const onpressSave = () => {
+    if (screenShownumber === 1) {
+      if (
+        peronalDetails?.firstname &&
+        peronalDetails.lastname &&
+        peronalDetails.email &&
+        peronalDetails.country &&
+        peronalDetails.nationality &&
+        peronalDetails.dob &&
+        peronalDetails.gender &&
+        peronalDetails.language &&
+        peronalDetails.level
+      ) {
+        setEducationalDetails(userProfile?.educationdeails!);
+        if (
+          userInfo?.roleid === 2 &&
+          userProfile?.certifications.length === 0
+        ) {
+          onAddanotherCertification();
+        } else {
+          setcertificationlist(userProfile?.certifications!);
+        }
+
+        setScreenShowNumber(screenShownumber + 1);
+      } else {
+        showToast('Please fill in all required fields before continuing.');
+      }
+    } else if (screenShownumber === 2) {
+      const check = educationalDetails.every(item => {
+        if (
+          (item.degree && item.degreetype,
+          item.enddate &&
+            item.startdate &&
+            item.specialization &&
+            item.university)
+        ) {
+          return true;
+        } else {
+          return false;
+        }
+      });
+      if (!check) {
+        showToast('Please fill in all required fields before continuing.');
+      } else {
+        if (userInfo?.roleid !== 2) {
+          updateRecord();
+        } else {
+          const check = certificationlist.every(item => {
+            if (
+              item.subject &&
+              item.description &&
+              item.issuedby &&
+              item.startdate &&
+              item.enddate &&
+              item.type
+            ) {
+              return true;
+            } else {
+              return false;
+            }
+          });
+          if (!check) {
+            showToast('Please fill in all required fields before continuing.');
+          } else {
+            getSubjects();
+            setTeachingProfileList(userProfile?.teachingprofile ?? []);
+            setScreenShowNumber(3);
+          }
+        }
+      }
+    } else if (screenShownumber === 3) {
+      const check = teachingProfilelist.every(item => {
+        if (
+          item.intro &&
+          item.subjectName &&
+          item.teachexp &&
+          item.motivedesc &&
+          item.headline
+        ) {
+          return true;
+        } else {
+          return false;
+        }
+      });
+      if (!check) {
+        showToast('Please fill in all required fields before continuing.');
+      } else {
+        setScreenShowNumber(4);
+        setVideoInfoList(userProfile?.video!);
+      }
+    } else {
+      updateRecord();
+    }
+  };
+
+  const onchangeVideoProfileInputs = (
+    text: string,
+    index: number,
+    key: keyof IVideoProfile,
+  ) => {
+    try {
+      console.log('+++++', key);
+      setVideoInfoList(prev => {
+        let update = [...prev];
+        update[index] = {
+          ...update[index],
+          [key]: text,
+        };
+        return update;
+      });
+    } catch (error) {}
+  };
+
+  const openGallery = (index: number, key: 'thumbnail' | 'video') => {
+    try {
+      let options: {
+        maxWidth: number;
+        maxHeight: number;
+        includeBase64: boolean;
+        mediaType: MediaType;
+      };
+      if (key === 'thumbnail') {
+        options = {
+          maxWidth: 300,
+          maxHeight: 300,
+          includeBase64: true,
+          mediaType: 'photo',
+        };
+      } else {
+        options = {
+          maxWidth: 300,
+          maxHeight: 300,
+          includeBase64: true,
+          mediaType: 'video',
+        };
+      }
+
+      launchImageLibrary(options, res => {
+        if (res.didCancel) {
+          // isImagePickerDisabled = false;
+          console.log('User cancelled image picker');
+        } else if (res.errorCode) {
+          // isImagePickerDisabled = false;
+          console.warn('err');
+        } else {
+          // isImagePickerDisabled = false;
+          console.log('response of image picker ', res);
+          if (res.assets) {
+            if (res.assets[0]) {
+              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+              const fileName = res.assets[0].fileName;
+              let imageUri =
+                key === 'thumbnail'
+                  ? 'data:image/png;base64,' + res.assets[0].base64
+                  : res.assets[0].uri;
+              setTimeout(() => {
+                // const update: IUserProfileData = {...userProfile!};
+                // const updateItem = {
+                //   ...update.profile[0],
+                //   imagepath: imageUri,
+                // };
+                // update.profile[0] = updateItem;
+                // updateUserProfile(update);
+                console.log('Calling :::');
+                updateVideoProfileVideoThumbnails(
+                  fileName!,
+                  imageUri!,
+                  index,
+                  key,
+                );
+                console.log('calling api for upload ');
+              }, timeoutDelay);
+            }
+          }
+        }
+      });
+    } catch (error) {
+      console.log('Eror arises while opening gallerry');
+    }
+  };
+
+  const updateVideoProfileVideoThumbnails = async (
+    fileName: string,
+    imageUri: string,
+    index: number,
+    key: 'thumbnail' | 'video',
+  ) => {
+    let data = {};
+
+    if (key === 'thumbnail') {
+      data = {
+        uri: imageUri,
+        type: 'image/png',
+        name: 'uploadfile',
+        filename: fileName,
+      };
+    } else {
+      data = {
+        uri: imageUri,
+        type: 'video/mp4',
+        name: 'uploadfile',
+        filename: fileName,
+      };
+    }
+    console.log('Dat ::::', data);
+    try {
+      setLoading(true);
+      const response = await updateUserImageService(data);
+      console.log('video profiling upload  response', response);
+      console.log('file pathn :::', response.data.file_path);
+      if (response.statusCode === 200) {
+        const update: IUserProfileData = {...userProfile!};
+
+        const updateItem = {
+          ...update.video[index],
+          ...(key === 'video'
+            ? {
+                videopath:
+                  response.data.file_path + '?t=' + Date.now().toString(),
+              }
+            : {
+                thumbnails: response.data.file_path,
+              }),
+        };
+
+        update.video[0] = updateItem;
+        updateUserProfile(update);
+        console.log('Updated object :::', updateItem);
+        setVideoInfoList(prev => {
+          const updated = [...prev];
+          updated[index] = {
+            ...updated[index],
+            ...(key === 'video'
+              ? {
+                  videopath: response.data.file_path + '?t=' + Date.now(),
+                }
+              : {
+                  thumbnails: response.data.file_path,
+                }),
+          };
+          return updated;
+        });
+
+        // showToast(AppMessages.imageUpdateSuccess);
+      } else {
+        showToast(AppMessages.uploadFail);
+      }
+    } catch (error) {
+      console.log('Error in update image', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onpressDeleteThumbnail = (index: number) => {
+    try {
+      setVideoInfoList(prev => {
+        let update = [...prev];
+
+        update[index] = {
+          ...update[index],
+          thumbnails: '',
+        };
+
+        return update;
+      });
+    } catch (error) {
+      console.log('Error arises on deleting thumbnail');
+    }
+  };
+
   return (
     <CompleteProfile
       loading={loading}
+      userInfo={userInfo}
       userProfile={userProfile}
       peronalDetails={peronalDetails}
       languages={languages}
@@ -633,7 +1154,23 @@ const CompleteProfileScreen = ({
       showendDateCalender={showendDateCalender}
       startDateIndex={startDateIndex}
       endDtaeIndex={endDtaeIndex}
-      //
+      //----------------Certification --------
+      certificationlist={certificationlist}
+      showStartDateCertificationCalender={showStartDateCertificationCalender}
+      showendDateCertificationCalender={showendDateCertificationCalender}
+      endDateCertificationIndex={endDateCertificationIndex}
+      startDateCertificationIndex={startDateCertificationIndex}
+      isShowCertificationDropDown={isShowCertificationDropDown}
+      certificationtypelist={certificationtypelist}
+      selectedCertificationType={selectedCertificationType}
+      // Teaching profile
+      teachingProfilelist={teachingProfilelist}
+      subjects={subjects}
+      selectedSubject={selectedSubject}
+      isShowTeacherDropDown={isShowTeacherDropDown}
+      // video profile
+      videoInfoList={videoInfoList}
+      //   -------------------------
       isImagePickerPopupVisible={isImagePickerPopupVisible}
       onChangeImagePressed={onChangeImagePressed}
       onImagePickerOpen={onImagePickerOpen}
@@ -656,6 +1193,25 @@ const CompleteProfileScreen = ({
       onChangeDegreeStartDate={onChangeDegreeStartDate}
       onChangeDegreeEndDate={onChangeDegreeEndDate}
       onAddanother={onAddanother}
+      // certification details
+      onAddanotherCertification={onAddanotherCertification}
+      onChangeCertification={onChangeCertification}
+      onshowcertificationDropDown={onshowcertificationDropDown}
+      onPresCertificationtartDate={onPresCertificationtartDate}
+      onPresCertificationEndDate={onPresCertificationEndDate}
+      onChangecertificationStartDate={onChangecertificationStartDate}
+      onChangeCertificationEndDate={onChangeCertificationEndDate}
+      onhideCertificationDropDown={onhideCertificationDropDown}
+      onSelectCertificationtype={onSelectCertificationtype}
+      // teaching profile
+
+      onchangeTeacherProfileInputs={onchangeTeacherProfileInputs}
+      onSelectSubjectTProfile={onSelectSubjectTProfile}
+      onshowSubjectDropDown={onshowSubjectDropDown}
+      onhideSubjectDropDown={onhideSubjectDropDown}
+      onchangeVideoProfileInputs={onchangeVideoProfileInputs}
+      openGallery={openGallery}
+      onpressDeleteThumbnail={onpressDeleteThumbnail}
     />
   );
 };

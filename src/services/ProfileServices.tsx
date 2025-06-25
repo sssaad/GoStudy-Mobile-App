@@ -2,10 +2,16 @@ import {
   ILanguagesResposne,
   ILevelsResposne,
   INationalitiesResposne,
+  IProfileSubjectsResponse,
+  IUpdateImageResponse,
   IUpdateRecordReposne,
 } from '../@types/ApiInterfaces/IProfileInterfaces';
 import {Apinames} from '../constants/Apinames';
-import {postRequest, postRequestFormData} from './NetworkServices';
+import {
+  postRequest,
+  postRequestFormData,
+  postRequestFormDataImages,
+} from './NetworkServices';
 
 export const languageService = async (data: {}) => {
   let {data: response}: {data: ILanguagesResposne} = await postRequest(
@@ -32,10 +38,8 @@ export const levelService = async (data: {}) => {
 };
 
 export const updateUserImageService = async (data: {}) => {
-  let {data: response}: {data: any} = await postRequestFormData(
-    Apinames.uploadImage,
-    data,
-  );
+  let {data: response}: {data: IUpdateImageResponse} =
+    await postRequestFormDataImages(Apinames.uploadImage, data);
 
   return response;
 };
@@ -43,6 +47,14 @@ export const updateUserImageService = async (data: {}) => {
 export const updateprofileRecordService = async (data: {}) => {
   let {data: response}: {data: IUpdateRecordReposne} = await postRequest(
     Apinames.updateUserRecord,
+    data,
+  );
+  return response;
+};
+
+export const subjectsService = async (data: {}) => {
+  let {data: response}: {data: IProfileSubjectsResponse} = await postRequest(
+    Apinames.getLookUpData,
     data,
   );
   return response;

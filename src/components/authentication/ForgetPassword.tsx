@@ -109,7 +109,7 @@ const ForgetPassword = (props: IProps) => {
 
         <View style={styles.registerContainer}>
           <Image
-            source={require('../../assets/images/subscription/learnImage.webp')}
+            source={require('../../assets/images/subscription/learnImage.png')}
             style={{
               alignSelf: 'center',
               width: normalizeWidth(177),

@@ -57,4 +57,5 @@ export const AppMessages = {
   imageUpdateSuccess: 'Image updated successfully',
   imageUpdateFail: 'Image update fail, please try again later',
   profileUpdateSuccess: 'Prfile updated successfully',
+  uploadFail: 'Upload failed. Please try again.',
 };

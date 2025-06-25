@@ -21,14 +21,14 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   //   email: 'aakashrokas17@gmail.com',
   //   password: 'Bismahaps@17',
   // });
-  // const [userInfo, setUserInfo] = useState({
-  //   email: 'aakashde@gmail.com',
-  //   password: 'aakashde123',
-  // });
   const [userInfo, setUserInfo] = useState({
-    email: '',
-    password: '',
+    email: 'aakashde@gmail.com',
+    password: 'aakashde123',
   });
+  // const [userInfo, setUserInfo] = useState({
+  //   email: '',
+  //   password: '',
+  // });
   const [errors, setErrors] = useState({
     email: '',
     password: '',

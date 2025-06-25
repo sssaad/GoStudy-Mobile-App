@@ -1,4 +1,5 @@
 export const AppColors = {
+  backgorundColor: '#0C111D',
   black: '#000',
   white: '#fff',
   borderColor: '#CECECE',

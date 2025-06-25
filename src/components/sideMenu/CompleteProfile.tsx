@@ -20,18 +20,23 @@ import {Fonts} from '../../constants/AppFonts';
 import {activeOpacity, borderRadius} from '../../constants/AppConstants';
 import CustomTextInput from '../common/reuseable/CustomTextInput';
 import {
+  ICertification,
   IEducationDetail,
+  ITeachingProfileinProfile,
   IUserProfile,
   IUserProfileData,
+  IVideoProfile,
 } from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
 import ImagePickerPopup from '../common/popups/ImagePickerPopup';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {
+  ICertificationType,
   IDegreeType,
   ILanguage,
   ILevel,
   INationnality,
+  IsubjectProfile,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
 
 import FontAwsome from 'react-native-vector-icons/FontAwesome';
@@ -39,19 +44,43 @@ import {IImagepickerCommon} from '../../@types/CommonTypes';
 import {CustomDropdown} from '../common/popups/GenderPopup';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Feather from 'react-native-vector-icons/Feather';
-interface IProps extends IPersonalDetails, IEducationDetails {
+import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
+import YoutubePlayer from 'react-native-youtube-iframe';
+import Video from 'react-native-video';
+interface IProps
+  extends IPersonalDetails,
+    IEducationDetails,
+    ITeachingProfile,
+    ICertificationDetails,
+    IIVideoProfile {
   loading: boolean;
   languages: ILanguage[];
   nationalities: INationnality[];
   deegreTypelist: IDegreeType[];
+  subjects: IsubjectProfile[];
+  userInfo: IUser | null;
+  certificationtypelist: ICertificationType[];
   selectedDegreeType: IDegreeType;
+  selectedCertificationType: ICertificationType;
   isShowDegreeDropDown: boolean;
+  isShowCertificationDropDown: boolean;
+  isShowTeacherDropDown: boolean;
   levels: ILevel[];
   screenShownumber: number;
   isShowDropDown: string;
   onpressSave: () => void;
   onhideDegreeDropDown: () => void;
+  onhideCertificationDropDown: () => void;
+  onhideSubjectDropDown: () => void;
+  onSelectCertificationtype: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
   onSelectDegreetype: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
+  onSelectSubjectTProfile: (
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
   ) => void;
@@ -91,6 +120,55 @@ interface IRenderEducationalDetails {
   onPresDegreeEndDate: (index: number) => void;
   onChangeDegreeStartDate: (event: any, selectedDate: Date) => void;
   onChangeDegreeEndDate: (event: any, selectedDate: Date) => void;
+}
+
+interface ICertificationDetails extends IRenderCertificationDetails {
+  certificationlist: ICertification[];
+  onAddanotherCertification: () => void;
+}
+
+interface IRenderCertificationDetails {
+  showStartDateCertificationCalender: boolean;
+  showendDateCertificationCalender: boolean;
+  startDateCertificationIndex: number;
+  endDateCertificationIndex: number;
+
+  onChangeCertification: (
+    text: string,
+    index: number,
+    key: keyof ICertification,
+  ) => void;
+  onshowcertificationDropDown: (index: number) => void;
+  onPresCertificationtartDate: (index: number) => void;
+  onPresCertificationEndDate: (index: number) => void;
+  onChangecertificationStartDate: (event: any, selectedDate: Date) => void;
+  onChangeCertificationEndDate: (event: any, selectedDate: Date) => void;
+}
+
+interface ITeachingProfile extends IRenderTeachingProfile {
+  teachingProfilelist: ITeachingProfileinProfile[];
+}
+
+interface IRenderTeachingProfile {
+  selectedSubject: IsubjectProfile;
+  onshowSubjectDropDown: (index: number) => void;
+  onchangeTeacherProfileInputs: (
+    text: string,
+    index: number,
+    key: keyof ITeachingProfileinProfile,
+  ) => void;
+}
+interface IIVideoProfile extends IRenderVideoProfile {}
+
+interface IRenderVideoProfile {
+  videoInfoList: IVideoProfile[];
+  openGallery: (index: number, key: 'thumbnail' | 'video') => void;
+  onpressDeleteThumbnail: (index: number) => void;
+  onchangeVideoProfileInputs: (
+    text: string,
+    index: number,
+    key: keyof IVideoProfile,
+  ) => void;
 }
 const PersonalDetailsSection = memo((props: IPersonalDetails) => {
   return (
@@ -473,9 +551,6 @@ const RenderEducationDEtails = memo(
             mode="date"
             display="default"
             onChange={(event, selectedDate) => {
-              if (event.type !== 'set' || !selectedDate) {
-                return;
-              }
               props.onChangeDegreeStartDate(event, selectedDate!);
             }}
           />
@@ -506,9 +581,6 @@ const RenderEducationDEtails = memo(
             mode="date"
             display="default"
             onChange={(event, selectedDate) => {
-              if (event.type !== 'set' || !selectedDate) {
-                return;
-              }
               props.onChangeDegreeEndDate(event, selectedDate!);
             }}
           />
@@ -582,20 +654,188 @@ const EducationalDetails = memo((props: IEducationDetails) => {
     </View>
   );
 });
-const CerificationsDetails = memo((props: IEducationDetails) => {
+const RenderCertificationDEtails = memo(
+  ({
+    item,
+    index,
+    ...props
+  }: {item: ICertification; index: number} & IRenderCertificationDetails) => {
+    return (
+      <>
+        {/* university */}
+        <View style={styles.textInpuViews}>
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Certification"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.subject}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onChangeCertification(text, index, 'subject');
+            }}
+          />
+        </View>
+        {/* degree type */}
+        <View style={styles.textInpuViews}>
+          <TouchableOpacity
+            style={styles.dropDownView}
+            activeOpacity={activeOpacity}
+            onPress={() => {
+              props.onshowcertificationDropDown(index);
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.type ? item.type : 'Select Type'}
+              color={AppColors.black}
+            />
+            <Icon
+              name="arrow-drop-down"
+              size={normalizeFont(25)}
+              color="#333"
+            />
+          </TouchableOpacity>
+        </View>
+        {/* Degreee */}
+        <View style={styles.textInpuViews}>
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Degree"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.description ?? 'Description'}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onChangeCertification(text, index, 'description');
+            }}
+          />
+        </View>
+        {/* specialization */}
+        <View style={styles.textInpuViews}>
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Specialization"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.issuedby ?? 'Issued By'}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onChangeCertification(text, index, 'issuedby');
+            }}
+          />
+        </View>
+        {/* start date  */}
+        <View style={styles.textInpuViews}>
+          <TouchableOpacity
+            style={styles.dropDownView}
+            activeOpacity={activeOpacity}
+            onPress={() => {
+              props.onPresCertificationtartDate(index);
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.startdate ? item.startdate : 'YYYY/MM/DD'}
+              color={AppColors.black}
+            />
+            <FontAwsome name="calendar" size={normalizeFont(15)} color="#333" />
+          </TouchableOpacity>
+        </View>
+        {props.showStartDateCertificationCalender &&
+          props.startDateCertificationIndex === index && (
+            <DateTimePicker
+              aria-disabled
+              value={moment(item.startdate).toDate()}
+              mode="date"
+              display="default"
+              onChange={(event, selectedDate) => {
+                props.onChangecertificationStartDate(event, selectedDate!);
+              }}
+            />
+          )}
+
+        {/*end date */}
+        <View style={styles.textInpuViews}>
+          <TouchableOpacity
+            style={styles.dropDownView}
+            activeOpacity={activeOpacity}
+            onPress={() => {
+              props.onPresCertificationEndDate(index);
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.enddate ? item.enddate : 'YYYY/MM/DD'}
+              color={AppColors.black}
+            />
+            <FontAwsome name="calendar" size={normalizeFont(15)} color="#333" />
+          </TouchableOpacity>
+        </View>
+        {props.showendDateCertificationCalender &&
+          props.endDateCertificationIndex === index && (
+            <DateTimePicker
+              aria-disabled
+              value={moment(item.enddate).toDate()}
+              mode="date"
+              display="default"
+              onChange={(event, selectedDate) => {
+                props.onChangeCertificationEndDate(event, selectedDate!);
+              }}
+            />
+          )}
+        <View
+          style={{
+            width: '100%',
+            height: 1.5,
+            backgroundColor: AppColors.borderColor,
+            marginVertical: normalizeHeight(30),
+          }}></View>
+      </>
+    );
+  },
+);
+const CerificationsDetails = memo((props: ICertificationDetails) => {
   return (
     <View style={styles.innerContainer}>
       <View style={styles.userInformationView}>
         <View style={styles.educationheader}>
           <CustomText
-            text="Educational  Details"
+            text="Certifications"
             fontSize={normalizeFont(18)}
             color={AppColors.black}
             fontType="medium"
           />
           <TouchableOpacity
             activeOpacity={activeOpacity}
-            onPress={props.onAddanother}
+            onPress={props.onAddanotherCertification}
             style={styles.addanotherbtn}>
             <Feather
               name="plus"
@@ -615,22 +855,36 @@ const CerificationsDetails = memo((props: IEducationDetails) => {
         </View>
         <View style={styles.valuesView}>
           <FlatList
-            data={props.educationalDetails}
+            data={props.certificationlist}
             renderItem={({item, index}) => {
               return (
-                <RenderEducationDEtails
+                <RenderCertificationDEtails
                   item={item}
                   index={index}
-                  endDtaeIndex={props.endDtaeIndex}
-                  startDateIndex={props.startDateIndex}
-                  showStartDateCalender={props.showStartDateCalender}
-                  showendDateCalender={props.showendDateCalender}
-                  onChangeEducation={props.onChangeEducation}
-                  onshowDegreeDetailDropDown={props.onshowDegreeDetailDropDown}
-                  onPresDegreeEndDate={props.onPresDegreeEndDate}
-                  onPresDegreestartDate={props.onPresDegreestartDate}
-                  onChangeDegreeEndDate={props.onChangeDegreeEndDate}
-                  onChangeDegreeStartDate={props.onChangeDegreeStartDate}
+                  showStartDateCertificationCalender={
+                    props.showStartDateCertificationCalender
+                  }
+                  showendDateCertificationCalender={
+                    props.showendDateCertificationCalender
+                  }
+                  endDateCertificationIndex={props.endDateCertificationIndex}
+                  startDateCertificationIndex={
+                    props.startDateCertificationIndex
+                  }
+                  onChangeCertification={props.onChangeCertification}
+                  onshowcertificationDropDown={
+                    props.onshowcertificationDropDown
+                  }
+                  onPresCertificationtartDate={
+                    props.onPresCertificationtartDate
+                  }
+                  onPresCertificationEndDate={props.onPresCertificationEndDate}
+                  onChangecertificationStartDate={
+                    props.onChangecertificationStartDate
+                  }
+                  onChangeCertificationEndDate={
+                    props.onChangeCertificationEndDate
+                  }
                 />
               );
             }}
@@ -640,6 +894,480 @@ const CerificationsDetails = memo((props: IEducationDetails) => {
     </View>
   );
 });
+
+const RenderTeachingProfile = memo(
+  ({
+    item,
+    index,
+    ...props
+  }: {
+    item: ITeachingProfileinProfile;
+    index: number;
+  } & IRenderTeachingProfile) => {
+    return (
+      <>
+        <View style={styles.textInpuViews}>
+          <TouchableOpacity
+            style={styles.dropDownView}
+            activeOpacity={activeOpacity}
+            onPress={() => {
+              props.onshowSubjectDropDown(index);
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.subjectName ? item.subjectName : 'Select Type'}
+              color={AppColors.black}
+            />
+            <Icon
+              name="arrow-drop-down"
+              size={normalizeFont(25)}
+              color="#333"
+            />
+          </TouchableOpacity>
+        </View>
+        {/* introduce yourself */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Introduce Yourself"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Please write here"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.intro}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeTeacherProfileInputs(text, index, 'intro');
+            }}
+          />
+        </View>
+        {/* teaching exp */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Teaching Experience"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Please write here"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.teachexp}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeTeacherProfileInputs(text, index, 'teachexp');
+            }}
+          />
+        </View>
+        {/* motivate  */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Motivate Potential Students"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Please write here"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.motivedesc}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeTeacherProfileInputs(text, index, 'motivedesc');
+            }}
+          />
+        </View>
+        {/* catchy headline  */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Write a Catchy Headline"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Please write here"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.headline}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeTeacherProfileInputs(text, index, 'headline');
+            }}
+          />
+        </View>
+      </>
+    );
+  },
+);
+
+const TeachingProfile = memo((props: ITeachingProfile) => {
+  return (
+    <View
+      style={{
+        ...styles.innerContainer,
+        width: normalizeWidth(440),
+        paddingHorizontal: normalizeWidth(15),
+      }}>
+      <View style={{...styles.userInformationView}}>
+        <View
+          style={{
+            // width: normalizeWidth(300),
+            marginBottom: normalizeHeight(28),
+          }}>
+          <CustomText
+            text="Teaching Profile"
+            fontSize={normalizeFont(18)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%'}}
+          />
+        </View>
+        <View style={styles.valuesView}>
+          <FlatList
+            data={props.teachingProfilelist}
+            renderItem={({item, index}) => {
+              return (
+                <RenderTeachingProfile
+                  item={item}
+                  index={index}
+                  selectedSubject={props.selectedSubject}
+                  onchangeTeacherProfileInputs={
+                    props.onchangeTeacherProfileInputs
+                  }
+                  onshowSubjectDropDown={props.onshowSubjectDropDown}
+                />
+              );
+            }}
+          />
+        </View>
+      </View>
+    </View>
+  );
+});
+
+const RenderVideoProfile = memo(
+  ({
+    item,
+    index,
+    ...props
+  }: {
+    item: IVideoProfile;
+    index: number;
+  } & IRenderVideoProfile) => {
+    return (
+      <>
+        <CustomText
+          text="Please add a horizontal video intro of upto 2 mins."
+          fontSize={normalizeFont(16)}
+          color={AppColors.black}
+          fontType="medium"
+          style={{width: '100%'}}
+        />
+        <CustomText
+          text="Introduce yourself to your students in same language as your course offers."
+          fontSize={normalizeFont(14)}
+          color={AppColors.black}
+          fontType="medium"
+          style={{
+            width: '80%',
+            marginTop: normalizeHeight(10),
+            marginBottom: normalizeHeight(20),
+          }}
+        />
+        {/* upload button */}
+        <TouchableOpacity
+          style={{
+            width: normalizeWidth(120),
+            paddingVertical: normalizeHeight(7),
+            backgroundColor: AppColors.darkGreen,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: normalizeWidth(5),
+            marginBottom: normalizeHeight(25),
+          }}
+          activeOpacity={activeOpacity}
+          onPress={() => {
+            props.openGallery(index, 'video');
+          }}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={'Upload Video'}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+
+        {/* video player  */}
+        <View
+          style={{
+            width: '100%',
+            height: normalizeHeight(260),
+            backgroundColor: AppColors.transparentBg,
+            borderRadius: normalizeWidth(8),
+            marginBottom: normalizeHeight(40),
+          }}>
+          {item.videopath.includes('youtube') ? (
+            <YoutubePlayer
+              height={normalizeHeight(260)}
+              play={false}
+              videoId={extractYouTubeId(item.videopath)}
+              // onChangeState={onStateChange}
+            />
+          ) : (
+            <Video
+              source={{
+                uri: item.videopath,
+              }}
+              style={{width: '100%', height: normalizeHeight(260)}}
+              controls
+              resizeMode="cover"
+            />
+          )}
+        </View>
+
+        {/* video link */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Or paste a link to your video"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="https:\/\/youtube.com\/watch?v=k3rRr"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.videolink}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeVideoProfileInputs(text, index, 'videolink');
+            }}
+          />
+        </View>
+        {/* thumbnail */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Upload a thumbnail (optional)"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            editable={false}
+            maxLength={25}
+            placeholder="Upload Documnet (max size 20MB)"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.thumbnails}
+            fontFamily="medium"
+            onChangeText={text => {
+              // props.onchangeTeacherProfileInputs(text, index, 'teachexp');
+            }}
+          />
+          <View
+            style={{
+              width: '100%',
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginLeft: normalizeWidth(10),
+              marginTop: normalizeHeight(10),
+            }}>
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              style={{
+                width: normalizeWidth(85),
+                height: normalizeHeight(45),
+                backgroundColor: AppColors.darkGreen,
+                borderRadius: normalizeWidth(5),
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: normalizeWidth(12),
+              }}
+              onPress={() => {
+                props.openGallery(index, 'thumbnail');
+              }}>
+              <CustomText
+                text="Browse"
+                fontSize={normalizeFont(13)}
+                color={AppColors.white}
+                fontType="medium"
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              style={{
+                borderWidth: 0.6,
+                borderColor: '#000',
+                paddingHorizontal: 5,
+                paddingVertical: normalizeHeight(5),
+              }}
+              onPress={() => {
+                props.onpressDeleteThumbnail(index);
+              }}>
+              <FontAwsome
+                name="trash"
+                size={normalizeFont(24)}
+                color={AppColors.black}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+        {/* short descrip   */}
+        <View style={styles.textInpuViews}>
+          <CustomText
+            text="Write a short description (optional)"
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomTextInput
+            style={[
+              styles.textInput,
+              {
+                borderColor:
+                  //  props.inputError?.name
+                  //   ? AppColors.errorRed
+                  //   :
+                  AppColors.borderColor,
+              },
+            ]}
+            maxLength={25}
+            placeholder="Please write here"
+            placeholderTextColor={AppColors.placeholderColor}
+            value={item.description}
+            fontFamily="medium"
+            onChangeText={text => {
+              props.onchangeVideoProfileInputs(text, index, 'description');
+            }}
+          />
+        </View>
+      </>
+    );
+  },
+);
+const VideoProfile = memo((props: IIVideoProfile) => {
+  return (
+    <View
+      style={{
+        ...styles.innerContainer,
+        width: normalizeWidth(440),
+        paddingHorizontal: normalizeWidth(15),
+      }}>
+      <View style={{...styles.userInformationView}}>
+        <View
+          style={{
+            // width: normalizeWidth(300),
+            marginBottom: normalizeHeight(28),
+          }}>
+          <CustomText
+            text="Video Introduction"
+            fontSize={normalizeFont(18)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{width: '100%'}}
+          />
+        </View>
+        <View style={styles.valuesView}>
+          <FlatList
+            data={props.videoInfoList}
+            contentContainerStyle={{
+              paddingBottom: normalizeHeight(100),
+            }}
+            renderItem={({item, index}) => {
+              return (
+                <RenderVideoProfile
+                  item={item}
+                  index={index}
+                  videoInfoList={props.videoInfoList}
+                  onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
+                  openGallery={props.openGallery}
+                  onpressDeleteThumbnail={props.onpressDeleteThumbnail}
+                />
+              );
+            }}
+          />
+        </View>
+      </View>
+    </View>
+  );
+});
+const extractYouTubeId = (url: string): string | null => {
+  const match = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/)([^&\n?#]+)/);
+  return match ? match[1] : null;
+};
 const CompleteProfile = (props: IProps) => {
   return (
     <View style={styles.container}>
@@ -710,6 +1438,24 @@ const CompleteProfile = (props: IProps) => {
         placeholder=""
         onhideDropDown={props.onhideDegreeDropDown}
       />
+      <CustomDropdown<ICertificationType>
+        isVisible={props.isShowCertificationDropDown}
+        data={props.certificationtypelist}
+        labelKey="title"
+        selectedItem={props.selectedCertificationType}
+        onSelect={props.onSelectCertificationtype}
+        placeholder=""
+        onhideDropDown={props.onhideCertificationDropDown}
+      />
+      <CustomDropdown<IsubjectProfile>
+        isVisible={props.isShowTeacherDropDown}
+        data={props.subjects}
+        labelKey="subjectname"
+        selectedItem={props.selectedSubject}
+        onSelect={props.onSelectSubjectTProfile}
+        placeholder=""
+        onhideDropDown={props.onhideCertificationDropDown}
+      />
 
       {props.screenShownumber === 1 ? (
         <PersonalDetailsSection
@@ -728,20 +1474,63 @@ const CompleteProfile = (props: IProps) => {
           onchangeText={props.onchangeText}
         />
       ) : (
-        <EducationalDetails
-          educationalDetails={props.educationalDetails}
-          showStartDateCalender={props.showStartDateCalender}
-          showendDateCalender={props.showendDateCalender}
-          endDtaeIndex={props.endDtaeIndex}
-          startDateIndex={props.startDateIndex}
-          onChangeEducation={props.onChangeEducation}
-          onshowDegreeDetailDropDown={props.onshowDegreeDetailDropDown}
-          onPresDegreeEndDate={props.onPresDegreeEndDate}
-          onPresDegreestartDate={props.onPresDegreestartDate}
-          onChangeDegreeEndDate={props.onChangeDegreeEndDate}
-          onChangeDegreeStartDate={props.onChangeDegreeStartDate}
-          onAddanother={props.onAddanother}
-        />
+        <ScrollView>
+          {props.screenShownumber === 2 && (
+            <EducationalDetails
+              educationalDetails={props.educationalDetails}
+              showStartDateCalender={props.showStartDateCalender}
+              showendDateCalender={props.showendDateCalender}
+              endDtaeIndex={props.endDtaeIndex}
+              startDateIndex={props.startDateIndex}
+              onChangeEducation={props.onChangeEducation}
+              onshowDegreeDetailDropDown={props.onshowDegreeDetailDropDown}
+              onPresDegreeEndDate={props.onPresDegreeEndDate}
+              onPresDegreestartDate={props.onPresDegreestartDate}
+              onChangeDegreeEndDate={props.onChangeDegreeEndDate}
+              onChangeDegreeStartDate={props.onChangeDegreeStartDate}
+              onAddanother={props.onAddanother}
+            />
+          )}
+          {props.userInfo?.roleid === 2 && props.screenShownumber === 2 ? (
+            <CerificationsDetails
+              certificationlist={props.certificationlist}
+              showStartDateCertificationCalender={
+                props.showStartDateCertificationCalender
+              }
+              showendDateCertificationCalender={
+                props.showendDateCertificationCalender
+              }
+              endDateCertificationIndex={props.endDateCertificationIndex}
+              startDateCertificationIndex={props.startDateCertificationIndex}
+              onAddanotherCertification={props.onAddanotherCertification}
+              onChangeCertification={props.onChangeCertification}
+              onshowcertificationDropDown={props.onshowcertificationDropDown}
+              onPresCertificationtartDate={props.onPresCertificationtartDate}
+              onPresCertificationEndDate={props.onPresCertificationEndDate}
+              onChangecertificationStartDate={
+                props.onChangecertificationStartDate
+              }
+              onChangeCertificationEndDate={props.onChangeCertificationEndDate}
+            />
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 3 ? (
+            <TeachingProfile
+              teachingProfilelist={props.teachingProfilelist}
+              selectedSubject={props.selectedSubject}
+              onchangeTeacherProfileInputs={props.onchangeTeacherProfileInputs}
+              onshowSubjectDropDown={props.onshowSubjectDropDown}
+            />
+          ) : (
+            props.userInfo?.roleid === 2 &&
+            props.screenShownumber === 4 && (
+              <VideoProfile
+                videoInfoList={props.videoInfoList}
+                onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
+                openGallery={props.openGallery}
+                onpressDeleteThumbnail={props.onpressDeleteThumbnail}
+              />
+            )
+          )}
+        </ScrollView>
       )}
       <View
         style={{

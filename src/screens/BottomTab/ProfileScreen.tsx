@@ -83,7 +83,7 @@ const ProfileScreen = ({navigation}: AppScreenProps<'MyProfile'>) => {
         tablename: 'nationalities',
       };
       const response = await nationalitiesService(data);
-      console.log('Reoosne of  nationnalities::', response);
+      // console.log('Reoosne of  nationnalities::', response);
       if (response.statusCode === 200) {
         const filter = response.data.find(
           item => item.id === userProfile?.profile[0].nationalityid?.toString(),

@@ -20,13 +20,14 @@ import BookTeacherScreen from '../screens/BookTeacherScreen';
 import SideMenuScreen from '../screens/sideMenu/SideMenuScreen';
 import PaymentRecordScreen from '../screens/sideMenu/PaymentsRecordScreen';
 import CompleteProfileScreen from '../screens/sideMenu/CompleteProfileScreen';
+import SplashScreen from '../screens/onboarding/SplashScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
 export const StackNavigation = () => {
   return (
     <Stack.Navigator
-      initialRouteName="Walkthrough"
+      initialRouteName="Splash"
       screenOptions={{
         headerShown: false,
         animation: 'slide_from_right',
@@ -36,6 +37,7 @@ export const StackNavigation = () => {
         component={BottomNavigation}
         options={{headerShown: false}}
       />
+      <Stack.Screen name="Splash" component={SplashScreen} />
       <Stack.Screen name="Walkthrough" component={WalkThroughScreen} />
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />

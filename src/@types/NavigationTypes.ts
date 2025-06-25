@@ -19,6 +19,7 @@ export type RootStackParamList = {
   PaymentRecords: undefined;
   SideMenu: undefined;
   CompleteProfile: undefined;
+  Splash: undefined;
 };
 
 export type BottomStackParamList = {
