@@ -107,7 +107,7 @@ const Register = (props: IProps) => {
                     color={
                       props.selectedRole &&
                       props.selectedRole.roleid === item.roleid
-                        ? AppColors.yellow
+                        ? AppColors.lightBlueText
                         : AppColors.white
                     }
                   />
@@ -116,7 +116,7 @@ const Register = (props: IProps) => {
                       <Text
                         style={{
                           height: 1,
-                          backgroundColor: AppColors.yellow,
+                          backgroundColor: AppColors.lightBlueText,
                           marginTop: normalizeHeight(2),
                         }}></Text>
                     )}
@@ -142,6 +142,7 @@ const Register = (props: IProps) => {
               fontSize={20}
               text={'Register Your Account '}
               fontType={'semiBold'}
+              color={AppColors.lightBlueText}
             />
 
             <TextInput
@@ -251,7 +252,7 @@ const Register = (props: IProps) => {
               textColor={AppColors.white}
               paddingHorizontal={120}
               paddingVertical={11}
-              backgroundColor={AppColors.primaryColor}
+              backgroundColor={AppColors.lightBlueText}
               fontType={'bold'}
               onPress={props.onPressRegister}
             />
@@ -304,7 +305,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 30,
     fontSize: normalizeFont(14),
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
   },
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '100%',
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.parentbg,
   },
   studentImage: {
     width: normalizeWidth(175),

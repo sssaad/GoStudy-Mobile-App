@@ -55,7 +55,7 @@ const Profile = (props: IProps) => {
             <CustomText
               text="Personal Information"
               fontSize={normalizeFont(18)}
-              color={AppColors.black}
+              color={AppColors.lightBlueText}
               fontType="medium"
               style={{
                 marginBottom: normalizeHeight(28),
@@ -300,7 +300,7 @@ const Profile = (props: IProps) => {
                       width: '100%',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      backgroundColor: AppColors.darkGreen,
+                      backgroundColor: AppColors.lightBlueText,
                       paddingVertical: normalizeHeight(12),
                       borderRadius: 100,
                     }}>
@@ -327,7 +327,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'white',
+    // backgroundColor: 'white',
+    backgroundColor: AppColors.backgorundColor,
   },
   innerContainer: {
     flex: 1,
@@ -335,7 +336,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingVertical: normalizeHeight(16),
     paddingHorizontal: normalizeWidth(16),
-    backgroundColor: AppColors.white,
+    // backgroundColor: AppColors.white,
+    // backgroundColor: AppColors.backgorundColor,
     borderRadius: 20,
     marginTop: normalizeHeight(12),
     marginBottom: normalizeHeight(9.6),
@@ -364,13 +366,14 @@ const styles = StyleSheet.create({
     marginBottom: normalizeHeight(15),
   },
   textInput: {
-    borderWidth: 1,
-    borderColor: '#E6E6E6',
+    // borderWidth: 1,
+    // borderColor: '#E6E6E6',
     paddingLeft: normalizeWidth(13),
     paddingRight: normalizeWidth(13),
     fontSize: normalizeFont(14),
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: Fonts.regular,
+    backgroundColor: AppColors.innerCardBg,
   },
   updateButton: {
     alignSelf: 'center',

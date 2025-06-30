@@ -17,16 +17,25 @@ interface Iprops {
   onPressPayments: () => void;
   onpressProfile: () => void;
 }
-const greenColor = '#7ac66c';
+const greenColor = AppColors.lightBlueText;
 const SideMenu = (props: Iprops) => {
   return (
     <View style={styles.container}>
       {/* Back Button */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={props.onPressBack}>
-          <Icon name="arrow-left" size={normalizeFont(25)} color="#333" />
+          <Icon
+            name="arrow-left"
+            size={normalizeFont(25)}
+            color={AppColors.lightBlueText}
+          />
         </TouchableOpacity>
-        <CustomText fontSize={20} fontType="semiBold" text={'Menu'} />
+        <CustomText
+          fontSize={20}
+          fontType="semiBold"
+          text={'Menu'}
+          color={AppColors.lightBlueText}
+        />
       </View>
       <TouchableOpacity
         style={styles.menuItem}
@@ -102,7 +111,8 @@ const SideMenu = (props: Iprops) => {
 const styles = StyleSheet.create({
   container: {
     // backgroundColor: '#fff',
-    backgroundColor: '#f2f2f2',
+    // backgroundColor: '#f2f2f2',
+    backgroundColor: AppColors.parentbg,
     paddingTop: normalizeHeight(25),
     paddingHorizontal: normalizeWidth(25),
     flex: 1,
@@ -126,7 +136,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 10,
     // backgroundColor: '#f2f2f2',
-    backgroundColor: '#fff',
+    // backgroundColor: '#fff',
+    backgroundColor: AppColors.backgorundColor,
+    borderWidth: 0.6,
+    borderColor: AppColors.lightBlueText,
   },
 });
 

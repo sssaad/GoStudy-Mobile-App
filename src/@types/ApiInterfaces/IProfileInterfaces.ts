@@ -51,3 +51,12 @@ export interface IsubjectProfile {
 export interface IUpdateImageResponse extends Icommon {
   data: {file_path: string};
 }
+
+export interface ITimeZoneResposne extends Icommon {
+  data: ITimeZone[];
+}
+
+export interface ITimeZone {
+  id: string;
+  timezone: string;
+}

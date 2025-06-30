@@ -67,7 +67,7 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
                   <View
                     style={{
                       alignItems: 'center',
-                      backgroundColor: '#8DC247',
+                      backgroundColor: AppColors.lightBlueText,
                       width: normalizeWidth(72),
                       height: normalizeWidth(72),
                       justifyContent: 'center',
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: normalizeWidth(32),
-    backgroundColor: AppColors.primaryColor,
+    backgroundColor: AppColors.backgorundColor,
   },
   tabTextActive: {
     fontSize: normalizeFont(12),

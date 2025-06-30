@@ -14,6 +14,7 @@ import {assignmentResponse, staticSubject} from '../../constants/StaticData';
 import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
 import {IAssignment} from '../../@types/CommonTypes';
 import {IAllAssignment} from '../../@types/ApiInterfaces/IDashBoard';
+import {AppColors} from '../../constants/AppColors';
 
 interface IProps {
   allAssignments: IAllAssignment[];
@@ -58,7 +59,7 @@ const SubjectCard = memo(
       style={[
         styles.innerSelectConatiner,
         {
-          borderBottomColor: '#00463B',
+          borderBottomColor: AppColors.white,
           borderBottomWidth: item.id === selectedSubject ? 2 : 0,
         },
       ]}
@@ -67,7 +68,7 @@ const SubjectCard = memo(
         fontSize={12}
         text={item.title}
         fontType={'semiBold'}
-        color="#00463B"
+        color={AppColors.white}
       />
     </TouchableOpacity>
   ),
@@ -81,13 +82,13 @@ const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
           fontSize={16}
           text={item.title}
           fontType={'semiBold'}
-          color="#2B3034"
+          color={AppColors.white}
         />
         <CustomText
           fontSize={7}
           text={`Course: ${item.subjectname}`}
           fontType={'semiBold'}
-          color="#7FA26C"
+          color={AppColors.white}
         />
       </View>
       <Image
@@ -106,13 +107,13 @@ const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
         fontSize={8}
         text={`Due Date : ${item.duedate}`}
         fontType={'semiBold'}
-        color="#2B3034"
+        color={AppColors.white}
       />
       {(item.status === 'Pending' || item.status === 'Progress') && (
         <CustomTouchableOpacity
           text={'Submit Now'}
           fontSize={7}
-          backgroundColor={'#EA9F4A'}
+          backgroundColor={AppColors.lightBlueText}
           textColor={'white'}
           fontType={'bold'}
           paddingHorizontal={10.5}
@@ -130,6 +131,7 @@ const Assignment: FC<IProps> = props => {
       style={{
         flex: 1,
         paddingTop: normalizeHeight(20),
+        backgroundColor: AppColors.parentbg,
       }}>
       {/* <Header /> */}
       <View style={styles.innerConatiner}>
@@ -143,16 +145,16 @@ const Assignment: FC<IProps> = props => {
                   fontSize={16}
                   text={'My Assignment'}
                   fontType={'semiBold'}
-                  color="#2B3034"
+                  color={AppColors.lightBlueText}
                 />
-                <Image
+                {/* <Image
                   source={require('../../assets/images/assignment/filterImage.png')}
                   style={{
                     width: normalizeWidth(146),
                     height: normalizeWidth(29.8),
                   }}
                   resizeMode="contain"
-                />
+                /> */}
               </View>
               {/* Select Container */}
               <View style={styles.selectConatiner}>
@@ -202,13 +204,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   assignmentCardConatiner: {
-    backgroundColor: 'white',
+    // backgroundColor: 'white',
+    backgroundColor: AppColors.innerCardBg,
     borderRadius: 10,
     paddingVertical: normalizeHeight(16),
     paddingHorizontal: normalizeWidth(20),
     marginBottom: normalizeHeight(15),
   },
   innerSelectConatiner: {
+    // backgroundColor: 'red',
     paddingHorizontal: normalizeWidth(11.45),
     paddingVertical: normalizeHeight(16.18),
   },
@@ -217,7 +221,8 @@ const styles = StyleSheet.create({
   },
   innerAssignmentContainer: {},
   headerConatiner: {
-    backgroundColor: '#D0EBCB',
+    // backgroundColor: '#D0EBCB',
+    backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),
@@ -237,7 +242,8 @@ const styles = StyleSheet.create({
     paddingVertical: normalizeHeight(20),
     marginTop: normalizeHeight(19),
 
-    backgroundColor: '#DDEADE',
+    // backgroundColor: '#DDEADE',
+    backgroundColor: AppColors.backgorundColor,
     marginBottom: normalizeHeight(180),
     borderRadius: 10,
   },

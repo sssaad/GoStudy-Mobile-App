@@ -31,7 +31,9 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
         alignItems: 'center',
         alignSelf: 'center',
         paddingHorizontal: normalizeWidth(20),
-        marginTop: normalizeHeight(15),
+        // marginTop: normalizeHeight(15),
+        backgroundColor: AppColors.parentbg,
+        paddingTop: normalizeHeight(15),
       }}>
       <Image
         // source={require('../../../assets/images/agora/girlProfile.webp')}
@@ -47,7 +49,7 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
         style={{
           width: normalizeWidth(330),
           minHeight: normalizeHeight(42),
-          backgroundColor: AppColors.white,
+          backgroundColor: AppColors.innerCardBg,
           paddingHorizontal: normalizeWidth(15),
           paddingVertical: normalizeHeight(10),
           flexDirection: 'row',
@@ -60,7 +62,7 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
             fontSize={10}
             fontType="medium"
             text={item.name}
-            color="#AFAFAF"
+            color={AppColors.white}
             numberOfLines={1}
             style={{
               width: normalizeWidth(200),
@@ -70,7 +72,7 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
             fontSize={14}
             fontType="regular"
             text={item.text}
-            color="#25293B"
+            color={AppColors.white}
             style={{
               width: normalizeWidth(200),
               marginTop: normalizeHeight(5),
@@ -82,7 +84,7 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
           fontSize={14}
           fontType="regular"
           text={`${moment(item.timestamp).local().format('hh:mm A')}`}
-          color="#25293B"
+          color={AppColors.white}
           style={{
             maxWidth: normalizeWidth(100),
             marginTop: normalizeHeight(5),
@@ -123,7 +125,7 @@ const MessagePopUp = (props: IMessagePopUp) => {
             onPress={props.onPressHideChat}>
             <AntDesign
               name="close"
-              color={AppColors.black}
+              color={AppColors.white}
               size={normalizeFont(20)}
             />
           </TouchableOpacity>
@@ -137,7 +139,7 @@ const MessagePopUp = (props: IMessagePopUp) => {
               fontSize={18}
               fontType="medium"
               text={'Class Chat'}
-              color={AppColors.black}
+              color={AppColors.white}
             />
           </View>
           <View
@@ -151,7 +153,8 @@ const MessagePopUp = (props: IMessagePopUp) => {
             inverted
             contentContainerStyle={{
               flexGrow: 1,
-              backgroundColor: 'rgba(175, 175, 175, 0.3)',
+              // backgroundColor: 'rgba(175, 175, 175, 0.3)',
+              backgroundColor: AppColors.parentbg,
             }}
             scrollEnabled
             data={props.chatMessages}
@@ -168,21 +171,21 @@ const MessagePopUp = (props: IMessagePopUp) => {
               width: '100%',
               height: 60,
               //   backgroundColor: "'rgba(0,0,0,0.7)'",
-              backgroundColor: AppColors.borderColor,
+              backgroundColor: AppColors.lightBlueText,
               bottom: normalizeHeight(0),
               flexDirection: 'row',
               alignItems: 'center',
             }}>
             <TextInput
               placeholder="Enter message "
-              placeholderTextColor={'#25293B'}
+              placeholderTextColor={AppColors.white}
               value={props.message}
               style={{
                 width: '88%',
                 // paddingVertical: normalizeHeight(40),
                 height: 60,
                 paddingHorizontal: normalizeWidth(30),
-                color: '#25293B',
+                color: AppColors.white,
                 fontSize: normalizeFont(15),
               }}
               onChangeText={text => {
@@ -194,7 +197,11 @@ const MessagePopUp = (props: IMessagePopUp) => {
             <TouchableOpacity
               onPress={props.onpressSentMessage}
               activeOpacity={activeOpacity}>
-              <Feather name="play" size={normalizeFont(23)} color={'#25293B'} />
+              <Feather
+                name="play"
+                size={normalizeFont(23)}
+                color={AppColors.white}
+              />
             </TouchableOpacity>
           </View>
         </View>
@@ -216,7 +223,9 @@ const style = StyleSheet.create({
     width: normalizeWidth(440),
     borderTopRightRadius: normalizeWidth(22),
     borderTopLeftRadius: normalizeWidth(22),
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.parentbg,
     height: normalizeHeight(932 - 180),
+    borderWidth: 1,
+    borderColor: AppColors.borderColor,
   },
 });

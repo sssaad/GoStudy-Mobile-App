@@ -101,7 +101,7 @@ const Login = (props: IProps) => {
                     color={
                       props.selectedRole &&
                       props.selectedRole.roleid === item.roleid
-                        ? AppColors.yellow
+                        ? AppColors.lightBlueText
                         : AppColors.white
                     }
                   />
@@ -110,7 +110,7 @@ const Login = (props: IProps) => {
                       <Text
                         style={{
                           height: 1,
-                          backgroundColor: AppColors.yellow,
+                          backgroundColor: AppColors.lightBlueText,
                           marginTop: normalizeHeight(3),
                         }}></Text>
                     )}
@@ -136,6 +136,7 @@ const Login = (props: IProps) => {
               fontSize={20}
               text={'Login Your Account '}
               fontType={'semiBold'}
+              color={AppColors.lightBlueText}
             />
 
             <TextInput
@@ -182,7 +183,7 @@ const Login = (props: IProps) => {
               textColor={AppColors.white}
               paddingHorizontal={120}
               paddingVertical={11}
-              backgroundColor={'#EA9F4A'}
+              backgroundColor={AppColors.lightBlueText}
               fontType={'bold'}
               onPress={props.onPressLogin}
             />
@@ -196,14 +197,14 @@ const Login = (props: IProps) => {
             </Text> */}
             <Text style={styles.loginText}>
               <Text
-                style={[styles.loginText, {color: AppColors.primaryColor}]}
+                style={[styles.loginText, {color: AppColors.lightBlueText}]}
                 onPress={props.onPressForget}>
                 Forgot Password!{' '}
               </Text>
-              <Text>or</Text>
+              <Text style={{color: AppColors.white}}>or</Text>
 
               <Text
-                style={[styles.loginText, {color: AppColors.primaryColor}]}
+                style={[styles.loginText, {color: AppColors.lightBlueText}]}
                 onPress={props.onPressRegister}>
                 {' '}
                 Register Now
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 20,
     fontSize: normalizeFont(14),
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
   },
@@ -263,10 +264,11 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
+    backgroundColor: AppColors.parentbg,
   },
   innerContainer: {
     width: '100%',
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.parentbg,
   },
   studentImage: {
     width: normalizeWidth(175),

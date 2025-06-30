@@ -3,6 +3,7 @@ import {
   ILevelsResposne,
   INationalitiesResposne,
   IProfileSubjectsResponse,
+  ITimeZoneResposne,
   IUpdateImageResponse,
   IUpdateRecordReposne,
 } from '../@types/ApiInterfaces/IProfileInterfaces';
@@ -54,6 +55,14 @@ export const updateprofileRecordService = async (data: {}) => {
 
 export const subjectsService = async (data: {}) => {
   let {data: response}: {data: IProfileSubjectsResponse} = await postRequest(
+    Apinames.getLookUpData,
+    data,
+  );
+  return response;
+};
+
+export const timeZonesService = async (data: {}) => {
+  let {data: response}: {data: ITimeZoneResposne} = await postRequest(
     Apinames.getLookUpData,
     data,
   );

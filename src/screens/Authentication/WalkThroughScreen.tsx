@@ -95,7 +95,7 @@ const WalkThroughScreen = ({
       {errorMsg ? (
         <Text style={styles.errorText}>
           {errorMsg}
-          <Text onPress={onRetry} style={{color: AppColors.primaryColor}}>
+          <Text onPress={onRetry} style={{color: AppColors.lightBlueText}}>
             {' '}
             try again
           </Text>
@@ -113,7 +113,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    // backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: AppColors.parentbg,
   },
   errorText: {
     color: AppColors.white,

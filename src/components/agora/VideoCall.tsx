@@ -289,13 +289,15 @@ export default VideoCall;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: AppColors.parentbg,
   },
   localTile: {
     width: '100%',
     height: Dimensions.get('window').height / 3,
-    backgroundColor: '#111',
-    marginBottom: 8,
+    backgroundColor: AppColors.backgorundColor,
+    // marginBottom: 8,
+    borderBottomColor: AppColors.borderColor,
+    borderBottomWidth: 0.6,
   },
   remoteTile: {
     margin: 5,
@@ -310,9 +312,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 4,
     right: 8,
-    color: '#fff',
+    color: AppColors.lightBlueText,
     fontSize: 12,
-    backgroundColor: '#000a',
+    // backgroundColor: AppColors.lightBlueText,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
@@ -321,6 +323,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: AppColors.backgorundColor,
   },
   grid: {
     justifyContent: 'center',
@@ -340,11 +343,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     paddingVertical: normalizeHeight(45),
     paddingHorizontal: normalizeHeight(15),
-    backgroundColor: 'rgba(30, 30, 30, 0.8)',
+    // backgroundColor: 'rgba(30, 30, 30, 0.8)',
+    backgroundColor: AppColors.lightBlueText,
   },
   screenShareView: {
     flex: 1,
-    backgroundColor: '#111',
+    backgroundColor: AppColors.backgorundColor,
     marginBottom: 8,
   },
 });

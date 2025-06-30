@@ -75,7 +75,7 @@ const OtpSection = (props: IOtpSection) => {
         textColor={AppColors.white}
         paddingHorizontal={12}
         paddingVertical={11}
-        backgroundColor={AppColors.primaryColor}
+        backgroundColor={AppColors.lightBlueText}
         fontType={'bold'}
         onPress={props.onPressVerify}
       />
@@ -123,13 +123,14 @@ const ForgetPassword = (props: IProps) => {
               fontSize={20}
               text={'Forgot Password '}
               fontType={'semiBold'}
+              color={AppColors.lightBlueText}
             />
             {!props.isotpScreen ? (
               <>
                 <TextInput
                   style={styles.textInputStyling}
                   value={props.userInfo.email}
-                  placeholderTextColor={AppColors.placeholder}
+                  placeholderTextColor={AppColors.white}
                   keyboardType="email-address"
                   placeholder="Your Email"
                   onChangeText={text => props.onChange('email', text)}
@@ -155,7 +156,7 @@ const ForgetPassword = (props: IProps) => {
                   textColor={AppColors.white}
                   paddingHorizontal={12}
                   paddingVertical={11}
-                  backgroundColor={AppColors.primaryColor}
+                  backgroundColor={AppColors.lightBlueText}
                   fontType={'bold'}
                   onPress={props.onPressRecovery}
                 />
@@ -203,9 +204,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 5,
     fontSize: normalizeFont(14),
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
+    backgroundColor: AppColors.lightBlueText,
   },
   registerInnerContainer: {
     alignItems: 'center',
@@ -223,7 +225,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '100%',
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.parentbg,
   },
   studentImage: {
     width: normalizeWidth(175),
@@ -238,10 +240,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     textAlign: 'center',
     fontSize: normalizeFont(16),
-    color: AppColors.black,
+    color: AppColors.white,
   },
   filledInput: {
-    borderColor: AppColors.primaryColor,
+    borderColor: AppColors.lightBlueText,
   },
   emptyInput: {
     borderColor: AppColors.borderColor,

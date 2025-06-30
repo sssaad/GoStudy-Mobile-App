@@ -18,6 +18,7 @@ import {
 } from '../../utils/CommonFunctions';
 import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
+import {AppColors} from '../../constants/AppColors';
 
 interface Session {
   bookingid: number;
@@ -82,13 +83,18 @@ const DayBox: React.FC<DayBoxProps> = ({
 
 const Schedule = (props: Iprops) => {
   return (
-    <>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: AppColors.parentbg,
+      }}>
       <Loader loading={props.loading} isnotTransparent />
       <TouchableOpacity
         style={{
           marginVertical: normalizeHeight(20),
           flexDirection: 'row',
           marginLeft: normalizeWidth(20),
+          backgroundColor: AppColors.parentbg,
           // alignItems: 'center',
         }}
         activeOpacity={activeOpacity}
@@ -97,8 +103,13 @@ const Schedule = (props: Iprops) => {
           fontSize={normalizeFont(20)}
           fontType="semiBold"
           text={props.selectedMonth.format('MMMM YYYY')}
+          color={AppColors.lightBlueText}
         />
-        <Icon name="keyboard-arrow-down" size={24} color="#333" />
+        <Icon
+          name="keyboard-arrow-down"
+          size={24}
+          color={AppColors.lightBlueText}
+        />
       </TouchableOpacity>
       <ScrollView
         style={styles.container}
@@ -121,7 +132,7 @@ const Schedule = (props: Iprops) => {
           ))}
         </View>
       </ScrollView>
-    </>
+    </View>
   );
 };
 
@@ -130,7 +141,8 @@ export default Schedule;
 const styles = StyleSheet.create({
   container: {
     padding: boxSpacing,
-    backgroundColor: '#f9f9f9',
+    // backgroundColor: '#f9f9f9',
+    backgroundColor: AppColors.parentbg,
   },
   grid: {
     flexDirection: 'row',
@@ -141,7 +153,8 @@ const styles = StyleSheet.create({
   dayBox: {
     width: boxWidth,
     height: 120,
-    backgroundColor: '#fff',
+    // backgroundColor: '#fff',
+    backgroundColor: AppColors.innerCardBg,
     marginBottom: boxSpacing,
     padding: boxPadding / 2,
     borderRadius: 12,
@@ -151,12 +164,13 @@ const styles = StyleSheet.create({
   dayOfWeek: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#333',
+    color: AppColors.white,
   },
   date: {
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 6,
+    color: AppColors.white,
   },
   subjectRow: {
     // flexDirection: 'row',
@@ -168,13 +182,14 @@ const styles = StyleSheet.create({
     height: 60,
   },
   subjectBox: {
-    backgroundColor: '#eaf0ff',
+    // backgroundColor: '#eaf0ff',
+    backgroundColor: AppColors.lightBlueText,
     borderRadius: 6,
     padding: 4,
     marginBottom: 4,
   },
   subjectText: {
     fontSize: 12,
-    color: '#333',
+    color: AppColors.white,
   },
 });

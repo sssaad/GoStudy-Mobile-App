@@ -7,6 +7,7 @@ import {
   levelService,
   nationalitiesService,
   subjectsService,
+  timeZonesService,
   updateprofileRecordService,
   updateUserImageService,
 } from '../../services/ProfileServices';
@@ -16,6 +17,7 @@ import {
   ILevel,
   INationnality,
   IsubjectProfile,
+  ITimeZone,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {
   launchCamera,
@@ -42,6 +44,11 @@ let isImagePickerDisabled = false;
 let degreeIndex = -1;
 let certificationIndex = -1;
 let subjectIndex = -1;
+let nationalitiesapicall = 0;
+let languagesapicall = 0;
+let levelsapicall = 0;
+let timezonesApicall = 0;
+let subjectsApicall = 0;
 const deegreTypelist = [
   {
     id: '1',
@@ -142,12 +149,20 @@ const CompleteProfileScreen = ({
 
   const [videoInfoList, setVideoInfoList] = useState<IVideoProfile[]>([]);
 
+  //  availability
+  const [availabilityList, setAvailabilityList] = useState<ITimeZone[]>([]);
+
   useEffect(() => {
     handleInitialization();
     return () => {
       degreeIndex = -1;
       certificationIndex = -1;
       subjectIndex = -1;
+      nationalitiesapicall = 0;
+      languagesapicall = 0;
+      levelsapicall = 0;
+      timezonesApicall = 0;
+      subjectsApicall = 0;
     };
   }, []);
   const handleInitialization = () => {
@@ -190,6 +205,12 @@ const CompleteProfileScreen = ({
         }
       }
     } catch (error) {
+      if (subjectsApicall === 3) {
+        subjectsApicall = 0;
+        getSubjects();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
       console.log('Error arises on getting subjects ');
     }
   };
@@ -237,6 +258,13 @@ const CompleteProfileScreen = ({
         setLanguages(response.data);
       }
     } catch (error) {
+      if (languagesapicall === 3) {
+        languagesapicall = 0;
+        getLanguages();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+
       console.log('Error arises on getting languages');
     }
   };
@@ -266,6 +294,12 @@ const CompleteProfileScreen = ({
         setNationalities(response.data);
       }
     } catch (error) {
+      if (nationalitiesapicall === 3) {
+        nationalitiesapicall = 0;
+        getNationalities();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
       console.log('Erorr arises on  gettiing nationalities');
     }
   };
@@ -293,6 +327,13 @@ const CompleteProfileScreen = ({
         setLevels(response.data);
       }
     } catch (error) {
+      if (levelsapicall === 3) {
+        levelsapicall = 0;
+        getLevels();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+
       console.log('Erorr arises on  gettiing Levels');
     }
   };
@@ -863,6 +904,171 @@ const CompleteProfileScreen = ({
   const onhideSubjectDropDown = () => {
     setiIsShowTeacherDropDown(false);
   };
+
+  const onchangeVideoProfileInputs = (
+    text: string,
+    index: number,
+    key: keyof IVideoProfile,
+  ) => {
+    try {
+      console.log('+++++', key);
+      setVideoInfoList(prev => {
+        let update = [...prev];
+        update[index] = {
+          ...update[index],
+          [key]: text,
+        };
+        return update;
+      });
+    } catch (error) {}
+  };
+
+  const openGallery = (index: number, key: 'thumbnail' | 'video') => {
+    try {
+      let options: {
+        maxWidth: number;
+        maxHeight: number;
+        includeBase64: boolean;
+        mediaType: MediaType;
+      };
+      if (key === 'thumbnail') {
+        options = {
+          maxWidth: 300,
+          maxHeight: 300,
+          includeBase64: true,
+          mediaType: 'photo',
+        };
+      } else {
+        options = {
+          maxWidth: 300,
+          maxHeight: 300,
+          includeBase64: true,
+          mediaType: 'video',
+        };
+      }
+
+      launchImageLibrary(options, res => {
+        if (res.didCancel) {
+          console.log('User cancelled image picker');
+        } else if (res.errorCode) {
+          console.warn('err');
+        } else {
+          console.log('response of image picker ', res);
+          if (res.assets) {
+            if (res.assets[0]) {
+              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+              const fileName = res.assets[0].fileName;
+              const fileType = res.assets[0].type;
+              let imageUri =
+                key === 'thumbnail'
+                  ? 'data:image/png;base64,' + res.assets[0].base64
+                  : res.assets[0].uri;
+              setTimeout(() => {
+                updateVideoProfileVideoThumbnails(
+                  fileName!,
+                  fileType!,
+                  imageUri!,
+                  index,
+                  key,
+                );
+              }, timeoutDelay);
+            }
+          }
+        }
+      });
+    } catch (error) {
+      console.log('Eror arises while opening gallerry');
+    }
+  };
+
+  const updateVideoProfileVideoThumbnails = async (
+    fileName: string,
+    fileType: string,
+    imageUri: string,
+    index: number,
+    key: 'thumbnail' | 'video',
+  ) => {
+    let data = {};
+
+    if (key === 'thumbnail') {
+      data = {
+        uri: imageUri,
+        type: fileType,
+        name: 'uploadfile',
+        filename: fileName,
+      };
+    } else {
+      data = {
+        uri: imageUri,
+        type: fileType,
+        name: 'uploadfile',
+        filename: fileName,
+      };
+    }
+    // console.log('Dat ::::', data);
+    try {
+      setLoading(true);
+      const response = await updateUserImageService(data);
+      // console.log('video profiling upload  response', response);
+      // console.log('file pathn :::', response.data.file_path);
+      if (response.statusCode === 200) {
+        const update: IUserProfileData = {...userProfile!};
+
+        const updateItem = {
+          ...update.video[index],
+          ...(key === 'video'
+            ? {
+                videopath:
+                  response.data.file_path + '?t=' + Date.now().toString(),
+              }
+            : {
+                thumbnails: response.data.file_path,
+              }),
+        };
+
+        update.video[0] = updateItem;
+        updateUserProfile(update);
+        setVideoInfoList(prev => {
+          const updated = [...prev];
+          updated[index] = {
+            ...updated[index],
+            ...(key === 'video'
+              ? {
+                  videopath: response.data.file_path + '?t=' + Date.now(),
+                }
+              : {
+                  thumbnails: response.data.file_path,
+                }),
+          };
+          return updated;
+        });
+      } else {
+        showToast(AppMessages.uploadFail);
+      }
+    } catch (error) {
+      showToast(AppMessages.uploadFail);
+      console.log('Error in update image', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onpressDeleteThumbnail = (index: number) => {
+    try {
+      setVideoInfoList(prev => {
+        let update = [...prev];
+
+        update[index] = {
+          ...update[index],
+          thumbnails: '',
+        };
+
+        return update;
+      });
+    } catch (error) {
+      console.log('Error arises on deleting thumbnail');
+    }
+  };
+
   const onpressSave = () => {
     if (screenShownumber === 1) {
       if (
@@ -953,183 +1159,43 @@ const CompleteProfileScreen = ({
         setScreenShowNumber(4);
         setVideoInfoList(userProfile?.video!);
       }
+    } else if (screenShownumber === 4) {
+      updateRecord();
     } else {
       updateRecord();
     }
   };
-
-  const onchangeVideoProfileInputs = (
-    text: string,
-    index: number,
-    key: keyof IVideoProfile,
-  ) => {
+  const getTimeZones = async () => {
     try {
-      console.log('+++++', key);
-      setVideoInfoList(prev => {
-        let update = [...prev];
-        update[index] = {
-          ...update[index],
-          [key]: text,
-        };
-        return update;
-      });
-    } catch (error) {}
-  };
-
-  const openGallery = (index: number, key: 'thumbnail' | 'video') => {
-    try {
-      let options: {
-        maxWidth: number;
-        maxHeight: number;
-        includeBase64: boolean;
-        mediaType: MediaType;
+      let data = {
+        tablename: 'timezones',
       };
-      if (key === 'thumbnail') {
-        options = {
-          maxWidth: 300,
-          maxHeight: 300,
-          includeBase64: true,
-          mediaType: 'photo',
-        };
-      } else {
-        options = {
-          maxWidth: 300,
-          maxHeight: 300,
-          includeBase64: true,
-          mediaType: 'video',
-        };
-      }
-
-      launchImageLibrary(options, res => {
-        if (res.didCancel) {
-          // isImagePickerDisabled = false;
-          console.log('User cancelled image picker');
-        } else if (res.errorCode) {
-          // isImagePickerDisabled = false;
-          console.warn('err');
-        } else {
-          // isImagePickerDisabled = false;
-          console.log('response of image picker ', res);
-          if (res.assets) {
-            if (res.assets[0]) {
-              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
-              const fileName = res.assets[0].fileName;
-              let imageUri =
-                key === 'thumbnail'
-                  ? 'data:image/png;base64,' + res.assets[0].base64
-                  : res.assets[0].uri;
-              setTimeout(() => {
-                // const update: IUserProfileData = {...userProfile!};
-                // const updateItem = {
-                //   ...update.profile[0],
-                //   imagepath: imageUri,
-                // };
-                // update.profile[0] = updateItem;
-                // updateUserProfile(update);
-                console.log('Calling :::');
-                updateVideoProfileVideoThumbnails(
-                  fileName!,
-                  imageUri!,
-                  index,
-                  key,
-                );
-                console.log('calling api for upload ');
-              }, timeoutDelay);
-            }
-          }
-        }
-      });
-    } catch (error) {
-      console.log('Eror arises while opening gallerry');
-    }
-  };
-
-  const updateVideoProfileVideoThumbnails = async (
-    fileName: string,
-    imageUri: string,
-    index: number,
-    key: 'thumbnail' | 'video',
-  ) => {
-    let data = {};
-
-    if (key === 'thumbnail') {
-      data = {
-        uri: imageUri,
-        type: 'image/png',
-        name: 'uploadfile',
-        filename: fileName,
-      };
-    } else {
-      data = {
-        uri: imageUri,
-        type: 'video/mp4',
-        name: 'uploadfile',
-        filename: fileName,
-      };
-    }
-    console.log('Dat ::::', data);
-    try {
-      setLoading(true);
-      const response = await updateUserImageService(data);
-      console.log('video profiling upload  response', response);
-      console.log('file pathn :::', response.data.file_path);
+      const response = await timeZonesService(data);
+      // console.log('Reoosne of  levels::', response);
       if (response.statusCode === 200) {
-        const update: IUserProfileData = {...userProfile!};
-
-        const updateItem = {
-          ...update.video[index],
-          ...(key === 'video'
-            ? {
-                videopath:
-                  response.data.file_path + '?t=' + Date.now().toString(),
-              }
-            : {
-                thumbnails: response.data.file_path,
-              }),
-        };
-
-        update.video[0] = updateItem;
-        updateUserProfile(update);
-        console.log('Updated object :::', updateItem);
-        setVideoInfoList(prev => {
-          const updated = [...prev];
-          updated[index] = {
-            ...updated[index],
-            ...(key === 'video'
-              ? {
-                  videopath: response.data.file_path + '?t=' + Date.now(),
-                }
-              : {
-                  thumbnails: response.data.file_path,
-                }),
-          };
-          return updated;
-        });
-
-        // showToast(AppMessages.imageUpdateSuccess);
-      } else {
-        showToast(AppMessages.uploadFail);
+        setAvailabilityList(response.data);
+        const find = response.data.find(
+          item => item.id === userProfile?.teacheravailability[0].timezone,
+        );
+        if (find) {
+          // setPersonalDetails(prev => {
+          //   if (!prev) return prev;
+          //   return {
+          //     ...prev,
+          //     level: find.level,
+          //   };
+          // });
+        }
+        // setLevels(response.data);
       }
     } catch (error) {
-      console.log('Error in update image', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-  const onpressDeleteThumbnail = (index: number) => {
-    try {
-      setVideoInfoList(prev => {
-        let update = [...prev];
-
-        update[index] = {
-          ...update[index],
-          thumbnails: '',
-        };
-
-        return update;
-      });
-    } catch (error) {
-      console.log('Error arises on deleting thumbnail');
+      if (timezonesApicall === 3) {
+        timezonesApicall = 0;
+        getTimeZones();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+      console.log('Error arises on getting time zones');
     }
   };
 

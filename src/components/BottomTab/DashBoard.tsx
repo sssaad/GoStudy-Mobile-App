@@ -87,6 +87,7 @@ const Header = memo(
             source={require('../../assets/images/home/navigationIcon.webp')}
             style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
             resizeMode="contain"
+            tintColor={AppColors.lightBlueText}
           />
         </TouchableOpacity>
         <CustomText
@@ -94,6 +95,7 @@ const Header = memo(
           text={'Dashboard'}
           fontType={'medium'}
           style={{marginLeft: normalizeWidth(16)}}
+          color={AppColors.lightBlueText}
         />
       </View>
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
@@ -104,7 +106,8 @@ const Header = memo(
             style={{
               width: normalizeWidth(110),
               height: normalizeHeight(35),
-              backgroundColor: AppColors.darkYellow,
+              // backgroundColor: AppColors.darkYellow,
+              backgroundColor: AppColors.lightBlueText,
               alignItems: 'center',
               justifyContent: 'center',
               borderRadius: normalizeFont(7),
@@ -223,7 +226,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'My Assignments'}
           fontType={'bold'}
-          color={AppColors.upCommingCard.lightBlue}
+          color={AppColors.white}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -250,7 +253,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'Recorded Sessions'}
           fontType={'bold'}
-          color={AppColors.upCommingCard.lightBlue}
+          color={AppColors.white}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -278,7 +281,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'Total bookings'}
           fontType={'bold'}
-          color={AppColors.upCommingCard.lightBlue}
+          color={AppColors.white}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -289,6 +292,7 @@ const MainBanner = memo((props: IBanner) => {
   return (
     <ImageBackground
       source={require('../../assets/images/home/HomeBanner.webp')}
+      // tintColor={AppColors.backgorundColor}
       style={{
         width: normalizeWidth(392),
         height: imageAspectHeight(392, 291),
@@ -346,7 +350,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
           fontSize={18}
           text={'Upcoming Deadlines'}
           fontType={'semiBold'}
-          color="#2B3034"
+          color={AppColors.lightBlueText}
         />
       </View>
       <FlatList
@@ -367,7 +371,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                   style={{
                     width: normalizeWidth(11),
                     height: normalizeWidth(11),
-                    backgroundColor: AppColors.danger,
+                    backgroundColor: AppColors.lightBlueText,
                     borderRadius: 100,
                     marginRight: normalizeWidth(10),
                   }}></View>
@@ -376,6 +380,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                   fontType="medium"
                   text={`${item.subjectname} Assignment`}
                   lineHeight={14}
+                  color={AppColors.white}
                 />
               </View>
               <CustomText
@@ -384,7 +389,8 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                 text={item.duedate}
                 style={{
                   marginTop: normalizeHeight(14),
-                  backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                  // backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                  backgroundColor: AppColors.lightBlueText,
                   borderRadius: normalizeWidth(32),
                   paddingHorizontal: normalizeWidth(10),
                   paddingTop: normalizeHeight(7),
@@ -430,7 +436,7 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
               : 'Enrolled Sessions'
           }
           fontType={'semiBold'}
-          color="#2B3034"
+          color={AppColors.white}
         />
         {props.bookedteachersList.length > 0 && (
           <CustomText
@@ -573,7 +579,7 @@ const DashBoard = (props: IProps) => {
                   fontSize={14}
                   text={'Upcoming Sessions'}
                   fontType={'bold'}
-                  color={AppColors.black}
+                  color={AppColors.lightBlueText}
                 />
 
                 {props.upcommingSessions.length > 0 && (
@@ -625,7 +631,7 @@ const DashBoard = (props: IProps) => {
                           : AppMessages.noassignedSession
                       }
                       fontType={'bold'}
-                      color={AppColors.placeholder}
+                      color={AppColors.white}
                     />
                   </View>
                 );
@@ -665,7 +671,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   instructorContainer: {
-    backgroundColor: 'white',
+    // backgroundColor: 'white',
+    backgroundColor: AppColors.backgorundColor,
     marginTop: normalizeHeight(40),
     borderRadius: 20,
     paddingVertical: normalizeHeight(21),
@@ -718,7 +725,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: normalizeWidth(17),
   },
   upComingContainer: {
-    backgroundColor: 'white',
+    // backgroundColor: 'white',
+    backgroundColor: AppColors.backgorundColor,
     marginTop: normalizeHeight(40),
     paddingHorizontal: normalizeWidth(17),
     paddingVertical: normalizeHeight(24),
@@ -728,7 +736,7 @@ const styles = StyleSheet.create({
     ...shadowProperties(5),
   },
   infoCardContainer: {
-    backgroundColor: 'white',
+    backgroundColor: AppColors.backgorundColor,
     width: normalizeWidth(120),
     marginVertical: 5,
     height: normalizeHeight(110),
@@ -742,7 +750,8 @@ const styles = StyleSheet.create({
     marginLeft: normalizeWidth(15),
   },
   headerConatiner: {
-    backgroundColor: '#D0EBCB',
+    // backgroundColor: '#D0EBCB',
+    backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),
@@ -760,6 +769,8 @@ const styles = StyleSheet.create({
   },
   mainConatiner: {
     flex: 1,
+    // backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    backgroundColor: AppColors.parentbg,
   },
 });
 

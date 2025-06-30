@@ -12,10 +12,10 @@ const Loader = (props: ILoader) => {
         style={{
           ...style.parentContaineer,
           backgroundColor: props.isnotTransparent
-            ? AppColors.white
+            ? AppColors.backgorundColor
             : AppColors.transparentBg,
         }}>
-        <ActivityIndicator color={AppColors.primaryColor} size={'large'} />
+        <ActivityIndicator color={AppColors.lightBlueText} size={'large'} />
       </View>
     </Modal>
   );
@@ -26,5 +26,6 @@ const style = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: AppColors.backgorundColor,
   },
 });

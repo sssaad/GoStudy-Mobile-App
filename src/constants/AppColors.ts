@@ -1,4 +1,5 @@
 export const AppColors = {
+  parentbg: '#172036',
   backgorundColor: '#0C111D',
   black: '#000',
   white: '#fff',
@@ -11,8 +12,9 @@ export const AppColors = {
   danger: 'red',
   yellow: '#FFD21C',
   darkYellow: '#FAB41E',
-  green: '#D0EBCB',
-  darkGreen: '#8DC247',
+  green: '#0C111D',
+  darkGreen: '#0C111D',
+  lightBlueText: '#2A9FFF',
   mainHeading: '#121212',
   upCommingCard: {
     darkBlueIcon: '#4D56A2',
@@ -29,4 +31,10 @@ export const AppColors = {
     greenIcon: '#CDF2EC',
     yellowIcon: '#FFF1D1',
   },
+  disableButtonBg: '#0D1830',
+  disableButtonText: '#2A9FFF',
+  buttonBlueBg: 'rgba(12, 17, 29, 1)',
+  ButtonBlueBgTExt: '#fff',
+  blueText: '#2A9FFF',
+  innerCardBg: '#3d568f',
 };

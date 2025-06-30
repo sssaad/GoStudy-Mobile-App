@@ -3,6 +3,7 @@ import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
 import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
 import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
+import {AppColors} from '../../constants/AppColors';
 
 interface IProps {
   onpressGoogle: () => void;
@@ -10,10 +11,20 @@ interface IProps {
 const RenderLoginMethod = (props: IProps) => {
   return (
     <View>
-      <Image
+      {/* <Image
         source={require('../../assets/images/subscription/loginImage.webp')}
         style={{width: normalizeWidth(289), height: normalizeHeight(35)}}
-      />
+      /> */}
+      <View>
+        <CustomText
+          fontSize={12}
+          text={'or login with'}
+          fontType={'semiBold'}
+          style={{marginLeft: normalizeWidth(16), textAlign: 'center'}}
+          color={AppColors.white}
+        />
+      </View>
+
       <TouchableOpacity
         style={styles.btnStyling}
         activeOpacity={activeOpacity}
@@ -29,6 +40,7 @@ const RenderLoginMethod = (props: IProps) => {
             text={'Google'}
             fontType={'semiBold'}
             style={{marginLeft: normalizeWidth(16)}}
+            color={AppColors.white}
           />
         </View>
       </TouchableOpacity>
@@ -55,7 +67,7 @@ const RenderLoginMethod = (props: IProps) => {
 const styles = StyleSheet.create({
   btnStyling: {
     width: normalizeWidth(290),
-    backgroundColor: 'white',
+    backgroundColor: AppColors.lightBlueText,
     borderColor: 'lightgrey',
     borderWidth: 1,
     height: normalizeHeight(50),

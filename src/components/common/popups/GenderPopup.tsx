@@ -60,8 +60,8 @@ export function CustomDropdown<T extends {id: string | number}>({
                     ...styles.item,
                     backgroundColor:
                       selectedItem?.id === item.id
-                        ? 'rgba(0,0,0,0.12)'
-                        : '#fff',
+                        ? AppColors.borderColor
+                        : AppColors.backgorundColor,
                   }}
                   onPress={() =>
                     onSelect(
@@ -73,7 +73,16 @@ export function CustomDropdown<T extends {id: string | number}>({
                       item,
                     )
                   }>
-                  <Text style={styles.itemText}>{String(item[labelKey])}</Text>
+                  <Text
+                    style={{
+                      ...styles.itemText,
+                      color:
+                        selectedItem?.id === item.id
+                          ? AppColors.lightBlueText
+                          : AppColors.white,
+                    }}>
+                    {String(item[labelKey])}
+                  </Text>
                 </TouchableOpacity>
               )}
             />
@@ -90,7 +99,7 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     padding: 12,
     borderRadius: 6,
-    backgroundColor: '#fff',
+    backgroundColor: AppColors.lightBlueText,
     marginVertical: 10,
   },
   dropdownText: {
@@ -104,10 +113,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: AppColors.backgorundColor,
     borderRadius: 10,
     paddingVertical: 12,
     maxHeight: 300,
+    borderWidth: 1,
+    borderColor: AppColors.borderColor,
   },
   item: {
     paddingVertical: 12,
@@ -115,6 +126,6 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 16,
-    color: '#333',
+    color: AppColors.white,
   },
 });

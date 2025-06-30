@@ -58,7 +58,7 @@ const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
     <View
       style={{
         ...styles.cell,
-        backgroundColor: '#abdca3',
+        backgroundColor: AppColors.lightBlueText,
         alignItems: 'center',
         flexDirection: 'row',
         borderRadius: 100,
@@ -69,7 +69,7 @@ const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
         style={{
           width: normalizeWidth(8),
           height: normalizeWidth(8),
-          backgroundColor: '#244a1c',
+          backgroundColor: AppColors.white,
           borderRadius: 100,
           marginRight: normalizeWidth(5),
         }}
@@ -77,7 +77,7 @@ const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
       <Text
         style={{
           fontSize: normalizeFont(13),
-          color: '#244a1c',
+          color: AppColors.white,
         }}>
         {'Active'}
       </Text>
@@ -87,7 +87,11 @@ const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
 
 const PaymentsRecord = (props: Iprops) => {
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: AppColors.parentbg,
+      }}>
       <Loader loading={props.loading} isnotTransparent />
       <View style={styles.container}>
         <RenderHeader />
@@ -113,13 +117,13 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     borderBottomWidth: 0.8,
-    borderBottomColor: AppColors.borderColor,
+    borderBottomColor: AppColors.white,
   },
   headerCell: {
     width: normalizeWidth(80),
     fontWeight: 'bold',
     fontSize: normalizeFont(15),
-    color: '#000',
+    color: AppColors.lightBlueText,
     textAlign: 'center',
     paddingBottom: normalizeHeight(15),
   },
@@ -127,7 +131,7 @@ const styles = StyleSheet.create({
   cell: {
     width: normalizeWidth(80),
     fontSize: normalizeFont(13),
-    color: '#333',
+    color: AppColors.white,
     textAlign: 'center',
   },
 });

@@ -1,4 +1,5 @@
 import {Icommon} from './IAuthentication';
+import {ITimeZone} from './IProfileInterfaces';
 
 export interface ICountResponse extends Icommon {
   data: {
@@ -174,7 +175,7 @@ export interface IUserProfileData {
   profile: IUserProfile[];
   educationdeails: IEducationDetail[];
   certifications: ICertification[];
-  teacheravailability: any[];
+  teacheravailability: ITimeZone[];
   teachingprofile: ITeachingProfileinProfile[];
   video: IVideoProfile[];
 }

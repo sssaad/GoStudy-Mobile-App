@@ -2,6 +2,7 @@ import React, {useEffect, useRef} from 'react';
 import {Animated, View} from 'react-native';
 import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import {AppColors} from '../../constants/AppColors';
 
 const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -23,7 +24,7 @@ const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
   }, [fadeAnim, scaleAnim]);
   useEffect(() => {
     setTimeout(() => {
-      navigation.navigate('Walkthrough');
+      navigation.replace('Walkthrough');
     }, 2000);
   }, []);
 
@@ -33,6 +34,7 @@ const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
+        backgroundColor: AppColors.parentbg,
       }}>
       <Animated.Image
         source={require('../../assets/images/subscription/learnImage.png')}
