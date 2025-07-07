@@ -4,6 +4,7 @@ export const baseUrl =
 export const webClientId: string =
   '152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com"';
 // export const agoraAppId = 'f7dc2f644cf24a68b7e851ab1c570015';
+
 export const agoraAppId = '657a11665536414aa071877acb459a0e';
 // export const agoraAppId = '9875a76218284c9d8f2fe2bf20da901e';
 

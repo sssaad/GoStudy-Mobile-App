@@ -25,10 +25,12 @@ import {ILoader} from '../../@types/CommonTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
+import {ProfilePopUp} from '../common/popups/ProfilePopUp';
 
 interface IProps extends ILoader {
   roles: IRole[];
   userInfo: IUserInfo;
+  isShowPopUp: boolean;
   errors: IUserInfo;
   selectedRole: IRole | null;
   onSelectRole: (role: IRole) => void;
@@ -37,6 +39,8 @@ interface IProps extends ILoader {
   onpressGoogle: () => void;
   onPressForget: () => void;
   onPressRegister: () => void;
+  onHidePopUp: () => void;
+  onPressGotoProfile: () => void;
 }
 
 interface IUserInfo {
@@ -48,6 +52,14 @@ const Login = (props: IProps) => {
   return (
     <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
+
+      <ProfilePopUp
+        description="Complete your profile to use all features."
+        isVisible={props.isShowPopUp}
+        onhidePopUp={props.onHidePopUp}
+        title=""
+        onPressGotoProfile={props.onPressGotoProfile}
+      />
       <ScrollView
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>

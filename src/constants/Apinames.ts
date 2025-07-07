@@ -18,4 +18,11 @@ export const Apinames = {
   teacherCounts: 'get_counts_teacher',
   uploadImage: 'upload_files_aws',
   updateUserRecord: 'update_user_profile',
+  paymentUrl: 'create_payment_intent',
+  teacherRating: 'getallrating_reviewbyteacherid',
+  bookaTeacher: 'book_teacher',
+  addUserProfile: 'add_user_profile',
+  dynamicData: 'add_dynamic_data',
+  getParentRequest: 'get_parent_requests',
+  allPerfomance: 'getallperformancebystudentid',
 };

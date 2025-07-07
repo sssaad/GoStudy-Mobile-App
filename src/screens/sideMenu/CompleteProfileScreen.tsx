@@ -3,6 +3,8 @@ import {useEffect, useState} from 'react';
 import {useUserContext} from '../../context/Context';
 import {userProfileService} from '../../services/DashBoardServices';
 import {
+  addParentService,
+  addUserprofileService,
   languageService,
   levelService,
   nationalitiesService,
@@ -29,8 +31,10 @@ import {requestCameraPermission} from '../../utils/PermissionUtils';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {
+  Iavailability,
   ICertification,
   IEducationDetail,
+  IGroupedAvailability,
   ITeachingProfileinProfile,
   IUserProfile,
   IUserProfileData,
@@ -39,6 +43,9 @@ import {
 import moment from 'moment';
 import {update} from '@react-native-firebase/database';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import {IWeekDay} from '../../@types/CommonTypes';
+import {BackHandler} from 'react-native';
+import {CommonActions} from '@react-navigation/native';
 
 let isImagePickerDisabled = false;
 let degreeIndex = -1;
@@ -71,10 +78,31 @@ const deegreTypelist = [
     title: 'Doctoral Degree',
   },
 ];
+const weekdays: IWeekDay[] = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+const week = [
+  {id: 1, day: 'Monday'},
+  {id: 2, day: 'Tuesday'},
+  {id: 3, day: 'Wednesday'},
+  {id: 4, day: 'Thursday'},
+  {id: 5, day: 'Friday'},
+  {id: 6, day: 'Saturday'},
+  {id: 7, day: 'Sunday'},
+];
 
 const CompleteProfileScreen = ({
   navigation,
+  route,
 }: MainStackScreenProps<'CompleteProfile'>) => {
+  const {isFromLogin} = route.params;
+  const [buttonText, setButtonText] = useState('Save and Next');
   const {userProfile, userInfo, updateUserProfile} = useUserContext();
   const [peronalDetails, setPersonalDetails] = useState<IUserProfile | null>(
     null,
@@ -150,7 +178,61 @@ const CompleteProfileScreen = ({
   const [videoInfoList, setVideoInfoList] = useState<IVideoProfile[]>([]);
 
   //  availability
-  const [availabilityList, setAvailabilityList] = useState<ITimeZone[]>([]);
+  const [availabiityList, setAvailabiityList] = useState<
+    IGroupedAvailability[]
+  >([]);
+  const [timeZonelist, setTimeZonelist] = useState<ITimeZone[]>([]);
+  const [selectedTmeZone, setSelectedtimeZone] = useState<ITimeZone | null>(
+    null,
+  );
+  const [isShowTimeZonePopUp, setIsShowTimeZonePopUp] = useState(false);
+  // ----
+  const [isShowStarttimeSingle, setIShowStartTimeSingle] = useState(false);
+  const [isShowEndtimeSingle, setIShowEndTimeSingle] = useState(false);
+  const [starttimecurrentindexSingle, setStarttimecurrentindexSingle] =
+    useState({
+      index: -1,
+      subIndex: -1,
+    });
+  const [endtimecurrentindexSingle, setEndtimecurrentindexSingle] = useState({
+    index: -1,
+    subIndex: -1,
+  });
+  // -------------
+  const [isShowStarttimeGroup, setIShowStartTimeGroup] = useState(false);
+  const [isShowEndtimeGroup, setIShowEndTimeGroup] = useState(false);
+  const [starttimecurrentindexGroup, setStarttimecurrentindexGroup] =
+    useState(-1);
+  const [endtimecurrentindexGroup, setEndtimecurrentindexGroup] = useState(-1);
+  const [isShowSingleSlotsPopUp, setIsShowSingleSlotsPopUp] = useState(false);
+  const [isShowGroupSlotsPopUp, setIsShowGroupSlotsPopUp] = useState(false);
+  const [WeekDaysList, setWeekDaysList] = useState(week);
+
+  const [singleSelectedWeekDay, setSingleSelectedWeekDay] = useState(week[0]);
+  const [groupSelectedWeekDay, setGroupSelectedWeekDay] = useState(week[0]);
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, [isFromLogin]);
+  const backAction = () => {
+    if (isFromLogin) {
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [{name: 'Login'}],
+        }),
+      );
+
+      return true;
+    }
+
+    return false;
+  };
 
   useEffect(() => {
     handleInitialization();
@@ -168,12 +250,15 @@ const CompleteProfileScreen = ({
   const handleInitialization = () => {
     try {
       setLoading(true);
-      let promise: Promise<any>[] = [];
-      if (!userProfile) {
-        promise.push(getUserProfile());
-      } else {
-        handleUserInfo();
+      if (userInfo?.roleid === 4) {
+        setButtonText('Save');
       }
+      let promise: Promise<any>[] = [];
+      // if (!userProfile) {
+      promise.push(getUserProfile());
+      // } else {
+      //   handleUserInfo();
+      // }
       promise.push(getLanguages());
       promise.push(getNationalities());
       promise.push(getLevels());
@@ -186,22 +271,29 @@ const CompleteProfileScreen = ({
     try {
       let data = {tablename: 'subjects'};
       const response = await subjectsService(data);
-      // console.log('reposne of subjects ::::', response);
+      console.log('reposne of subjects ::::', response);
       if (response.statusCode === 200) {
         setSubjects(response.data);
-        const find = response.data.find(
-          item => item.id === userProfile?.teachingprofile[0].subjectid,
-        );
-        if (find) {
-          setTeachingProfileList(prev => {
-            let update = [...prev];
-            update[0] = {
-              ...update[0],
-              subjectName: find.subjectname,
+        if (!isFromLogin && userProfile?.teachingprofile) {
+          const updatedProfiles = userProfile.teachingprofile?.map(profile => {
+            const matchedSubject = response.data.find(
+              sub => sub.id === profile.subjectid,
+            );
+            return {
+              ...profile,
+              subjectName: matchedSubject?.subjectname || '',
             };
-            return update;
           });
-          setSelectedsubject(find);
+
+          // Create array of selected subjects
+          const selectedSubjects = response.data.filter(subject =>
+            userProfile.teachingprofile.some(
+              profile => profile.subjectid === subject.id,
+            ),
+          );
+
+          setTeachingProfileList(updatedProfiles);
+          // setSelectedSubjects(selectedSubjects);
         }
       }
     } catch (error) {
@@ -229,6 +321,7 @@ const CompleteProfileScreen = ({
       // console.log('Response of user  profile ', response);
       if (response.statusCode == 200) {
         updateUserProfile(response.data);
+        setPersonalDetails(response.data.profile[0]);
       }
     } catch (error) {
       console.log('Erorr arises on getting user profile');
@@ -242,18 +335,20 @@ const CompleteProfileScreen = ({
       const response = await languageService(data);
       // console.log('Reoosne of  languages::', response);
       if (response.statusCode === 200) {
-        const find = response.data.find(
-          item => item.id === userProfile?.profile[0].languageid.toString(),
-        );
-        if (find) {
-          setPersonalDetails(prev => {
-            if (!prev) return prev;
+        if (!isFromLogin && userProfile?.profile[0]?.languageid) {
+          const find = response.data.find(
+            item => item.id === userProfile?.profile[0].languageid.toString(),
+          );
+          if (find) {
+            setPersonalDetails(prev => {
+              if (!prev) return prev;
 
-            return {
-              ...prev,
-              language: find.language,
-            };
-          });
+              return {
+                ...prev,
+                language: find.language,
+              };
+            });
+          }
         }
         setLanguages(response.data);
       }
@@ -274,21 +369,24 @@ const CompleteProfileScreen = ({
         tablename: 'nationalities',
       };
       const response = await nationalitiesService(data);
-      // console.log('Reoosne of  nationnalities::', response);
+      console.log('Reoosne of  nationnalities::', response);
       if (response.statusCode === 200) {
-        const find = response.data.find(
-          item => item.id === userProfile?.profile[0].nationalityid?.toString(),
-        );
-        // console.log('check find ::::', find);
-        if (find) {
-          setPersonalDetails(prev => {
-            if (!prev) return prev;
+        if (!isFromLogin && userProfile?.profile[0]?.nationalityid) {
+          const find = response.data.find(
+            item =>
+              item.id === userProfile?.profile[0].nationalityid?.toString(),
+          );
+          // console.log('check find ::::', find);
+          if (find) {
+            setPersonalDetails(prev => {
+              if (!prev) return prev;
 
-            return {
-              ...prev,
-              nationality: find.nationality,
-            };
-          });
+              return {
+                ...prev,
+                nationality: find.nationality,
+              };
+            });
+          }
         }
 
         setNationalities(response.data);
@@ -309,20 +407,23 @@ const CompleteProfileScreen = ({
         tablename: 'levels',
       };
       const response = await levelService(data);
-      // console.log('Reoosne of  levels::', response);
+      console.log('Reoosne of  levels::', response);
       if (response.statusCode === 200) {
-        const find = response.data.find(
-          item => item.id === userProfile?.profile[0].levelid.toString(),
-        );
-        if (find) {
-          setPersonalDetails(prev => {
-            if (!prev) return prev;
+        if (!isFromLogin && userProfile?.profile[0]?.levelid) {
+          console.log('in is from login ', userProfile?.profile);
+          const find = response.data.find(
+            item => item.id === userProfile?.profile[0].levelid.toString(),
+          );
+          if (find) {
+            setPersonalDetails(prev => {
+              if (!prev) return prev;
 
-            return {
-              ...prev,
-              level: find.level,
-            };
-          });
+              return {
+                ...prev,
+                level: find.level,
+              };
+            });
+          }
         }
         setLevels(response.data);
       }
@@ -334,7 +435,7 @@ const CompleteProfileScreen = ({
         showToast(AppMessages.wentWrong);
       }
 
-      console.log('Erorr arises on  gettiing Levels');
+      console.log('Erorr arises on  gettiing Levels', error);
     }
   };
 
@@ -486,15 +587,59 @@ const CompleteProfileScreen = ({
   const onpressDropDown = (key: string) => {
     setIsShowDropDown(key);
   };
+  const initialPersonalDetails: IUserProfile = {
+    id: Number(userInfo?.id),
+    userid: Number(userInfo?.id),
+    firstname: '',
+    lastname: '',
+    email: '',
+    phonenumber: '',
+    country: '',
+    city: '',
+    dob: '',
+    gender: '',
+    recoveryemail: '',
+    recoveryphonenumber: '',
+    imagepath: '',
+    levelid: 0,
+    languageid: 0,
+    nationalityid: 0,
+    createdby: 0,
+    createddate: '',
+    modifiedby: 0,
+    modifieddate: '',
+    deleted: 0,
+    fees: null,
+    subjectid: null,
+    subjectname: null,
+    intro: null,
+    teachexp: null,
+    motivedesc: null,
+    headline: null,
+    description: null,
+    thumbnails: null,
+    videolink: null,
+    videopath: null,
+    certified_flag: null,
+    average_rating: null,
+    total_review: 0,
+    total_booking: 0,
+    lasttwodaybooking: 0,
+    availability: null,
+    language: '',
+    nationality: '',
+    level: '',
+  };
 
   const handleSelectDropDownItem = (
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
   ) => {
-    if (!peronalDetails) return;
+    // if (!peronalDetails) return;
     console.log('check item ::::', item);
+    const currentDetails = peronalDetails ?? initialPersonalDetails;
     const updatedDetails = {
-      ...peronalDetails,
+      ...currentDetails,
       ...(field === 'gender'
         ? {[field]: item[field]}
         : {
@@ -536,10 +681,13 @@ const CompleteProfileScreen = ({
     }
   };
   const onchangeText = (text: string, key: keyof IUserProfile) => {
-    setPersonalDetails(prev => ({
-      ...prev!,
-      [key]: text,
-    }));
+    setPersonalDetails(prev => {
+      const currentDetails = prev ?? initialPersonalDetails;
+      return {
+        ...currentDetails,
+        [key]: text,
+      };
+    });
   };
 
   // educational section
@@ -664,18 +812,26 @@ const CompleteProfileScreen = ({
           educationdetails: educationalDetails,
           userdetail: [result],
         };
+      } else if (userInfo?.roleid === 4) {
+        data = {
+          peronalDetails: [result],
+        };
       } else {
+        const flatAvailability = availabiityList.flatMap(group => group.slots);
+        // console.log('Check flattend ::', flatAvailability);
+
+        // Now use:
         data = {
           educationdetails: educationalDetails,
           userdetail: [result],
           certifications: certificationlist,
-          teacheravailability: userProfile?.teacheravailability,
+          teacheravailability: flatAvailability,
           teachingprofile: teachingProfilelist,
           video: videoInfoList,
         };
       }
 
-      console.log('checking data while sedning ::::', peronalDetails);
+      console.log('checking data while sedning :::: update ercord', data);
       const resposne = await updateprofileRecordService(data);
       console.log('respsone of updating record :::', resposne);
       if (resposne.statusCode === 200) {
@@ -685,8 +841,245 @@ const CompleteProfileScreen = ({
           educationdeails: educationalDetails,
         };
         showToast(AppMessages.profileUpdateSuccess);
-        navigation.navigate('bottomTabs', {screen: 'Dashboard'});
+        navigation.setParams({
+          isFromLogin: false,
+        }),
+          navigation.dispatch(
+            CommonActions.reset({
+              index: 0,
+              routes: [
+                {
+                  name: 'bottomTabs',
+                  params: {screen: 'Dashboard'},
+                },
+              ],
+            }),
+          );
         updateUserProfile(update);
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Error arises on updating record');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const AddUSerRecord = async () => {
+    try {
+      console.log('Add user record func is called');
+      setLoading(true);
+      const result = {...peronalDetails!};
+
+      const updateUserdetail = {
+        userid: userInfo?.id,
+        phonenumber: peronalDetails?.phonenumber,
+        nationality: peronalDetails?.nationalityid.toString(),
+        level: peronalDetails?.levelid.toString(),
+        lastname: peronalDetails?.lastname,
+        language: peronalDetails?.languageid.toString(),
+        imagepath: '',
+        gender: peronalDetails?.gender,
+        firstname: peronalDetails?.firstname,
+        email: peronalDetails?.email ? peronalDetails?.email : userInfo?.email,
+        dob: peronalDetails?.dob,
+        country: peronalDetails?.country,
+      };
+      const educationalDetailsArray: any = [];
+      educationalDetails.forEach(item => {
+        const educactionObject = {
+          degree: item.degree,
+          degreetype: item.degreetype,
+          docpath: item.docpath ?? '',
+          enddate: item.enddate,
+          specialization: item.specialization,
+          startdate: item.startdate,
+          university: item.university,
+          userid: userInfo?.id,
+        };
+        educationalDetailsArray.push(educactionObject);
+      });
+      let data = {};
+      if (userInfo?.roleid === 3) {
+        data = {
+          educationdetails: educationalDetailsArray,
+          userdetail: [updateUserdetail],
+        };
+      } else if (userInfo?.roleid === 4) {
+        data = {
+          peronalDetails: [updateUserdetail],
+        };
+      } else {
+        let videoUpdatearray: any = [];
+        videoInfoList.forEach(item => {
+          const updateVideoobject = {
+            videopath: item.videopath,
+            videolink: item.videolink,
+            thumbnails: item.thumbnails,
+            teacherid: userInfo?.id,
+            description: item.description,
+          };
+          videoUpdatearray.push(updateVideoobject);
+        });
+        let updatTeacherProfileArray: any = [];
+        teachingProfilelist.forEach(item => {
+          const updateteachingObject = {
+            headline: item.headline,
+            intro: item.intro,
+            motivedesc: item.motivedesc,
+            subjectid: item.subjectid,
+            teacherid: userInfo?.id,
+            teachexp: item.teachexp,
+          };
+          updatTeacherProfileArray.push(updateteachingObject);
+        });
+
+        const flatAvailability = availabiityList.flatMap(group => group.slots);
+        let teacheravailabilityArray: any = [];
+        flatAvailability.forEach(item => {
+          const updateTeacherObject = {
+            createdby: userInfo?.id,
+            day: item.day,
+            isGroup: item.isGroup,
+            is_active: false,
+            noofParticipants: item.noofParticipants,
+            timefrom: item.timefrom,
+            timeto: item.timeto,
+            timezoneid: '9',
+            userid: userInfo?.id,
+          };
+          teacheravailabilityArray.push(updateTeacherObject);
+        });
+        let certificationArray: any = [];
+        certificationlist.forEach(item => {
+          const updateCertObj = {
+            description: item.description,
+            docpath: item.docpath,
+            enddate: item.enddate,
+            issuedby: item.issuedby,
+            startdate: item.startdate,
+            subject: item.subject,
+            teacherid: userInfo?.id,
+            type: item.type,
+          };
+          certificationArray.push(updateCertObj);
+        });
+        // console.log('Check flattend ::', flatAvailability);
+
+        // Now use:
+        data = {
+          educationdetails: educationalDetailsArray,
+          userdetail: [updateUserdetail],
+          certifications: certificationArray,
+          teacheravailability: teacheravailabilityArray,
+          teachingprofile: updatTeacherProfileArray,
+          video: videoUpdatearray,
+        };
+      }
+      console.log('data :::', data);
+
+      console.log('checking data while adding recoed  ::::', data);
+      const resposne = await addUserprofileService(data);
+      console.log('respsone of updating record :::', resposne);
+      if (resposne.statusCode === 200) {
+        if (userInfo?.roleid === 2) {
+          const flatAvailability = availabiityList.flatMap(
+            group => group.slots,
+          );
+          const object = {
+            educationdeails: educationalDetails,
+            profile: [result],
+            certifications: certificationlist,
+            teacheravailability: flatAvailability,
+            teachingprofile: teachingProfilelist,
+            video: videoInfoList,
+          };
+
+          updateUserProfile(object);
+        } else if (userInfo?.roleid === 4) {
+          const object = {
+            educationdeails: [],
+            profile: [result],
+            certifications: [],
+            teacheravailability: [],
+            teachingprofile: [],
+            video: [],
+          };
+
+          updateUserProfile(object);
+        } else if (userInfo?.roleid === 3) {
+          const object = {
+            educationdeails: educationalDetails,
+            profile: [result],
+            certifications: [],
+            teacheravailability: [],
+            teachingprofile: [],
+            video: [],
+          };
+
+          updateUserProfile(object);
+        }
+        showToast(AppMessages.profileUpdateSuccess);
+        // navigation.replace('bottomTabs', {screen: 'Dashboard'});
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [
+              {
+                name: 'bottomTabs',
+                params: {screen: 'Dashboard'},
+              },
+            ],
+          }),
+        );
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Error arises on updating record');
+    } finally {
+      setLoading(false);
+    }
+  };
+  const AddParentRecord = async () => {
+    try {
+      setLoading(true);
+
+      const updateUserdetail = {
+        userid: userInfo?.id,
+        phonenumber: peronalDetails?.phonenumber,
+        nationality: peronalDetails?.nationalityid.toString(),
+        level: peronalDetails?.levelid.toString(),
+        lastname: peronalDetails?.lastname,
+        language: peronalDetails?.languageid.toString(),
+        imagepath: '',
+        gender: peronalDetails?.gender,
+        firstname: peronalDetails?.firstname,
+        email: peronalDetails?.email ? peronalDetails?.email : userInfo?.email,
+        dob: peronalDetails?.dob,
+        country: peronalDetails?.country ?? 'Pakistan',
+        tablename: 'userdetail',
+      };
+
+      const resposne = await addParentService(updateUserdetail);
+      console.log('respsone of updating record :::', resposne);
+      if (resposne.statusCode === 200) {
+        showToast(AppMessages.profileUpdateSuccess);
+        navigation.setParams({isFromLogin: false});
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [
+              {
+                name: 'bottomTabs',
+                params: {screen: 'Dashboard'},
+              },
+            ],
+          }),
+        );
       } else {
         showToast(AppMessages.wentWrong);
       }
@@ -700,8 +1093,8 @@ const CompleteProfileScreen = ({
   const onAddanother = () => {
     try {
       const initialEducationDetail: IEducationDetail = {
-        id: educationalDetails?.length.toString(),
-        userid: userInfo?.id.toString() as string,
+        id: userInfo?.id.toString() ?? '',
+        userid: userInfo?.id.toString() ?? '',
         university: '',
         degree: '',
         degreetype: '',
@@ -831,7 +1224,7 @@ const CompleteProfileScreen = ({
     try {
       const initialCertificationDetail: ICertification = {
         id: userInfo?.id.toString() as string,
-        teacherid: '',
+        teacherid: userInfo?.id.toString() ?? '',
         subject: '',
         type: '',
         description: '',
@@ -911,7 +1304,6 @@ const CompleteProfileScreen = ({
     key: keyof IVideoProfile,
   ) => {
     try {
-      console.log('+++++', key);
       setVideoInfoList(prev => {
         let update = [...prev];
         update[index] = {
@@ -1069,34 +1461,475 @@ const CompleteProfileScreen = ({
     }
   };
 
+  const getTimeZones = async () => {
+    try {
+      let data = {
+        tablename: 'timezones',
+      };
+      const response = await timeZonesService(data);
+      // console.log('Reoosne of  timezones ::', response);
+      if (response.statusCode === 200) {
+        setTimeZonelist(response.data);
+
+        if (!isFromLogin) {
+          const find = response.data.find(
+            item => item.id === userProfile?.teacheravailability[0].timezoneid,
+          );
+          // console.log('FIn result ::::', find);
+          if (find) {
+            setSelectedtimeZone(find);
+          }
+        }
+      }
+    } catch (error) {
+      if (timezonesApicall === 3) {
+        timezonesApicall = 0;
+        getTimeZones();
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+      console.log('Error arises on getting time zones');
+    }
+  };
+  const onPressShowtimeZonepopup = () => {
+    setIsShowTimeZonePopUp(true);
+  };
+  const onPressHidetimeZonepopup = () => {
+    setIsShowTimeZonePopUp(false);
+  };
+
+  const handleSelectTimeDropDown = (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => {
+    setSelectedtimeZone(item);
+    setIsShowTimeZonePopUp(false);
+  };
+
+  const onPressStartTimeSingle = (index: number, subIndex: number) => {
+    setStarttimecurrentindexSingle({
+      index: index,
+      subIndex: subIndex,
+    });
+    setIShowStartTimeSingle(true);
+  };
+  const onSelectStartTimeSingle = (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => {
+    setIShowStartTimeSingle(false);
+    setStarttimecurrentindexSingle({
+      index: -1,
+      subIndex: -1,
+    });
+    if (event.type !== 'set' || !time) {
+      return;
+    }
+    const formattedTime = moment(time).format('HH:mm:ss');
+    const temp = [...availabiityList];
+    const findIndex = temp.findIndex(findItem => findItem.day === day);
+    if (findIndex !== -1) {
+      temp[findIndex].slots[subIndex].timefrom = formattedTime;
+      setAvailabiityList(temp);
+    }
+  };
+  const onPressEndTimeSingle = (index: number, subIndex: number) => {
+    setEndtimecurrentindexSingle({
+      index: index,
+      subIndex: subIndex,
+    });
+    setIShowEndTimeSingle(true);
+  };
+
+  const onSelectEndTimeSingle = (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => {
+    setIShowEndTimeSingle(false);
+    setEndtimecurrentindexSingle({
+      index: -1,
+      subIndex: -1,
+    });
+    if (event.type !== 'set' || !time) {
+      return;
+    }
+    const formattedTime = moment(time).format('HH:mm:ss');
+    const temp = [...availabiityList];
+    const findIndex = temp.findIndex(findItem => findItem.day === day);
+    if (findIndex !== -1) {
+      temp[findIndex].slots[subIndex].timeto = formattedTime;
+      setAvailabiityList(temp);
+    }
+  };
+
+  // group
+  const onPressStartTimeGroup = (index: number) => {
+    setStarttimecurrentindexGroup(index);
+    setIShowStartTimeGroup(true);
+  };
+  const onSelectStartTimeGroup = (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => {
+    setIShowStartTimeGroup(false);
+    setStarttimecurrentindexGroup(-1);
+    if (event.type !== 'set' || !time) {
+      return;
+    }
+    const formattedTime = moment(time).format('HH:mm:ss');
+    const temp = [...availabiityList];
+    const findIndex = temp.findIndex(findItem => findItem.day === day);
+    if (findIndex !== -1) {
+      temp[findIndex].slots[subIndex].timefrom = formattedTime;
+      setAvailabiityList(temp);
+    }
+  };
+  const onPressEndTimeGroup = (index: number) => {
+    setIShowEndTimeGroup(true);
+    setEndtimecurrentindexGroup(index);
+  };
+
+  const onSelectEndTimeGroup = (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => {
+    setIShowEndTimeGroup(false);
+    setEndtimecurrentindexGroup(-1);
+    if (event.type !== 'set' || !time) {
+      return;
+    }
+    const formattedTime = moment(time).format('HH:mm:ss');
+    const temp = [...availabiityList];
+    const findIndex = temp.findIndex(findItem => findItem.day === day);
+    if (findIndex !== -1) {
+      temp[findIndex].slots[subIndex].timeto = formattedTime;
+      setAvailabiityList(temp);
+    }
+  };
+  const onPressAddAnotherSingle = (day: string, item: Iavailability) => {
+    try {
+      const finIndex = availabiityList.findIndex(
+        finItem => finItem.day === item.day,
+      );
+      if (finIndex !== -1) {
+        const temp = [...availabiityList];
+
+        let data = {
+          createdby: temp[finIndex]?.slots[0]?.createdby,
+          createddate: '',
+          day: day,
+          deleted: '',
+          id: item.id,
+          isGroup: item.isGroup,
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: item.noofParticipants,
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: item.timezoneid,
+          userid: item.userid,
+        };
+        temp[finIndex].slots.push(data);
+        setAvailabiityList(temp);
+      }
+    } catch (error) {
+      console.log('Erro arises on adding slot single ');
+    }
+  };
+  const onPressAddAnotherGroup = (day: string, item: Iavailability) => {
+    try {
+      console.log('Avail', availabiityList);
+      const finIndex = availabiityList.findIndex(
+        finItem => finItem.day === item.day,
+      );
+      console.log('Finde index:::', finIndex);
+      if (finIndex !== -1) {
+        const temp = [...availabiityList];
+
+        let data = {
+          createdby: temp[finIndex]?.slots[0]?.createdby,
+          createddate: '',
+          day: day,
+          deleted: '',
+          id: item.id,
+          isGroup: item.isGroup,
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: item.noofParticipants,
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: item.timezoneid,
+          userid: item.userid,
+        };
+        temp[finIndex].slots.push(data);
+        setAvailabiityList(temp);
+      }
+    } catch (error) {}
+  };
+  const onDeleteSingleSlot = (
+    day: string,
+    subIndex: number,
+    item: Iavailability,
+  ) => {
+    try {
+      const temp = [...availabiityList];
+      const find = temp.findIndex(findItem => findItem.day === day);
+
+      if (find !== -1) {
+        const slots = [...temp[find].slots];
+        slots.splice(subIndex, 1);
+
+        if (slots.length === 0) {
+          temp.splice(find, 1);
+        } else {
+          temp[find].slots = slots;
+        }
+        console.log('del temp:::', temp);
+        setAvailabiityList(temp);
+      }
+    } catch (error) {
+      console.log('Error while deleting single slot:', error);
+    }
+  };
+
+  const onDeleteGroupSlot = (
+    day: string,
+    subIndex: number,
+    item: Iavailability,
+  ) => {
+    try {
+      const temp = [...availabiityList];
+      const find = temp.findIndex(findItem => findItem.day === day);
+
+      if (find !== -1) {
+        const slots = [...temp[find].slots];
+
+        slots.splice(subIndex, 1);
+
+        if (slots.length === 0) {
+          temp.splice(find, 1);
+        } else {
+          temp[find].slots = slots;
+        }
+
+        console.log('Chekc after update del ::', temp);
+
+        setAvailabiityList(temp);
+      }
+    } catch (error) {
+      console.log('Error occurred while deleting group slot:', error);
+    }
+  };
+
+  const onPressSHowSlotsSingle = () => {
+    setIsShowSingleSlotsPopUp(true);
+  };
+  const onSelectSingleWeekDay = (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => {
+    console.log('Ietm::', item);
+    setSingleSelectedWeekDay(item);
+    setIsShowSingleSlotsPopUp(false);
+  };
+  const onPressSHowSlotsGroup = () => {
+    setIsShowGroupSlotsPopUp(true);
+  };
+  const onSelectGroupWeekDay = (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => {
+    setGroupSelectedWeekDay(item);
+    setIsShowGroupSlotsPopUp(false);
+  };
+  const onhideGroupWeekDayPopUp = () => {
+    setIsShowGroupSlotsPopUp(false);
+  };
+  const onhideSingleWeekDayPopUp = () => {
+    setIsShowSingleSlotsPopUp(false);
+  };
+  const onPressAddSlotSingle = () => {
+    try {
+      const finIndex = availabiityList.findIndex(
+        finItem => finItem.day === singleSelectedWeekDay.day,
+      );
+      if (finIndex !== -1) {
+        const temp = [...availabiityList];
+
+        let data = {
+          createdby: temp[finIndex]?.slots[0]?.createdby,
+          createddate: '',
+          day: singleSelectedWeekDay.day,
+          deleted: '',
+          id: '',
+          isGroup: '0',
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: '2',
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: temp[finIndex].slots[0].timezoneid,
+          userid: temp[finIndex].slots[0].userid,
+        };
+        temp[finIndex].slots.push(data);
+        setAvailabiityList(temp);
+      } else {
+        let newSlot = {
+          createdby: '',
+          createddate: '',
+          day: singleSelectedWeekDay.day,
+          deleted: '',
+          id: '',
+          isGroup: '0',
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: '2',
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: selectedTmeZone?.id ?? '',
+          userid: '',
+        };
+
+        const newGroup: IGroupedAvailability = {
+          day: singleSelectedWeekDay.day,
+          slots: [newSlot],
+        };
+
+        setAvailabiityList(prev => [...prev, newGroup]);
+      }
+    } catch (error) {
+      console.log('Erro arises on adding slot single ');
+    }
+  };
+  const onPressAddSlotGroup = () => {
+    try {
+      console.log('availabilty list ', availabiityList);
+      const finIndex = availabiityList.findIndex(
+        finItem => finItem.day === groupSelectedWeekDay.day,
+      );
+      console.log('check find ::', finIndex);
+      if (finIndex !== -1) {
+        const temp = [...availabiityList];
+        console.log('in find ');
+        let data = {
+          createdby: temp[finIndex]?.slots[0]?.createdby,
+          createddate: '',
+          day: groupSelectedWeekDay.day,
+          deleted: '',
+          id: '',
+          isGroup: '1',
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: '8',
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: temp[finIndex]?.slots[0]?.timezoneid
+            ? temp[finIndex].slots[0].timezoneid
+            : selectedTmeZone?.id
+            ? selectedTmeZone?.id
+            : '',
+          userid: temp[finIndex].slots[0].userid,
+        };
+        temp[finIndex].slots.push(data);
+        setAvailabiityList(temp);
+      } else {
+        let newSlot = {
+          createdby: '',
+          createddate: '',
+          day: groupSelectedWeekDay.day,
+          deleted: '',
+          id: '',
+          isGroup: '1',
+          modifiedby: '',
+          modifieddate: '',
+          noofParticipants: '8',
+          timefrom: moment().format('hh:mm A'),
+          timeto: moment().format('hh:mm A'),
+          timezoneid: selectedTmeZone?.id ? selectedTmeZone?.id : '',
+          userid: '',
+        };
+        const newGroup: IGroupedAvailability = {
+          day: groupSelectedWeekDay.day,
+          slots: [newSlot],
+        };
+
+        setAvailabiityList(prev => [...prev, newGroup]);
+      }
+    } catch (error) {
+      console.log('Erro arises on adding slot single ', error);
+    }
+  };
   const onpressSave = () => {
     if (screenShownumber === 1) {
       if (
         peronalDetails?.firstname &&
         peronalDetails.lastname &&
-        peronalDetails.email &&
-        peronalDetails.country &&
+        // peronalDetails.email &&
+        // peronalDetails.country &&
         peronalDetails.nationality &&
         peronalDetails.dob &&
         peronalDetails.gender &&
         peronalDetails.language &&
         peronalDetails.level
       ) {
-        setEducationalDetails(userProfile?.educationdeails!);
-        if (
-          userInfo?.roleid === 2 &&
-          userProfile?.certifications.length === 0
-        ) {
-          onAddanotherCertification();
-        } else {
-          setcertificationlist(userProfile?.certifications!);
-        }
+        if (userInfo?.roleid === 4) {
+          if (isFromLogin) {
+            // AddUSerRecord();
 
-        setScreenShowNumber(screenShownumber + 1);
+            AddParentRecord();
+          } else {
+            updateRecord();
+          }
+        } else {
+          const initialEducationDetail: IEducationDetail = {
+            id: userInfo?.id.toString() ?? '',
+            userid: userInfo?.id.toString() ?? '',
+            university: '',
+            degree: '',
+            degreetype: '',
+            specialization: '',
+            startdate: '',
+            enddate: '',
+            docpath: '',
+            createdby: '',
+            createddate: '',
+            modifiedby: '',
+            modifieddate: '',
+            deleted: 'false',
+          };
+
+          setEducationalDetails(
+            userProfile?.educationdeails &&
+              userProfile.educationdeails.length > 0
+              ? userProfile.educationdeails
+              : [initialEducationDetail],
+          );
+
+          // setEducationalDetails(userProfile?.educationdeails!);
+          if (
+            userInfo?.roleid === 2 &&
+            userProfile?.certifications.length === 0
+          ) {
+            onAddanotherCertification();
+          } else {
+            setcertificationlist(userProfile?.certifications!);
+          }
+
+          setScreenShowNumber(screenShownumber + 1);
+        }
       } else {
         showToast('Please fill in all required fields before continuing.');
       }
     } else if (screenShownumber === 2) {
+      setButtonText('Save');
       const check = educationalDetails.every(item => {
         if (
           (item.degree && item.degreetype,
@@ -1114,7 +1947,13 @@ const CompleteProfileScreen = ({
         showToast('Please fill in all required fields before continuing.');
       } else {
         if (userInfo?.roleid !== 2) {
-          updateRecord();
+          if (isFromLogin) {
+            console.log('Add user record called ::::');
+            AddUSerRecord();
+          } else {
+            console.log('Update record called ');
+            updateRecord();
+          }
         } else {
           const check = certificationlist.every(item => {
             if (
@@ -1134,7 +1973,30 @@ const CompleteProfileScreen = ({
             showToast('Please fill in all required fields before continuing.');
           } else {
             getSubjects();
-            setTeachingProfileList(userProfile?.teachingprofile ?? []);
+            const initialTeachingProfile: ITeachingProfileinProfile = {
+              id: userInfo?.id.toString(),
+              teacherid: userInfo?.id.toString(),
+              subjectid: '',
+              intro: '',
+              teachexp: '',
+              motivedesc: '',
+              headline: '',
+              createdby: '',
+              createddate: '',
+              modifiedby: '',
+              modifieddate: '',
+              deleted: 'false',
+              certified_flag: '0',
+              subjectName: '',
+            };
+
+            setTeachingProfileList(
+              userProfile?.teachingprofile &&
+                userProfile.teachingprofile.length > 0
+                ? userProfile.teachingprofile
+                : [initialTeachingProfile],
+            );
+            // setTeachingProfileList(userProfile?.teachingprofile ?? []);
             setScreenShowNumber(3);
           }
         }
@@ -1157,51 +2019,52 @@ const CompleteProfileScreen = ({
         showToast('Please fill in all required fields before continuing.');
       } else {
         setScreenShowNumber(4);
-        setVideoInfoList(userProfile?.video!);
+        const initialVideoProfile: IVideoProfile = {
+          id: userInfo?.id.toString() ?? '',
+          teacherid: userInfo?.id.toString() ?? '',
+          videopath: '',
+          videolink: '',
+          thumbnails: '',
+          description: '',
+          createdby: '',
+          createddate: '',
+          modifiedby: '',
+          modifieddate: '',
+          deleted: 'false',
+        };
+        setVideoInfoList(
+          userProfile?.video && userProfile.video.length > 0
+            ? userProfile.video
+            : [initialVideoProfile],
+        );
+
+        // setVideoInfoList(userProfile?.video!);
       }
     } else if (screenShownumber === 4) {
-      updateRecord();
-    } else {
-      updateRecord();
-    }
-  };
-  const getTimeZones = async () => {
-    try {
-      let data = {
-        tablename: 'timezones',
-      };
-      const response = await timeZonesService(data);
-      // console.log('Reoosne of  levels::', response);
-      if (response.statusCode === 200) {
-        setAvailabilityList(response.data);
-        const find = response.data.find(
-          item => item.id === userProfile?.teacheravailability[0].timezone,
-        );
-        if (find) {
-          // setPersonalDetails(prev => {
-          //   if (!prev) return prev;
-          //   return {
-          //     ...prev,
-          //     level: find.level,
-          //   };
-          // });
-        }
-        // setLevels(response.data);
-      }
-    } catch (error) {
-      if (timezonesApicall === 3) {
-        timezonesApicall = 0;
-        getTimeZones();
-      } else {
-        showToast(AppMessages.wentWrong);
-      }
-      console.log('Error arises on getting time zones');
-    }
-  };
+      setButtonText('Save');
+      setScreenShowNumber(5);
+      const temp = [...userProfile?.teacheravailability!];
 
+      const groupedResult = weekdays
+        .map(day => {
+          const slots = temp.filter(item => item.day === day);
+          return {day, slots};
+        })
+        .filter(group => group.slots.length > 0);
+      setAvailabiityList(groupedResult);
+      getTimeZones();
+    } else {
+      if (isFromLogin) {
+        AddUSerRecord();
+      } else {
+        updateRecord();
+      }
+    }
+  };
   return (
     <CompleteProfile
       loading={loading}
+      buttonText={buttonText}
       userInfo={userInfo}
       userProfile={userProfile}
       peronalDetails={peronalDetails}
@@ -1248,6 +2111,47 @@ const CompleteProfileScreen = ({
       onPressDate={onPressDate}
       onChangeDate={onChangeDate}
       onchangeText={onchangeText}
+      isShowSingleSlotsPopUp={isShowSingleSlotsPopUp}
+      WeekDaysList={WeekDaysList}
+      singleSelectedWeekDay={singleSelectedWeekDay}
+      //  availabiity
+      availabiityList={availabiityList}
+      isShowTimeZonePopUp={isShowTimeZonePopUp}
+      timeZonelist={timeZonelist}
+      selectedTmeZone={selectedTmeZone}
+      isShowStarttimeSingle={isShowStarttimeSingle}
+      isShowEndtimeSingle={isShowEndtimeSingle}
+      onPressShowtimeZonepopup={onPressShowtimeZonepopup}
+      onPressHidetimeZonepopup={onPressHidetimeZonepopup}
+      handleSelectTimeDropDown={handleSelectTimeDropDown}
+      onPressStartTimeSingle={onPressStartTimeSingle}
+      onSelectStartTimeSingle={onSelectStartTimeSingle}
+      onPressEndTimeSingle={onPressEndTimeSingle}
+      onSelectEndTimeSingle={onSelectEndTimeSingle}
+      endtimecurrentindexSingle={endtimecurrentindexSingle}
+      starttimecurrentindexSingle={starttimecurrentindexSingle}
+      onPressStartTimeGroup={onPressStartTimeGroup}
+      onSelectStartTimeGroup={onSelectStartTimeGroup}
+      onPressEndTimeGroup={onPressEndTimeGroup}
+      onSelectEndTimeGroup={onSelectEndTimeGroup}
+      isShowStarttimeGroup={isShowStarttimeGroup}
+      isShowEndtimeGroup={isShowEndtimeGroup}
+      starttimecurrentindexGroup={starttimecurrentindexGroup}
+      endtimecurrentindexGroup={endtimecurrentindexGroup}
+      onPressAddAnotherSingle={onPressAddAnotherSingle}
+      onPressAddAnotherGroup={onPressAddAnotherGroup}
+      onDeleteSingleSlot={onDeleteSingleSlot}
+      onDeleteGroupSlot={onDeleteGroupSlot}
+      onhideSingleWeekDayPopUp={onhideSingleWeekDayPopUp}
+      onPressSHowSlotsSingle={onPressSHowSlotsSingle}
+      onSelectSingleWeekDay={onSelectSingleWeekDay}
+      onPressAddSlotSingle={onPressAddSlotSingle}
+      isShowGroupSlotsPopUp={isShowGroupSlotsPopUp}
+      groupSelectedWeekDay={groupSelectedWeekDay}
+      onPressSHowSlotsGroup={onPressSHowSlotsGroup}
+      onSelectGroupWeekDay={onSelectGroupWeekDay}
+      onhideGroupWeekDayPopUp={onhideGroupWeekDayPopUp}
+      onPressAddSlotGroup={onPressAddSlotGroup}
       // education details
 
       onChangeEducation={onChangeEducation}

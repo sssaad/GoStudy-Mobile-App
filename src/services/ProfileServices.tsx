@@ -68,3 +68,18 @@ export const timeZonesService = async (data: {}) => {
   );
   return response;
 };
+
+export const addUserprofileService = async (data: {}) => {
+  let {data: response}: {data: IUpdateRecordReposne} = await postRequest(
+    Apinames.addUserProfile,
+    data,
+  );
+  return response;
+};
+export const addParentService = async (data: {}) => {
+  let {data: response}: {data: IUpdateRecordReposne} = await postRequest(
+    Apinames.dynamicData,
+    data,
+  );
+  return response;
+};

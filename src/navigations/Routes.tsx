@@ -16,11 +16,15 @@ import ScheduleScreen from '../screens/BottomTab/ScheduleScreen';
 import ProfileScreen from '../screens/BottomTab/ProfileScreen';
 import AssignmentScreen from '../screens/BottomTab/AssignmentScreen';
 import VideoCallScreen from '../screens/agora/VideocallScreen';
-import BookTeacherScreen from '../screens/BookTeacherScreen';
+import BookTeacherScreen from '../screens/sideMenu/bookTeacher/BookTeacherScreen';
 import SideMenuScreen from '../screens/sideMenu/SideMenuScreen';
 import PaymentRecordScreen from '../screens/sideMenu/PaymentsRecordScreen';
 import CompleteProfileScreen from '../screens/sideMenu/CompleteProfileScreen';
 import SplashScreen from '../screens/onboarding/SplashScreen';
+import PaymentScreen from '../screens/payment/PaymentScreen';
+import BookTeacherProfileScreen from '../screens/sideMenu/bookTeacher/BookTeacherProfileScreen';
+import NotificationScreen from '../screens/notifications/NotificationScreen';
+import ChatScreen from '../screens/notifications/ChatScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -48,6 +52,14 @@ export const StackNavigation = () => {
       <Stack.Screen name="SideMenu" component={SideMenuScreen} />
       <Stack.Screen name="PaymentRecords" component={PaymentRecordScreen} />
       <Stack.Screen name="CompleteProfile" component={CompleteProfileScreen} />
+      <Stack.Screen
+        name="BookTeacherProfile"
+        component={BookTeacherProfileScreen}
+      />
+
+      <Stack.Screen name="Payment" component={PaymentScreen} />
+      <Stack.Screen name="Notification" component={NotificationScreen} />
+      <Stack.Screen name="Chat" component={ChatScreen} />
     </Stack.Navigator>
   );
 };

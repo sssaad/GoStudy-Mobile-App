@@ -378,7 +378,8 @@ const VideoCallScreen = ({
     if (userInfo?.roleid === 2) {
       database().ref(`/signals/${channelName}/teacher`).remove();
     }
-    navigation.goBack();
+    // navigation.goBack();
+    navigation.replace('bottomTabs', {screen: 'Dashboard'});
   };
 
   const onPressVideo = () => {

@@ -60,8 +60,8 @@ const WalkThroughScreen = ({
     try {
       const response = await getRoleService();
       if (response.statusCode === 200) {
-        const result: IRole[] = handleFilterRoles(response.data) ?? [];
-        updateRoles(result);
+        handleFilterRoles(response.data) ?? [];
+        // console.log('Roles res:::', response);
         // setLoading(false);
         navigation.replace('Login');
       } else {
@@ -77,7 +77,7 @@ const WalkThroughScreen = ({
       const filteredRoles = data.filter(role =>
         allowedRoles.includes(role.rolename),
       );
-      return filteredRoles;
+      updateRoles(filteredRoles);
     } catch (error) {}
   };
   const showError = () => {

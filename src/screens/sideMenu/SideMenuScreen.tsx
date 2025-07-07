@@ -22,7 +22,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   };
   const onPressNotes = () => {};
   const onPressLogout = () => {
-    updateRoles([]);
+    // updateRoles([]);
     updateUserInfo(null);
     updateBookedTeachersList([]);
     updateUserProfile(null);
@@ -36,7 +36,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
     );
   };
   const onpressProfile = () => {
-    navigation.navigate('CompleteProfile');
+    navigation.navigate('CompleteProfile', {isFromLogin: false});
   };
   return (
     <SideMenu

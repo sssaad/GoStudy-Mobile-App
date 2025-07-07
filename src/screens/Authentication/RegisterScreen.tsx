@@ -20,6 +20,7 @@ import {
   phoneNumberRegex,
   simplePasswordRegex,
 } from '../../constants/Regex';
+import {CommonActions} from '@react-navigation/native';
 
 GoogleSignin.configure({
   webClientId: webClientId,
@@ -126,7 +127,14 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       const response = await addUserService(data);
       if (response.statusCode === 200) {
         // navigation to dashboard
-        navigation.navigate('bottomTabs', {screen: 'Dashboard'});
+        // navigation.navigate('bottomTabs', {screen: 'Dashboard'});
+        // navigation.replace('Login');
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [{name: 'Login'}],
+          }),
+        );
       } else {
         if (response.message.includes('Duplicate entry')) {
           showToast(AppMessages.emailExist);
@@ -142,7 +150,6 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     }
   };
   const onSelectRole = (role: IRole) => {
-    console.log('role', role);
     setSelectedrole(role);
   };
 
@@ -166,7 +173,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     }
   };
   const onPressLogin = () => {
-    navigation.navigate('Login');
+    navigation.replace('Login');
   };
 
   return (

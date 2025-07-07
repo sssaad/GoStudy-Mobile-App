@@ -1,7 +1,8 @@
-import {ActivityIndicator, Modal, StyleSheet, View} from 'react-native';
+import {ActivityIndicator, Image, Modal, StyleSheet, View} from 'react-native';
 import {AppColors} from '../../../constants/AppColors';
-import {ILoader} from '../../../@types/CommonTypes';
 import {memo} from 'react';
+import {ILoader} from '../../../@types/CommonTypes';
+import LottieView from 'lottie-react-native';
 
 const Loader = (props: ILoader) => {
   return (
@@ -15,7 +16,18 @@ const Loader = (props: ILoader) => {
             ? AppColors.backgorundColor
             : AppColors.transparentBg,
         }}>
-        <ActivityIndicator color={AppColors.lightBlueText} size={'large'} />
+        <Image
+          source={require('../../../assets/images/gifs/loader.gif')}
+          style={style.lottie}
+          resizeMode="contain"
+        />
+        {/* <LottieView
+          source={require('../../../assets/images/gifs/loader.gif')}
+          style={style.lottie}
+          autoPlay
+          loop
+        /> */}
+        {/* <ActivityIndicator color={AppColors.lightBlueText} size={'large'} /> */}
       </View>
     </Modal>
   );
@@ -27,5 +39,9 @@ const style = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: AppColors.backgorundColor,
+  },
+  lottie: {
+    height: '70%',
+    width: '70%',
   },
 });

@@ -44,3 +44,14 @@ export interface ITeachersProfile {
   lasttwodaybooking: number | null;
   availability: string | null;
 }
+
+export interface IPaymentUrlResponse extends Icommon {
+  data: {
+    url: string;
+  };
+}
+export interface ITeacherbookingResponse extends Icommon {
+  data: {
+    id: number;
+  };
+}

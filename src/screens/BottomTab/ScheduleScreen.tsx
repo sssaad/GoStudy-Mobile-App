@@ -4,6 +4,12 @@ import moment, {Moment} from 'moment';
 import {useUserContext} from '../../context/Context';
 import {sessionService} from '../../services/DashBoardServices';
 import {IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
+import {
+  AppScreenProps,
+  MainStackScreenProps,
+} from '../../@types/NavigationTypes';
+import {showToast} from '../../utils/CommonFunctions';
+import {AppMessages} from '../../constants/AppMessages';
 interface DayBoxProps {
   date: string;
   dayOfWeek: string;
@@ -11,7 +17,7 @@ interface DayBoxProps {
 }
 let orignalList: IUpcommingSession[] = [];
 
-const ScheduleScreen = () => {
+const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
   const {userInfo} = useUserContext();
   const [loading, setLoading] = useState(true);
   const [monthPickerVisible, setMonthPickerVisible] = useState(false);
@@ -90,6 +96,23 @@ const ScheduleScreen = () => {
     setSelectedMonth(month.clone().startOf('month'));
     buildCalenderData(orignalList, month.clone().startOf('month'));
   };
+  const onPressJoinSession = (id: number) => {
+    const findId = orignalList.findIndex(findItem => findItem.bookingid === id);
+    if (findId !== -1 && userInfo?.roleid !== 4) {
+      const item = {
+        ...orignalList[findId],
+      };
+      const endTime = moment(item.slot_end, 'HH:mm:ss');
+      const currentTime = moment();
+      // if (currentTime.isBefore(endTime)) {
+      navigation.navigate('Video', {
+        information: item,
+      });
+      // } else {
+      //   showToast(AppMessages.slotended);
+      // }
+    }
+  };
   return (
     <Schedule
       loading={loading}
@@ -101,6 +124,7 @@ const ScheduleScreen = () => {
       openPicker={openPicker}
       closePicker={closePicker}
       onSelectMonth={onSelectMonth}
+      onPressJoinSession={onPressJoinSession}
     />
   );
 };

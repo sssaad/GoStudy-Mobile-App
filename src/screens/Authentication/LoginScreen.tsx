@@ -12,15 +12,17 @@ import {
 import {emailRegex, simplePasswordRegex} from '../../constants/Regex';
 import {userLoginService} from '../../services/AuthenticatonServices';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import {userProfileService} from '../../services/DashBoardServices';
 
 const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
-  const {isInternetConnected, roles, updateUserInfo} = useUserContext();
+  const {isInternetConnected, roles, updateUserInfo, updateUserProfile} =
+    useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
-  const [userInfo, setUserInfo] = useState({
-    email: 'aakashrokas17@gmail.com',
-    password: 'Bismahaps@17',
-  });
+  // const [userInfo, setUserInfo] = useState({
+  //   email: 'aakashrokas17@gmail.com',
+  //   password: 'Bismahaps@17',
+  // });
   // const [userInfo, setUserInfo] = useState({
   //   email: 'aakashde@gmail.com',
   //   password: 'aakashde123',
@@ -29,10 +31,15 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   //   email: '',
   //   password: '',
   // });
+  const [userInfo, setUserInfo] = useState({
+    email: 'saad.malik70@gmail.com',
+    password: '0Lyl1234',
+  });
   const [errors, setErrors] = useState({
     email: '',
     password: '',
   });
+  const [isShowPopUp, setIsShowPopUp] = useState(false);
 
   useEffect(() => {
     const filterResult = roles.find(item => item.rolename.includes('teacher'));
@@ -87,20 +94,19 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       // console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
         updateUserInfo(response.data.userdata[0]);
-        navigation.pop();
-        navigation.replace('bottomTabs', {screen: 'Dashboard'});
+        getUserProfile(response.data.userdata[0].id);
       } else {
         if (response.message.includes('Invalid Login')) {
           showToast(AppMessages.invalidCreds);
         } else {
           showToast(AppMessages.unableLogin);
         }
+        setLoading(false);
       }
     } catch (error) {
       showToast(AppMessages.unableLogin);
-      console.log('Error arises on login ', error);
-    } finally {
       setLoading(false);
+      console.log('Error arises on login ', error);
     }
   };
   const onSelectRole = (role: IRole) => {
@@ -130,10 +136,45 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const onPressRegister = () => {
     navigation.navigate('Register');
   };
+  const getUserProfile = async (id: number) => {
+    try {
+      let data = {
+        teacherid: id,
+      };
+      const response = await userProfileService(data);
+      // console.log('Response of user  profile ', response);
+      if (response.statusCode == 200) {
+        if (response.data.profile.length > 0) {
+          updateUserProfile(response.data);
+          navigation.pop();
+          navigation.replace('bottomTabs', {screen: 'Dashboard'});
+        } else {
+          setIsShowPopUp(true);
+        }
+      } else {
+        showToast(AppMessages.unableLogin);
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      console.log('Erorr arises on getting teacher profile');
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onHidePopUp = () => {
+    setIsShowPopUp(false);
+    navigation.replace('Login');
+  };
+  const onPressGotoProfile = () => {
+    navigation.replace('CompleteProfile', {
+      isFromLogin: true,
+    });
+  };
   return (
     <Login
       loading={loading}
       roles={roles}
+      isShowPopUp={isShowPopUp}
       selectedRole={selectedRole}
       userInfo={userInfo}
       errors={errors}
@@ -143,6 +184,8 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       onpressGoogle={onpressGoogle}
       onPressForget={onPressForget}
       onPressRegister={onPressRegister}
+      onHidePopUp={onHidePopUp}
+      onPressGotoProfile={onPressGotoProfile}
     />
   );
 };

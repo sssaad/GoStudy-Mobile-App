@@ -9,7 +9,11 @@ import {
   ScrollView,
 } from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
-import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
+import {
+  normalizeFont,
+  normalizeHeight,
+  normalizeWidth,
+} from '../../utils/CommonFunctions';
 import {assignmentResponse, staticSubject} from '../../constants/StaticData';
 import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
 import {IAssignment} from '../../@types/CommonTypes';
@@ -157,7 +161,7 @@ const Assignment: FC<IProps> = props => {
                 /> */}
               </View>
               {/* Select Container */}
-              <View style={styles.selectConatiner}>
+              {/* <View style={styles.selectConatiner}>
                 <FlatList
                   style={{marginTop: normalizeHeight(15)}}
                   data={staticSubject}
@@ -175,7 +179,7 @@ const Assignment: FC<IProps> = props => {
                     );
                   }}
                 />
-              </View>
+              </View> */}
             </View>
 
             <FlatList
@@ -187,6 +191,26 @@ const Assignment: FC<IProps> = props => {
               showsVerticalScrollIndicator={false}
               renderItem={({item}: {item: IAllAssignment}) => {
                 return <AssignmentCard item={item} />;
+              }}
+              ListEmptyComponent={() => {
+                return (
+                  <View
+                    style={{
+                      width: '100%',
+                      marginTop: normalizeHeight(100),
+                    }}>
+                    <CustomText
+                      fontSize={normalizeFont(17)}
+                      fontType="semiBold"
+                      style={{
+                        textAlign: 'center',
+                        paddingBottom: normalizeHeight(100),
+                      }}
+                      text={'No schedules available at the moment.'}
+                      color={AppColors.white}
+                    />
+                  </View>
+                );
               }}
             />
           </View>

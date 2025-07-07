@@ -11,6 +11,7 @@ import {
 export interface ContextType {
   isInternetConnected: boolean;
   roles: IRole[];
+  refresh: boolean;
   userInfo: null | IUser;
   userProfile: null | IUserProfileData;
   bookedteachersList: IBookingTeacher[];
@@ -25,11 +26,13 @@ export interface ContextType {
   updateUserProfile: (value: ContextType['userProfile']) => void;
   updateMessages: (state: ContextType['messages']) => void;
   updateAllAssignments: (state: ContextType['allAssignments']) => void;
+  updateRefresh: (state: boolean) => void;
 }
 
 const initialContextValue: ContextType = {
   isInternetConnected: false,
   roles: [],
+  refresh: false,
   userInfo: null,
   userProfile: null,
   bookedteachersList: [],
@@ -42,6 +45,7 @@ const initialContextValue: ContextType = {
   updateUserProfile: () => {},
   updateMessages: () => {},
   updateAllAssignments: () => {},
+  updateRefresh: () => {},
 };
 
 const userContext = createContext<ContextType>(initialContextValue);
@@ -68,6 +72,9 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const [allAssignments, setAllAssignments] = useState<
     ContextType['allAssignments']
   >(initialContextValue.allAssignments);
+  const [refresh, setRefresh] = useState<ContextType['refresh']>(
+    initialContextValue.refresh,
+  );
 
   const updateIsInternetConnected = (
     state: ContextType['isInternetConnected'],
@@ -95,6 +102,10 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const updateAllAssignments = (state: ContextType['allAssignments']) => {
     setAllAssignments(state);
   };
+  const updateRefresh = (state: ContextType['refresh']) => {
+    setRefresh(state);
+  };
+
   return (
     <userContext.Provider
       value={{
@@ -105,6 +116,7 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
         bookedteachersList,
         messages,
         allAssignments,
+        refresh,
         updateIsInternetConnected,
         updateRoles,
         updateUserInfo,
@@ -112,6 +124,7 @@ export const UserProvider: React.FC<{children: ReactNode}> = ({children}) => {
         updateUserProfile,
         updateMessages,
         updateAllAssignments,
+        updateRefresh,
       }}>
       {children}
     </userContext.Provider>

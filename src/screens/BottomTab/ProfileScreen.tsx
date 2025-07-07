@@ -119,7 +119,9 @@ const ProfileScreen = ({navigation}: AppScreenProps<'MyProfile'>) => {
     }
   };
   const onPressButton = () => {
-    navigation.navigate('CompleteProfile');
+    navigation.navigate('CompleteProfile', {
+      isFromLogin: false,
+    });
   };
 
   return (

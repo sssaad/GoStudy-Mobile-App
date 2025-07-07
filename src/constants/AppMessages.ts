@@ -58,4 +58,6 @@ export const AppMessages = {
   imageUpdateFail: 'Image update fail, please try again later',
   profileUpdateSuccess: 'Prfile updated successfully',
   uploadFail: 'Upload failed. Please try again.',
+  selectSlot: 'Please select slot',
+  slotended: 'This slot has ended.',
 };

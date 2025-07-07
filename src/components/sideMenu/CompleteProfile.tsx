@@ -20,8 +20,10 @@ import {Fonts} from '../../constants/AppFonts';
 import {activeOpacity, borderRadius} from '../../constants/AppConstants';
 import CustomTextInput from '../common/reuseable/CustomTextInput';
 import {
+  Iavailability,
   ICertification,
   IEducationDetail,
+  IGroupedAvailability,
   ITeachingProfileinProfile,
   IUserProfile,
   IUserProfileData,
@@ -37,10 +39,11 @@ import {
   ILevel,
   INationnality,
   IsubjectProfile,
+  ITimeZone,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {useIsFocused} from '@react-navigation/native';
 import FontAwsome from 'react-native-vector-icons/FontAwesome';
-import {IImagepickerCommon} from '../../@types/CommonTypes';
+import {IcurrentTimeIndex, IImagepickerCommon} from '../../@types/CommonTypes';
 import {CustomDropdown} from '../common/popups/GenderPopup';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Feather from 'react-native-vector-icons/Feather';
@@ -52,8 +55,10 @@ interface IProps
     IEducationDetails,
     ITeachingProfile,
     ICertificationDetails,
-    IIVideoProfile {
+    IIVideoProfile,
+    IAvailability {
   loading: boolean;
+  buttonText: string;
   languages: ILanguage[];
   nationalities: INationnality[];
   deegreTypelist: IDegreeType[];
@@ -68,10 +73,25 @@ interface IProps
   levels: ILevel[];
   screenShownumber: number;
   isShowDropDown: string;
+  isShowTimeZonePopUp: boolean;
+  timeZonelist: ITimeZone[];
+  isShowGroupSlotsPopUp: boolean;
+  WeekDaysList: {id: number; day: string}[];
   onpressSave: () => void;
   onhideDegreeDropDown: () => void;
   onhideCertificationDropDown: () => void;
   onhideSubjectDropDown: () => void;
+  onPressHidetimeZonepopup: () => void;
+  onhideSingleWeekDayPopUp: () => void;
+  onhideGroupWeekDayPopUp: () => void;
+  onSelectGroupWeekDay: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
+  onSelectSingleWeekDay: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
   onSelectCertificationtype: (
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
@@ -84,12 +104,17 @@ interface IProps
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
   ) => void;
+  handleSelectTimeDropDown: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
 }
 
 interface IPersonalDetails extends IImagepickerCommon {
   peronalDetails: IUserProfile | null;
   userProfile: IUserProfileData | null;
   showCalender: boolean;
+  userInfo: IUser | null;
   isImagePickerPopupVisible: boolean;
   onpressDropDown: (key: string) => void;
   onPressDate: () => void;
@@ -170,6 +195,87 @@ interface IRenderVideoProfile {
     key: keyof IVideoProfile,
   ) => void;
 }
+
+interface IAvailability
+  extends IAvailabilityCommon,
+    IRenderavailabiltySingleCommon,
+    IRenderavailabiltyGroupCommon {
+  availabiityList: IGroupedAvailability[];
+  onPressShowtimeZonepopup: () => void;
+}
+
+interface IAvailabilityCommon {
+  selectedTmeZone: ITimeZone | null;
+}
+interface IRenderavailabiltySingle extends IRenderavailabiltySingleCommon {
+  item: IGroupedAvailability;
+  index: number;
+}
+interface IRenderavailabiltySingleCommon {
+  isShowStarttimeSingle: boolean;
+  isShowEndtimeSingle: boolean;
+  starttimecurrentindexSingle: IcurrentTimeIndex;
+  endtimecurrentindexSingle: IcurrentTimeIndex;
+  isShowSingleSlotsPopUp: boolean;
+
+  singleSelectedWeekDay: {id: number; day: string};
+  onPressSHowSlotsSingle: () => void;
+  onPressStartTimeSingle: (index: number, subIndex: number) => void;
+  onSelectStartTimeSingle: (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => void;
+  onPressEndTimeSingle: (index: number, subIndex: number) => void;
+  onSelectEndTimeSingle: (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => void;
+  onPressAddAnotherSingle: (day: string, item: Iavailability) => void;
+  onPressAddSlotSingle: () => void;
+  onDeleteSingleSlot: (
+    day: string,
+    subIndex: number,
+    item: Iavailability,
+  ) => void;
+}
+
+interface IRenderavailabiltyGroup extends IRenderavailabiltyGroupCommon {
+  item: IGroupedAvailability;
+  index: number;
+}
+interface IRenderavailabiltyGroupCommon {
+  isShowStarttimeGroup: boolean;
+  isShowEndtimeGroup: boolean;
+  starttimecurrentindexGroup: number;
+  endtimecurrentindexGroup: number;
+  onPressSHowSlotsGroup: () => void;
+  onPressAddSlotGroup: () => void;
+  groupSelectedWeekDay: {id: number; day: string};
+  onPressStartTimeGroup: (index: number) => void;
+  onSelectStartTimeGroup: (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => void;
+  onPressEndTimeGroup: (index: number) => void;
+  onSelectEndTimeGroup: (
+    day: string,
+    subIndex: number,
+    event: any,
+    time: any,
+  ) => void;
+  onPressAddAnotherGroup: (day: string, item: Iavailability) => void;
+  onDeleteGroupSlot: (
+    day: string,
+    subIndex: number,
+    item: Iavailability,
+  ) => void;
+}
 const PersonalDetailsSection = memo((props: IPersonalDetails) => {
   return (
     <View style={styles.innerContainer}>
@@ -221,7 +327,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     },
                   ]}
                   maxLength={25}
-                  placeholder=""
+                  placeholder="First name"
                   placeholderTextColor={AppColors.placeholderColor}
                   value={props.peronalDetails?.firstname}
                   fontFamily="medium"
@@ -244,7 +350,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     },
                   ]}
                   maxLength={25}
-                  placeholder=""
+                  placeholder="Last name"
                   placeholderTextColor={AppColors.placeholderColor}
                   value={props.peronalDetails?.lastname}
                   fontFamily="medium"
@@ -268,9 +374,14 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     },
                   ]}
                   maxLength={25}
-                  placeholder=""
+                  placeholder="Email"
                   placeholderTextColor={AppColors.placeholderColor}
-                  value={props.peronalDetails?.email}
+                  editable={false}
+                  value={
+                    props.peronalDetails?.email
+                      ? props.peronalDetails?.email
+                      : props.userInfo?.email
+                  }
                   fontFamily="medium"
                   onChangeText={text => {
                     props.onchangeText(text, 'email');
@@ -289,7 +400,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.country ?? ''}
+                    text={
+                      props.peronalDetails?.country
+                        ? props.peronalDetails?.country
+                        : 'Pakistan'
+                    }
                     color={AppColors.white}
                   />
                   <Icon
@@ -310,7 +425,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.nationality ?? 'Nationality'}
+                    text={
+                      props.peronalDetails?.nationality
+                        ? props.peronalDetails?.nationality
+                        : 'Nationality'
+                    }
                     color={AppColors.white}
                   />
                   <Icon
@@ -329,7 +448,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.dob ?? 'Date of Birth'}
+                    text={
+                      props.peronalDetails?.dob
+                        ? props.peronalDetails?.dob
+                        : 'Date of Birth'
+                    }
                     color={AppColors.white}
                   />
                   <FontAwsome
@@ -362,7 +485,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.gender ?? 'Gender'}
+                    text={
+                      props.peronalDetails?.gender
+                        ? props.peronalDetails?.gender
+                        : 'Gender'
+                    }
                     color={AppColors.white}
                   />
                   <Icon
@@ -384,7 +511,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.language ?? 'Language'}
+                    text={
+                      props.peronalDetails?.language
+                        ? props.peronalDetails?.language
+                        : 'Language'
+                    }
                     color={AppColors.white}
                   />
                   <Icon
@@ -405,7 +536,11 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   <CustomText
                     fontSize={14}
                     fontType="regular"
-                    text={props.peronalDetails?.level ?? 'Level'}
+                    text={
+                      props.peronalDetails?.level
+                        ? props.peronalDetails?.level
+                        : 'Level'
+                    }
                     color={AppColors.white}
                   />
                   <Icon
@@ -839,6 +974,7 @@ const RenderCertificationDEtails = memo(
   },
 );
 const CerificationsDetails = memo((props: ICertificationDetails) => {
+  console.log('Check ppp::', props.certificationlist);
   return (
     <View style={styles.innerContainer}>
       <View style={styles.userInformationView}>
@@ -920,6 +1056,7 @@ const RenderTeachingProfile = memo(
     item: ITeachingProfileinProfile;
     index: number;
   } & IRenderTeachingProfile) => {
+    console.log('check item::', item);
     return (
       <>
         <View style={styles.textInpuViews}>
@@ -1077,6 +1214,14 @@ const RenderTeachingProfile = memo(
               props.onchangeTeacherProfileInputs(text, index, 'headline');
             }}
           />
+          <View
+            style={{
+              width: '100%',
+              height: 1.5,
+              backgroundColor: AppColors.borderColor,
+              marginTop: normalizeHeight(25),
+              marginBottom: normalizeHeight(15),
+            }}></View>
         </View>
       </>
     );
@@ -1414,6 +1559,672 @@ const extractYouTubeId = (url: string): string | null => {
   const match = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/)([^&\n?#]+)/);
   return match ? match[1] : null;
 };
+const RenderAvailabiltySingle = memo((props: IRenderavailabiltySingle) => {
+  return (
+    <>
+      {props.item.slots.map((subItem, subIndex) => {
+        return (
+          <>
+            {subItem.isGroup === '0' && (
+              <View style={{width: '100%', marginTop: normalizeHeight(30)}}>
+                <View
+                  style={{
+                    width: '100%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    // backgroundColor: 'pink',
+                  }}>
+                  <View>
+                    <CustomText
+                      text={subItem.day}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                      style={{width: '100%'}}
+                    />
+                  </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginRight: normalizeWidth(8),
+                    }}>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      style={{
+                        width: normalizeWidth(100),
+                        height: normalizeHeight(35),
+                        marginLeft: normalizeWidth(10),
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        borderRadius: normalizeFont(5),
+                        borderWidth: 0.6,
+                        borderColor: AppColors.lightBlueText,
+                        backgroundColor: AppColors.lightBlueText,
+                      }}
+                      onPress={() => {
+                        props.onPressAddAnotherSingle(subItem.day, subItem);
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={'Add Another'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      style={{
+                        width: normalizeWidth(70),
+                        height: normalizeHeight(35),
+                        marginLeft: normalizeWidth(10),
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        borderRadius: normalizeFont(5),
+                        borderWidth: 0.6,
+                        borderColor: AppColors.borderColor,
+                      }}
+                      onPress={() => {
+                        props.onDeleteSingleSlot(
+                          subItem.day,
+                          subIndex,
+                          subItem,
+                        );
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={'Delete'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View
+                  style={{
+                    width: '100%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginTop: normalizeHeight(25),
+                  }}>
+                  <TouchableOpacity
+                    activeOpacity={activeOpacity}
+                    onPress={() => {
+                      props.onPressStartTimeSingle(props.index, subIndex);
+                    }}
+                    style={{
+                      width: '45%',
+                      borderColor: AppColors.borderColor,
+                      borderWidth: 0.6,
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(13),
+                      justifyContent: 'space-between',
+                      borderRadius: normalizeFont(6),
+                      margin: 1,
+                      flexDirection: 'row',
+                      paddingHorizontal: normalizeWidth(10),
+                    }}>
+                    <CustomText
+                      text={moment(subItem.timefrom, 'HH:mm').format('hh:mm A')}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                    />
+
+                    <Feather
+                      name="clock"
+                      size={normalizeFont(16)}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                  {props.isShowStarttimeSingle &&
+                    props.index === props.starttimecurrentindexSingle.index &&
+                    subIndex === props.starttimecurrentindexSingle.subIndex && (
+                      <DateTimePicker
+                        testID="timePicker"
+                        value={
+                          subItem.timefrom
+                            ? moment(subItem.timefrom, 'HH:mm').toDate()
+                            : new Date()
+                        }
+                        mode="time"
+                        is24Hour={false}
+                        display="default"
+                        onChange={(event, selectedDate) => {
+                          props.onSelectStartTimeSingle(
+                            subItem.day,
+                            subIndex,
+                            event,
+                            selectedDate,
+                          );
+                        }}
+                      />
+                    )}
+                  <TouchableOpacity
+                    activeOpacity={activeOpacity}
+                    onPress={() => {
+                      props.onPressEndTimeSingle(props.index, subIndex);
+                    }}
+                    style={{
+                      width: '45%',
+                      borderColor: AppColors.borderColor,
+                      borderWidth: 0.6,
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(13),
+                      justifyContent: 'space-between',
+                      borderRadius: normalizeFont(6),
+                      margin: 1,
+                      flexDirection: 'row',
+                      paddingHorizontal: normalizeWidth(10),
+                    }}>
+                    <CustomText
+                      text={moment(subItem.timeto, 'HH:mm').format('hh:mm A')}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                    />
+
+                    <Feather
+                      name="clock"
+                      size={normalizeFont(16)}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                  {props.isShowEndtimeSingle &&
+                    props.endtimecurrentindexSingle.index === props.index &&
+                    props.endtimecurrentindexSingle.subIndex === subIndex && (
+                      <DateTimePicker
+                        testID="timePicker"
+                        value={
+                          subItem.timeto
+                            ? moment(subItem.timeto, 'HH:mm').toDate()
+                            : new Date()
+                        }
+                        mode="time"
+                        is24Hour={false}
+                        display="default"
+                        onChange={(event, selectedDate) => {
+                          props.onSelectEndTimeSingle(
+                            subItem.day,
+                            subIndex,
+                            event,
+                            selectedDate,
+                          );
+                        }}
+                      />
+                    )}
+                </View>
+              </View>
+            )}
+          </>
+        );
+      })}
+    </>
+  );
+});
+const RenderAvailabiltyGroup = memo((props: IRenderavailabiltyGroup) => {
+  return (
+    <>
+      {props.item.slots.map((subItem, subIndex) => {
+        return (
+          <>
+            {subItem.isGroup === '1' && (
+              <View style={{width: '100%', marginTop: normalizeHeight(30)}}>
+                <View
+                  style={{
+                    width: '100%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    // backgroundColor: 'pink',
+                  }}>
+                  <View>
+                    <CustomText
+                      text={subItem.day}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                      style={{width: '100%'}}
+                    />
+                  </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginRight: normalizeWidth(8),
+                    }}>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      style={{
+                        width: normalizeWidth(100),
+                        height: normalizeHeight(35),
+                        marginLeft: normalizeWidth(10),
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        borderRadius: normalizeFont(5),
+                        borderWidth: 0.6,
+                        borderColor: AppColors.lightBlueText,
+                        backgroundColor: AppColors.lightBlueText,
+                      }}
+                      onPress={() => {
+                        props.onPressAddAnotherGroup(subItem.day, subItem);
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={'Add Another'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      style={{
+                        width: normalizeWidth(70),
+                        height: normalizeHeight(35),
+                        marginLeft: normalizeWidth(10),
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        borderRadius: normalizeFont(5),
+                        borderWidth: 0.6,
+                        borderColor: AppColors.borderColor,
+                      }}
+                      onPress={() => {
+                        props.onDeleteGroupSlot(subItem.day, subIndex, subItem);
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={'Delete'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View
+                  style={{
+                    width: '100%',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginTop: normalizeHeight(25),
+                  }}>
+                  <TouchableOpacity
+                    activeOpacity={activeOpacity}
+                    onPress={() => {
+                      props.onPressStartTimeGroup(subIndex);
+                    }}
+                    style={{
+                      width: '45%',
+                      borderColor: AppColors.borderColor,
+                      borderWidth: 0.6,
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(13),
+                      justifyContent: 'space-between',
+                      borderRadius: normalizeFont(6),
+                      margin: 1,
+                      flexDirection: 'row',
+                      paddingHorizontal: normalizeWidth(10),
+                    }}>
+                    <CustomText
+                      text={moment(subItem.timefrom, 'HH:mm').format('hh:mm A')}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                    />
+
+                    <Feather
+                      name="clock"
+                      size={normalizeFont(16)}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                  {props.isShowStarttimeGroup &&
+                    subIndex === props.starttimecurrentindexGroup && (
+                      <DateTimePicker
+                        testID="timePicker"
+                        value={
+                          subItem.timefrom
+                            ? moment(subItem.timefrom, 'HH:mm').toDate()
+                            : new Date()
+                        }
+                        mode="time"
+                        is24Hour={false}
+                        display="default"
+                        onChange={(event, selectedDate) => {
+                          props.onSelectStartTimeGroup(
+                            subItem.day,
+                            subIndex,
+                            event,
+                            selectedDate,
+                          );
+                        }}
+                      />
+                    )}
+                  <TouchableOpacity
+                    activeOpacity={activeOpacity}
+                    onPress={() => {
+                      props.onPressEndTimeGroup(subIndex);
+                    }}
+                    style={{
+                      width: '45%',
+                      borderColor: AppColors.borderColor,
+                      borderWidth: 0.6,
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(13),
+                      justifyContent: 'space-between',
+                      borderRadius: normalizeFont(6),
+                      margin: 1,
+                      flexDirection: 'row',
+                      paddingHorizontal: normalizeWidth(10),
+                    }}>
+                    <CustomText
+                      text={moment(subItem.timeto, 'HH:mm').format('hh:mm A')}
+                      fontSize={normalizeFont(18)}
+                      color={AppColors.lightBlueText}
+                      fontType="medium"
+                    />
+
+                    <Feather
+                      name="clock"
+                      size={normalizeFont(16)}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                  {props.isShowEndtimeGroup &&
+                    props.endtimecurrentindexGroup === subIndex && (
+                      <DateTimePicker
+                        testID="timePicker"
+                        value={
+                          subItem.timeto
+                            ? moment(subItem.timeto, 'HH:mm').toDate()
+                            : new Date()
+                        }
+                        mode="time"
+                        is24Hour={false}
+                        display="default"
+                        onChange={(event, selectedDate) => {
+                          props.onSelectEndTimeGroup(
+                            subItem.day,
+                            subIndex,
+                            event,
+                            selectedDate,
+                          );
+                        }}
+                      />
+                    )}
+                </View>
+              </View>
+            )}
+          </>
+        );
+      })}
+    </>
+  );
+});
+
+const Availabilitysection = memo((props: IAvailability) => {
+  return (
+    <View
+      style={{
+        ...styles.innerContainer,
+        width: normalizeWidth(440),
+        paddingHorizontal: normalizeWidth(15),
+      }}>
+      <CustomText
+        text="Availability"
+        fontSize={normalizeFont(18)}
+        color={AppColors.lightBlueText}
+        fontType="medium"
+        style={{width: '100%'}}
+      />
+
+      <CustomText
+        text="Is this your current time zone?"
+        fontSize={normalizeFont(16)}
+        color={AppColors.lightBlueText}
+        fontType="medium"
+        style={{width: '100%', marginBottom: normalizeHeight(20)}}
+      />
+      <CustomText
+        text={
+          props.selectedTmeZone?.timezone
+            ? props.selectedTmeZone?.timezone
+            : 'Select TimeZone'
+        }
+        fontSize={normalizeFont(18)}
+        color={AppColors.white}
+        fontType="medium"
+        style={{
+          width: '100%',
+          backgroundColor: AppColors.lightBlueText,
+          textAlign: 'center',
+          paddingVertical: normalizeHeight(10),
+          marginBottom: normalizeHeight(20),
+        }}
+      />
+      <View style={styles.textInpuViews}>
+        <TouchableOpacity
+          style={styles.dropDownView}
+          activeOpacity={activeOpacity}
+          onPress={() => {
+            props.onPressShowtimeZonepopup();
+          }}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={
+              props.selectedTmeZone?.timezone
+                ? props.selectedTmeZone?.timezone
+                : 'Select TimeZone'
+            }
+            color={AppColors.white}
+          />
+          <Icon
+            name="arrow-drop-down"
+            size={normalizeFont(25)}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+      </View>
+
+      <View
+        style={{
+          width: '100%',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginTop: normalizeHeight(35),
+        }}>
+        <CustomText
+          text="Set Your Availability"
+          fontSize={normalizeFont(18)}
+          color={AppColors.lightBlueText}
+          fontType="medium"
+          style={{
+            marginBottom: normalizeHeight(20),
+          }}
+        />
+      </View>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginTop: normalizeHeight(15),
+          marginBottom: normalizeHeight(25),
+        }}>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          style={{
+            width: normalizeWidth(150),
+            height: normalizeHeight(35),
+            marginLeft: normalizeWidth(10),
+            alignItems: 'center',
+            borderRadius: normalizeFont(5),
+            borderWidth: 0.6,
+            borderColor: AppColors.borderColor,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingHorizontal: normalizeWidth(10),
+          }}
+          onPress={props.onPressSHowSlotsSingle}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={props.singleSelectedWeekDay.day}
+            color={AppColors.white}
+            style={{}}
+          />
+          <Feather
+            name="chevron-down"
+            size={normalizeFont(20)}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          style={{
+            width: normalizeWidth(100),
+            height: normalizeHeight(35),
+            marginLeft: normalizeWidth(10),
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: normalizeFont(5),
+            borderWidth: 0.6,
+            borderColor: AppColors.borderColor,
+          }}
+          onPress={props.onPressAddSlotSingle}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={'Add Slot'}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+      </View>
+
+      <FlatList
+        data={props.availabiityList}
+        renderItem={({item, index}) => {
+          return (
+            <RenderAvailabiltySingle
+              item={item}
+              index={index}
+              starttimecurrentindexSingle={props.starttimecurrentindexSingle}
+              endtimecurrentindexSingle={props.endtimecurrentindexSingle}
+              isShowEndtimeSingle={props.isShowEndtimeSingle}
+              isShowStarttimeSingle={props.isShowStarttimeSingle}
+              onPressEndTimeSingle={props.onPressEndTimeSingle}
+              onPressStartTimeSingle={props.onPressStartTimeSingle}
+              onSelectEndTimeSingle={props.onSelectEndTimeSingle}
+              onSelectStartTimeSingle={props.onSelectStartTimeSingle}
+              onDeleteSingleSlot={props.onDeleteSingleSlot}
+              onPressAddAnotherSingle={props.onPressAddAnotherSingle}
+              isShowSingleSlotsPopUp={props.isShowSingleSlotsPopUp}
+              singleSelectedWeekDay={props.singleSelectedWeekDay}
+              onPressSHowSlotsSingle={props.onPressSHowSlotsSingle}
+              onPressAddSlotSingle={props.onPressAddSlotSingle}
+            />
+          );
+        }}
+        contentContainerStyle={{
+          paddingBottom: normalizeHeight(50),
+        }}
+      />
+      <CustomText
+        text="Set Your Group Session Availability"
+        fontSize={normalizeFont(18)}
+        color={AppColors.lightBlueText}
+        fontType="medium"
+        style={{width: '100%'}}
+      />
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginTop: normalizeHeight(15),
+          marginBottom: normalizeHeight(10),
+        }}>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          style={{
+            width: normalizeWidth(150),
+            height: normalizeHeight(35),
+            marginLeft: normalizeWidth(10),
+            alignItems: 'center',
+            borderRadius: normalizeFont(5),
+            borderWidth: 0.6,
+            borderColor: AppColors.borderColor,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingHorizontal: normalizeWidth(10),
+          }}
+          onPress={props.onPressSHowSlotsGroup}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={props.groupSelectedWeekDay.day}
+            color={AppColors.white}
+            style={{}}
+          />
+          <Feather
+            name="chevron-down"
+            size={normalizeFont(20)}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          style={{
+            width: normalizeWidth(100),
+            height: normalizeHeight(35),
+            marginLeft: normalizeWidth(10),
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: normalizeFont(5),
+            borderWidth: 0.6,
+            borderColor: AppColors.borderColor,
+          }}
+          onPress={props.onPressAddSlotGroup}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={'Add Slot'}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+      </View>
+      <FlatList
+        data={props.availabiityList}
+        renderItem={({item, index}) => {
+          return (
+            <RenderAvailabiltyGroup
+              item={item}
+              index={index}
+              onPressEndTimeGroup={props.onPressEndTimeGroup}
+              onPressStartTimeGroup={props.onPressStartTimeGroup}
+              onSelectEndTimeGroup={props.onSelectEndTimeGroup}
+              onSelectStartTimeGroup={props.onSelectStartTimeGroup}
+              endtimecurrentindexGroup={props.endtimecurrentindexGroup}
+              isShowEndtimeGroup={props.isShowEndtimeGroup}
+              isShowStarttimeGroup={props.isShowStarttimeGroup}
+              starttimecurrentindexGroup={props.starttimecurrentindexGroup}
+              onDeleteGroupSlot={props.onDeleteGroupSlot}
+              onPressAddAnotherGroup={props.onPressAddAnotherGroup}
+              groupSelectedWeekDay={props.groupSelectedWeekDay}
+              onPressAddSlotGroup={props.onPressAddSlotGroup}
+              onPressSHowSlotsGroup={props.onPressSHowSlotsGroup}
+            />
+          );
+        }}
+        contentContainerStyle={{
+          paddingBottom: normalizeHeight(100),
+        }}
+      />
+    </View>
+  );
+});
 const CompleteProfile = (props: IProps) => {
   return (
     <View style={styles.container}>
@@ -1428,7 +2239,7 @@ const CompleteProfile = (props: IProps) => {
         data={props.nationalities}
         labelKey="nationality"
         selectedItem={{
-          id: props.peronalDetails?.nationalityid.toString() ?? '',
+          id: props.peronalDetails?.nationalityid?.toString() ?? '',
           nationality: props.peronalDetails?.nationality ?? '',
         }}
         onSelect={props.handleSelectDropDownItem}
@@ -1440,7 +2251,7 @@ const CompleteProfile = (props: IProps) => {
         data={props.languages}
         labelKey="language"
         selectedItem={{
-          id: props.peronalDetails?.languageid.toString() ?? '',
+          id: props.peronalDetails?.languageid?.toString() ?? '',
           language: props.peronalDetails?.language ?? '',
         }}
         onSelect={props.handleSelectDropDownItem}
@@ -1452,7 +2263,7 @@ const CompleteProfile = (props: IProps) => {
         data={props.levels}
         labelKey="level"
         selectedItem={{
-          id: props.peronalDetails?.levelid.toString() ?? '',
+          id: props.peronalDetails?.levelid?.toString() ?? '',
           level: props.peronalDetails?.level ?? '',
         }}
         onSelect={props.handleSelectDropDownItem}
@@ -1502,11 +2313,40 @@ const CompleteProfile = (props: IProps) => {
         placeholder=""
         onhideDropDown={props.onhideCertificationDropDown}
       />
+      <CustomDropdown<{id: number; day: string}>
+        isVisible={props.isShowSingleSlotsPopUp}
+        data={props.WeekDaysList}
+        labelKey="day"
+        selectedItem={props.singleSelectedWeekDay}
+        onSelect={props.onSelectSingleWeekDay}
+        placeholder=""
+        onhideDropDown={props.onhideSingleWeekDayPopUp}
+      />
+
+      <CustomDropdown<{id: number; day: string}>
+        isVisible={props.isShowGroupSlotsPopUp}
+        data={props.WeekDaysList}
+        labelKey="day"
+        selectedItem={props.groupSelectedWeekDay}
+        onSelect={props.onSelectGroupWeekDay}
+        placeholder=""
+        onhideDropDown={props.onhideGroupWeekDayPopUp}
+      />
+      <CustomDropdown<ITimeZone>
+        isVisible={props.isShowTimeZonePopUp}
+        data={props.timeZonelist}
+        labelKey="timezone"
+        selectedItem={props.selectedTmeZone}
+        onSelect={props.handleSelectTimeDropDown}
+        placeholder=""
+        onhideDropDown={props.onPressHidetimeZonepopup}
+      />
 
       {props.screenShownumber === 1 ? (
         <PersonalDetailsSection
           peronalDetails={props.peronalDetails}
           showCalender={props.showCalender}
+          userInfo={props.userInfo}
           isImagePickerPopupVisible={props.isImagePickerPopupVisible}
           onChangeImagePressed={props.onChangeImagePressed}
           onImagePickerOpen={props.onImagePickerOpen}
@@ -1565,17 +2405,47 @@ const CompleteProfile = (props: IProps) => {
               onchangeTeacherProfileInputs={props.onchangeTeacherProfileInputs}
               onshowSubjectDropDown={props.onshowSubjectDropDown}
             />
-          ) : (
-            props.userInfo?.roleid === 2 &&
-            props.screenShownumber === 4 && (
-              <VideoProfile
-                videoInfoList={props.videoInfoList}
-                onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
-                openGallery={props.openGallery}
-                onpressDeleteThumbnail={props.onpressDeleteThumbnail}
-              />
-            )
-          )}
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 4 ? (
+            <VideoProfile
+              videoInfoList={props.videoInfoList}
+              onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
+              openGallery={props.openGallery}
+              onpressDeleteThumbnail={props.onpressDeleteThumbnail}
+            />
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 5 ? (
+            <Availabilitysection
+              availabiityList={props.availabiityList}
+              selectedTmeZone={props.selectedTmeZone}
+              isShowEndtimeSingle={props.isShowEndtimeSingle}
+              isShowStarttimeSingle={props.isShowStarttimeSingle}
+              endtimecurrentindexSingle={props.endtimecurrentindexSingle}
+              starttimecurrentindexSingle={props.starttimecurrentindexSingle}
+              endtimecurrentindexGroup={props.endtimecurrentindexGroup}
+              isShowEndtimeGroup={props.isShowEndtimeGroup}
+              isShowStarttimeGroup={props.isShowStarttimeGroup}
+              starttimecurrentindexGroup={props.starttimecurrentindexGroup}
+              onPressShowtimeZonepopup={props.onPressShowtimeZonepopup}
+              onPressEndTimeSingle={props.onPressEndTimeSingle}
+              onPressStartTimeSingle={props.onPressStartTimeSingle}
+              onSelectEndTimeSingle={props.onSelectEndTimeSingle}
+              onSelectStartTimeSingle={props.onSelectStartTimeSingle}
+              onPressEndTimeGroup={props.onPressEndTimeGroup}
+              onPressStartTimeGroup={props.onPressStartTimeGroup}
+              onSelectEndTimeGroup={props.onSelectEndTimeGroup}
+              onSelectStartTimeGroup={props.onSelectStartTimeGroup}
+              onDeleteGroupSlot={props.onDeleteGroupSlot}
+              onDeleteSingleSlot={props.onDeleteSingleSlot}
+              onPressAddAnotherGroup={props.onPressAddAnotherGroup}
+              onPressAddAnotherSingle={props.onPressAddAnotherSingle}
+              isShowSingleSlotsPopUp={props.isShowSingleSlotsPopUp}
+              singleSelectedWeekDay={props.singleSelectedWeekDay}
+              onPressSHowSlotsSingle={props.onPressSHowSlotsSingle}
+              onPressAddSlotSingle={props.onPressAddSlotSingle}
+              groupSelectedWeekDay={props.groupSelectedWeekDay}
+              onPressAddSlotGroup={props.onPressAddSlotGroup}
+              onPressSHowSlotsGroup={props.onPressSHowSlotsGroup}
+            />
+          ) : null}
         </ScrollView>
       )}
       <View
@@ -1601,7 +2471,7 @@ const CompleteProfile = (props: IProps) => {
           <CustomText
             fontSize={15}
             fontType="medium"
-            text={'Save and Next'}
+            text={props.buttonText}
             color={AppColors.white}
           />
         </TouchableOpacity>

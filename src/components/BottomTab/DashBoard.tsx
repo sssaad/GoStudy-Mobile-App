@@ -9,6 +9,7 @@ import {
   Text,
   Touchable,
   TouchableOpacity,
+  TextInput,
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -25,6 +26,8 @@ import moment from 'moment';
 import {
   IAllAssignment,
   IBookingTeacher,
+  IChild,
+  IChildPerformance,
   ICount,
   ITeacher,
   IUpcomminAssignment,
@@ -32,20 +35,33 @@ import {
 } from '../../@types/ApiInterfaces/IDashBoard';
 import {AppColors} from '../../constants/AppColors';
 import {AppMessages} from '../../constants/AppMessages';
-import {activeOpacity} from '../../constants/AppConstants';
+import {activeOpacity, borderRadius} from '../../constants/AppConstants';
 import {UserInfo} from 'react-native-agora';
+import Loader from '../common/reuseable/Loader';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
+import {CustomDropdown} from '../common/popups/GenderPopup';
+import * as Progress from 'react-native-progress';
 interface IProps
   extends IBanner,
     IUpcommingCard,
     IInfo,
     IUpcomingAssingment,
     ICourseInstrucotrs,
-    IUpcomingDeadlines {
+    IUpcomingDeadlines,
+    IChildProps {
   loading: boolean;
+  isShowChildDropDown: boolean;
   onpressVideo: (id: number) => void;
   onPressJoinSession: (item: IUpcommingSession) => void;
   onPressBookTeacher: () => void;
   onPressSideMenu: () => void;
+  handleSelectDropDownItem: (
+    field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
+    item: any,
+  ) => void;
+  onPressNotification: () => void;
+  onhideDropDownchild: () => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -67,16 +83,32 @@ interface ICourseInstrucotrs {
   bookedteachersList: IBookingTeacher[];
   userInfo: IUser | null;
 }
+interface IChildProps {
+  childList: ISelectedChild[];
+  isAddChild: boolean;
+  showChildEmailField: boolean;
+  childEmail: string;
+  childPerformance: IChildPerformance[];
+  selectedChild: ISelectedChild | null;
+  onShowChildDropDown: () => void;
+  onAddAnotherChild: () => void;
+  onHideChildAdd: () => void;
+  onpressaddChild: () => void;
+  onChangeChildEmail: (text: string) => void;
+  onPressSentinvite: () => void;
+}
 
 const Header = memo(
   ({
     userInfo,
     onPressBookTeacher,
     onPressSideMenu,
+    onPressNotification,
   }: {
     userInfo: IUser | null;
     onPressBookTeacher: () => void;
     onPressSideMenu: () => void;
+    onPressNotification: () => void;
   }) => (
     <View style={styles.headerConatiner}>
       <View style={styles.iconConatiner}>
@@ -121,11 +153,17 @@ const Header = memo(
             />
           </TouchableOpacity>
         )}
-        <Image
-          source={require('../../assets/images/home/notificationIcon.webp')}
-          style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
-          resizeMode="contain"
-        />
+        {userInfo?.roleid !== 4 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressNotification}>
+            <Image
+              source={require('../../assets/images/home/notificationIcon.webp')}
+              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   ),
@@ -431,21 +469,21 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
         <CustomText
           fontSize={18}
           text={
-            props.userInfo?.roleid === 3
-              ? 'Course Instructors'
-              : 'Enrolled Sessions'
+            props.userInfo?.roleid === 2
+              ? 'Enrolled Sessions'
+              : 'Course Instructors'
           }
           fontType={'semiBold'}
           color={AppColors.white}
         />
-        {props.bookedteachersList.length > 0 && (
+        {/* {props.bookedteachersList.length > 0 && (
           <CustomText
             fontSize={12}
             text={'See All'}
             fontType={'semiBold'}
             color="#0097EE"
           />
-        )}
+        )} */}
       </View>
       <FlatList
         style={{marginTop: normalizeHeight(15)}}
@@ -463,7 +501,7 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
               <Image
                 source={{
                   uri:
-                    props.userInfo?.roleid === 3
+                    props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
                       ? item.teacherimage
                       : item.studentimage,
                 }}
@@ -481,13 +519,14 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
                 fontSize={10}
                 fontType="regular"
                 text={
-                  props.userInfo?.roleid === 3
+                  props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
                     ? item.teachername
                     : item.studentname
                 }
                 style={{
                   marginTop: normalizeHeight(8),
                 }}
+                color={AppColors.white}
               />
             </View>
           );
@@ -519,43 +558,565 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
     </View>
   );
 });
+const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
+  const behaviourrating =
+    item.behaviour === 'Excellent'
+      ? 5
+      : item.behaviour === 'Satisfactory'
+      ? 3
+      : item.behaviour === 'Very Poor'
+      ? 2
+      : item.behaviour === 'Poor'
+      ? 1
+      : 0;
+  const engagmentrating =
+    item.behaviour === 'Excellent'
+      ? 5
+      : item.behaviour === 'Satisfactory'
+      ? 3
+      : item.behaviour === 'Very Poor'
+      ? 2
+      : item.behaviour === 'Poor'
+      ? 1
+      : 0;
+  const understandingrating =
+    item.behaviour === 'Excellent'
+      ? 5
+      : item.behaviour === 'Satisfactory'
+      ? 3
+      : item.behaviour === 'Very Poor'
+      ? 2
+      : item.behaviour === 'Poor'
+      ? 1
+      : 0;
+  const punctualityrating =
+    item.behaviour === 'Excellent'
+      ? 5
+      : item.behaviour === 'Satisfactory'
+      ? 3
+      : item.behaviour === 'Very Poor'
+      ? 2
+      : item.behaviour === 'Poor'
+      ? 1
+      : 0;
+  const finalrating =
+    item.behaviour === 'Excellent'
+      ? 5
+      : item.behaviour === 'Satisfactory'
+      ? 3
+      : item.behaviour === 'Very Poor'
+      ? 2
+      : item.behaviour === 'Poor'
+      ? 1
+      : 0;
+  return (
+    <View
+      style={{
+        width: normalizeWidth(360),
+        minHeight: normalizeHeight(200),
+        backgroundColor: AppColors.innerCardBg,
+        marginRight: normalizeHeight(15),
+        borderRadius: normalizeFont(8),
+        borderColor: AppColors.borderColor,
+        borderWidth: 0.9,
+        paddingHorizontal: normalizeWidth(15),
+        paddingVertical: normalizeHeight(15),
+      }}>
+      <View
+        style={{
+          width: '100%',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+        <CustomText
+          fontSize={14}
+          fontType="regular"
+          text={`By: ${item.teachername}`}
+          color={AppColors.white}
+        />
+        <CustomText
+          fontSize={14}
+          fontType="regular"
+          text={moment(item.created_at, 'YYYY-MM-DD').format('YYYY-MM-DD')}
+          color={AppColors.white}
+        />
+      </View>
+      <View
+        style={{width: '100%', alignItems: 'center', justifyContent: 'center'}}>
+        {/* <Progress.Circle size={30} indeterminate={true} /> */}
+        {/* <Progress.Circle
+          size={100}
+          progress={0.7}
+          showsText={true}
+          color="#4A90E2"
+          thickness={8}
+          borderWidth={0}
+          unfilledColor="#e0e0e0"
+          // formatText={(progress: any) => `${Math.round(progress * 100)}%`}
+        /> */}
+      </View>
+      {/* all message of start man view  */}
+      <View
+        style={{
+          width: '100%',
+          marginTop: normalizeHeight(20),
+        }}>
+        {/* start view  */}
+
+        <View
+          style={{
+            width: '100%',
+            marginTop: normalizeHeight(7),
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              // alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Behaviour: '}
+              color={AppColors.white}
+            />
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.behaviour}
+              color={AppColors.white}
+              style={{
+                marginRight: normalizeWidth(5),
+              }}
+            />
+            {[...Array(5)].map((_, index) => (
+              <Icon
+                key={index}
+                name={'star'}
+                size={normalizeFont(16)}
+                color={
+                  index < behaviourrating
+                    ? AppColors.darkYellow
+                    : AppColors.borderColor
+                }
+              />
+            ))}
+          </View>
+        </View>
+        {/* engagment */}
+        <View
+          style={{
+            width: '100%',
+            marginTop: normalizeHeight(7),
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              // alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Engagment: '}
+              color={AppColors.white}
+            />
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.behaviour}
+              color={AppColors.white}
+              style={{
+                marginRight: normalizeWidth(5),
+              }}
+            />
+            {[...Array(5)].map((_, index) => (
+              <Icon
+                key={index}
+                name={'star'}
+                size={normalizeFont(16)}
+                color={
+                  index < engagmentrating
+                    ? AppColors.darkYellow
+                    : AppColors.borderColor
+                }
+              />
+            ))}
+          </View>
+        </View>
+        {/* understanding  */}
+        <View
+          style={{
+            width: '100%',
+            marginTop: normalizeHeight(7),
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              // alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Understanding: '}
+              color={AppColors.white}
+            />
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.behaviour}
+              color={AppColors.white}
+              style={{
+                marginRight: normalizeWidth(5),
+              }}
+            />
+            {[...Array(5)].map((_, index) => (
+              <Icon
+                key={index}
+                name={'star'}
+                size={normalizeFont(16)}
+                color={
+                  index < understandingrating
+                    ? AppColors.darkYellow
+                    : AppColors.borderColor
+                }
+              />
+            ))}
+          </View>
+        </View>
+        {/* punctuality  */}
+        <View
+          style={{
+            width: '100%',
+            marginTop: normalizeHeight(7),
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              // alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Punctuality: '}
+              color={AppColors.white}
+            />
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.behaviour}
+              color={AppColors.white}
+              style={{
+                marginRight: normalizeWidth(5),
+              }}
+            />
+            {[...Array(5)].map((_, index) => (
+              <Icon
+                key={index}
+                name={'star'}
+                size={normalizeFont(16)}
+                color={
+                  index < punctualityrating
+                    ? AppColors.darkYellow
+                    : AppColors.borderColor
+                }
+              />
+            ))}
+          </View>
+        </View>
+        {/* final Grade */}
+        <View
+          style={{
+            width: '100%',
+            marginTop: normalizeHeight(7),
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              // alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Final Grade: '}
+              color={AppColors.white}
+            />
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={item.behaviour}
+              color={AppColors.white}
+              style={{
+                marginRight: normalizeWidth(5),
+              }}
+            />
+            {[...Array(5)].map((_, index) => (
+              <Icon
+                key={index}
+                name={'star'}
+                size={normalizeFont(16)}
+                color={
+                  index < finalrating
+                    ? AppColors.darkYellow
+                    : AppColors.borderColor
+                }
+              />
+            ))}
+          </View>
+        </View>
+        {/* decription */}
+        <View
+          style={{
+            width: '100%',
+            backgroundColor: AppColors.lightBlueText,
+            borderRadius: normalizeFont(4),
+            paddingHorizontal: normalizeWidth(10),
+            paddingVertical: normalizeHeight(5),
+            marginTop: normalizeHeight(15),
+          }}>
+          <CustomText
+            fontSize={12}
+            fontType="regular"
+            text={item.teacher_feedback}
+            color={AppColors.white}
+          />
+        </View>
+      </View>
+    </View>
+  );
+});
+const ChildSection = memo((props: IChildProps) => {
+  return (
+    <View
+      style={{
+        width: '100%',
+        paddingHorizontal: normalizeWidth(5),
+        marginTop: normalizeHeight(20),
+      }}>
+      <CustomText
+        fontSize={14}
+        fontType="regular"
+        text={'Selected Child'}
+        color={AppColors.white}
+        style={{
+          marginLeft: normalizeWidth(5),
+          marginBottom: normalizeHeight(15),
+        }}
+      />
+      {/* selcetd view  */}
+      <View style={styles.textInpuViews}>
+        <TouchableOpacity
+          style={styles.dropDownView}
+          activeOpacity={activeOpacity}
+          onPress={() => {
+            props.onShowChildDropDown();
+          }}>
+          <CustomText
+            fontSize={14}
+            fontType="regular"
+            text={
+              props.selectedChild?.childName
+                ? props.selectedChild?.childName
+                : ''
+            }
+            color={AppColors.white}
+          />
+          <Icon
+            name="arrow-drop-down"
+            size={normalizeFont(25)}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+      </View>
+      {!props.isAddChild ? (
+        <TouchableOpacity
+          onPress={props.onAddAnotherChild}
+          activeOpacity={activeOpacity}
+          style={{
+            width: normalizeWidth(200),
+            backgroundColor: AppColors.lightBlueText,
+            // height: normalizeHeight(40),
+            alignSelf: 'center',
+            marginTop: normalizeHeight(10),
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: normalizeHeight(7),
+            borderRadius: normalizeFont(8),
+          }}>
+          <CustomText
+            fontSize={12}
+            fontType="medium"
+            text={'Add  another child'}
+            color={AppColors.white}
+          />
+        </TouchableOpacity>
+      ) : (
+        <View
+          style={{
+            width: '100%',
+            paddingHorizontal: normalizeWidth(8),
+            marginTop: normalizeHeight(20),
+          }}>
+          <View
+            style={{
+              width: '100%',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="medium"
+              text={'Your Children'}
+              color={AppColors.white}
+            />
+            <TouchableOpacity
+              onPress={props.onHideChildAdd}
+              activeOpacity={activeOpacity}>
+              <Icon
+                name="close"
+                size={normalizeFont(18)}
+                color={AppColors.white}
+              />
+            </TouchableOpacity>
+          </View>
+          <CustomText
+            fontSize={12}
+            fontType="medium"
+            text={`These are your children's accounts. Add your children's email to view the progress.`}
+            color={AppColors.white}
+            style={{
+              marginTop: normalizeHeight(10),
+            }}
+          />
+          <View
+            style={{
+              width: '100%',
+              minHeight: normalizeHeight(200),
+              backgroundColor: AppColors.innerCardBg,
+              borderRadius: normalizeFont(7),
+              paddingVertical: normalizeHeight(20),
+              alignItems: 'center',
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="medium"
+              text={`Ready to add your child`}
+              color={AppColors.white}
+              style={{
+                marginTop: normalizeHeight(10),
+              }}
+            />
+            <CustomText
+              fontSize={12}
+              fontType="regular"
+              text={`Click 'add a child' to create a new account for your child or connect to an existing account`}
+              color={AppColors.white}
+              style={{
+                marginTop: normalizeHeight(10),
+                textAlign: 'center',
+                width: '80%',
+              }}
+            />
+            {props.showChildEmailField ? (
+              <>
+                <View
+                  style={{
+                    width: '80%',
+                    backgroundColor: AppColors.white,
+                    marginTop: normalizeHeight(10),
+                  }}>
+                  <TextInput
+                    value={props.childEmail}
+                    placeholder="Enter email"
+                    onChangeText={text => {
+                      props.onChangeChildEmail(text);
+                    }}
+                  />
+                </View>
+
+                <TouchableOpacity
+                  onPress={props.onPressSentinvite}
+                  activeOpacity={activeOpacity}
+                  style={{
+                    width: normalizeWidth(170),
+                    backgroundColor: AppColors.lightBlueText,
+                    // height: normalizeHeight(40),
+                    alignSelf: 'center',
+                    marginTop: normalizeHeight(25),
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    paddingVertical: normalizeHeight(7),
+                    borderRadius: normalizeFont(8),
+                  }}>
+                  <CustomText
+                    fontSize={12}
+                    fontType="medium"
+                    text={'Sent Invite'}
+                    color={AppColors.white}
+                  />
+                </TouchableOpacity>
+              </>
+            ) : (
+              <TouchableOpacity
+                onPress={props.onpressaddChild}
+                activeOpacity={activeOpacity}
+                style={{
+                  width: normalizeWidth(170),
+                  backgroundColor: AppColors.lightBlueText,
+                  // height: normalizeHeight(40),
+                  alignSelf: 'center',
+                  marginTop: normalizeHeight(25),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingVertical: normalizeHeight(7),
+                  borderRadius: normalizeFont(8),
+                }}>
+                <CustomText
+                  fontSize={12}
+                  fontType="medium"
+                  text={'Add a child'}
+                  color={AppColors.white}
+                />
+              </TouchableOpacity>
+            )}
+          </View>
+          <View></View>
+        </View>
+      )}
+
+      <FlatList
+        horizontal
+        contentContainerStyle={{
+          marginTop: normalizeHeight(30),
+        }}
+        data={props.childPerformance}
+        renderItem={({item}) => {
+          return <RenderChildPerformance item={item} />;
+        }}
+      />
+    </View>
+  );
+});
 
 const DashBoard = (props: IProps) => {
   return (
     <View style={styles.mainConatiner}>
-      {/* <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          marginVertical: 20,
-        }}>
-        <TouchableOpacity
-          onPress={() => {
-            props.onpressVideo(1);
-          }}>
-          <Text
-            style={{
-              fontSize: 30,
-            }}>
-            Teacher call
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => {
-            props.onpressVideo(2);
-          }}>
-          <Text
-            style={{
-              fontSize: 30,
-            }}>
-            Student call
-          </Text>
-        </TouchableOpacity>
-      </View> */}
       <Header
         userInfo={props.userInfo}
         onPressBookTeacher={props.onPressBookTeacher}
         onPressSideMenu={props.onPressSideMenu}
+        onPressNotification={props.onPressNotification}
+      />
+
+      <Loader loading={props.loading} isnotTransparent />
+      <CustomDropdown<ISelectedChild>
+        isVisible={props.isShowChildDropDown}
+        data={props.childList}
+        labelKey="childName"
+        selectedItem={props.selectedChild}
+        onSelect={props.handleSelectDropDownItem}
+        placeholder=""
+        onhideDropDown={props.onhideDropDownchild}
       />
       <ScrollView style={{marginBottom: 100}}>
         <View style={styles.innerConatiner}>
@@ -570,76 +1131,86 @@ const DashBoard = (props: IProps) => {
             }}>
             <InfoCard counts={props.counts} />
           </View>
-
+          <ChildSection
+            childList={props.childList}
+            isAddChild={props.isAddChild}
+            childEmail={props.childEmail}
+            showChildEmailField={props.showChildEmailField}
+            childPerformance={props.childPerformance}
+            selectedChild={props.selectedChild}
+            onShowChildDropDown={props.onShowChildDropDown}
+            onAddAnotherChild={props.onAddAnotherChild}
+            onHideChildAdd={props.onHideChildAdd}
+            onpressaddChild={props.onpressaddChild}
+            onChangeChildEmail={props.onChangeChildEmail}
+            onPressSentinvite={props.onPressSentinvite}
+          />
           {/* upcomming */}
-          <View style={styles.upComingContainer}>
-            <View style={styles.upCommingInnerContainer}>
-              <View>
-                <CustomText
-                  fontSize={14}
-                  text={'Upcoming Sessions'}
-                  fontType={'bold'}
-                  color={AppColors.lightBlueText}
-                />
-
-                {props.upcommingSessions.length > 0 && (
+          {props.userInfo?.roleid !== 4 && (
+            <View style={styles.upComingContainer}>
+              <View style={styles.upCommingInnerContainer}>
+                <View>
                   <CustomText
                     fontSize={14}
-                    text={moment(
-                      props.upcommingSessions[0]?.bookdate,
-                      'YYYY-MM-DD',
-                    ).format('D MMM YYYY, dddd')}
+                    text={'Upcoming Sessions'}
                     fontType={'bold'}
-                    color="#908F8C"
-                    style={{marginTop: normalizeHeight(5)}}
+                    color={AppColors.lightBlueText}
                   />
-                )}
-              </View>
-              {/* <Image
-                source={require('../assets/images/home/calender.webp')}
-                style={{
-                  width: normalizeWidth(115),
-                  height: normalizeHeight(24),
-                }}
-              /> */}
-            </View>
-            <FlatList
-              data={props.upcommingSessions}
-              contentContainerStyle={{marginTop: normalizeHeight(24)}}
-              renderItem={({item, index}) => (
-                <UpCommingsessionCard
-                  item={item}
-                  index={index}
-                  onPressJoinSession={props.onPressJoinSession}
-                />
-              )}
-              keyExtractor={(item, index) => index.toString()}
-              ListEmptyComponent={() => {
-                return (
-                  <View
-                    style={{
-                      width: '100%',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      minHeight: normalizeHeight(300),
-                    }}>
+
+                  {props.upcommingSessions.length > 0 && (
                     <CustomText
                       fontSize={14}
-                      text={
-                        props.userInfo?.roleid === 3
-                          ? AppMessages.noSession
-                          : AppMessages.noassignedSession
-                      }
+                      text={moment(
+                        props.upcommingSessions[0]?.bookdate,
+                        'YYYY-MM-DD',
+                      ).format('D MMM YYYY, dddd')}
                       fontType={'bold'}
-                      color={AppColors.white}
+                      color="#908F8C"
+                      style={{marginTop: normalizeHeight(5)}}
                     />
-                  </View>
-                );
-              }}
-            />
-          </View>
+                  )}
+                </View>
+              </View>
+              <FlatList
+                data={props.upcommingSessions}
+                contentContainerStyle={{marginTop: normalizeHeight(24)}}
+                renderItem={({item, index}) => (
+                  <UpCommingsessionCard
+                    item={item}
+                    index={index}
+                    onPressJoinSession={props.onPressJoinSession}
+                  />
+                )}
+                keyExtractor={(item, index) => index.toString()}
+                ListEmptyComponent={() => {
+                  return (
+                    <View
+                      style={{
+                        width: '100%',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        minHeight: normalizeHeight(300),
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        text={
+                          props.userInfo?.roleid === 3
+                            ? AppMessages.noSession
+                            : AppMessages.noassignedSession
+                        }
+                        fontType={'bold'}
+                        color={AppColors.white}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          )}
           {/* upcoming deadlines  */}
+          {/* {props.userInfo?.roleid !== 4 && ( */}
           <UpcomingDeadlines allAssignments={props.allAssignments} />
+          {/* )} */}
           {/*  Course Instrucutor*/}
           <CourseInsctructor
             bookedteachersList={props.bookedteachersList}
@@ -771,6 +1342,22 @@ const styles = StyleSheet.create({
     flex: 1,
     // backgroundColor: 'rgba(0, 0, 0, 0.85)',
     backgroundColor: AppColors.parentbg,
+  },
+  textInpuViews: {
+    marginBottom: normalizeHeight(15),
+    backgroundColor: AppColors.innerCardBg,
+    borderRadius: borderRadius,
+  },
+  dropDownView: {
+    borderColor: '#E6E6E6',
+    borderWidth: 1,
+    paddingLeft: normalizeWidth(13),
+    paddingRight: normalizeWidth(13),
+    paddingVertical: normalizeHeight(15),
+    borderRadius: borderRadius,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 });
 

@@ -5,26 +5,28 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {ITeachersProfile} from '../@types/ApiInterfaces/IBookTeachers';
-import SimpleHeader from './common/SimpleHeader';
-import {IsimpleHeader} from '../@types/CommonTypes';
+import {ITeachersProfile} from '../../@types/ApiInterfaces/IBookTeachers';
+import SimpleHeader from '../common/SimpleHeader';
+import {IsimpleHeader} from '../../@types/CommonTypes';
 import {memo} from 'react';
 import {
   imageAspectHeight,
   normalizeFont,
   normalizeHeight,
   normalizeWidth,
-} from '../utils/CommonFunctions';
-import {AppColors} from '../constants/AppColors';
-import CustomText from './common/reuseable/CustomText';
-import Loader from './common/reuseable/Loader';
-import {activeOpacity} from '../constants/AppConstants';
+} from '../../utils/CommonFunctions';
+import {AppColors} from '../../constants/AppColors';
+import CustomText from '../common/reuseable/CustomText';
+import Loader from '../common/reuseable/Loader';
+import {activeOpacity} from '../../constants/AppConstants';
 interface IBookTeachers extends IsimpleHeader {
   loading: boolean;
   teacherProfilesList: ITeachersProfile[];
+  onPressBook: (item: ITeachersProfile) => void;
 }
 interface IRenderProps {
   item: ITeachersProfile;
+  onPressBook: (item: ITeachersProfile) => void;
 }
 const RenderTeacherProfile = memo((props: IRenderProps) => {
   return (
@@ -165,7 +167,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 marginTop: normalizeHeight(10),
               }}>
               <Image
-                source={require('../assets/images/bookteacher/wallet.webp')}
+                source={require('../../assets/images/bookteacher/wallet.webp')}
                 resizeMode="contain"
                 style={{
                   width: normalizeWidth(35),
@@ -206,7 +208,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 marginTop: normalizeHeight(17),
               }}>
               <Image
-                source={require('../assets/images/bookteacher/stars.webp')}
+                source={require('../../assets/images/bookteacher/stars.webp')}
                 resizeMode="contain"
                 style={{
                   width: normalizeWidth(35),
@@ -286,6 +288,9 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
               justifyContent: 'center',
               paddingVertical: normalizeHeight(4),
             }}
+            onPress={() => {
+              props.onPressBook(props.item);
+            }}
             activeOpacity={activeOpacity}>
             <CustomText
               fontSize={14}
@@ -310,7 +315,9 @@ const BookTeacher = (props: IBookTeachers) => {
           paddingBottom: normalizeHeight(60),
         }}
         renderItem={({item}) => {
-          return <RenderTeacherProfile item={item} />;
+          return (
+            <RenderTeacherProfile item={item} onPressBook={props.onPressBook} />
+          );
         }}
       />
     </View>

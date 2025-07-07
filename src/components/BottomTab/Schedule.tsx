@@ -19,6 +19,7 @@ import {
 import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
 import {AppColors} from '../../constants/AppColors';
+import {IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
 
 interface Session {
   bookingid: number;
@@ -31,6 +32,7 @@ interface DayBoxProps {
   dayOfWeek: string;
   sessions: Session[];
   onScrollStateChange?: (scrollEnabled: boolean) => void;
+  onPressJoinSession?: (id: number) => void;
 }
 
 interface Iprops {
@@ -43,6 +45,7 @@ interface Iprops {
   openPicker: () => void;
   closePicker: () => void;
   onSelectMonth: (month: Moment) => void;
+  onPressJoinSession: (id: number) => void;
 }
 
 const screenWidth = Dimensions.get('window').width;
@@ -56,6 +59,7 @@ const DayBox: React.FC<DayBoxProps> = ({
   dayOfWeek,
   sessions,
   onScrollStateChange,
+  onPressJoinSession,
 }) => (
   <View style={styles.dayBox}>
     <Text style={styles.dayOfWeek}>{dayOfWeek}</Text>
@@ -72,9 +76,15 @@ const DayBox: React.FC<DayBoxProps> = ({
         onTouchStart={() => onScrollStateChange?.(false)}
         onTouchEnd={() => onScrollStateChange?.(true)}>
         {sessions.map((s, index) => (
-          <View key={index} style={styles.subjectBox}>
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={() => {
+              onPressJoinSession?.(s.bookingid);
+            }}
+            key={index}
+            style={styles.subjectBox}>
             <Text style={styles.subjectText}>{s.subjectname}</Text>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
     </View>
@@ -121,15 +131,36 @@ const Schedule = (props: Iprops) => {
         />
 
         <View style={styles.grid}>
-          {props.scheduleList.map((day, idx) => (
-            <DayBox
-              key={idx}
-              date={day.date}
-              dayOfWeek={day.dayOfWeek}
-              sessions={day.sessions}
-              onScrollStateChange={props.setParentScrollEnabled}
-            />
-          ))}
+          {props.scheduleList.length > 0 ? (
+            <>
+              {props.scheduleList.map((day, idx) => (
+                <DayBox
+                  key={idx}
+                  date={day.date}
+                  dayOfWeek={day.dayOfWeek}
+                  sessions={day.sessions}
+                  onScrollStateChange={props.setParentScrollEnabled}
+                  onPressJoinSession={props.onPressJoinSession}
+                />
+              ))}
+            </>
+          ) : (
+            <View
+              style={{
+                width: '100%',
+                alignSelf: 'center',
+
+                marginTop: normalizeHeight(200),
+              }}>
+              <CustomText
+                fontSize={normalizeFont(17)}
+                fontType="semiBold"
+                style={{textAlign: 'center'}}
+                text={'No schedules available at the moment.'}
+                color={AppColors.white}
+              />
+            </View>
+          )}
         </View>
       </ScrollView>
     </View>

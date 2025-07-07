@@ -1,8 +1,13 @@
 import {
   IallAssignmentResponse,
+  IBookingTeachersParentResponse,
   IBookingTeachersResponse,
+  IBookTeacherProfileResponse,
   ICountResponse,
   IMessageListResponse,
+  IParentAllPerformaceResponse,
+  IParentChildsResponse,
+  ITeacherRatingResponse,
   IUpCommingSessionResponse,
   IUpcoomingAssignmentResponse,
   IUserProfileResponse,
@@ -64,5 +69,40 @@ export const messagesServices = async (data: {}) => {
     Apinames.getLookUpData,
     data,
   );
+  return response;
+};
+
+export const teacherRatingServices = async (data: {}) => {
+  let {data: response}: {data: ITeacherRatingResponse} = await postRequest(
+    Apinames.teacherRating,
+    data,
+  );
+  return response;
+};
+
+export const teacherProfilebookService = async (data: {}) => {
+  let {data: response}: {data: IBookTeacherProfileResponse} = await postRequest(
+    Apinames.teacherProfile,
+    data,
+  );
+  return response;
+};
+
+export const bookTeacherParentService = async (data: {}) => {
+  let {data: response}: {data: IBookingTeachersParentResponse} =
+    await postRequest(Apinames.bookTeachers, data);
+  return response;
+};
+export const getParentRequestService = async (data: {}) => {
+  let {data: response}: {data: IParentChildsResponse} = await postRequest(
+    Apinames.getParentRequest,
+    data,
+  );
+  return response;
+};
+
+export const getallperformanceService = async (data: {}) => {
+  let {data: response}: {data: IParentAllPerformaceResponse} =
+    await postRequest(Apinames.allPerfomance, data);
   return response;
 };

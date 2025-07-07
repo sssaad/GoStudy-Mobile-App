@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
-import BookTeacher from '../components/BookTeacher';
-import {teacherProfilesService} from '../services/bookingTeacherServices';
-import {ITeachersProfile} from '../@types/ApiInterfaces/IBookTeachers';
-import {MainStackScreenProps} from '../@types/NavigationTypes';
+import BookTeacher from '../../../components/bookTeacher/BookTeacher';
+import {teacherProfilesService} from '../../../services/bookingTeacherServices';
+import {ITeachersProfile} from '../../../@types/ApiInterfaces/IBookTeachers';
+import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 
 const BookTeacherScreen = ({
   navigation,
@@ -29,12 +29,19 @@ const BookTeacherScreen = ({
   const onPressBack = () => {
     navigation.goBack();
   };
+  const onPressBook = (item: ITeachersProfile) => {
+    navigation.navigate('BookTeacherProfile', {
+      teacherId: item.userid,
+      selectedTeacher: item,
+    });
+  };
 
   return (
     <BookTeacher
       loading={loading}
       teacherProfilesList={teacherProfilesList}
       onPressBack={onPressBack}
+      onPressBook={onPressBook}
     />
   );
 };

@@ -1,6 +1,7 @@
 import {NavigatorScreenParams} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {IUpcommingSession} from './ApiInterfaces/IDashBoard';
+import {IMessage, IUpcommingSession} from './ApiInterfaces/IDashBoard';
+import {ITeachersProfile} from './ApiInterfaces/IBookTeachers';
 
 export type RootStackParamList = {
   Walkthrough: undefined;
@@ -18,8 +19,21 @@ export type RootStackParamList = {
   BookTeacher: undefined;
   PaymentRecords: undefined;
   SideMenu: undefined;
-  CompleteProfile: undefined;
+  CompleteProfile: {
+    isFromLogin: boolean;
+  };
   Splash: undefined;
+  Payment: {
+    item: ITeachersProfile;
+  };
+  BookTeacherProfile: {
+    teacherId: number;
+    selectedTeacher: ITeachersProfile;
+  };
+  Notification: undefined;
+  Chat: {
+    user: IMessage;
+  };
 };
 
 export type BottomStackParamList = {

@@ -1,3 +1,5 @@
+import {IBookTeacherAvailability} from './ApiInterfaces/IDashBoard';
+
 export interface ILoader {
   loading: boolean;
   isnotTransparent?: boolean;
@@ -79,4 +81,23 @@ export interface IImagepickerCommon {
   onChangeImagePressed: (flat: number) => void;
   onImagePickerOpen: () => void;
   onImagePickerPopupClose: () => void;
+}
+
+export type IWeekDay =
+  | 'Monday'
+  | 'Tuesday'
+  | 'Wednesday'
+  | 'Thursday'
+  | 'Friday'
+  | 'Saturday'
+  | 'Sunday';
+
+export interface ISlots {
+  day: IWeekDay;
+  slots: IBookTeacherAvailability[];
+}
+
+export interface IcurrentTimeIndex {
+  index: number;
+  subIndex: number;
 }

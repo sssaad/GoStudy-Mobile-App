@@ -40,7 +40,6 @@ export const postRequest = async (endPoint: string, data: {}) => {
     data: update,
     timeout: requestTimeout,
   });
-
   return response;
 };
 
@@ -75,7 +74,6 @@ export const postRequestFormData = async (endPoint: string, data: any) => {
     formData.append(key, data[key]);
   });
 
-  console.log('Check form data ', formData);
   const response = await axios.post(`${baseUrl}${endPoint}`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
@@ -102,7 +100,6 @@ export const postRequestFormDataImages = async (
   //   formData.append(key, data[key]);
   // });
 
-  console.log('Check form data ', formData);
   const response = await axios.post(`${baseUrl}${endPoint}`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',

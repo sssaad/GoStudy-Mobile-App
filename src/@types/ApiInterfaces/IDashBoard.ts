@@ -128,6 +128,12 @@ export interface IBookingTeachersData {
   student_data?: IBookingTeacher[];
 }
 
+export interface IBookingTeachersParentResponse extends Icommon {
+  data: {
+    bookingteachers: IBookingTeacher[];
+  };
+}
+
 export interface IBookingTeacher {
   bookingid: number;
   bookdate: string;
@@ -175,9 +181,30 @@ export interface IUserProfileData {
   profile: IUserProfile[];
   educationdeails: IEducationDetail[];
   certifications: ICertification[];
-  teacheravailability: ITimeZone[];
+  teacheravailability: Iavailability[];
   teachingprofile: ITeachingProfileinProfile[];
   video: IVideoProfile[];
+}
+
+export interface Iavailability {
+  createdby: string;
+  createddate: string;
+  day: string;
+  deleted: string;
+  id: string;
+  isGroup: string;
+  modifiedby: string;
+  modifieddate: string;
+  noofParticipants: string;
+  timefrom: string;
+  timeto: string;
+  timezoneid: string;
+  userid: string;
+}
+
+export interface IGroupedAvailability {
+  day: string;
+  slots: Iavailability[];
 }
 
 export interface IUserProfile {
@@ -302,4 +329,84 @@ export interface IVideoProfile {
   modifiedby: string;
   modifieddate: string;
   deleted: string;
+}
+
+export interface ITeacherRatingResponse extends Icommon {
+  data: ITeacherRating[];
+}
+
+export interface ITeacherRating {
+  id: number;
+  bookingid: number;
+  teacherid: number;
+  studentid: number;
+  rating: number;
+  review: string;
+  created_at: string;
+  studentname: string;
+  imagepath: string;
+}
+
+export interface IBookTeacherProfileResponse extends Icommon {
+  data: IBookTeacherProfile;
+}
+
+export interface IBookTeacherProfile {
+  profile: IUserProfile[];
+  educationdeails: IEducationDetail[];
+  certifications: ICertification[];
+  teacheravailability: IBookTeacherAvailability[];
+  teachingprofile: ITeachingProfileinProfile[];
+  video: IVideoProfile[];
+}
+
+export interface IBookTeacherAvailability {
+  id: string;
+  userid: string;
+  timezoneid: string;
+  day: string;
+  timefrom: string;
+  timeto: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string;
+  modifieddate: string;
+  deleted: string;
+  isGroup: string;
+  noofParticipants: string;
+}
+
+export interface IParentChildsResponse extends Icommon {
+  data: {
+    student_data: IChild[];
+  };
+}
+
+export interface IChild {
+  userid: number;
+  firstname: string;
+  lastname: string;
+  request_id: number;
+  status: string;
+}
+
+export interface IParentAllPerformaceResponse extends Icommon {
+  data: IChildPerformance[];
+}
+
+export interface IChildPerformance {
+  id: number;
+  sessionid: number;
+  studentid: number;
+  teacherid: number;
+  punctuality: string;
+  engagement: string;
+  behaviour: string;
+  understanding: string;
+  final_class_grade: string;
+  teacher_feedback: string;
+  created_at: string;
+  teachername: string;
+  studentname: string;
+  studentimage: string;
 }

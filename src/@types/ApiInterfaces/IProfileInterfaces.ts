@@ -60,3 +60,8 @@ export interface ITimeZone {
   id: string;
   timezone: string;
 }
+
+export interface ISelectedChild {
+  id: string;
+  childName: string;
+}
