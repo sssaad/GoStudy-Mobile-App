@@ -643,18 +643,23 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
         />
       </View>
       <View
-        style={{width: '100%', alignItems: 'center', justifyContent: 'center'}}>
+        style={{
+          width: '100%',
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginTop: normalizeHeight(20),
+        }}>
         {/* <Progress.Circle size={30} indeterminate={true} /> */}
-        {/* <Progress.Circle
-          size={100}
+        <Progress.Circle
+          size={normalizeFont(60)}
           progress={0.7}
-          showsText={true}
+          // showsText={true}
           color="#4A90E2"
-          thickness={8}
-          borderWidth={0}
+          thickness={5}
+          borderWidth={1}
           unfilledColor="#e0e0e0"
           // formatText={(progress: any) => `${Math.round(progress * 100)}%`}
-        /> */}
+        />
       </View>
       {/* all message of start man view  */}
       <View
