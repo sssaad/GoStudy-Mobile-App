@@ -56,6 +56,7 @@ let languagesapicall = 0;
 let levelsapicall = 0;
 let timezonesApicall = 0;
 let subjectsApicall = 0;
+let peronalDetailsParent: IUserProfile | null = null;
 const deegreTypelist = [
   {
     id: '1',
@@ -247,22 +248,19 @@ const CompleteProfileScreen = ({
       subjectsApicall = 0;
     };
   }, []);
-  const handleInitialization = () => {
+  const handleInitialization = async () => {
     try {
       setLoading(true);
       if (userInfo?.roleid === 4) {
         setButtonText('Save');
       }
+      await getUserProfile();
       let promise: Promise<any>[] = [];
-      // if (!userProfile) {
-      promise.push(getUserProfile());
-      // } else {
-      //   handleUserInfo();
-      // }
       promise.push(getLanguages());
       promise.push(getNationalities());
       promise.push(getLevels());
       Promise.all(promise).finally(() => {
+        setPersonalDetails(peronalDetailsParent);
         setLoading(false);
       });
     } catch (error) {}
@@ -271,7 +269,7 @@ const CompleteProfileScreen = ({
     try {
       let data = {tablename: 'subjects'};
       const response = await subjectsService(data);
-      console.log('reposne of subjects ::::', response);
+      // console.log('reposne of subjects ::::', response);
       if (response.statusCode === 200) {
         setSubjects(response.data);
         if (!isFromLogin && userProfile?.teachingprofile) {
@@ -318,10 +316,10 @@ const CompleteProfileScreen = ({
         teacherid: userInfo?.id!,
       };
       const response = await userProfileService(data);
-      // console.log('Response of user  profile ', response);
+      console.log('Response of user  profile ', response);
       if (response.statusCode == 200) {
         updateUserProfile(response.data);
-        setPersonalDetails(response.data.profile[0]);
+        peronalDetailsParent = response.data.profile[0];
       }
     } catch (error) {
       console.log('Erorr arises on getting user profile');
@@ -340,14 +338,11 @@ const CompleteProfileScreen = ({
             item => item.id === userProfile?.profile[0].languageid.toString(),
           );
           if (find) {
-            setPersonalDetails(prev => {
-              if (!prev) return prev;
-
-              return {
-                ...prev,
-                language: find.language,
-              };
-            });
+            let update: IUserProfile = {
+              ...peronalDetailsParent!,
+              language: find.language,
+            };
+            peronalDetailsParent = update;
           }
         }
         setLanguages(response.data);
@@ -369,23 +364,20 @@ const CompleteProfileScreen = ({
         tablename: 'nationalities',
       };
       const response = await nationalitiesService(data);
-      console.log('Reoosne of  nationnalities::', response);
+      // console.log('Reoosne of  nationnalities::', response);
       if (response.statusCode === 200) {
+        console.log('+++', userProfile?.profile[0]?.nationalityid);
         if (!isFromLogin && userProfile?.profile[0]?.nationalityid) {
           const find = response.data.find(
             item =>
               item.id === userProfile?.profile[0].nationalityid?.toString(),
           );
-          // console.log('check find ::::', find);
           if (find) {
-            setPersonalDetails(prev => {
-              if (!prev) return prev;
-
-              return {
-                ...prev,
-                nationality: find.nationality,
-              };
-            });
+            let update: IUserProfile = {
+              ...peronalDetailsParent!,
+              nationality: find.nationality,
+            };
+            peronalDetailsParent = update;
           }
         }
 
@@ -415,14 +407,11 @@ const CompleteProfileScreen = ({
             item => item.id === userProfile?.profile[0].levelid.toString(),
           );
           if (find) {
-            setPersonalDetails(prev => {
-              if (!prev) return prev;
-
-              return {
-                ...prev,
-                level: find.level,
-              };
-            });
+            let update: IUserProfile = {
+              ...peronalDetailsParent!,
+              level: find.level,
+            };
+            peronalDetailsParent = update;
           }
         }
         setLevels(response.data);
@@ -1929,7 +1918,9 @@ const CompleteProfileScreen = ({
         showToast('Please fill in all required fields before continuing.');
       }
     } else if (screenShownumber === 2) {
-      setButtonText('Save');
+      if (userInfo?.roleid === 3) {
+        setButtonText('Save');
+      }
       const check = educationalDetails.every(item => {
         if (
           (item.degree && item.degreetype,

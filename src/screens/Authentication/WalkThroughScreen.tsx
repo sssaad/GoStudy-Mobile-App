@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.parentbg,
   },
   errorText: {
-    color: AppColors.white,
+    color: AppColors.black,
     fontFamily: Fonts.medium,
     fontSize: 16,
     width: '90%',

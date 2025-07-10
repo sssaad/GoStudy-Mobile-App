@@ -34,11 +34,11 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
       style={{
         width: normalizeWidth(440),
         minHeight: normalizeHeight(150),
-        backgroundColor: AppColors.backgorundColor,
+        // backgroundColor: AppColors.backgorundColor,
         marginTop: normalizeHeight(25),
         paddingVertical: normalizeHeight(10),
         paddingHorizontal: normalizeWidth(15),
-        elevation: 3,
+        elevation: 1,
       }}>
       <View
         style={{
@@ -81,7 +81,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   marginTop: normalizeHeight(6),
                   width: normalizeWidth(160),
                 }}
-                color={AppColors.lightBlueText}
+                color={AppColors.black}
               />
               <CustomText
                 fontSize={13}
@@ -90,7 +90,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 style={{
                   width: normalizeWidth(160),
                 }}
-                color={AppColors.white}
+                color={AppColors.black}
               />
             </View>
             <View
@@ -112,7 +112,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                     lineHeight: normalizeFont(18),
                     width: normalizeWidth(110),
                   }}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
 
                 <CustomText
@@ -123,7 +123,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                     marginLeft: normalizeWidth(20),
                     lineHeight: normalizeFont(18),
                   }}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
               </View>
               <View
@@ -138,7 +138,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   style={{
                     width: normalizeWidth(90),
                   }}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
 
                 <CustomText
@@ -149,7 +149,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                     width: normalizeWidth(90),
                     marginLeft: normalizeWidth(20),
                   }}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
               </View>
             </View>
@@ -195,7 +195,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                     marginTop: normalizeHeight(5),
                   }}
                   numberOfLines={1}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
               </View>
             </View>
@@ -225,7 +225,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   text={props.item.average_rating ?? '0.0'}
                   lineHeight={normalizeFont(14)}
                   numberOfLines={1}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
                 <CustomText
                   fontSize={11}
@@ -237,7 +237,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                     width: normalizeWidth(65),
                   }}
                   numberOfLines={1}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
               </View>
             </View>
@@ -257,7 +257,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
           style={{
             marginTop: normalizeHeight(10),
           }}
-          color={AppColors.lightBlueText}
+          color={AppColors.black}
         />
         <View
           style={{
@@ -275,7 +275,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
               fontType="light"
               text={props.item.intro ?? ''}
               lineHeight={normalizeFont(14)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </View>
 

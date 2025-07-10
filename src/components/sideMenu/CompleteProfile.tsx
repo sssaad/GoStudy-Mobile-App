@@ -277,6 +277,7 @@ interface IRenderavailabiltyGroupCommon {
   ) => void;
 }
 const PersonalDetailsSection = memo((props: IPersonalDetails) => {
+  console.log('PPPPPPP', props.peronalDetails);
   return (
     <View style={styles.innerContainer}>
       <View style={styles.detailsView}>
@@ -301,7 +302,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
           <CustomText
             text="Personal Information"
             fontSize={normalizeFont(18)}
-            color={AppColors.lightBlueText}
+            color={AppColors.mainHeading}
             fontType="medium"
             style={{
               marginBottom: normalizeHeight(28),
@@ -405,12 +406,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.country
                         : 'Pakistan'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <Icon
                     name="arrow-drop-down"
                     size={normalizeFont(25)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -430,12 +431,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.nationality
                         : 'Nationality'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <Icon
                     name="arrow-drop-down"
                     size={normalizeFont(25)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -453,12 +454,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.dob
                         : 'Date of Birth'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <FontAwsome
                     name="calendar"
                     size={normalizeFont(15)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -490,12 +491,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.gender
                         : 'Gender'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <Icon
                     name="arrow-drop-down"
                     size={normalizeFont(25)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -516,12 +517,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.language
                         : 'Language'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <Icon
                     name="arrow-drop-down"
                     size={normalizeFont(25)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -541,12 +542,12 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                         ? props.peronalDetails?.level
                         : 'Level'
                     }
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <Icon
                     name="arrow-drop-down"
                     size={normalizeFont(25)}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               </View>
@@ -606,12 +607,12 @@ const RenderEducationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.degreetype ? item.degreetype : 'Select Degree'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <Icon
               name="arrow-drop-down"
               size={normalizeFont(25)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -673,12 +674,12 @@ const RenderEducationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.startdate ? item.startdate : 'YYYY/MM/DD'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <FontAwsome
               name="calendar"
               size={normalizeFont(15)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -707,12 +708,12 @@ const RenderEducationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.enddate ? item.enddate : 'YYYY/MM/DD'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <FontAwsome
               name="calendar"
               size={normalizeFont(15)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -747,7 +748,7 @@ const EducationalDetails = memo((props: IEducationDetails) => {
           <CustomText
             text="Educational  Details"
             fontSize={normalizeFont(18)}
-            color={AppColors.lightBlueText}
+            color={AppColors.mainHeading}
             fontType="medium"
           />
           <TouchableOpacity
@@ -840,12 +841,12 @@ const RenderCertificationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.type ? item.type : 'Select Type'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <Icon
               name="arrow-drop-down"
               size={normalizeFont(25)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -907,12 +908,12 @@ const RenderCertificationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.startdate ? item.startdate : 'YYYY/MM/DD'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <FontAwsome
               name="calendar"
               size={normalizeFont(15)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -941,12 +942,12 @@ const RenderCertificationDEtails = memo(
               fontSize={14}
               fontType="regular"
               text={item.enddate ? item.enddate : 'YYYY/MM/DD'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <FontAwsome
               name="calendar"
               size={normalizeFont(15)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -974,7 +975,6 @@ const RenderCertificationDEtails = memo(
   },
 );
 const CerificationsDetails = memo((props: ICertificationDetails) => {
-  console.log('Check ppp::', props.certificationlist);
   return (
     <View style={styles.innerContainer}>
       <View style={styles.userInformationView}>
@@ -982,7 +982,7 @@ const CerificationsDetails = memo((props: ICertificationDetails) => {
           <CustomText
             text="Certifications"
             fontSize={normalizeFont(18)}
-            color={AppColors.lightBlueText}
+            color={AppColors.mainHeading}
             fontType="medium"
           />
           <TouchableOpacity
@@ -1056,7 +1056,6 @@ const RenderTeachingProfile = memo(
     item: ITeachingProfileinProfile;
     index: number;
   } & IRenderTeachingProfile) => {
-    console.log('check item::', item);
     return (
       <>
         <View style={styles.textInpuViews}>
@@ -1070,12 +1069,12 @@ const RenderTeachingProfile = memo(
               fontSize={14}
               fontType="regular"
               text={item.subjectName ? item.subjectName : 'Select Type'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <Icon
               name="arrow-drop-down"
               size={normalizeFont(25)}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </TouchableOpacity>
         </View>
@@ -1084,6 +1083,7 @@ const RenderTeachingProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Introduce Yourself"
@@ -1118,6 +1118,7 @@ const RenderTeachingProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Teaching Experience"
@@ -1152,11 +1153,12 @@ const RenderTeachingProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Motivate Potential Students"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1186,11 +1188,12 @@ const RenderTeachingProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Write a Catchy Headline"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1245,7 +1248,7 @@ const TeachingProfile = memo((props: ITeachingProfile) => {
           <CustomText
             text="Teaching Profile"
             fontSize={normalizeFont(18)}
-            color={AppColors.lightBlueText}
+            color={AppColors.mainHeading}
             fontType="medium"
             style={{width: '100%'}}
           />
@@ -1288,14 +1291,14 @@ const RenderVideoProfile = memo(
         <CustomText
           text="Please add a horizontal video intro of upto 2 mins."
           fontSize={normalizeFont(16)}
-          color={AppColors.white}
+          color={AppColors.black}
           fontType="medium"
           style={{width: '100%'}}
         />
         <CustomText
           text="Introduce yourself to your students in same language as your course offers."
           fontSize={normalizeFont(14)}
-          color={AppColors.white}
+          color={AppColors.black}
           fontType="medium"
           style={{
             width: '80%',
@@ -1360,11 +1363,12 @@ const RenderVideoProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Or paste a link to your video"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1394,11 +1398,12 @@ const RenderVideoProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Upload a thumbnail (optional)"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1466,7 +1471,7 @@ const RenderVideoProfile = memo(
               <FontAwsome
                 name="trash"
                 size={normalizeFont(24)}
-                color={AppColors.white}
+                color={AppColors.black}
               />
             </TouchableOpacity>
           </View>
@@ -1476,6 +1481,7 @@ const RenderVideoProfile = memo(
           style={{
             ...styles.textInpuViews,
             backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
           }}>
           <CustomText
             text="Write a short description (optional)"
@@ -1526,7 +1532,7 @@ const VideoProfile = memo((props: IIVideoProfile) => {
           <CustomText
             text="Video Introduction"
             fontSize={normalizeFont(18)}
-            color={AppColors.lightBlueText}
+            color={AppColors.mainHeading}
             fontType="medium"
             style={{width: '100%'}}
           />
@@ -1579,7 +1585,7 @@ const RenderAvailabiltySingle = memo((props: IRenderavailabiltySingle) => {
                     <CustomText
                       text={subItem.day}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.black}
                       fontType="medium"
                       style={{width: '100%'}}
                     />
@@ -1636,7 +1642,7 @@ const RenderAvailabiltySingle = memo((props: IRenderavailabiltySingle) => {
                         fontSize={14}
                         fontType="regular"
                         text={'Delete'}
-                        color={AppColors.white}
+                        color={AppColors.black}
                       />
                     </TouchableOpacity>
                   </View>
@@ -1669,14 +1675,14 @@ const RenderAvailabiltySingle = memo((props: IRenderavailabiltySingle) => {
                     <CustomText
                       text={moment(subItem.timefrom, 'HH:mm').format('hh:mm A')}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.black}
                       fontType="medium"
                     />
 
                     <Feather
                       name="clock"
                       size={normalizeFont(16)}
-                      color={AppColors.white}
+                      color={AppColors.black}
                     />
                   </TouchableOpacity>
                   {props.isShowStarttimeSingle &&
@@ -1722,14 +1728,14 @@ const RenderAvailabiltySingle = memo((props: IRenderavailabiltySingle) => {
                     <CustomText
                       text={moment(subItem.timeto, 'HH:mm').format('hh:mm A')}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.black}
                       fontType="medium"
                     />
 
                     <Feather
                       name="clock"
                       size={normalizeFont(16)}
-                      color={AppColors.white}
+                      color={AppColors.black}
                     />
                   </TouchableOpacity>
                   {props.isShowEndtimeSingle &&
@@ -1784,7 +1790,7 @@ const RenderAvailabiltyGroup = memo((props: IRenderavailabiltyGroup) => {
                     <CustomText
                       text={subItem.day}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.mainHeading}
                       fontType="medium"
                       style={{width: '100%'}}
                     />
@@ -1837,7 +1843,7 @@ const RenderAvailabiltyGroup = memo((props: IRenderavailabiltyGroup) => {
                         fontSize={14}
                         fontType="regular"
                         text={'Delete'}
-                        color={AppColors.white}
+                        color={AppColors.black}
                       />
                     </TouchableOpacity>
                   </View>
@@ -1870,14 +1876,14 @@ const RenderAvailabiltyGroup = memo((props: IRenderavailabiltyGroup) => {
                     <CustomText
                       text={moment(subItem.timefrom, 'HH:mm').format('hh:mm A')}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.black}
                       fontType="medium"
                     />
 
                     <Feather
                       name="clock"
                       size={normalizeFont(16)}
-                      color={AppColors.white}
+                      color={AppColors.black}
                     />
                   </TouchableOpacity>
                   {props.isShowStarttimeGroup &&
@@ -1922,14 +1928,14 @@ const RenderAvailabiltyGroup = memo((props: IRenderavailabiltyGroup) => {
                     <CustomText
                       text={moment(subItem.timeto, 'HH:mm').format('hh:mm A')}
                       fontSize={normalizeFont(18)}
-                      color={AppColors.lightBlueText}
+                      color={AppColors.black}
                       fontType="medium"
                     />
 
                     <Feather
                       name="clock"
                       size={normalizeFont(16)}
-                      color={AppColors.white}
+                      color={AppColors.black}
                     />
                   </TouchableOpacity>
                   {props.isShowEndtimeGroup &&
@@ -1975,7 +1981,7 @@ const Availabilitysection = memo((props: IAvailability) => {
       <CustomText
         text="Availability"
         fontSize={normalizeFont(18)}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
         fontType="medium"
         style={{width: '100%'}}
       />
@@ -1983,7 +1989,7 @@ const Availabilitysection = memo((props: IAvailability) => {
       <CustomText
         text="Is this your current time zone?"
         fontSize={normalizeFont(16)}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
         fontType="medium"
         style={{width: '100%', marginBottom: normalizeHeight(20)}}
       />
@@ -1994,11 +2000,11 @@ const Availabilitysection = memo((props: IAvailability) => {
             : 'Select TimeZone'
         }
         fontSize={normalizeFont(18)}
-        color={AppColors.white}
+        color={AppColors.black}
         fontType="medium"
         style={{
           width: '100%',
-          backgroundColor: AppColors.lightBlueText,
+          backgroundColor: AppColors.borderColor,
           textAlign: 'center',
           paddingVertical: normalizeHeight(10),
           marginBottom: normalizeHeight(20),
@@ -2019,12 +2025,12 @@ const Availabilitysection = memo((props: IAvailability) => {
                 ? props.selectedTmeZone?.timezone
                 : 'Select TimeZone'
             }
-            color={AppColors.white}
+            color={AppColors.black}
           />
           <Icon
             name="arrow-drop-down"
             size={normalizeFont(25)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>
@@ -2040,7 +2046,7 @@ const Availabilitysection = memo((props: IAvailability) => {
         <CustomText
           text="Set Your Availability"
           fontSize={normalizeFont(18)}
-          color={AppColors.lightBlueText}
+          color={AppColors.mainHeading}
           fontType="medium"
           style={{
             marginBottom: normalizeHeight(20),
@@ -2073,13 +2079,13 @@ const Availabilitysection = memo((props: IAvailability) => {
             fontSize={14}
             fontType="regular"
             text={props.singleSelectedWeekDay.day}
-            color={AppColors.white}
+            color={AppColors.black}
             style={{}}
           />
           <Feather
             name="chevron-down"
             size={normalizeFont(20)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
         <TouchableOpacity
@@ -2099,7 +2105,7 @@ const Availabilitysection = memo((props: IAvailability) => {
             fontSize={14}
             fontType="regular"
             text={'Add Slot'}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>
@@ -2135,7 +2141,7 @@ const Availabilitysection = memo((props: IAvailability) => {
       <CustomText
         text="Set Your Group Session Availability"
         fontSize={normalizeFont(18)}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
         fontType="medium"
         style={{width: '100%'}}
       />
@@ -2165,13 +2171,13 @@ const Availabilitysection = memo((props: IAvailability) => {
             fontSize={14}
             fontType="regular"
             text={props.groupSelectedWeekDay.day}
-            color={AppColors.white}
+            color={AppColors.black}
             style={{}}
           />
           <Feather
             name="chevron-down"
             size={normalizeFont(20)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
         <TouchableOpacity
@@ -2191,7 +2197,7 @@ const Availabilitysection = memo((props: IAvailability) => {
             fontSize={14}
             fontType="regular"
             text={'Add Slot'}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>
@@ -2522,8 +2528,10 @@ const styles = StyleSheet.create({
   },
   textInpuViews: {
     marginBottom: normalizeHeight(15),
-    backgroundColor: AppColors.innerCardBg,
+    // backgroundColor: AppColors.innerCardBg,
     borderRadius: borderRadius,
+    borderColor: AppColors.borderColor,
+    borderWidth: 1,
   },
   textInput: {
     borderWidth: 1,
@@ -2531,9 +2539,9 @@ const styles = StyleSheet.create({
     paddingLeft: normalizeWidth(13),
     paddingRight: normalizeWidth(13),
     fontSize: normalizeFont(14),
-    color: AppColors.white,
+    color: AppColors.black,
     fontFamily: Fonts.regular,
-    backgroundColor: AppColors.innerCardBg,
+    // backgroundColor: AppColors.innerCardBg,
     borderRadius: borderRadius,
   },
   updateButton: {

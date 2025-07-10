@@ -10,11 +10,18 @@ import {Fonts} from '../constants/AppFonts';
 import CustomText from '../components/common/reuseable/CustomText';
 import {AppColors} from '../constants/AppColors';
 import Feather from 'react-native-vector-icons/Feather';
+import LinearGradient from 'react-native-linear-gradient';
 
 function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   return (
     <View style={styles.mainTabPanel}>
-      <View style={styles.panelBg}>
+      <LinearGradient
+        // colors={['#062E52', '#062E52', '#2399F3', '#2399F3']}
+        colors={['#2399F3', '#062E52']}
+        locations={[0, 0.6, 0.5, 1]}
+        start={{x: 0, y: 0}} // left
+        end={{x: 1, y: 0}}
+        style={styles.panelBg}>
         {state.routes.map((route, index) => {
           const {options} = descriptors[route.key];
           const isFocused = state.index === index;
@@ -112,7 +119,7 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             </TouchableOpacity>
           );
         })}
-      </View>
+      </LinearGradient>
     </View>
   );
 }
@@ -135,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: normalizeWidth(32),
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: '#2A9FFF',
   },
   tabTextActive: {
     fontSize: normalizeFont(12),

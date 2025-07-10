@@ -117,33 +117,33 @@ const CertificationSection = (props: ICert) => {
           fontSize={18}
           fontType="medium"
           text={`Education`}
-          color={AppColors.lightBlueText}
+          color={AppColors.mainHeading}
         />
         {/* <View style={{}}> */}
         <CustomText
           fontSize={14}
           fontType="medium"
           text={props.teacherProfile?.educationdeails[0]?.degree ?? ''}
-          color={AppColors.white}
+          color={AppColors.black}
         />
         <CustomText
           fontSize={14}
           fontType="medium"
           text={props.teacherProfile?.educationdeails[0]?.degreetype ?? ''}
-          color={AppColors.white}
+          color={AppColors.black}
         />
         <View style={style.certinnerView}>
           <CustomText
             fontSize={12}
             fontType="regular"
             text={props.teacherProfile?.educationdeails[0]?.startdate ?? ''}
-            color={AppColors.white}
+            color={AppColors.black}
           />
           <CustomText
             fontSize={12}
             fontType="regular"
             text={'-'}
-            color={AppColors.white}
+            color={AppColors.black}
             style={{
               marginVertical: normalizeWidth(5),
             }}
@@ -153,7 +153,7 @@ const CertificationSection = (props: ICert) => {
             fontSize={12}
             fontType="regular"
             text={props.teacherProfile?.educationdeails[0]?.enddate ?? ''}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </View>
 
@@ -165,14 +165,14 @@ const CertificationSection = (props: ICert) => {
           fontSize={18}
           fontType="medium"
           text={`Certification`}
-          color={AppColors.lightBlueText}
+          color={AppColors.mainHeading}
         />
 
         <CustomText
           fontSize={14}
           fontType="medium"
           text={props.teacherProfile?.certifications[0]?.type ?? ''}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{
             marginVertical: normalizeHeight(5),
           }}
@@ -181,7 +181,7 @@ const CertificationSection = (props: ICert) => {
           fontSize={14}
           fontType="medium"
           text={props.teacherProfile?.certifications[0]?.issuedby ?? ''}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{
             marginBottom: normalizeHeight(5),
           }}
@@ -191,13 +191,13 @@ const CertificationSection = (props: ICert) => {
             fontSize={12}
             fontType="regular"
             text={props.teacherProfile?.educationdeails[0]?.startdate ?? ''}
-            color={AppColors.white}
+            color={AppColors.black}
           />
           <CustomText
             fontSize={12}
             fontType="regular"
             text={'-'}
-            color={AppColors.white}
+            color={AppColors.black}
             style={{
               marginVertical: normalizeWidth(5),
             }}
@@ -207,7 +207,7 @@ const CertificationSection = (props: ICert) => {
             fontSize={12}
             fontType="regular"
             text={props.teacherProfile?.educationdeails[0]?.enddate ?? ''}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </View>
       </View>
@@ -231,7 +231,7 @@ const RenderRating = (props: IRatingRender) => {
         fontSize={18}
         fontType="medium"
         text={props.item.studentname}
-        color={AppColors.lightBlueText}
+        color={AppColors.black}
         style={{
           marginVertical: normalizeHeight(15),
         }}
@@ -255,7 +255,7 @@ const RenderRating = (props: IRatingRender) => {
         fontSize={12}
         fontType="regular"
         text={props.item.review}
-        color={AppColors.white}
+        color={AppColors.black}
         style={{
           marginVertical: normalizeHeight(20),
           textAlign: 'center',
@@ -271,7 +271,7 @@ const RatingSection = (props: IRating) => {
         fontSize={18}
         fontType="medium"
         text={`What my students say`}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
         style={{
           marginVertical: normalizeHeight(20),
         }}
@@ -302,13 +302,13 @@ const RenderAvailabilty = (props: IRenderavailabilty) => {
         fontSize={16}
         fontType="medium"
         text={dayName}
-        color={AppColors.white}
+        color={AppColors.mainHeading}
       />
       <CustomText
         fontSize={13}
         fontType="regular"
         text={dateNum}
-        color={AppColors.white}
+        color={AppColors.black}
         style={{
           borderColor: AppColors.borderColor,
           borderWidth: 0.6,
@@ -331,7 +331,7 @@ const RenderAvailabilty = (props: IRenderavailabilty) => {
                     flexDirection: 'row',
                     backgroundColor:
                       props.selectedSlotSingle?.id === subitem.id
-                        ? AppColors.innerCardBg
+                        ? AppColors.borderColor
                         : 'transparent',
                     marginTop: normalizeHeight(10),
                     paddingHorizontal: normalizeWidth(13),
@@ -347,19 +347,19 @@ const RenderAvailabilty = (props: IRenderavailabilty) => {
                     fontSize={12}
                     fontType="regular"
                     text={moment(subitem.timefrom, 'HH:mm:ss').format('HH:mm')}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <CustomText
                     fontSize={12}
                     fontType="regular"
                     text={`-`}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <CustomText
                     fontSize={12}
                     fontType="regular"
                     text={moment(subitem.timeto, 'HH:mm:ss').format('HH:mm')}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               )}
@@ -371,7 +371,7 @@ const RenderAvailabilty = (props: IRenderavailabilty) => {
           fontSize={10}
           fontType="light"
           text={`No Availabilty`}
-          color={AppColors.white}
+          color={AppColors.black}
         />
       )}
     </View>
@@ -389,13 +389,13 @@ const ScheduleSingle = (props: ISingleSchedule) => {
         fontSize={18}
         fontType="medium"
         text={`Schedule`}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
       />
       <CustomText
         fontSize={14}
         fontType="medium"
         text={`Set Your Time Zone`}
-        color={AppColors.white}
+        color={AppColors.black}
         style={{
           marginTop: normalizeHeight(5),
           marginBottom: normalizeHeight(10),
@@ -416,12 +416,12 @@ const ScheduleSingle = (props: ISingleSchedule) => {
                 ? props.selectedTimeZone?.timezone
                 : 'Select TimeZone'
             }
-            color={AppColors.white}
+            color={AppColors.black}
           />
           <Icon
             name="arrow-drop-down"
             size={normalizeFont(25)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>
@@ -436,7 +436,7 @@ const ScheduleSingle = (props: ISingleSchedule) => {
           style={{
             width: normalizeWidth(30),
             height: normalizeWidth(30),
-            backgroundColor: AppColors.innerCardBg,
+            backgroundColor: AppColors.lightBlueText,
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 100,
@@ -458,7 +458,7 @@ const ScheduleSingle = (props: ISingleSchedule) => {
           style={{
             width: normalizeWidth(30),
             height: normalizeWidth(30),
-            backgroundColor: AppColors.innerCardBg,
+            backgroundColor: AppColors.lightBlueText,
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 100,
@@ -481,7 +481,7 @@ const ScheduleSingle = (props: ISingleSchedule) => {
           text={`${props.visibleDaysSingle[0].format(
             'MMM D',
           )} -${props.visibleDaysSingle[6].format('MMM D, YYYY')}`}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{
             marginTop: normalizeHeight(5),
           }}
@@ -525,13 +525,13 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
         fontSize={16}
         fontType="medium"
         text={dayName}
-        color={AppColors.white}
+        color={AppColors.mainHeading}
       />
       <CustomText
         fontSize={13}
         fontType="regular"
         text={dateNum}
-        color={AppColors.white}
+        color={AppColors.black}
         style={{
           borderColor: AppColors.borderColor,
           borderWidth: 0.6,
@@ -554,7 +554,7 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
                     flexDirection: 'row',
                     backgroundColor:
                       props.selectedSlotGroupSlot?.id === subitem.id
-                        ? AppColors.innerCardBg
+                        ? AppColors.borderColor
                         : 'transparent',
                     marginTop: normalizeHeight(10),
                     paddingHorizontal: normalizeWidth(13),
@@ -570,19 +570,19 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
                     fontSize={12}
                     fontType="regular"
                     text={moment(subitem.timefrom, 'HH:mm:ss').format('HH:mm')}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <CustomText
                     fontSize={12}
                     fontType="regular"
                     text={`-`}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                   <CustomText
                     fontSize={12}
                     fontType="regular"
                     text={moment(subitem.timeto, 'HH:mm:ss').format('HH:mm')}
-                    color={AppColors.white}
+                    color={AppColors.black}
                   />
                 </TouchableOpacity>
               )}
@@ -594,7 +594,7 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
           fontSize={9}
           fontType="light"
           text={`No Availabilty`}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{
             marginTop: normalizeHeight(17),
           }}
@@ -615,13 +615,13 @@ const ScheduleGroup = (props: isGroupSchedule) => {
         fontSize={18}
         fontType="medium"
         text={`Schedule Group Session`}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
       />
       <CustomText
         fontSize={14}
         fontType="medium"
         text={`Set Your Time Zone`}
-        color={AppColors.white}
+        color={AppColors.black}
         style={{
           marginTop: normalizeHeight(5),
           marginBottom: normalizeHeight(10),
@@ -642,12 +642,12 @@ const ScheduleGroup = (props: isGroupSchedule) => {
                 ? props.selectedGroupTimeZone?.timezone
                 : 'Select TimeZone'
             }
-            color={AppColors.white}
+            color={AppColors.black}
           />
           <Icon
             name="arrow-drop-down"
             size={normalizeFont(25)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>
@@ -662,7 +662,7 @@ const ScheduleGroup = (props: isGroupSchedule) => {
           style={{
             width: normalizeWidth(30),
             height: normalizeWidth(30),
-            backgroundColor: AppColors.innerCardBg,
+            backgroundColor: AppColors.lightBlueText,
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 100,
@@ -684,7 +684,7 @@ const ScheduleGroup = (props: isGroupSchedule) => {
           style={{
             width: normalizeWidth(30),
             height: normalizeWidth(30),
-            backgroundColor: AppColors.innerCardBg,
+            backgroundColor: AppColors.lightBlueText,
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 100,
@@ -707,7 +707,7 @@ const ScheduleGroup = (props: isGroupSchedule) => {
           text={`${props.visibleDaysGrouped[0].format(
             'MMM D',
           )} -${props.visibleDaysGrouped[6].format('MMM D, YYYY')}`}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{
             marginTop: normalizeHeight(5),
           }}
@@ -810,7 +810,7 @@ const BookTeacherProfile = (props: IProps) => {
               fontSize={18}
               fontType="medium"
               text={`${props.teacherProfile?.profile[0].firstname}  ${props.teacherProfile?.profile[0].lastname}`}
-              color={AppColors.white}
+              color={AppColors.black}
             />
 
             <CustomText
@@ -832,13 +832,13 @@ const BookTeacherProfile = (props: IProps) => {
               fontSize={18}
               fontType="medium"
               text={`About me`}
-              color={AppColors.lightBlueText}
+              color={AppColors.mainHeading}
             />
             <CustomText
               fontSize={13}
               fontType="regular"
               text={`${props.teacherProfile?.profile[0].intro}`}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{marginTop: normalizeHeight(6)}}
             />
           </View>
@@ -952,7 +952,7 @@ const style = StyleSheet.create({
   videoPlayerView: {
     width: '100%',
     height: normalizeHeight(300),
-    backgroundColor: AppColors.transparentBg,
+    // backgroundColor: AppColors.transparentBg,
     borderRadius: normalizeWidth(8),
     marginBottom: normalizeHeight(40),
   },
@@ -994,18 +994,22 @@ const style = StyleSheet.create({
   renderRatingView: {
     width: normalizeWidth(350),
     minHeight: normalizeHeight(280),
-    backgroundColor: AppColors.backgorundColor,
+    // backgroundColor: AppColors.backgorundColor,
     marginRight: normalizeWidth(15),
     borderRadius: normalizeFont(6),
     alignItems: 'center',
     paddingHorizontal: normalizeWidth(15),
     paddingVertical: normalizeHeight(20),
+    borderColor: AppColors.borderColor,
+    borderWidth: 1,
   },
   textInpuViews: {
     marginBottom: normalizeHeight(15),
-    backgroundColor: AppColors.innerCardBg,
+    // backgroundColor: AppColors.innerCardBg,
     borderRadius: borderRadius,
     marginRight: normalizeWidth(15),
+    borderWidth: 1,
+    borderColor: AppColors.borderColor,
   },
 
   dropDownView: {

@@ -49,7 +49,11 @@ const ResetPassword = (props: IProps) => {
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
         <ImageBackground
-          source={require('../../assets/images/subscription/bgImages.webp')}
+          source={
+            props.isResetSuccess
+              ? require('../../assets/images/subscription/resetSuccess.png')
+              : require('../../assets/images/subscription/password.png')
+          }
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
@@ -57,17 +61,17 @@ const ResetPassword = (props: IProps) => {
             alignItems: 'center',
             width: '100%',
           }}>
-          <Image
+          {/* <Image
             source={
               props.isResetSuccess
-                ? require('../../assets/images/subscription/resetsuccess.webp')
-                : require('../../assets/images/subscription/password.webp')
+                ? require('../../assets/images/subscription/resetSuccess.png')
+                : require('../../assets/images/subscription/password.png')
             }
             style={{
               width: normalizeWidth(332),
               height: imageAspectHeight(332, 298),
             }}
-          />
+          /> */}
         </ImageBackground>
 
         <View style={styles.registerContainer}>

@@ -49,7 +49,8 @@ const RenderChat = memo(({item}: {item: IChatMessage}) => {
         style={{
           width: normalizeWidth(330),
           minHeight: normalizeHeight(42),
-          backgroundColor: AppColors.innerCardBg,
+          backgroundColor: '#cccccc',
+          // item.sender === 'Student' ? 'rgba(0,0,0,0.4)' : '#cccccc',
           paddingHorizontal: normalizeWidth(15),
           paddingVertical: normalizeHeight(10),
           flexDirection: 'row',
@@ -125,7 +126,7 @@ const MessagePopUp = (props: IMessagePopUp) => {
             onPress={props.onPressHideChat}>
             <AntDesign
               name="close"
-              color={AppColors.white}
+              color={AppColors.black}
               size={normalizeFont(20)}
             />
           </TouchableOpacity>
@@ -139,7 +140,7 @@ const MessagePopUp = (props: IMessagePopUp) => {
               fontSize={18}
               fontType="medium"
               text={'Class Chat'}
-              color={AppColors.white}
+              color={AppColors.black}
             />
           </View>
           <View
@@ -170,15 +171,18 @@ const MessagePopUp = (props: IMessagePopUp) => {
               position: 'absolute',
               width: '100%',
               height: 60,
-              //   backgroundColor: "'rgba(0,0,0,0.7)'",
-              backgroundColor: AppColors.lightBlueText,
+              // backgroundColor: 'rgba(0,0,0,0.7)',
+              // backgroundColor: AppColors.lightBlueText,
+              backgroundColor: AppColors.white,
               bottom: normalizeHeight(0),
               flexDirection: 'row',
               alignItems: 'center',
+              borderTopColor: AppColors.borderColor,
+              borderTopWidth: 1,
             }}>
             <TextInput
               placeholder="Enter message "
-              placeholderTextColor={AppColors.white}
+              placeholderTextColor={AppColors.borderColor}
               value={props.message}
               style={{
                 width: '88%',
@@ -200,7 +204,7 @@ const MessagePopUp = (props: IMessagePopUp) => {
               <Feather
                 name="play"
                 size={normalizeFont(23)}
-                color={AppColors.white}
+                color={AppColors.borderColor}
               />
             </TouchableOpacity>
           </View>

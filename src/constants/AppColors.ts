@@ -1,5 +1,5 @@
 export const AppColors = {
-  parentbg: '#172036',
+  parentbg: '#fff',
   backgorundColor: '#0C111D',
   black: '#000',
   white: '#fff',

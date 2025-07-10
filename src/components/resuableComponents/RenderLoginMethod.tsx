@@ -21,7 +21,7 @@ const RenderLoginMethod = (props: IProps) => {
           text={'or login with'}
           fontType={'semiBold'}
           style={{marginLeft: normalizeWidth(16), textAlign: 'center'}}
-          color={AppColors.white}
+          color={AppColors.black}
         />
       </View>
 

@@ -42,6 +42,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {CustomDropdown} from '../common/popups/GenderPopup';
 import * as Progress from 'react-native-progress';
+import LinearGradient from 'react-native-linear-gradient';
 interface IProps
   extends IBanner,
     IUpcommingCard,
@@ -110,7 +111,13 @@ const Header = memo(
     onPressSideMenu: () => void;
     onPressNotification: () => void;
   }) => (
-    <View style={styles.headerConatiner}>
+    <LinearGradient
+      // colors={['#062E52', '#062E52', '#2399F3', '#2399F3']}
+      colors={['#2399F3', '#062E52']}
+      locations={[0, 0.5, 0.5, 1]}
+      start={{x: 0, y: 0}} // left
+      end={{x: 1, y: 0}}
+      style={styles.headerConatiner}>
       <View style={styles.iconConatiner}>
         <TouchableOpacity
           activeOpacity={activeOpacity}
@@ -119,7 +126,7 @@ const Header = memo(
             source={require('../../assets/images/home/navigationIcon.webp')}
             style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
             resizeMode="contain"
-            tintColor={AppColors.lightBlueText}
+            tintColor={AppColors.white}
           />
         </TouchableOpacity>
         <CustomText
@@ -127,7 +134,7 @@ const Header = memo(
           text={'Dashboard'}
           fontType={'medium'}
           style={{marginLeft: normalizeWidth(16)}}
-          color={AppColors.lightBlueText}
+          color={AppColors.white}
         />
       </View>
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
@@ -165,7 +172,7 @@ const Header = memo(
           </TouchableOpacity>
         )}
       </View>
-    </View>
+    </LinearGradient>
   ),
 );
 
@@ -264,7 +271,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'My Assignments'}
           fontType={'bold'}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -291,7 +298,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'Recorded Sessions'}
           fontType={'bold'}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -319,7 +326,7 @@ const InfoCard = memo((props: IInfo) => (
           fontSize={9}
           text={'Total bookings'}
           fontType={'bold'}
-          color={AppColors.white}
+          color={AppColors.black}
           style={{marginLeft: normalizeWidth(13)}}
         />
       </View>
@@ -329,7 +336,7 @@ const InfoCard = memo((props: IInfo) => (
 const MainBanner = memo((props: IBanner) => {
   return (
     <ImageBackground
-      source={require('../../assets/images/home/HomeBanner.webp')}
+      source={require('../../assets/images/home/HomeBanner.png')}
       // tintColor={AppColors.backgorundColor}
       style={{
         width: normalizeWidth(392),
@@ -388,7 +395,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
           fontSize={18}
           text={'Upcoming Deadlines'}
           fontType={'semiBold'}
-          color={AppColors.lightBlueText}
+          color={AppColors.mainHeading}
         />
       </View>
       <FlatList
@@ -409,7 +416,8 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                   style={{
                     width: normalizeWidth(11),
                     height: normalizeWidth(11),
-                    backgroundColor: AppColors.lightBlueText,
+                    backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                    // backgroundColor: AppColors.lightBlueText,
                     borderRadius: 100,
                     marginRight: normalizeWidth(10),
                   }}></View>
@@ -418,7 +426,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                   fontType="medium"
                   text={`${item.subjectname} Assignment`}
                   lineHeight={14}
-                  color={AppColors.white}
+                  color={AppColors.black}
                 />
               </View>
               <CustomText
@@ -427,8 +435,8 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                 text={item.duedate}
                 style={{
                   marginTop: normalizeHeight(14),
-                  // backgroundColor: 'rgba(235, 12, 12, 0.8)',
-                  backgroundColor: AppColors.lightBlueText,
+                  backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                  // backgroundColor: AppColors.lightBlueText,
                   borderRadius: normalizeWidth(32),
                   paddingHorizontal: normalizeWidth(10),
                   paddingTop: normalizeHeight(7),
@@ -474,7 +482,7 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
               : 'Course Instructors'
           }
           fontType={'semiBold'}
-          color={AppColors.white}
+          color={AppColors.black}
         />
         {/* {props.bookedteachersList.length > 0 && (
           <CustomText
@@ -526,7 +534,7 @@ const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
                 style={{
                   marginTop: normalizeHeight(8),
                 }}
-                color={AppColors.white}
+                color={AppColors.black}
               />
             </View>
           );
@@ -614,7 +622,7 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
       style={{
         width: normalizeWidth(360),
         minHeight: normalizeHeight(200),
-        backgroundColor: AppColors.innerCardBg,
+        backgroundColor: AppColors.white,
         marginRight: normalizeHeight(15),
         borderRadius: normalizeFont(8),
         borderColor: AppColors.borderColor,
@@ -633,13 +641,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
           fontSize={14}
           fontType="regular"
           text={`By: ${item.teachername}`}
-          color={AppColors.white}
+          color={AppColors.black}
         />
         <CustomText
           fontSize={14}
           fontType="regular"
           text={moment(item.created_at, 'YYYY-MM-DD').format('YYYY-MM-DD')}
-          color={AppColors.white}
+          color={AppColors.black}
         />
       </View>
       <View
@@ -652,11 +660,21 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
         {/* <Progress.Circle size={30} indeterminate={true} /> */}
         <Progress.Circle
           size={normalizeFont(60)}
-          progress={0.7}
+          progress={
+            item.behaviour === 'Excellent'
+              ? 1
+              : item.behaviour === 'Satisfactory'
+              ? 0.7
+              : item.behaviour === 'Very Poor'
+              ? 0
+              : item.behaviour === 'Poor'
+              ? 0.2
+              : 0.2
+          }
           // showsText={true}
           color="#4A90E2"
           thickness={5}
-          borderWidth={1}
+          borderWidth={0}
           unfilledColor="#e0e0e0"
           // formatText={(progress: any) => `${Math.round(progress * 100)}%`}
         />
@@ -683,13 +701,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
               fontSize={14}
               fontType="regular"
               text={'Behaviour: '}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <CustomText
               fontSize={14}
               fontType="regular"
               text={item.behaviour}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 marginRight: normalizeWidth(5),
               }}
@@ -723,13 +741,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
               fontSize={14}
               fontType="regular"
               text={'Engagment: '}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <CustomText
               fontSize={14}
               fontType="regular"
               text={item.behaviour}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 marginRight: normalizeWidth(5),
               }}
@@ -763,13 +781,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
               fontSize={14}
               fontType="regular"
               text={'Understanding: '}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <CustomText
               fontSize={14}
               fontType="regular"
               text={item.behaviour}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 marginRight: normalizeWidth(5),
               }}
@@ -803,13 +821,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
               fontSize={14}
               fontType="regular"
               text={'Punctuality: '}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <CustomText
               fontSize={14}
               fontType="regular"
               text={item.behaviour}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 marginRight: normalizeWidth(5),
               }}
@@ -843,13 +861,13 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
               fontSize={14}
               fontType="regular"
               text={'Final Grade: '}
-              color={AppColors.white}
+              color={AppColors.black}
             />
             <CustomText
               fontSize={14}
               fontType="regular"
               text={item.behaviour}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 marginRight: normalizeWidth(5),
               }}
@@ -872,7 +890,7 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
         <View
           style={{
             width: '100%',
-            backgroundColor: AppColors.lightBlueText,
+            backgroundColor: AppColors.borderColor,
             borderRadius: normalizeFont(4),
             paddingHorizontal: normalizeWidth(10),
             paddingVertical: normalizeHeight(5),
@@ -897,7 +915,7 @@ const ChildSection = memo((props: IChildProps) => {
         paddingHorizontal: normalizeWidth(5),
         marginTop: normalizeHeight(20),
       }}>
-      <CustomText
+      {/* <CustomText
         fontSize={14}
         fontType="regular"
         text={'Selected Child'}
@@ -906,9 +924,9 @@ const ChildSection = memo((props: IChildProps) => {
           marginLeft: normalizeWidth(5),
           marginBottom: normalizeHeight(15),
         }}
-      />
+      /> */}
       {/* selcetd view  */}
-      <View style={styles.textInpuViews}>
+      {/* <View style={styles.textInpuViews}>
         <TouchableOpacity
           style={styles.dropDownView}
           activeOpacity={activeOpacity}
@@ -1087,7 +1105,7 @@ const ChildSection = memo((props: IChildProps) => {
           </View>
           <View></View>
         </View>
-      )}
+      )} */}
 
       <FlatList
         horizontal
@@ -1159,7 +1177,7 @@ const DashBoard = (props: IProps) => {
                     fontSize={14}
                     text={'Upcoming Sessions'}
                     fontType={'bold'}
-                    color={AppColors.lightBlueText}
+                    color={AppColors.mainHeading}
                   />
 
                   {props.upcommingSessions.length > 0 && (
@@ -1247,8 +1265,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   instructorContainer: {
-    // backgroundColor: 'white',
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: 'white',
+    // backgroundColor: AppColors.backgorundColor,
     marginTop: normalizeHeight(40),
     borderRadius: 20,
     paddingVertical: normalizeHeight(21),
@@ -1301,8 +1319,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: normalizeWidth(17),
   },
   upComingContainer: {
-    // backgroundColor: 'white',
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: 'white',
+    // backgroundColor: AppColors.backgorundColor,
     marginTop: normalizeHeight(40),
     paddingHorizontal: normalizeWidth(17),
     paddingVertical: normalizeHeight(24),
@@ -1312,7 +1330,7 @@ const styles = StyleSheet.create({
     ...shadowProperties(5),
   },
   infoCardContainer: {
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: AppColors.white,
     width: normalizeWidth(120),
     marginVertical: 5,
     height: normalizeHeight(110),
@@ -1326,8 +1344,8 @@ const styles = StyleSheet.create({
     marginLeft: normalizeWidth(15),
   },
   headerConatiner: {
-    // backgroundColor: '#D0EBCB',
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: '#D0EBCB',
+    // backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),

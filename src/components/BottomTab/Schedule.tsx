@@ -113,13 +113,9 @@ const Schedule = (props: Iprops) => {
           fontSize={normalizeFont(20)}
           fontType="semiBold"
           text={props.selectedMonth.format('MMMM YYYY')}
-          color={AppColors.lightBlueText}
+          color={AppColors.black}
         />
-        <Icon
-          name="keyboard-arrow-down"
-          size={24}
-          color={AppColors.lightBlueText}
-        />
+        <Icon name="keyboard-arrow-down" size={24} color={AppColors.black} />
       </TouchableOpacity>
       <ScrollView
         style={styles.container}
@@ -157,7 +153,7 @@ const Schedule = (props: Iprops) => {
                 fontType="semiBold"
                 style={{textAlign: 'center'}}
                 text={'No schedules available at the moment.'}
-                color={AppColors.white}
+                color={AppColors.black}
               />
             </View>
           )}
@@ -185,23 +181,22 @@ const styles = StyleSheet.create({
     width: boxWidth,
     height: 120,
     // backgroundColor: '#fff',
-    backgroundColor: AppColors.innerCardBg,
     marginBottom: boxSpacing,
     padding: boxPadding / 2,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: AppColors.borderColor,
   },
   dayOfWeek: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: AppColors.white,
+    color: AppColors.black,
   },
   date: {
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 6,
-    color: AppColors.white,
+    color: AppColors.black,
   },
   subjectRow: {
     // flexDirection: 'row',

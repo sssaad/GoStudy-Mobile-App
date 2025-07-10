@@ -86,13 +86,13 @@ const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
           fontSize={16}
           text={item.title}
           fontType={'semiBold'}
-          color={AppColors.white}
+          color={AppColors.black}
         />
         <CustomText
           fontSize={7}
           text={`Course: ${item.subjectname}`}
           fontType={'semiBold'}
-          color={AppColors.white}
+          color={AppColors.black}
         />
       </View>
       <Image
@@ -111,7 +111,7 @@ const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
         fontSize={8}
         text={`Due Date : ${item.duedate}`}
         fontType={'semiBold'}
-        color={AppColors.white}
+        color={AppColors.black}
       />
       {(item.status === 'Pending' || item.status === 'Progress') && (
         <CustomTouchableOpacity
@@ -149,7 +149,7 @@ const Assignment: FC<IProps> = props => {
                   fontSize={16}
                   text={'My Assignment'}
                   fontType={'semiBold'}
-                  color={AppColors.lightBlueText}
+                  color={AppColors.mainHeading}
                 />
                 {/* <Image
                   source={require('../../assets/images/assignment/filterImage.png')}
@@ -228,12 +228,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   assignmentCardConatiner: {
-    // backgroundColor: 'white',
-    backgroundColor: AppColors.innerCardBg,
+    backgroundColor: 'white',
+    // backgroundColor: AppColors.innerCardBg,
     borderRadius: 10,
     paddingVertical: normalizeHeight(16),
     paddingHorizontal: normalizeWidth(20),
     marginBottom: normalizeHeight(15),
+    borderColor: AppColors.borderColor,
+    borderWidth: 1,
   },
   innerSelectConatiner: {
     // backgroundColor: 'red',
@@ -246,7 +248,7 @@ const styles = StyleSheet.create({
   innerAssignmentContainer: {},
   headerConatiner: {
     // backgroundColor: '#D0EBCB',
-    backgroundColor: AppColors.backgorundColor,
+    // backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),
@@ -267,7 +269,7 @@ const styles = StyleSheet.create({
     marginTop: normalizeHeight(19),
 
     // backgroundColor: '#DDEADE',
-    backgroundColor: AppColors.backgorundColor,
+    // backgroundColor: AppColors.backgorundColor,
     marginBottom: normalizeHeight(180),
     borderRadius: 10,
   },

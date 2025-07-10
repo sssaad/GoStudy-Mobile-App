@@ -90,7 +90,7 @@ const ForgetPassword = (props: IProps) => {
         style={styles.innerContainer}
         showsVerticalScrollIndicator={false}>
         <ImageBackground
-          source={require('../../assets/images/subscription/bg_Image.png')}
+          source={require('../../assets/images/subscription/password.png')}
           resizeMode="stretch"
           style={{
             height: imageAspectHeight(402, 407),
@@ -98,13 +98,13 @@ const ForgetPassword = (props: IProps) => {
             alignItems: 'center',
             width: '100%',
           }}>
-          <Image
-            source={require('../../assets/images/subscription/password.webp')}
+          {/* <Image
+            source={require('../../assets/images/subscription/password.png')}
             style={{
               width: normalizeWidth(332),
               height: imageAspectHeight(332, 298),
             }}
-          />
+          /> */}
         </ImageBackground>
 
         <View style={styles.registerContainer}>
@@ -123,14 +123,14 @@ const ForgetPassword = (props: IProps) => {
               fontSize={20}
               text={'Forgot Password '}
               fontType={'semiBold'}
-              color={AppColors.lightBlueText}
+              color={AppColors.black}
             />
             {!props.isotpScreen ? (
               <>
                 <TextInput
                   style={styles.textInputStyling}
                   value={props.userInfo.email}
-                  placeholderTextColor={AppColors.white}
+                  placeholderTextColor={AppColors.black}
                   keyboardType="email-address"
                   placeholder="Your Email"
                   onChangeText={text => props.onChange('email', text)}
@@ -204,10 +204,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 5,
     fontSize: normalizeFont(14),
-    color: AppColors.white,
+    color: AppColors.black,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
-    backgroundColor: AppColors.lightBlueText,
+    backgroundColor: AppColors.white,
+    // paddingLeft: normalizeWidth(15),
   },
   registerInnerContainer: {
     alignItems: 'center',
@@ -240,7 +241,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     textAlign: 'center',
     fontSize: normalizeFont(16),
-    color: AppColors.white,
+    color: AppColors.black,
   },
   filledInput: {
     borderColor: AppColors.lightBlueText,

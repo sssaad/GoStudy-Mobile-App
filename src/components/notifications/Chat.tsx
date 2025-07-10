@@ -61,9 +61,7 @@ const RenderChat = memo(
             justifyContent: 'space-between',
 
             backgroundColor:
-              item.sender === 'Student'
-                ? AppColors.innerCardBg
-                : AppColors.lightBlueText,
+              item.sender === 'Student' ? 'rgba(0,0,0,0.4)' : '#cccccc',
           }}>
           <Image
             source={{
@@ -86,7 +84,7 @@ const RenderChat = memo(
               text={
                 item.sender === 'Student' ? user.studentname : user.teachername
               }
-              color={AppColors.white}
+              color={AppColors.black}
               numberOfLines={1}
               style={{
                 width: normalizeWidth(200),
@@ -96,7 +94,7 @@ const RenderChat = memo(
               fontSize={14}
               fontType="regular"
               text={item.text}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 width: normalizeWidth(200),
                 marginTop: normalizeHeight(5),
@@ -108,7 +106,7 @@ const RenderChat = memo(
             fontSize={14}
             fontType="regular"
             text={`${moment(item.timestamp).local().format('hh:mm A')}`}
-            color={AppColors.white}
+            color={AppColors.black}
             style={{
               maxWidth: normalizeWidth(100),
               marginTop: normalizeHeight(5),
@@ -150,8 +148,9 @@ const Chat = (props: IProps) => {
           position: 'absolute',
           width: '100%',
           height: 60,
-          //   backgroundColor: "'rgba(0,0,0,0.7)'",
-          backgroundColor: AppColors.lightBlueText,
+          // backgroundColor: 'rgba(0,0,0,0.7)',
+          // backgroundColor: AppColors.lightBlueText,
+          backgroundColor: AppColors.white,
           bottom: normalizeHeight(0),
           flexDirection: 'row',
           alignItems: 'center',
@@ -160,14 +159,14 @@ const Chat = (props: IProps) => {
         }}>
         <TextInput
           placeholder="Enter message "
-          placeholderTextColor={AppColors.white}
+          placeholderTextColor={AppColors.black}
           value={props.message}
           style={{
             width: '88%',
             // paddingVertical: normalizeHeight(40),
             height: 60,
             paddingHorizontal: normalizeWidth(30),
-            color: AppColors.white,
+            color: AppColors.black,
             fontSize: normalizeFont(15),
           }}
           onChangeText={text => {
@@ -182,7 +181,7 @@ const Chat = (props: IProps) => {
           <Feather
             name="play"
             size={normalizeFont(23)}
-            color={AppColors.white}
+            color={AppColors.black}
           />
         </TouchableOpacity>
       </View>

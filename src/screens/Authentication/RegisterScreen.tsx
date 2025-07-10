@@ -32,6 +32,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const {isInternetConnected, roles} = useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  const [isSHow, setIsShow] = useState(false);
   const [userInfo, setUserInfo] = useState({
     name: '',
     email: '',
@@ -151,6 +152,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   };
   const onSelectRole = (role: IRole) => {
     setSelectedrole(role);
+    setIsShow(false);
   };
 
   const onpressGoogle = async () => {
@@ -176,10 +178,14 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     navigation.replace('Login');
   };
 
+  const onPressSelectRole = () => {
+    setIsShow(true);
+  };
   return (
     <Register
       loading={loading}
       roles={roles}
+      isSHow={isSHow}
       selectedRole={selectedRole}
       userInfo={userInfo}
       errors={errors}
@@ -188,6 +194,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       onPressRegister={onPressRegister}
       onpressGoogle={onpressGoogle}
       onPressLogin={onPressLogin}
+      onPressSelectRole={onPressSelectRole}
     />
   );
 };

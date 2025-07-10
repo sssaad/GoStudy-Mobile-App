@@ -3,6 +3,7 @@ import {AppColors} from '../../../constants/AppColors';
 import {memo} from 'react';
 import {ILoader} from '../../../@types/CommonTypes';
 import LottieView from 'lottie-react-native';
+import FastImage from 'react-native-fast-image';
 
 const Loader = (props: ILoader) => {
   return (
@@ -13,10 +14,10 @@ const Loader = (props: ILoader) => {
         style={{
           ...style.parentContaineer,
           backgroundColor: props.isnotTransparent
-            ? AppColors.backgorundColor
+            ? AppColors.white
             : AppColors.transparentBg,
         }}>
-        <Image
+        <FastImage
           source={require('../../../assets/images/gifs/loader.gif')}
           style={style.lottie}
           resizeMode="contain"

@@ -38,12 +38,14 @@ const RenderItem = memo((props: IRender) => {
     <TouchableOpacity
       style={{
         width: '100%',
-        backgroundColor: AppColors.lightBlueText,
+        // backgroundColor: AppColors.lightBlueText,
         paddingVertical: normalizeHeight(15),
         paddingHorizontal: normalizeWidth(15),
         marginTop: normalizeHeight(20),
         flexDirection: 'row',
         alignItems: 'center',
+        borderWidth: 1,
+        borderColor: AppColors.borderColor,
       }}
       onPress={() => {
         props.onSelectUser(props.item);
@@ -71,7 +73,7 @@ const RenderItem = memo((props: IRender) => {
             ? props.item.studentname
             : props.item.teachername
         }
-        color={AppColors.white}
+        color={AppColors.black}
       />
     </TouchableOpacity>
   );

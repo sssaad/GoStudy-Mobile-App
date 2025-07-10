@@ -19,6 +19,8 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
     useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
+  const [isSHow, setIsShow] = useState(false);
+
   // const [userInfo, setUserInfo] = useState({
   //   email: 'aakashrokas17@gmail.com',
   //   password: 'Bismahaps@17',
@@ -111,6 +113,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   };
   const onSelectRole = (role: IRole) => {
     setSelectedrole(role);
+    setIsShow(false);
   };
   const onpressGoogle = async () => {
     try {
@@ -170,10 +173,14 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       isFromLogin: true,
     });
   };
+  const onPressSelectRole = () => {
+    setIsShow(true);
+  };
   return (
     <Login
       loading={loading}
       roles={roles}
+      isSHow={isSHow}
       isShowPopUp={isShowPopUp}
       selectedRole={selectedRole}
       userInfo={userInfo}
@@ -186,6 +193,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       onPressRegister={onPressRegister}
       onHidePopUp={onHidePopUp}
       onPressGotoProfile={onPressGotoProfile}
+      onPressSelectRole={onPressSelectRole}
     />
   );
 };

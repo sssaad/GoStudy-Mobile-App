@@ -16,7 +16,7 @@ const SimpleHeader = (props: ISimpleHeaderProps) => {
         <FontAwesome6
           name="arrow-left-long"
           size={normalizeFont(20)}
-          color={AppColors.lightBlueText}
+          color={AppColors.mainHeading}
         />
       </TouchableOpacity>
       <CustomText
@@ -24,7 +24,7 @@ const SimpleHeader = (props: ISimpleHeaderProps) => {
         text={props.title}
         fontType={'medium'}
         style={{marginLeft: normalizeWidth(16)}}
-        color={AppColors.lightBlueText}
+        color={AppColors.mainHeading}
       />
     </View>
   );
