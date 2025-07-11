@@ -1154,20 +1154,7 @@ const DashBoard = (props: IProps) => {
             }}>
             <InfoCard counts={props.counts} />
           </View>
-          <ChildSection
-            childList={props.childList}
-            isAddChild={props.isAddChild}
-            childEmail={props.childEmail}
-            showChildEmailField={props.showChildEmailField}
-            childPerformance={props.childPerformance}
-            selectedChild={props.selectedChild}
-            onShowChildDropDown={props.onShowChildDropDown}
-            onAddAnotherChild={props.onAddAnotherChild}
-            onHideChildAdd={props.onHideChildAdd}
-            onpressaddChild={props.onpressaddChild}
-            onChangeChildEmail={props.onChangeChildEmail}
-            onPressSentinvite={props.onPressSentinvite}
-          />
+
           {/* upcomming */}
           {props.userInfo?.roleid !== 4 && (
             <View style={styles.upComingContainer}>
@@ -1238,6 +1225,20 @@ const DashBoard = (props: IProps) => {
           <CourseInsctructor
             bookedteachersList={props.bookedteachersList}
             userInfo={props.userInfo}
+          />
+          <ChildSection
+            childList={props.childList}
+            isAddChild={props.isAddChild}
+            childEmail={props.childEmail}
+            showChildEmailField={props.showChildEmailField}
+            childPerformance={props.childPerformance}
+            selectedChild={props.selectedChild}
+            onShowChildDropDown={props.onShowChildDropDown}
+            onAddAnotherChild={props.onAddAnotherChild}
+            onHideChildAdd={props.onHideChildAdd}
+            onpressaddChild={props.onpressaddChild}
+            onChangeChildEmail={props.onChangeChildEmail}
+            onPressSentinvite={props.onPressSentinvite}
           />
           <View
             style={{

@@ -17,7 +17,7 @@ interface Iprops {
   onPressPayments: () => void;
   onpressProfile: () => void;
 }
-const greenColor = AppColors.mainHeading;
+const greenColor = AppColors.white;
 const SideMenu = (props: Iprops) => {
   return (
     <View style={styles.container}>
@@ -135,11 +135,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 10,
     borderRadius: 10,
-    backgroundColor: '#f2f2f2',
+    backgroundColor: '#2399F3',
     // backgroundColor: '#fff',
     // backgroundColor: AppColors.backgorundColor,
-    borderWidth: 0.6,
-    borderColor: AppColors.borderColor,
+    // borderWidth: 0.6,
+    // borderColor: AppColors.borderColor,
   },
 });
 

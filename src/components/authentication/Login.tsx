@@ -94,11 +94,11 @@ const Login = (props: IProps) => {
               source={require('../../assets/images/subscription/studentGif.png')}
               style={{
                 width: props.selectedRole?.rolename.includes('student')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
                 height: props.selectedRole?.rolename.includes('student')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
               }}
               resizeMode="contain"
             />
@@ -106,11 +106,11 @@ const Login = (props: IProps) => {
               source={require('../../assets/images/subscription/teacherGif.png')}
               style={{
                 width: props.selectedRole?.rolename.includes('teacher')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
                 height: props.selectedRole?.rolename.includes('teacher')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
                 marginHorizontal: normalizeWidth(20),
               }}
               resizeMode="contain"
@@ -119,11 +119,11 @@ const Login = (props: IProps) => {
               source={require('../../assets/images/subscription/parentGif.png')}
               style={{
                 width: props.selectedRole?.rolename.includes('parent')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
                 height: props.selectedRole?.rolename.includes('parent')
-                  ? 60
-                  : 45,
+                  ? normalizeWidth(60)
+                  : normalizeWidth(45),
               }}
               resizeMode="contain"
             />
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     paddingVertical: normalizeHeight(10),
     borderColor: AppColors.borderColor,
     borderWidth: 1,
-    borderRadius: 20,
+    borderRadius: normalizeFont(7),
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,

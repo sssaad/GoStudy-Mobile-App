@@ -19,35 +19,42 @@ import CustomTouchableOpacity from '../common/reuseable/CustomTouchable';
 import {IAssignment} from '../../@types/CommonTypes';
 import {IAllAssignment} from '../../@types/ApiInterfaces/IDashBoard';
 import {AppColors} from '../../constants/AppColors';
+import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
+import LinearGradient from 'react-native-linear-gradient';
+import {activeOpacity} from '../../constants/AppConstants';
 
 interface IProps {
   allAssignments: IAllAssignment[];
   selectedSubject: number;
+  userInfo: IUser | null;
   onPressSubject: (val: number) => void;
+  onPressBookTeacher: () => void;
+  onPressSideMenu: () => void;
+  onPressNotification: () => void;
 }
 
-const Header = memo(() => (
-  <View style={styles.headerConatiner}>
-    <View style={styles.iconConatiner}>
-      <Image
-        source={require('../../assets/images/home/navigationIcon.webp')}
-        style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
-        resizeMode="contain"
-      />
-      <CustomText
-        fontSize={20}
-        text={'Assignments'}
-        fontType={'medium'}
-        style={{marginLeft: normalizeWidth(16)}}
-      />
-    </View>
-    <Image
-      source={require('../../assets/images/home/notificationIcon.webp')}
-      style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
-      resizeMode="contain"
-    />
-  </View>
-));
+// const Header = memo(() => (
+//   <View style={styles.headerConatiner}>
+//     <View style={styles.iconConatiner}>
+//       <Image
+//         source={require('../../assets/images/home/navigationIcon.webp')}
+//         style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+//         resizeMode="contain"
+//       />
+//       <CustomText
+//         fontSize={20}
+//         text={'Assignments'}
+//         fontType={'medium'}
+//         style={{marginLeft: normalizeWidth(16)}}
+//       />
+//     </View>
+//     <Image
+//       source={require('../../assets/images/home/notificationIcon.webp')}
+//       style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+//       resizeMode="contain"
+//     />
+//   </View>
+// ));
 
 const SubjectCard = memo(
   ({
@@ -128,22 +135,104 @@ const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
     </View>
   </View>
 ));
+const Header = memo(
+  ({
+    userInfo,
+    onPressBookTeacher,
+    onPressSideMenu,
+    onPressNotification,
+  }: {
+    userInfo: IUser | null;
+    onPressBookTeacher: () => void;
+    onPressSideMenu: () => void;
+    onPressNotification: () => void;
+  }) => (
+    <LinearGradient
+      // colors={['#062E52', '#062E52', '#2399F3', '#2399F3']}
+      colors={['#2399F3', '#062E52']}
+      locations={[0, 0.5, 0.5, 1]}
+      start={{x: 0, y: 0}} // left
+      end={{x: 1, y: 0}}
+      style={styles.headerConatiner}>
+      <View style={styles.iconConatiner}>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={onPressSideMenu}>
+          <Image
+            source={require('../../assets/images/home/navigationIcon.webp')}
+            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+            resizeMode="contain"
+            tintColor={AppColors.white}
+          />
+        </TouchableOpacity>
+        <CustomText
+          fontSize={20}
+          text={'Dashboard'}
+          fontType={'medium'}
+          style={{marginLeft: normalizeWidth(16)}}
+          color={AppColors.white}
+        />
+      </View>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        {userInfo?.roleid !== 2 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressBookTeacher}
+            style={{
+              width: normalizeWidth(110),
+              height: normalizeHeight(35),
+              // backgroundColor: AppColors.darkYellow,
+              backgroundColor: AppColors.lightBlueText,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: normalizeFont(7),
+              marginRight: normalizeWidth(10),
+            }}>
+            <CustomText
+              fontSize={12}
+              fontType="medium"
+              text={'Book a Teacher'}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
+        )}
+        {userInfo?.roleid !== 4 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressNotification}>
+            <Image
+              source={require('../../assets/images/home/notificationIcon.webp')}
+              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+    </LinearGradient>
+  ),
+);
 
 const Assignment: FC<IProps> = props => {
   return (
     <View
       style={{
         flex: 1,
-        paddingTop: normalizeHeight(20),
+        // paddingTop: normalizeHeight(20),
         backgroundColor: AppColors.parentbg,
       }}>
       {/* <Header /> */}
+      <Header
+        userInfo={props.userInfo}
+        onPressBookTeacher={props.onPressBookTeacher}
+        onPressSideMenu={props.onPressSideMenu}
+        onPressNotification={props.onPressNotification}
+      />
       <View style={styles.innerConatiner}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={styles.assignmentMainContainer}>
             {/* Assignment Container */}
             <View style={styles.innerAssignmentContainer}>
-              <View
+              {/* <View
                 style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <CustomText
                   fontSize={16}
@@ -151,15 +240,7 @@ const Assignment: FC<IProps> = props => {
                   fontType={'semiBold'}
                   color={AppColors.mainHeading}
                 />
-                {/* <Image
-                  source={require('../../assets/images/assignment/filterImage.png')}
-                  style={{
-                    width: normalizeWidth(146),
-                    height: normalizeWidth(29.8),
-                  }}
-                  resizeMode="contain"
-                /> */}
-              </View>
+              </View> */}
               {/* Select Container */}
               {/* <View style={styles.selectConatiner}>
                 <FlatList

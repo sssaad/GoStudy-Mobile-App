@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   Dimensions,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import moment, {Moment} from 'moment';
 import MonthPickerPopUp from '../common/popups/MonthPickerPopUp';
@@ -20,6 +21,8 @@ import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
 import {AppColors} from '../../constants/AppColors';
 import {IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
+import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
+import LinearGradient from 'react-native-linear-gradient';
 
 interface Session {
   bookingid: number;
@@ -37,6 +40,7 @@ interface DayBoxProps {
 
 interface Iprops {
   loading: boolean;
+  userInfo: IUser | null;
   scheduleList: DayBoxProps[];
   parentScrollEnabled: boolean;
   setParentScrollEnabled: any;
@@ -46,6 +50,9 @@ interface Iprops {
   closePicker: () => void;
   onSelectMonth: (month: Moment) => void;
   onPressJoinSession: (id: number) => void;
+  onPressBookTeacher: () => void;
+  onPressSideMenu: () => void;
+  onPressNotification: () => void;
 }
 
 const screenWidth = Dimensions.get('window').width;
@@ -90,6 +97,82 @@ const DayBox: React.FC<DayBoxProps> = ({
     </View>
   </View>
 );
+const Header = memo(
+  ({
+    userInfo,
+    onPressBookTeacher,
+    onPressSideMenu,
+    onPressNotification,
+  }: {
+    userInfo: IUser | null;
+    onPressBookTeacher: () => void;
+    onPressSideMenu: () => void;
+    onPressNotification: () => void;
+  }) => (
+    <LinearGradient
+      // colors={['#062E52', '#062E52', '#2399F3', '#2399F3']}
+      colors={['#2399F3', '#062E52']}
+      locations={[0, 0.5, 0.5, 1]}
+      start={{x: 0, y: 0}} // left
+      end={{x: 1, y: 0}}
+      style={styles.headerConatiner}>
+      <View style={styles.iconConatiner}>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={onPressSideMenu}>
+          <Image
+            source={require('../../assets/images/home/navigationIcon.webp')}
+            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+            resizeMode="contain"
+            tintColor={AppColors.white}
+          />
+        </TouchableOpacity>
+        <CustomText
+          fontSize={20}
+          text={'Dashboard'}
+          fontType={'medium'}
+          style={{marginLeft: normalizeWidth(16)}}
+          color={AppColors.white}
+        />
+      </View>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        {userInfo?.roleid !== 2 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressBookTeacher}
+            style={{
+              width: normalizeWidth(110),
+              height: normalizeHeight(35),
+              // backgroundColor: AppColors.darkYellow,
+              backgroundColor: AppColors.lightBlueText,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: normalizeFont(7),
+              marginRight: normalizeWidth(10),
+            }}>
+            <CustomText
+              fontSize={12}
+              fontType="medium"
+              text={'Book a Teacher'}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
+        )}
+        {userInfo?.roleid !== 4 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressNotification}>
+            <Image
+              source={require('../../assets/images/home/notificationIcon.webp')}
+              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+    </LinearGradient>
+  ),
+);
 
 const Schedule = (props: Iprops) => {
   return (
@@ -99,6 +182,12 @@ const Schedule = (props: Iprops) => {
         backgroundColor: AppColors.parentbg,
       }}>
       <Loader loading={props.loading} isnotTransparent />
+      <Header
+        userInfo={props.userInfo}
+        onPressBookTeacher={props.onPressBookTeacher}
+        onPressSideMenu={props.onPressSideMenu}
+        onPressNotification={props.onPressNotification}
+      />
       <TouchableOpacity
         style={{
           marginVertical: normalizeHeight(20),
@@ -217,5 +306,23 @@ const styles = StyleSheet.create({
   subjectText: {
     fontSize: 12,
     color: AppColors.white,
+  },
+  headerConatiner: {
+    backgroundColor: '#D0EBCB',
+    // backgroundColor: AppColors.backgorundColor,
+    width: '100%',
+    flexDirection: 'row',
+    paddingVertical: normalizeHeight(10),
+    paddingHorizontal: normalizeWidth(20),
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  innerConatiner: {
+    paddingHorizontal: normalizeWidth(20),
+  },
+  iconConatiner: {
+    flexDirection: 'row',
+
+    alignItems: 'center',
   },
 });

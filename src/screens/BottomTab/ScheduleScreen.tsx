@@ -113,9 +113,19 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
       // }
     }
   };
+  const onPressSideMenu = () => {
+    navigation.navigate('SideMenu');
+  };
+  const onPressNotification = () => {
+    navigation.navigate('Notification');
+  };
+  const onPressBookTeacher = () => {
+    navigation.navigate('BookTeacher');
+  };
   return (
     <Schedule
       loading={loading}
+      userInfo={userInfo}
       monthPickerVisible={monthPickerVisible}
       selectedMonth={selectedMonth}
       scheduleList={scheduleList}
@@ -125,6 +135,9 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
       closePicker={closePicker}
       onSelectMonth={onSelectMonth}
       onPressJoinSession={onPressJoinSession}
+      onPressSideMenu={onPressSideMenu}
+      onPressNotification={onPressNotification}
+      onPressBookTeacher={onPressBookTeacher}
     />
   );
 };
