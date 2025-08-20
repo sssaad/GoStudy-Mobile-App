@@ -55,3 +55,11 @@ export interface ITeacherbookingResponse extends Icommon {
     id: number;
   };
 }
+
+export interface IReviewResponse {
+  statusCode: number;
+  message: string;
+  data: {
+    id: number;
+  };
+}

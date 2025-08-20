@@ -85,56 +85,59 @@ const SubjectCard = memo(
   ),
 );
 
-const AssignmentCard = memo(({item}: {item: IAllAssignment}) => (
-  <View style={styles.assignmentCardConatiner}>
-    <View style={styles.innerAssignmentCardConatiner}>
-      <View>
-        <CustomText
-          fontSize={16}
-          text={item.title}
-          fontType={'semiBold'}
-          color={AppColors.black}
-        />
-        <CustomText
-          fontSize={7}
-          text={`Course: ${item.subjectname}`}
-          fontType={'semiBold'}
-          color={AppColors.black}
+const AssignmentCard = memo(
+  ({item, userInfo}: {item: IAllAssignment; userInfo: IUser | null}) => (
+    <View style={styles.assignmentCardConatiner}>
+      <View style={styles.innerAssignmentCardConatiner}>
+        <View>
+          <CustomText
+            fontSize={16}
+            text={item.title}
+            fontType={'semiBold'}
+            color={AppColors.black}
+          />
+          <CustomText
+            fontSize={7}
+            text={`Course: ${item.subjectname}`}
+            fontType={'semiBold'}
+            color={AppColors.black}
+          />
+        </View>
+        <Image
+          source={
+            item.status === 'Pending'
+              ? require('../../assets/images/assignment/pendingIcon.webp')
+              : item.status === 'Progress'
+              ? require('../../assets/images/assignment/progressIcon.webp')
+              : require('../../assets/images/assignment/DoneIcon.webp')
+          }
+          style={{width: normalizeWidth(55.54), height: normalizeWidth(17)}}
         />
       </View>
-      <Image
-        source={
-          item.status === 'Pending'
-            ? require('../../assets/images/assignment/pendingIcon.webp')
-            : item.status === 'Progress'
-            ? require('../../assets/images/assignment/progressIcon.webp')
-            : require('../../assets/images/assignment/DoneIcon.webp')
-        }
-        style={{width: normalizeWidth(55.54), height: normalizeWidth(17)}}
-      />
-    </View>
-    <View style={styles.dateContainer}>
-      <CustomText
-        fontSize={8}
-        text={`Due Date : ${item.duedate}`}
-        fontType={'semiBold'}
-        color={AppColors.black}
-      />
-      {(item.status === 'Pending' || item.status === 'Progress') && (
-        <CustomTouchableOpacity
-          text={'Submit Now'}
-          fontSize={7}
-          backgroundColor={AppColors.lightBlueText}
-          textColor={'white'}
-          fontType={'bold'}
-          paddingHorizontal={10.5}
-          paddingVertical={6}
-          style={{borderRadius: 10}}
+      <View style={styles.dateContainer}>
+        <CustomText
+          fontSize={8}
+          text={`Due Date : ${item.duedate}`}
+          fontType={'semiBold'}
+          color={AppColors.black}
         />
-      )}
+        {(item.status === 'Pending' || item.status === 'Progress') &&
+          userInfo?.roleid === 3 && (
+            <CustomTouchableOpacity
+              text={'Download'}
+              fontSize={7}
+              backgroundColor={AppColors.lightBlueText}
+              textColor={'white'}
+              fontType={'bold'}
+              paddingHorizontal={10.5}
+              paddingVertical={6}
+              style={{borderRadius: 10}}
+            />
+          )}
+      </View>
     </View>
-  </View>
-));
+  ),
+);
 const Header = memo(
   ({
     userInfo,
@@ -271,7 +274,7 @@ const Assignment: FC<IProps> = props => {
               keyExtractor={(_, index) => index.toString()}
               showsVerticalScrollIndicator={false}
               renderItem={({item}: {item: IAllAssignment}) => {
-                return <AssignmentCard item={item} />;
+                return <AssignmentCard item={item} userInfo={props.userInfo} />;
               }}
               ListEmptyComponent={() => {
                 return (

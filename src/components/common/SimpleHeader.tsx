@@ -8,15 +8,33 @@ import {ISimpleHeaderProps} from '../../@types/CommonTypes';
 import CustomText from './reuseable/CustomText';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {AppColors} from '../../constants/AppColors';
+import LinearGradient from 'react-native-linear-gradient';
 
 const SimpleHeader = (props: ISimpleHeaderProps) => {
   return (
-    <View style={styles.headerConatiner}>
+    // <View
+    //   style={{
+    //     ...styles.headerConatiner,
+    //     backgroundColor: props.backgroundColor
+    //       ? props.backgroundColor
+    //       : AppColors.parentbg,
+    //   }}>
+    <LinearGradient
+      colors={['#2399F3', '#062E52']}
+      locations={[0, 0.5, 0.5, 1]}
+      start={{x: 0, y: 0}} // left
+      end={{x: 1, y: 0}}
+      style={{
+        ...styles.headerConatiner,
+      }}>
       <TouchableOpacity style={styles.backbutton} onPress={props.onPressBack}>
         <FontAwesome6
           name="arrow-left-long"
           size={normalizeFont(20)}
-          color={AppColors.mainHeading}
+          color={
+            // props.backgroundColor ? AppColors.white : AppColors.mainHeading
+            AppColors.white
+          }
         />
       </TouchableOpacity>
       <CustomText
@@ -24,15 +42,18 @@ const SimpleHeader = (props: ISimpleHeaderProps) => {
         text={props.title}
         fontType={'medium'}
         style={{marginLeft: normalizeWidth(16)}}
-        color={AppColors.mainHeading}
+        color={
+          // props.backgroundColor ? AppColors.white : AppColors.mainHeading
+          AppColors.white
+        }
       />
-    </View>
+    </LinearGradient>
+    // {/* </View> */}
   );
 };
 export default SimpleHeader;
 const styles = StyleSheet.create({
   headerConatiner: {
-    backgroundColor: AppColors.parentbg,
     width: '100%',
     flexDirection: 'row',
     paddingVertical: normalizeHeight(10),

@@ -23,12 +23,13 @@ const PaymentScreen = ({
     try {
       setLoading(true);
       let data = {
-        amount: item.fees?.toString(),
-        // amount: '58',
-        product_name: 'producti1',
+        // amount: Number(item.fees) >= 58 ? item.fees?.toString() : '58',
+        amount: `${item.fees}00`,
+        product_name: item.subjectname,
         success_url: 'http://successpage',
         cancel_url: 'http://cancelpage',
       };
+      console.log('Data ::::', data);
       const response = await urlService(data);
       console.log('response of payment url :::', response);
       if (response.statusCode === 200) {

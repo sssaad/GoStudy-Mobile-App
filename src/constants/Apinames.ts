@@ -25,4 +25,9 @@ export const Apinames = {
   dynamicData: 'add_dynamic_data',
   getParentRequest: 'get_parent_requests',
   allPerfomance: 'getallperformancebystudentid',
+  addChildRequest: 'add_child_request',
+  deleteDynamics: 'delete_dynamic',
+  childRequest: 'get_child_requests',
+  updateDynamic: 'update_dynamic_data',
+  notes: 'getallnotesbyuserid',
 };

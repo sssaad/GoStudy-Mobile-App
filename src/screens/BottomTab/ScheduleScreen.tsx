@@ -18,7 +18,7 @@ interface DayBoxProps {
 let orignalList: IUpcommingSession[] = [];
 
 const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
-  const {userInfo} = useUserContext();
+  const {userInfo, refresh} = useUserContext();
   const [loading, setLoading] = useState(true);
   const [monthPickerVisible, setMonthPickerVisible] = useState(false);
   const [scheduleList, setScheduleList] = useState<DayBoxProps[]>([]);
@@ -26,27 +26,36 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
   const [selectedMonth, setSelectedMonth] = useState<moment.Moment>(
     moment().startOf('month'),
   );
+  const [isShowPopUp, setIsShowPopUp] = useState(false);
+  const [selectedSession, setSelectedSession] =
+    useState<IUpcommingSession | null>(null);
 
   useEffect(() => {
-    setLoading(true);
     getSessions();
-  }, []);
+  }, [refresh]);
   const getSessions = async () => {
     try {
       let data = {};
-      if (userInfo?.roleid === 2) {
-        data = {
-          teacherid: userInfo?.id!,
-        };
-      } else {
+      if (userInfo?.roleid === 4) {
         data = {
           studentid: userInfo?.id!,
+          teacherid: '',
         };
+      } else {
+        if (userInfo?.roleid === 2) {
+          data = {
+            teacherid: userInfo?.id!,
+          };
+        } else {
+          data = {
+            studentid: userInfo?.id!,
+          };
+        }
       }
 
       const response = await sessionService(data);
+      console.log('REpsone ::::::::', response);
       if (response.statusCode === 200) {
-        // console.log('sessionn resp::', response);
         orignalList = response.data.session_data;
         buildCalenderData(response.data.session_data, selectedMonth);
       } else {
@@ -96,23 +105,7 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
     setSelectedMonth(month.clone().startOf('month'));
     buildCalenderData(orignalList, month.clone().startOf('month'));
   };
-  const onPressJoinSession = (id: number) => {
-    const findId = orignalList.findIndex(findItem => findItem.bookingid === id);
-    if (findId !== -1 && userInfo?.roleid !== 4) {
-      const item = {
-        ...orignalList[findId],
-      };
-      const endTime = moment(item.slot_end, 'HH:mm:ss');
-      const currentTime = moment();
-      // if (currentTime.isBefore(endTime)) {
-      navigation.navigate('Video', {
-        information: item,
-      });
-      // } else {
-      //   showToast(AppMessages.slotended);
-      // }
-    }
-  };
+
   const onPressSideMenu = () => {
     navigation.navigate('SideMenu');
   };
@@ -122,10 +115,42 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
   const onPressBookTeacher = () => {
     navigation.navigate('BookTeacher');
   };
+  const onPressJoinSession = (id: number) => {
+    if (userInfo?.roleid === 4) {
+      return;
+    }
+    const findId = orignalList.findIndex(findItem => findItem.bookingid === id);
+    if (findId !== -1 && userInfo?.roleid !== 4) {
+      const item = {
+        ...orignalList[findId],
+      };
+      setSelectedSession(item);
+    }
+
+    setIsShowPopUp(true);
+  };
+  const onPreeJoinnowPopUp = (id: number) => {
+    const findId = orignalList.findIndex(findItem => findItem.bookingid === id);
+    if (findId !== -1 && userInfo?.roleid !== 4) {
+      const item = {
+        ...orignalList[findId],
+      };
+      setIsShowPopUp(false);
+
+      navigation.navigate('MeritHubVideo', {
+        item: item,
+      });
+    }
+  };
+  const onPressHidePopUp = () => {
+    setIsShowPopUp(false);
+  };
   return (
     <Schedule
       loading={loading}
       userInfo={userInfo}
+      isShowPopUp={isShowPopUp}
+      selectedSession={selectedSession}
       monthPickerVisible={monthPickerVisible}
       selectedMonth={selectedMonth}
       scheduleList={scheduleList}
@@ -138,6 +163,8 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
       onPressSideMenu={onPressSideMenu}
       onPressNotification={onPressNotification}
       onPressBookTeacher={onPressBookTeacher}
+      onPreeJoinnowPopUp={onPreeJoinnowPopUp}
+      onPressHidePopUp={onPressHidePopUp}
     />
   );
 };

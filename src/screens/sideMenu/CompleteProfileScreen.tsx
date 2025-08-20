@@ -41,7 +41,6 @@ import {
   IVideoProfile,
 } from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
-import {update} from '@react-native-firebase/database';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {IWeekDay} from '../../@types/CommonTypes';
 import {BackHandler} from 'react-native';
@@ -211,6 +210,10 @@ const CompleteProfileScreen = ({
 
   const [singleSelectedWeekDay, setSingleSelectedWeekDay] = useState(week[0]);
   const [groupSelectedWeekDay, setGroupSelectedWeekDay] = useState(week[0]);
+  const [progress, setProgresss] = useState(15);
+  const [filteredTeacherSubjects, setfilteredteachersubjects] = useState<
+    IsubjectProfile[]
+  >([]);
 
   useEffect(() => {
     const backHandler = BackHandler.addEventListener(
@@ -256,9 +259,9 @@ const CompleteProfileScreen = ({
       }
       await getUserProfile();
       let promise: Promise<any>[] = [];
-      promise.push(getLanguages());
-      promise.push(getNationalities());
-      promise.push(getLevels());
+      // promise.push(getLanguages());
+      // promise.push(getNationalities());
+      // promise.push(getLevels());
       Promise.all(promise).finally(() => {
         setPersonalDetails(peronalDetailsParent);
         setLoading(false);
@@ -269,29 +272,30 @@ const CompleteProfileScreen = ({
     try {
       let data = {tablename: 'subjects'};
       const response = await subjectsService(data);
-      // console.log('reposne of subjects ::::', response);
+      console.log('reposne of subjects ::::', response);
       if (response.statusCode === 200) {
         setSubjects(response.data);
         if (!isFromLogin && userProfile?.teachingprofile) {
-          const updatedProfiles = userProfile.teachingprofile?.map(profile => {
-            const matchedSubject = response.data.find(
-              sub => sub.id === profile.subjectid,
-            );
-            return {
-              ...profile,
-              subjectName: matchedSubject?.subjectname || '',
-            };
-          });
+          // const updatedProfiles = userProfile.teachingprofile?.map(profile => {
+          //   const matchedSubject = response.data.find(
+          //     sub => sub.id === profile.subjectid,
+          //   );
+          //   return {
+          //     ...profile,
+          //     subjectName: matchedSubject?.subjectname || '',
+          //   };
+          // });
 
           // Create array of selected subjects
-          const selectedSubjects = response.data.filter(subject =>
-            userProfile.teachingprofile.some(
-              profile => profile.subjectid === subject.id,
-            ),
-          );
+          // const selectedSubjects = response.data.filter(subject =>
+          //   userProfile.teachingprofile.some(
+          //     profile => profile.subjectid === subject.id,
+          //   ),
+          // );
 
-          setTeachingProfileList(updatedProfiles);
+          // setTeachingProfileList(updatedProfiles);
           // setSelectedSubjects(selectedSubjects);
+          setTeachingProfileList(userProfile.teachingprofile);
         }
       }
     } catch (error) {
@@ -399,7 +403,7 @@ const CompleteProfileScreen = ({
         tablename: 'levels',
       };
       const response = await levelService(data);
-      console.log('Reoosne of  levels::', response);
+      // console.log('Reoosne of  levels::', response);
       if (response.statusCode === 200) {
         if (!isFromLogin && userProfile?.profile[0]?.levelid) {
           console.log('in is from login ', userProfile?.profile);
@@ -618,6 +622,8 @@ const CompleteProfileScreen = ({
     language: '',
     nationality: '',
     level: '',
+    drivinglicense: '',
+    passportid: '',
   };
 
   const handleSelectDropDownItem = (
@@ -702,6 +708,11 @@ const CompleteProfileScreen = ({
     );
     if (find) {
       setDegreeType(find);
+    } else {
+      setDegreeType({
+        id: '',
+        title: '',
+      });
     }
 
     setShowDegreeDropDown(true);
@@ -792,9 +803,9 @@ const CompleteProfileScreen = ({
     try {
       setLoading(true);
       const result = {...peronalDetails!};
-      result.nationality = peronalDetails?.nationalityid.toString();
-      result.language = peronalDetails?.languageid.toString();
-      result.level = peronalDetails?.levelid.toString();
+      result.nationality = peronalDetails?.nationalityid?.toString();
+      result.language = peronalDetails?.languageid?.toString();
+      result.level = peronalDetails?.levelid?.toString();
       let data = {};
       if (userInfo?.roleid === 3) {
         data = {
@@ -850,7 +861,7 @@ const CompleteProfileScreen = ({
       }
     } catch (error) {
       showToast(AppMessages.wentWrong);
-      console.log('Error arises on updating record');
+      console.log('Error arises on updating record', error);
     } finally {
       setLoading(false);
     }
@@ -1129,6 +1140,7 @@ const CompleteProfileScreen = ({
     setShowCertificationDropDown(true);
   };
   const onhideCertificationDropDown = () => {
+    setiIsShowTeacherDropDown(false);
     setShowCertificationDropDown(false);
   };
   const onSelectCertificationtype = (
@@ -1272,17 +1284,7 @@ const CompleteProfileScreen = ({
     });
     setiIsShowTeacherDropDown(false);
   };
-  const onshowSubjectDropDown = (index: number) => {
-    subjectIndex = index;
-    const find = subjects.find(
-      item => item.id === teachingProfilelist[index].subjectid,
-    );
-    if (find) {
-      setSelectedsubject(find);
-    }
 
-    setiIsShowTeacherDropDown(true);
-  };
   const onhideSubjectDropDown = () => {
     setiIsShowTeacherDropDown(false);
   };
@@ -1860,16 +1862,24 @@ const CompleteProfileScreen = ({
     if (screenShownumber === 1) {
       if (
         peronalDetails?.firstname &&
-        peronalDetails.lastname &&
-        // peronalDetails.email &&
-        // peronalDetails.country &&
-        peronalDetails.nationality &&
-        peronalDetails.dob &&
-        peronalDetails.gender &&
-        peronalDetails.language &&
-        peronalDetails.level
+        peronalDetails.lastname
+        //  &&
+        // peronalDetails.dob &&
+        // peronalDetails.gender
       ) {
+        setScreenShowNumber(2);
         if (userInfo?.roleid === 4) {
+          setProgresss(100);
+        } else {
+          setProgresss(30);
+        }
+      } else {
+        showToast('Please fill in all required fields before continuing.');
+      }
+    } else if (screenShownumber === 2) {
+      if (peronalDetails?.dob && peronalDetails?.gender) {
+        if (userInfo?.roleid === 4) {
+          setProgresss(100);
           if (isFromLogin) {
             // AddUSerRecord();
 
@@ -1913,21 +1923,20 @@ const CompleteProfileScreen = ({
           }
 
           setScreenShowNumber(screenShownumber + 1);
+          setProgresss(40);
         }
       } else {
         showToast('Please fill in all required fields before continuing.');
       }
-    } else if (screenShownumber === 2) {
+    } else if (screenShownumber === 3) {
       if (userInfo?.roleid === 3) {
+        setProgresss(100);
         setButtonText('Save');
       }
       const check = educationalDetails.every(item => {
         if (
           (item.degree && item.degreetype,
-          item.enddate &&
-            item.startdate &&
-            item.specialization &&
-            item.university)
+          item.specialization && item.university)
         ) {
           return true;
         } else {
@@ -1946,57 +1955,40 @@ const CompleteProfileScreen = ({
             updateRecord();
           }
         } else {
-          const check = certificationlist.every(item => {
-            if (
-              item.subject &&
-              item.description &&
-              item.issuedby &&
-              item.startdate &&
-              item.enddate &&
-              item.type
-            ) {
-              return true;
-            } else {
-              return false;
-            }
-          });
-          if (!check) {
-            showToast('Please fill in all required fields before continuing.');
-          } else {
-            getSubjects();
-            const initialTeachingProfile: ITeachingProfileinProfile = {
-              id: userInfo?.id.toString(),
-              teacherid: userInfo?.id.toString(),
-              subjectid: '',
-              intro: '',
-              teachexp: '',
-              motivedesc: '',
-              headline: '',
-              createdby: '',
-              createddate: '',
-              modifiedby: '',
-              modifieddate: '',
-              deleted: 'false',
-              certified_flag: '0',
-              subjectName: '',
-            };
+          getSubjects();
+          const initialTeachingProfile: ITeachingProfileinProfile = {
+            id: userInfo?.id.toString(),
+            teacherid: userInfo?.id.toString(),
+            subjectid: '',
+            intro: '',
+            teachexp: '',
+            motivedesc: '',
+            headline: '',
+            createdby: '',
+            createddate: '',
+            modifiedby: '',
+            modifieddate: '',
+            deleted: 'false',
+            certified_flag: '0',
+            subjectName: '',
+          };
 
-            setTeachingProfileList(
-              userProfile?.teachingprofile &&
-                userProfile.teachingprofile.length > 0
-                ? userProfile.teachingprofile
-                : [initialTeachingProfile],
-            );
-            // setTeachingProfileList(userProfile?.teachingprofile ?? []);
-            setScreenShowNumber(3);
-          }
+          setTeachingProfileList(
+            userProfile?.teachingprofile &&
+              userProfile.teachingprofile.length > 0
+              ? userProfile.teachingprofile
+              : [initialTeachingProfile],
+          );
+          // setTeachingProfileList(userProfile?.teachingprofile ?? []);
+          setProgresss(50);
+          setScreenShowNumber(screenShownumber + 1);
         }
       }
-    } else if (screenShownumber === 3) {
+    } else if (screenShownumber === 4) {
       const check = teachingProfilelist.every(item => {
         if (
           item.intro &&
-          item.subjectName &&
+          item.subjectid &&
           item.teachexp &&
           item.motivedesc &&
           item.headline
@@ -2009,7 +2001,8 @@ const CompleteProfileScreen = ({
       if (!check) {
         showToast('Please fill in all required fields before continuing.');
       } else {
-        setScreenShowNumber(4);
+        setProgresss(60);
+        setScreenShowNumber(screenShownumber + 1);
         const initialVideoProfile: IVideoProfile = {
           id: userInfo?.id.toString() ?? '',
           teacherid: userInfo?.id.toString() ?? '',
@@ -2031,9 +2024,10 @@ const CompleteProfileScreen = ({
 
         // setVideoInfoList(userProfile?.video!);
       }
-    } else if (screenShownumber === 4) {
+    } else if (screenShownumber === 5) {
       setButtonText('Save');
-      setScreenShowNumber(5);
+      setProgresss(100);
+      setScreenShowNumber(screenShownumber + 1);
       const temp = [...userProfile?.teacheravailability!];
 
       const groupedResult = weekdays
@@ -2052,6 +2046,169 @@ const CompleteProfileScreen = ({
       }
     }
   };
+  const onPressBack = () => {
+    navigation.goBack();
+  };
+
+  const openGalleryForEducation = (index: number) => {
+    try {
+      let options: {
+        maxWidth: number;
+        maxHeight: number;
+        includeBase64: boolean;
+        mediaType: MediaType;
+      };
+
+      options = {
+        maxWidth: 300,
+        maxHeight: 300,
+        includeBase64: true,
+        mediaType: 'photo',
+      };
+
+      launchImageLibrary(options, res => {
+        if (res.didCancel) {
+          console.log('User cancelled image picker');
+        } else if (res.errorCode) {
+          console.warn('err');
+        } else {
+          // console.log('response of image picker ', res);
+          if (res.assets) {
+            if (res.assets[0]) {
+              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+              const fileName = res.assets[0].fileName;
+              const fileType = res.assets[0].type;
+              let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+
+              setTimeout(() => {
+                updateEducationThumbnails(
+                  fileName!,
+                  fileType!,
+                  imageUri!,
+                  index,
+                );
+              }, timeoutDelay);
+            }
+          }
+        }
+      });
+    } catch (error) {
+      console.log('Eror arises while opening gallerry');
+    }
+  };
+
+  const updateEducationThumbnails = async (
+    fileName: string,
+    fileType: string,
+    imageUri: string,
+    index: number,
+  ) => {
+    let data = {};
+
+    data = {
+      uri: imageUri,
+      type: fileType,
+      name: 'uploadfile',
+      filename: fileName,
+    };
+
+    // console.log('Data educTION  ::::', data);
+    try {
+      setLoading(true);
+
+      const response = await updateUserImageService(data);
+      // console.log('eductaion  thumbnail  upload  response', response);
+      console.log(
+        'file path of upload education details :::::::',
+        response.data.file_path,
+      );
+      if (response.statusCode === 200) {
+        const update: IUserProfileData = {...userProfile!};
+
+        const updateItem = {
+          ...update.educationdeails[index],
+
+          docpath: response.data.file_path + '?t=' + Date.now().toString(),
+        };
+
+        update.educationdeails[index] = updateItem;
+        updateUserProfile(update);
+        setEducationalDetails(prev => {
+          const updated = [...prev];
+          updated[index] = {
+            ...updated[index],
+            docpath: response.data.file_path + '?t=' + Date.now().toString(),
+          };
+          return updated;
+        });
+      } else {
+        showToast(AppMessages.uploadFail);
+      }
+    } catch (error) {
+      showToast(AppMessages.uploadFail);
+      console.log('Error in update image', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onRemoveSubject = (id: string, index: number) => {
+    const update = [...teachingProfilelist];
+    const getsubjectids = update[index].subjectid.split(',');
+    const filterid = getsubjectids.filter(findid => findid !== id);
+
+    update[index] = {
+      ...update[index],
+      subjectid: filterid.join(','),
+    };
+    setTeachingProfileList(update);
+  };
+
+  const onshowSubjectDropDown = (index: number) => {
+    subjectIndex = index;
+
+    const subjectIds = teachingProfilelist[index].subjectid
+      ? teachingProfilelist[index].subjectid.split(',').map(id => id.trim())
+      : [];
+
+    const filteredSubjects = subjects.filter(
+      subId => !subjectIds.includes(subId.id),
+    );
+    setfilteredteachersubjects(filteredSubjects);
+
+    setiIsShowTeacherDropDown(true);
+  };
+
+  const onSelectSubject = (id: string) => {
+    const index = subjectIndex;
+
+    // 1. Remove selected subject from filtered list
+    const filteredSubjects = filteredTeacherSubjects.filter(
+      sub => sub.id !== id,
+    );
+    setfilteredteachersubjects(filteredSubjects);
+
+    // 2. Clone the profile list
+    const update = [...teachingProfilelist];
+
+    // 3. Extract existing subject IDs (handling empty string safely)
+    const existingSubjectIds = update[index].subjectid
+      ? update[index].subjectid.split(',').map(s => s.trim())
+      : [];
+
+    // 4. Avoid duplicates
+    if (!existingSubjectIds.includes(id)) {
+      existingSubjectIds.push(id);
+    }
+
+    // 5. Update profile
+    update[index] = {
+      ...update[index],
+      subjectid: existingSubjectIds.join(','),
+    };
+
+    setTeachingProfileList(update);
+  };
+
   return (
     <CompleteProfile
       loading={loading}
@@ -2063,6 +2220,8 @@ const CompleteProfileScreen = ({
       showCalender={showCalender}
       nationalities={nationalities}
       levels={levels}
+      subjects={subjects}
+      progress={progress}
       screenShownumber={screenShownumber}
       isShowDropDown={isShowDropDown}
       // education details
@@ -2084,8 +2243,8 @@ const CompleteProfileScreen = ({
       certificationtypelist={certificationtypelist}
       selectedCertificationType={selectedCertificationType}
       // Teaching profile
+      filteredTeacherSubjects={filteredTeacherSubjects}
       teachingProfilelist={teachingProfilelist}
-      subjects={subjects}
       selectedSubject={selectedSubject}
       isShowTeacherDropDown={isShowTeacherDropDown}
       // video profile
@@ -2173,6 +2332,10 @@ const CompleteProfileScreen = ({
       onchangeVideoProfileInputs={onchangeVideoProfileInputs}
       openGallery={openGallery}
       onpressDeleteThumbnail={onpressDeleteThumbnail}
+      onPressBack={onPressBack}
+      openGalleryForEducation={openGalleryForEducation}
+      onRemoveSubject={onRemoveSubject}
+      onSelectSubject={onSelectSubject}
     />
   );
 };

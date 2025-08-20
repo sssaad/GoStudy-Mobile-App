@@ -20,7 +20,9 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   const onPressPayments = () => {
     navigation.navigate('PaymentRecords');
   };
-  const onPressNotes = () => {};
+  const onPressNotes = () => {
+    navigation.navigate('Notes');
+  };
   const onPressLogout = () => {
     // updateRoles([]);
     updateUserInfo(null);

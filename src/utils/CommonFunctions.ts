@@ -120,3 +120,7 @@ export const extractYouTubeId = (url: string): string | null => {
   const match = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/)([^&\n?#]+)/);
   return match ? match[1] : null;
 };
+
+export const capitalizeWords = (str: string) => {
+  return str.replace(/\b\w/g, char => char.toUpperCase());
+};

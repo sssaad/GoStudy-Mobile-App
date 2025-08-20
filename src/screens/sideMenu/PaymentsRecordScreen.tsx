@@ -3,8 +3,11 @@ import PaymentsRecord from '../../components/sideMenu/PaymentsRecord';
 import {useUserContext} from '../../context/Context';
 import {paymentRecordService} from './SideMenuServices';
 import {IPaymentRecord} from '../../@types/ApiInterfaces/ISideMenu';
+import {MainStackScreenProps} from '../../@types/NavigationTypes';
 
-const PaymentRecordScreen = () => {
+const PaymentRecordScreen = ({
+  navigation,
+}: MainStackScreenProps<'PaymentRecords'>) => {
   const {userInfo} = useUserContext();
   const [loading, setLoading] = useState(true);
   const [list, setList] = useState<IPaymentRecord[]>([]);
@@ -31,7 +34,12 @@ const PaymentRecordScreen = () => {
       setLoading(false);
     }
   };
+  const onPressBack = () => {
+    navigation.goBack();
+  };
 
-  return <PaymentsRecord loading={loading} list={list} />;
+  return (
+    <PaymentsRecord loading={loading} list={list} onPressBack={onPressBack} />
+  );
 };
 export default PaymentRecordScreen;

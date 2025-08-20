@@ -50,6 +50,13 @@ import Feather from 'react-native-vector-icons/Feather';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import Video from 'react-native-video';
+import * as Progress from 'react-native-progress';
+import LinearGradient from 'react-native-linear-gradient';
+import {heightPercentageToDP} from 'react-native-responsive-screen';
+import FeatherIcon from 'react-native-vector-icons/Feather';
+import SimpleHeader from '../common/SimpleHeader';
+import {ProfileSubjectPopUp} from '../common/popups/ProfileSubjectPopUp';
+
 interface IProps
   extends IPersonalDetails,
     IEducationDetails,
@@ -63,7 +70,9 @@ interface IProps
   nationalities: INationnality[];
   deegreTypelist: IDegreeType[];
   subjects: IsubjectProfile[];
+  filteredTeacherSubjects: IsubjectProfile[];
   userInfo: IUser | null;
+  progress: number;
   certificationtypelist: ICertificationType[];
   selectedDegreeType: IDegreeType;
   selectedCertificationType: ICertificationType;
@@ -84,6 +93,7 @@ interface IProps
   onPressHidetimeZonepopup: () => void;
   onhideSingleWeekDayPopUp: () => void;
   onhideGroupWeekDayPopUp: () => void;
+  onSelectSubject: (id: string) => void;
   onSelectGroupWeekDay: (
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
@@ -108,6 +118,7 @@ interface IProps
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
   ) => void;
+  onPressBack: () => void;
 }
 
 interface IPersonalDetails extends IImagepickerCommon {
@@ -129,6 +140,7 @@ interface IPersonalDetails extends IImagepickerCommon {
 interface IEducationDetails extends IRenderEducationalDetails {
   educationalDetails: IEducationDetail[];
   onAddanother: () => void;
+  openGalleryForEducation: (index: number) => void;
 }
 interface IRenderEducationalDetails {
   showStartDateCalender: boolean;
@@ -145,6 +157,7 @@ interface IRenderEducationalDetails {
   onPresDegreeEndDate: (index: number) => void;
   onChangeDegreeStartDate: (event: any, selectedDate: Date) => void;
   onChangeDegreeEndDate: (event: any, selectedDate: Date) => void;
+  openGalleryForEducation: (index: number) => void;
 }
 
 interface ICertificationDetails extends IRenderCertificationDetails {
@@ -171,17 +184,20 @@ interface IRenderCertificationDetails {
 }
 
 interface ITeachingProfile extends IRenderTeachingProfile {
+  subjects: IsubjectProfile[];
   teachingProfilelist: ITeachingProfileinProfile[];
 }
 
 interface IRenderTeachingProfile {
   selectedSubject: IsubjectProfile;
+  subjects: IsubjectProfile[];
   onshowSubjectDropDown: (index: number) => void;
   onchangeTeacherProfileInputs: (
     text: string,
     index: number,
     key: keyof ITeachingProfileinProfile,
   ) => void;
+  onRemoveSubject: (id: string, index: number) => void;
 }
 interface IIVideoProfile extends IRenderVideoProfile {}
 
@@ -277,7 +293,6 @@ interface IRenderavailabiltyGroupCommon {
   ) => void;
 }
 const PersonalDetailsSection = memo((props: IPersonalDetails) => {
-  console.log('PPPPPPP', props.peronalDetails);
   return (
     <View style={styles.innerContainer}>
       <View style={styles.detailsView}>
@@ -286,6 +301,39 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
             style={{...styles.userImageView}}
             activeOpacity={activeOpacity}
             onPress={props.onImagePickerOpen}>
+            {/* <FeatherIcon
+              name="camera"
+              size={normalizeFont(20)}
+              color={AppColors.backgorundColor}
+              style={{
+                position: 'absolute',
+                right: normalizeWidth(10),
+                bottom: normalizeHeight(20),
+                zIndex: 9999,
+              }}
+            /> */}
+            <View
+              style={{
+                width: normalizeWidth(40),
+                height: normalizeWidth(40),
+                backgroundColor: AppColors.backgorundColor,
+                borderRadius: 100,
+                position: 'absolute',
+                right: normalizeWidth(0),
+                bottom: normalizeHeight(10),
+                zIndex: 9999,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+              <Image
+                source={require('../../assets/images/popupicons/cameraIcon.png')}
+                style={{
+                  width: normalizeWidth(20),
+                  height: normalizeWidth(20),
+                }}
+                resizeMode="contain"
+              />
+            </View>
             <Image
               resizeMode="cover"
               style={styles.userImage}
@@ -302,7 +350,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
           <CustomText
             text="Personal Information"
             fontSize={normalizeFont(18)}
-            color={AppColors.mainHeading}
+            color={AppColors.blueText}
             fontType="medium"
             style={{
               marginBottom: normalizeHeight(28),
@@ -315,6 +363,16 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
               style={{
                 flex: 1,
               }}>
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'First Name'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
               <View style={styles.textInpuViews}>
                 <CustomTextInput
                   style={[
@@ -338,6 +396,16 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                 />
               </View>
               {/* last name  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Last Name'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
               <View style={styles.textInpuViews}>
                 <CustomTextInput
                   style={[
@@ -361,6 +429,16 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                 />
               </View>
               {/* email */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Email'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
 
               <View style={styles.textInpuViews}>
                 <CustomTextInput
@@ -389,9 +467,79 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                   }}
                 />
               </View>
+              {/* phone number  */}
+              {/* <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Phone Number"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.phonenumber}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'phonenumber');
+                  }}
+                />
+              </View> */}
+              {/* passport id  */}
+
+              {/* <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Passport Id"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.passportid}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'passportid');
+                  }}
+                />
+              </View> */}
+              {/* driving license  */}
+              {/* <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Driving License"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.drivinglicense}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'drivinglicense');
+                  }}
+                />
+              </View> */}
 
               {/* country --------- */}
-              <View style={styles.textInpuViews}>
+              {/* <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
                   activeOpacity={activeOpacity}
@@ -414,9 +562,9 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     color={AppColors.black}
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
               {/* ---nationalit ---- */}
-              <View style={styles.textInpuViews}>
+              {/* <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
                   activeOpacity={activeOpacity}
@@ -439,8 +587,315 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     color={AppColors.black}
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
               {/* dob */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={props.onPressDate}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.dob
+                        ? props.peronalDetails?.dob
+                        : 'Date of Birth'
+                    }
+                    color={AppColors.black}
+                  />
+                  <FontAwsome
+                    name="calendar"
+                    size={normalizeFont(15)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+              {/* {props.showCalender && (
+                <DateTimePicker
+                  aria-disabled
+                  // value={new Date('2025-06-12')}
+                  value={moment(props.peronalDetails?.dob).toDate()}
+                  mode="date"
+                  display="default"
+                  onChange={(event, selectedDate) => {
+                    props.onChangeDate(event, selectedDate!);
+                  }}
+                />
+              )} */}
+              {/* gender */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onpressDropDown('gender');
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.gender
+                        ? props.peronalDetails?.gender
+                        : 'Gender'
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+
+              {/* language */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onpressDropDown('language');
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.language
+                        ? props.peronalDetails?.language
+                        : 'Language'
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+              {/* level */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onpressDropDown('level');
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.level
+                        ? props.peronalDetails?.level
+                        : 'Level'
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+              <View
+                style={{
+                  width: '100%',
+                  marginBottom: normalizeHeight(70),
+                  marginTop: normalizeHeight(10),
+                }}></View>
+            </ScrollView>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+});
+
+const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
+  return (
+    <View style={styles.innerContainer}>
+      <View style={styles.detailsView}>
+        <View style={styles.userInformationView}>
+          <CustomText
+            text="Personal Information"
+            fontSize={normalizeFont(18)}
+            color={AppColors.blueText}
+            fontType="medium"
+            style={{
+              marginBottom: normalizeHeight(28),
+            }}
+          />
+
+          <View style={styles.valuesView}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              style={{
+                flex: 1,
+              }}>
+              {/* phone number  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Phone Number'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Phone Number"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.phonenumber}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'phonenumber');
+                  }}
+                />
+              </View>
+              {/* passport id  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Passport Id'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Passport Id"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.passportid}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'passportid');
+                  }}
+                />
+              </View>
+              {/* driving license  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Driving License'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Driving License"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.drivinglicense}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'drivinglicense');
+                  }}
+                />
+              </View>
+
+              {/* country --------- */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onpressDropDown('country');
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.country
+                        ? props.peronalDetails?.country
+                        : 'Pakistan'
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+              {/* ---nationalit ---- */}
+              {/* <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onpressDropDown('nationality');
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.peronalDetails?.nationality
+                        ? props.peronalDetails?.nationality
+                        : 'Nationality'
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View> */}
+              {/* dob */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Date Of Birth'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
               <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
@@ -476,6 +931,16 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                 />
               )}
               {/* gender */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Gender'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
               <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
@@ -502,7 +967,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
               </View>
 
               {/* language */}
-              <View style={styles.textInpuViews}>
+              {/* <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
                   activeOpacity={activeOpacity}
@@ -525,9 +990,9 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     color={AppColors.black}
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
               {/* level */}
-              <View style={styles.textInpuViews}>
+              {/* <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
                   activeOpacity={activeOpacity}
@@ -550,7 +1015,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
                     color={AppColors.black}
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
               <View
                 style={{
                   width: '100%',
@@ -655,7 +1120,7 @@ const RenderEducationDEtails = memo(
             maxLength={25}
             placeholder="Specialization"
             placeholderTextColor={AppColors.placeholderColor}
-            value={item.specialization ?? 'Specialization'}
+            value={item.specialization}
             fontFamily="medium"
             onChangeText={text => {
               props.onChangeEducation(text, index, 'specialization');
@@ -663,7 +1128,7 @@ const RenderEducationDEtails = memo(
           />
         </View>
         {/* start date  */}
-        <View style={styles.textInpuViews}>
+        {/* <View style={styles.textInpuViews}>
           <TouchableOpacity
             style={styles.dropDownView}
             activeOpacity={activeOpacity}
@@ -682,8 +1147,8 @@ const RenderEducationDEtails = memo(
               color={AppColors.black}
             />
           </TouchableOpacity>
-        </View>
-        {props.showStartDateCalender && props.startDateIndex === index && (
+        </View> */}
+        {/* {props.showStartDateCalender && props.startDateIndex === index && (
           <DateTimePicker
             aria-disabled
             // value={new Date('2025-06-12')}
@@ -694,10 +1159,10 @@ const RenderEducationDEtails = memo(
               props.onChangeDegreeStartDate(event, selectedDate!);
             }}
           />
-        )}
+        )} */}
 
         {/*end date */}
-        <View style={styles.textInpuViews}>
+        {/* <View style={styles.textInpuViews}>
           <TouchableOpacity
             style={styles.dropDownView}
             activeOpacity={activeOpacity}
@@ -728,7 +1193,53 @@ const RenderEducationDEtails = memo(
               props.onChangeDegreeEndDate(event, selectedDate!);
             }}
           />
-        )}
+        )} */}
+        {/* brwose func */}
+        <View
+          style={{
+            ...styles.textInpuViews,
+            backgroundColor: AppColors.parentbg,
+            borderWidth: 0,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <Text
+            style={[
+              styles.textInput,
+              {
+                borderColor: AppColors.borderColor,
+                marginTop: normalizeHeight(10),
+                width: '60%',
+                fontSize: normalizeFont(11),
+                // backgroundColor: 'red',
+              },
+            ]}>
+            {item.docpath ? item.docpath : 'Upload Documnet (max size 20MB)'}
+          </Text>
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            style={{
+              width: normalizeWidth(85),
+              height: normalizeHeight(50),
+              backgroundColor: AppColors.lightBlueText,
+              borderRadius: normalizeWidth(5),
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: normalizeHeight(8),
+              marginLeft: normalizeWidth(10),
+            }}
+            onPress={() => {
+              props.openGalleryForEducation(index);
+            }}>
+            <CustomText
+              text="Browse"
+              fontSize={normalizeFont(13)}
+              color={AppColors.white}
+              fontType="medium"
+            />
+          </TouchableOpacity>
+        </View>
         <View
           style={{
             width: '100%',
@@ -789,6 +1300,7 @@ const EducationalDetails = memo((props: IEducationDetails) => {
                   onPresDegreestartDate={props.onPresDegreestartDate}
                   onChangeDegreeEndDate={props.onChangeDegreeEndDate}
                   onChangeDegreeStartDate={props.onChangeDegreeStartDate}
+                  openGalleryForEducation={props.openGalleryForEducation}
                 />
               );
             }}
@@ -1056,29 +1568,92 @@ const RenderTeachingProfile = memo(
     item: ITeachingProfileinProfile;
     index: number;
   } & IRenderTeachingProfile) => {
+    const getSubjectName = (id: string) => {
+      const result = props.subjects.find(finditem => finditem.id === id);
+      return result?.subjectname ?? '';
+    };
     return (
       <>
-        <View style={styles.textInpuViews}>
+        <View
+          style={{
+            ...styles.textInpuViews,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}>
+          {item.subjectid &&
+            item.subjectid.split(',').length > 0 &&
+            props.subjects.length > 0 && (
+              <View
+                style={{
+                  width: '80%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                }}>
+                {item.subjectid.split(',').map(subitem => {
+                  return (
+                    <TouchableOpacity
+                      onPress={() => {
+                        props.onRemoveSubject(subitem, index);
+                      }}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        backgroundColor: AppColors.borderColor,
+                        paddingHorizontal: normalizeWidth(10),
+                        marginLeft: normalizeWidth(15),
+                        marginTop: normalizeHeight(5),
+                      }}
+                      activeOpacity={1}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={getSubjectName(subitem)}
+                        color={AppColors.black}
+                      />
+                      <Feather
+                        name="x"
+                        size={normalizeFont(15)}
+                        color={AppColors.black}
+                        style={{
+                          marginLeft: normalizeWidth(5),
+                        }}
+                      />
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            )}
+
+          {(!item.subjectid || props.subjects.length === 0) && (
+            <CustomText
+              fontSize={14}
+              fontType="regular"
+              text={'Select Type'}
+              color={AppColors.black}
+              style={{
+                paddingLeft: normalizeWidth(15),
+              }}
+            />
+          )}
+          {/* {item.subjectid && item.subjectid.split(',').length > 0 && ( */}
           <TouchableOpacity
             style={styles.dropDownView}
             activeOpacity={activeOpacity}
             onPress={() => {
               props.onshowSubjectDropDown(index);
             }}>
-            <CustomText
-              fontSize={14}
-              fontType="regular"
-              text={item.subjectName ? item.subjectName : 'Select Type'}
-              color={AppColors.black}
-            />
             <Icon
               name="arrow-drop-down"
               size={normalizeFont(25)}
               color={AppColors.black}
             />
           </TouchableOpacity>
+          {/* )} */}
         </View>
         {/* introduce yourself */}
+
         <View
           style={{
             ...styles.textInpuViews,
@@ -1088,7 +1663,7 @@ const RenderTeachingProfile = memo(
           <CustomText
             text="Introduce Yourself"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1103,13 +1678,26 @@ const RenderTeachingProfile = memo(
                   AppColors.borderColor,
               },
             ]}
-            maxLength={25}
+            maxLength={400}
             placeholder="Please write here"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.intro}
             fontFamily="medium"
             onChangeText={text => {
               props.onchangeTeacherProfileInputs(text, index, 'intro');
+            }}
+          />
+          <CustomText
+            fontSize={12}
+            fontType="regular"
+            text={'Max 400 words'}
+            color={AppColors.lightBlueText}
+            style={{
+              marginBottom: normalizeHeight(7),
+              marginLeft: normalizeWidth(10),
+              textAlign: 'right',
+              marginTop: normalizeHeight(5),
+              marginRight: normalizeWidth(10),
             }}
           />
         </View>
@@ -1123,7 +1711,7 @@ const RenderTeachingProfile = memo(
           <CustomText
             text="Teaching Experience"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -1138,13 +1726,26 @@ const RenderTeachingProfile = memo(
                   AppColors.borderColor,
               },
             ]}
-            maxLength={25}
+            maxLength={400}
             placeholder="Please write here"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.teachexp}
             fontFamily="medium"
             onChangeText={text => {
               props.onchangeTeacherProfileInputs(text, index, 'teachexp');
+            }}
+          />
+          <CustomText
+            fontSize={12}
+            fontType="regular"
+            text={'Max 400 words'}
+            color={AppColors.lightBlueText}
+            style={{
+              marginBottom: normalizeHeight(7),
+              marginLeft: normalizeWidth(10),
+              textAlign: 'right',
+              marginTop: normalizeHeight(5),
+              marginRight: normalizeWidth(10),
             }}
           />
         </View>
@@ -1173,13 +1774,26 @@ const RenderTeachingProfile = memo(
                   AppColors.borderColor,
               },
             ]}
-            maxLength={25}
+            maxLength={400}
             placeholder="Please write here"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.motivedesc}
             fontFamily="medium"
             onChangeText={text => {
               props.onchangeTeacherProfileInputs(text, index, 'motivedesc');
+            }}
+          />
+          <CustomText
+            fontSize={12}
+            fontType="regular"
+            text={'Max 400 words'}
+            color={AppColors.lightBlueText}
+            style={{
+              marginBottom: normalizeHeight(7),
+              marginLeft: normalizeWidth(10),
+              textAlign: 'right',
+              marginTop: normalizeHeight(5),
+              marginRight: normalizeWidth(10),
             }}
           />
         </View>
@@ -1208,13 +1822,26 @@ const RenderTeachingProfile = memo(
                   AppColors.borderColor,
               },
             ]}
-            maxLength={25}
+            maxLength={400}
             placeholder="Please write here"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.headline}
             fontFamily="medium"
             onChangeText={text => {
               props.onchangeTeacherProfileInputs(text, index, 'headline');
+            }}
+          />
+          <CustomText
+            fontSize={12}
+            fontType="regular"
+            text={'Max 400 words'}
+            color={AppColors.lightBlueText}
+            style={{
+              marginBottom: normalizeHeight(7),
+              marginLeft: normalizeWidth(10),
+              textAlign: 'right',
+              marginTop: normalizeHeight(5),
+              marginRight: normalizeWidth(10),
             }}
           />
           <View
@@ -1248,7 +1875,7 @@ const TeachingProfile = memo((props: ITeachingProfile) => {
           <CustomText
             text="Teaching Profile"
             fontSize={normalizeFont(18)}
-            color={AppColors.mainHeading}
+            color={AppColors.blueText}
             fontType="medium"
             style={{width: '100%'}}
           />
@@ -1261,11 +1888,13 @@ const TeachingProfile = memo((props: ITeachingProfile) => {
                 <RenderTeachingProfile
                   item={item}
                   index={index}
+                  subjects={props.subjects}
                   selectedSubject={props.selectedSubject}
                   onchangeTeacherProfileInputs={
                     props.onchangeTeacherProfileInputs
                   }
                   onshowSubjectDropDown={props.onshowSubjectDropDown}
+                  onRemoveSubject={props.onRemoveSubject}
                 />
               );
             }}
@@ -1407,27 +2036,32 @@ const RenderVideoProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
-          <CustomTextInput
-            style={[
-              styles.textInput,
-              {
-                borderColor:
-                  //  props.inputError?.name
-                  //   ? AppColors.errorRed
-                  //   :
-                  AppColors.borderColor,
-              },
-            ]}
-            editable={false}
-            maxLength={25}
-            placeholder="Upload Documnet (max size 20MB)"
-            placeholderTextColor={AppColors.placeholderColor}
-            value={item.thumbnails}
-            fontFamily="medium"
-            onChangeText={text => {
-              // props.onchangeTeacherProfileInputs(text, index, 'teachexp');
-            }}
-          />
+
+          <View
+            style={{
+              ...styles.textInpuViews,
+              backgroundColor: AppColors.parentbg,
+              borderWidth: 0,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <Text
+              style={[
+                styles.textInput,
+                {
+                  borderColor: AppColors.borderColor,
+                  marginTop: normalizeHeight(10),
+                  width: '100%',
+                  fontSize: normalizeFont(11),
+                  // backgroundColor: 'red',
+                },
+              ]}>
+              {item.thumbnails
+                ? item.thumbnails
+                : 'Upload Documnet (max size 20MB)'}
+            </Text>
+          </View>
           <View
             style={{
               width: '100%',
@@ -1532,7 +2166,7 @@ const VideoProfile = memo((props: IIVideoProfile) => {
           <CustomText
             text="Video Introduction"
             fontSize={normalizeFont(18)}
-            color={AppColors.mainHeading}
+            color={AppColors.blueText}
             fontType="medium"
             style={{width: '100%'}}
           />
@@ -1981,7 +2615,7 @@ const Availabilitysection = memo((props: IAvailability) => {
       <CustomText
         text="Availability"
         fontSize={normalizeFont(18)}
-        color={AppColors.mainHeading}
+        color={AppColors.blueText}
         fontType="medium"
         style={{width: '100%'}}
       />
@@ -2099,13 +2733,14 @@ const Availabilitysection = memo((props: IAvailability) => {
             borderRadius: normalizeFont(5),
             borderWidth: 0.6,
             borderColor: AppColors.borderColor,
+            backgroundColor: AppColors.blueText,
           }}
           onPress={props.onPressAddSlotSingle}>
           <CustomText
             fontSize={14}
             fontType="regular"
             text={'Add Slot'}
-            color={AppColors.black}
+            color={AppColors.white}
           />
         </TouchableOpacity>
       </View>
@@ -2188,7 +2823,7 @@ const Availabilitysection = memo((props: IAvailability) => {
             marginLeft: normalizeWidth(10),
             justifyContent: 'center',
             alignItems: 'center',
-            borderRadius: normalizeFont(5),
+            borderRadius: normalizeFont(8),
             borderWidth: 0.6,
             borderColor: AppColors.borderColor,
           }}
@@ -2235,6 +2870,7 @@ const CompleteProfile = (props: IProps) => {
   return (
     <View style={styles.container}>
       <Loader loading={props.loading} isnotTransparent />
+      <SimpleHeader title={'Profile'} onPressBack={props.onPressBack} />
       <ImagePickerPopup
         isImagePickerPopupVisible={props.isImagePickerPopupVisible}
         onChangeImagePressed={props.onChangeImagePressed}
@@ -2310,12 +2946,12 @@ const CompleteProfile = (props: IProps) => {
         placeholder=""
         onhideDropDown={props.onhideCertificationDropDown}
       />
-      <CustomDropdown<IsubjectProfile>
+      <ProfileSubjectPopUp<IsubjectProfile>
         isVisible={props.isShowTeacherDropDown}
-        data={props.subjects}
+        data={props.filteredTeacherSubjects}
         labelKey="subjectname"
         selectedItem={props.selectedSubject}
-        onSelect={props.onSelectSubjectTProfile}
+        onSelectSubject={props.onSelectSubject}
         placeholder=""
         onhideDropDown={props.onhideCertificationDropDown}
       />
@@ -2365,9 +3001,26 @@ const CompleteProfile = (props: IProps) => {
           onChangeDate={props.onChangeDate}
           onchangeText={props.onchangeText}
         />
+      ) : props.screenShownumber === 2 ? (
+        <SubPersonalDetailsSection
+          peronalDetails={props.peronalDetails}
+          showCalender={props.showCalender}
+          userInfo={props.userInfo}
+          isImagePickerPopupVisible={props.isImagePickerPopupVisible}
+          onChangeImagePressed={props.onChangeImagePressed}
+          onImagePickerOpen={props.onImagePickerOpen}
+          onImagePickerPopupClose={props.onImagePickerPopupClose}
+          userProfile={props.userProfile}
+          onpressDropDown={props.onpressDropDown}
+          handleSelectDropDownItem={props.handleSelectDropDownItem}
+          onhideDropDown={props.onhideDropDown}
+          onPressDate={props.onPressDate}
+          onChangeDate={props.onChangeDate}
+          onchangeText={props.onchangeText}
+        />
       ) : (
         <ScrollView>
-          {props.screenShownumber === 2 && (
+          {props.screenShownumber === 3 && (
             <EducationalDetails
               educationalDetails={props.educationalDetails}
               showStartDateCalender={props.showStartDateCalender}
@@ -2381,44 +3034,48 @@ const CompleteProfile = (props: IProps) => {
               onChangeDegreeEndDate={props.onChangeDegreeEndDate}
               onChangeDegreeStartDate={props.onChangeDegreeStartDate}
               onAddanother={props.onAddanother}
+              openGalleryForEducation={props.openGalleryForEducation}
             />
           )}
           {props.userInfo?.roleid === 2 && props.screenShownumber === 2 ? (
-            <CerificationsDetails
-              certificationlist={props.certificationlist}
-              showStartDateCertificationCalender={
-                props.showStartDateCertificationCalender
-              }
-              showendDateCertificationCalender={
-                props.showendDateCertificationCalender
-              }
-              endDateCertificationIndex={props.endDateCertificationIndex}
-              startDateCertificationIndex={props.startDateCertificationIndex}
-              onAddanotherCertification={props.onAddanotherCertification}
-              onChangeCertification={props.onChangeCertification}
-              onshowcertificationDropDown={props.onshowcertificationDropDown}
-              onPresCertificationtartDate={props.onPresCertificationtartDate}
-              onPresCertificationEndDate={props.onPresCertificationEndDate}
-              onChangecertificationStartDate={
-                props.onChangecertificationStartDate
-              }
-              onChangeCertificationEndDate={props.onChangeCertificationEndDate}
-            />
-          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 3 ? (
+            <></>
+          ) : // <CerificationsDetails
+          //   certificationlist={props.certificationlist}
+          //   showStartDateCertificationCalender={
+          //     props.showStartDateCertificationCalender
+          //   }
+          //   showendDateCertificationCalender={
+          //     props.showendDateCertificationCalender
+          //   }
+          //   endDateCertificationIndex={props.endDateCertificationIndex}
+          //   startDateCertificationIndex={props.startDateCertificationIndex}
+          //   onAddanotherCertification={props.onAddanotherCertification}
+          //   onChangeCertification={props.onChangeCertification}
+          //   onshowcertificationDropDown={props.onshowcertificationDropDown}
+          //   onPresCertificationtartDate={props.onPresCertificationtartDate}
+          //   onPresCertificationEndDate={props.onPresCertificationEndDate}
+          //   onChangecertificationStartDate={
+          //     props.onChangecertificationStartDate
+          //   }
+          //   onChangeCertificationEndDate={props.onChangeCertificationEndDate}
+          // />
+          props.userInfo?.roleid === 2 && props.screenShownumber === 4 ? (
             <TeachingProfile
               teachingProfilelist={props.teachingProfilelist}
+              subjects={props.subjects}
               selectedSubject={props.selectedSubject}
               onchangeTeacherProfileInputs={props.onchangeTeacherProfileInputs}
               onshowSubjectDropDown={props.onshowSubjectDropDown}
+              onRemoveSubject={props.onRemoveSubject}
             />
-          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 4 ? (
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 5 ? (
             <VideoProfile
               videoInfoList={props.videoInfoList}
               onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
               openGallery={props.openGallery}
               onpressDeleteThumbnail={props.onpressDeleteThumbnail}
             />
-          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 5 ? (
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 6 ? (
             <Availabilitysection
               availabiityList={props.availabiityList}
               selectedTmeZone={props.selectedTmeZone}
@@ -2458,29 +3115,96 @@ const CompleteProfile = (props: IProps) => {
         style={{
           width: '100%',
           position: 'absolute',
-          bottom: normalizeHeight(15),
-          backgroundColor: AppColors.parentbg,
-          paddingTop: normalizeHeight(10),
-          alignItems: 'center',
+          bottom: normalizeHeight(0),
+          backgroundColor: AppColors.white,
+          paddingBottom: normalizeHeight(15),
         }}>
-        <TouchableOpacity
-          onPress={props.onpressSave}
-          activeOpacity={activeOpacity}
+        <View
           style={{
-            width: '90%',
+            width: '100%',
             alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: AppColors.lightBlueText,
-            paddingVertical: normalizeHeight(12),
-            borderRadius: 100,
           }}>
-          <CustomText
-            fontSize={15}
-            fontType="medium"
-            text={props.buttonText}
-            color={AppColors.white}
+          <Progress.Bar
+            progress={props.progress / 100}
+            width={heightPercentageToDP(100)}
+            unfilledColor="#2399F3"
+            color="#062E52"
+            height={normalizeHeight(5)}
+            borderWidth={0}
           />
-        </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            width: '100%',
+            backgroundColor: AppColors.parentbg,
+            paddingTop: normalizeHeight(10),
+            alignItems: 'center',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}>
+          <LinearGradient
+            colors={['#2399F3', '#062E52']}
+            locations={[0, 0.5, 0.5, 1]}
+            start={{x: 0, y: 0}} // left
+            end={{x: 1, y: 0}}
+            style={{
+              // width: '90%',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: AppColors.lightBlueText,
+              borderRadius: 100,
+              marginRight: normalizeWidth(25),
+              marginLeft: normalizeWidth(15),
+            }}>
+            <TouchableOpacity
+              onPress={props.onPressBack}
+              activeOpacity={activeOpacity}
+              style={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                paddingVertical: normalizeHeight(12),
+                borderRadius: 100,
+                paddingHorizontal: normalizeWidth(30),
+              }}>
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Back'}
+                color={AppColors.white}
+              />
+            </TouchableOpacity>
+          </LinearGradient>
+          <LinearGradient
+            colors={['#2399F3', '#062E52']}
+            locations={[0, 0.5, 0.5, 1]}
+            start={{x: 0, y: 0}} // left
+            end={{x: 1, y: 0}}
+            style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: 100,
+              marginRight: normalizeWidth(15),
+            }}>
+            <TouchableOpacity
+              onPress={props.onpressSave}
+              activeOpacity={activeOpacity}
+              style={{
+                // width: '90%',
+                alignItems: 'center',
+                justifyContent: 'center',
+                paddingVertical: normalizeHeight(12),
+                borderRadius: 100,
+                paddingHorizontal: normalizeWidth(30),
+              }}>
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={props.buttonText}
+                color={AppColors.white}
+              />
+            </TouchableOpacity>
+          </LinearGradient>
+        </View>
       </View>
     </View>
   );
@@ -2583,8 +3307,8 @@ const styles = StyleSheet.create({
     marginBottom: normalizeHeight(12),
   },
   dropDownView: {
-    borderColor: '#E6E6E6',
-    borderWidth: 1,
+    // borderColor: '#E6E6E6',
+    // borderWidth: 1,
     paddingLeft: normalizeWidth(13),
     paddingRight: normalizeWidth(13),
     paddingVertical: normalizeHeight(15),

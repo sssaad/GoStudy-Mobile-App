@@ -3,7 +3,7 @@ import Login from '../../components/authentication/Login';
 import {useUserContext} from '../../context/Context';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {AppMessages} from '../../constants/AppMessages';
-import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
+import {handleGoogleLogin, mmkv, showToast} from '../../utils/CommonFunctions';
 import {
   SignInResponse,
   isErrorWithCode,
@@ -20,6 +20,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
   const [isSHow, setIsShow] = useState(false);
+  const [isShowPassword, setIsShowPassword] = useState(true);
 
   // const [userInfo, setUserInfo] = useState({
   //   email: 'aakashrokas17@gmail.com',
@@ -95,8 +96,9 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       const response = await userLoginService(data);
       // console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
+        // mmkv.set('token', global.token);
         updateUserInfo(response.data.userdata[0]);
-        getUserProfile(response.data.userdata[0].id);
+        getUserProfile(Number(response.data.userdata[0].id));
       } else {
         if (response.message.includes('Invalid Login')) {
           showToast(AppMessages.invalidCreds);
@@ -176,10 +178,14 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   const onPressSelectRole = () => {
     setIsShow(true);
   };
+  const onPressTogglePassword = () => {
+    setIsShowPassword(!isShowPassword);
+  };
   return (
     <Login
       loading={loading}
       roles={roles}
+      isShowPassword={isShowPassword}
       isSHow={isSHow}
       isShowPopUp={isShowPopUp}
       selectedRole={selectedRole}
@@ -194,6 +200,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       onHidePopUp={onHidePopUp}
       onPressGotoProfile={onPressGotoProfile}
       onPressSelectRole={onPressSelectRole}
+      onPressTogglePassword={onPressTogglePassword}
     />
   );
 };

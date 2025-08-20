@@ -1,9 +1,12 @@
 import {
+  IAcceptRequestResponse,
   IallAssignmentResponse,
   IBookingTeachersParentResponse,
   IBookingTeachersResponse,
   IBookTeacherProfileResponse,
+  IChildsRequestResponse,
   ICountResponse,
+  IInviteSentResponse,
   IMessageListResponse,
   IParentAllPerformaceResponse,
   IParentChildsResponse,
@@ -104,5 +107,37 @@ export const getParentRequestService = async (data: {}) => {
 export const getallperformanceService = async (data: {}) => {
   let {data: response}: {data: IParentAllPerformaceResponse} =
     await postRequest(Apinames.allPerfomance, data);
+  return response;
+};
+
+export const sentParentInvite = async (data: {}) => {
+  let {data: response}: {data: IInviteSentResponse} = await postRequest(
+    Apinames.addChildRequest,
+    data,
+  );
+  return response;
+};
+
+export const DeleteInvite = async (data: {}) => {
+  let {data: response}: {data: IInviteSentResponse} = await postRequest(
+    Apinames.deleteDynamics,
+    data,
+  );
+  return response;
+};
+
+export const getChildRequestService = async (data: {}) => {
+  let {data: response}: {data: IChildsRequestResponse} = await postRequest(
+    Apinames.childRequest,
+    data,
+  );
+  return response;
+};
+
+export const acceptRequestService = async (data: {}) => {
+  let {data: response}: {data: IAcceptRequestResponse} = await postRequest(
+    Apinames.updateDynamic,
+    data,
+  );
   return response;
 };

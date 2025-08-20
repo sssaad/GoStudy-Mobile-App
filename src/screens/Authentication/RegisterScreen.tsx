@@ -8,7 +8,10 @@ import {
 } from '@react-native-google-signin/google-signin';
 
 import {webClientId} from '../../constants/Config';
-import {addUserService} from '../../services/AuthenticatonServices';
+import {
+  addUserService,
+  userLoginService,
+} from '../../services/AuthenticatonServices';
 import Register from '../../components/authentication/Register';
 import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
@@ -21,6 +24,7 @@ import {
   simplePasswordRegex,
 } from '../../constants/Regex';
 import {CommonActions} from '@react-navigation/native';
+import {userProfileService} from '../../services/DashBoardServices';
 
 GoogleSignin.configure({
   webClientId: webClientId,
@@ -29,10 +33,16 @@ GoogleSignin.configure({
 });
 
 const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
-  const {isInternetConnected, roles} = useUserContext();
+  const {isInternetConnected, roles, updateUserInfo, updateUserProfile} =
+    useUserContext();
+
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
   const [isSHow, setIsShow] = useState(false);
+  const [isShowPopUp, setIsShowPopUp] = useState(false);
+  const [isShowPassword, setIsShowPassword] = useState(true);
+  const [isShowConfrimPassword, setIsShowConfirmPassword] = useState(true);
+
   const [userInfo, setUserInfo] = useState({
     name: '',
     email: '',
@@ -127,15 +137,13 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       };
       const response = await addUserService(data);
       if (response.statusCode === 200) {
-        // navigation to dashboard
-        // navigation.navigate('bottomTabs', {screen: 'Dashboard'});
-        // navigation.replace('Login');
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 0,
-            routes: [{name: 'Login'}],
-          }),
-        );
+        handleLogin();
+        // navigation.dispatch(
+        //   CommonActions.reset({
+        //     index: 0,
+        //     routes: [{name: 'Login'}],
+        //   }),
+        // );
       } else {
         if (response.message.includes('Duplicate entry')) {
           showToast(AppMessages.emailExist);
@@ -146,6 +154,58 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     } catch (error) {
       showToast(AppMessages.unableRegister);
       console.log('Erorr arises on adding user');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogin = async () => {
+    try {
+      let data = {
+        userid: userInfo.email,
+        password: userInfo.password,
+      };
+      const response = await userLoginService(data);
+      // console.log('Rep of login ::', response);
+      if (response.statusCode === 200) {
+        updateUserInfo(response.data.userdata[0]);
+        getUserProfile(Number(response.data.userdata[0].id));
+      } else {
+        if (response.message.includes('Invalid Login')) {
+          showToast(AppMessages.invalidCreds);
+        } else {
+          showToast(AppMessages.unableLogin);
+        }
+        setLoading(false);
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      setLoading(false);
+      console.log('Error arises on login ', error);
+    }
+  };
+
+  const getUserProfile = async (id: number) => {
+    try {
+      let data = {
+        teacherid: id,
+      };
+      const response = await userProfileService(data);
+      // console.log('Response of user  profile ', response);
+      if (response.statusCode == 200) {
+        if (response.data.profile.length > 0) {
+          updateUserProfile(response.data);
+          navigation.pop();
+          navigation.replace('bottomTabs', {screen: 'Dashboard'});
+        } else {
+          setIsShowPopUp(true);
+        }
+      } else {
+        showToast(AppMessages.unableLogin);
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      console.log('Erorr arises on getting teacher profile');
     } finally {
       setLoading(false);
     }
@@ -181,11 +241,29 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const onPressSelectRole = () => {
     setIsShow(true);
   };
+  const onHidePopUp = () => {
+    setIsShowPopUp(false);
+    navigation.replace('Login');
+  };
+  const onPressGotoProfile = () => {
+    navigation.replace('CompleteProfile', {
+      isFromLogin: true,
+    });
+  };
+  const onPressTogglePassword = () => {
+    setIsShowPassword(!isShowPassword);
+  };
+  const onPressToggleConfirmPassword = () => {
+    setIsShowConfirmPassword(!isShowConfrimPassword);
+  };
   return (
     <Register
       loading={loading}
       roles={roles}
+      isShowPopUp={isShowPopUp}
       isSHow={isSHow}
+      isShowPassword={isShowPassword}
+      isShowConfrimPassword={isShowConfrimPassword}
       selectedRole={selectedRole}
       userInfo={userInfo}
       errors={errors}
@@ -195,6 +273,10 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       onpressGoogle={onpressGoogle}
       onPressLogin={onPressLogin}
       onPressSelectRole={onPressSelectRole}
+      onHidePopUp={onHidePopUp}
+      onPressGotoProfile={onPressGotoProfile}
+      onPressTogglePassword={onPressTogglePassword}
+      onPressToggleConfirmPassword={onPressToggleConfirmPassword}
     />
   );
 };

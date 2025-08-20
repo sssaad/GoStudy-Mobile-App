@@ -10,10 +10,14 @@ import {
   getRoleService,
   getTokenService,
 } from '../../services/AuthenticatonServices';
-import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import {
+  MainStackScreenProps,
+  RootStackParamList,
+} from '../../@types/NavigationTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 const WalkThroughScreen = ({
   navigation,
+  route,
 }: MainStackScreenProps<'Walkthrough'>) => {
   const {updateIsInternetConnected, updateRoles} = useUserContext();
   const [loading, setLoading] = useState(true);
@@ -46,6 +50,7 @@ const WalkThroughScreen = ({
   const getToken = async () => {
     try {
       const response = await getTokenService();
+      console.log('token resp::', response);
       if (response.statusCode === 200) {
         global.token = response.Token;
         getRoles();
@@ -59,11 +64,12 @@ const WalkThroughScreen = ({
   const getRoles = async () => {
     try {
       const response = await getRoleService();
+      console.log('Roles res:::', response);
       if (response.statusCode === 200) {
         handleFilterRoles(response.data) ?? [];
-        // console.log('Roles res:::', response);
+        console.log('Roles res:::', response);
         // setLoading(false);
-        navigation.replace('Login');
+        navigation.replace(route.params?.navigationstate);
       } else {
         showError();
       }

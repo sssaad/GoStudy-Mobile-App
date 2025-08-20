@@ -59,7 +59,7 @@ export function ProfilePopUp(props: IProps) {
               fontSize={14}
               fontType="regular"
               text={props.description}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 textAlign: 'center',
                 marginHorizontal: normalizeWidth(25),
@@ -75,24 +75,6 @@ export function ProfilePopUp(props: IProps) {
               }}>
               <TouchableOpacity
                 activeOpacity={activeOpacity}
-                onPress={props.onhidePopUp}
-                style={{
-                  backgroundColor: AppColors.borderColor,
-                  paddingVertical: normalizeHeight(10),
-                  paddingHorizontal: normalizeWidth(25),
-                  borderRadius: normalizeFont(10),
-                  marginTop: normalizeHeight(20),
-                  marginRight: normalizeWidth(15),
-                }}>
-                <CustomText
-                  fontSize={18}
-                  fontType="medium"
-                  text={'Logout'}
-                  color={AppColors.white}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity
-                activeOpacity={activeOpacity}
                 onPress={props.onPressGotoProfile}
                 style={{
                   backgroundColor: AppColors.lightBlueText,
@@ -100,12 +82,30 @@ export function ProfilePopUp(props: IProps) {
                   paddingHorizontal: normalizeWidth(20),
                   borderRadius: normalizeFont(10),
                   marginTop: normalizeHeight(20),
+                  marginRight: normalizeWidth(15),
                 }}>
                 <CustomText
                   fontSize={18}
                   fontType="medium"
                   text={'Complete Now'}
                   color={AppColors.white}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                activeOpacity={activeOpacity}
+                onPress={props.onhidePopUp}
+                style={{
+                  backgroundColor: AppColors.borderColor,
+                  paddingVertical: normalizeHeight(10),
+                  paddingHorizontal: normalizeWidth(25),
+                  borderRadius: normalizeFont(10),
+                  marginTop: normalizeHeight(20),
+                }}>
+                <CustomText
+                  fontSize={18}
+                  fontType="medium"
+                  text={'Logout'}
+                  color={AppColors.mainHeading}
                 />
               </TouchableOpacity>
             </View>
@@ -119,17 +119,19 @@ export function ProfilePopUp(props: IProps) {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    // backgroundColor: 'rgba(0,0,0,0.3)',
-    backgroundColor: AppColors.parentbg,
+    // backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: AppColors.white,
     justifyContent: 'center',
     padding: 20,
   },
   modalContent: {
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: AppColors.white,
+    // backgroundColor: '#38BDF8',
     borderRadius: normalizeFont(10),
     paddingVertical: normalizeHeight(20),
     borderWidth: 1,
     borderColor: AppColors.borderColor,
     minHeight: normalizeHeight(350),
+    elevation: 10,
   },
 });

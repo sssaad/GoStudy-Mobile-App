@@ -1,4 +1,7 @@
-import {IBookTeacherAvailability} from './ApiInterfaces/IDashBoard';
+import {
+  IBookTeacherAvailability,
+  IUpcommingSession,
+} from './ApiInterfaces/IDashBoard';
 
 export interface ILoader {
   loading: boolean;
@@ -76,6 +79,7 @@ export interface IsimpleHeader {
 }
 export interface ISimpleHeaderProps extends IsimpleHeader {
   title: string;
+  backgroundColor?: string;
 }
 export interface IImagepickerCommon {
   onChangeImagePressed: (flat: number) => void;
@@ -100,4 +104,11 @@ export interface ISlots {
 export interface IcurrentTimeIndex {
   index: number;
   subIndex: number;
+}
+
+export interface ISchedulePopUp {
+  isShowPopUp: boolean;
+  selectedSession: IUpcommingSession | null;
+  onPreeJoinnowPopUp: (id: number) => void;
+  onPressHidePopUp: () => void;
 }

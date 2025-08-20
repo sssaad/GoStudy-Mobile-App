@@ -23,6 +23,8 @@ import {AppColors} from '../../constants/AppColors';
 import {IUpcommingSession} from '../../@types/ApiInterfaces/IDashBoard';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import LinearGradient from 'react-native-linear-gradient';
+import {ISchedulePopUp} from '../../@types/CommonTypes';
+import SchedulePopUp from '../common/popups/SchedulePopUp';
 
 interface Session {
   bookingid: number;
@@ -38,7 +40,7 @@ interface DayBoxProps {
   onPressJoinSession?: (id: number) => void;
 }
 
-interface Iprops {
+interface Iprops extends ISchedulePopUp {
   loading: boolean;
   userInfo: IUser | null;
   scheduleList: DayBoxProps[];
@@ -187,6 +189,12 @@ const Schedule = (props: Iprops) => {
         onPressBookTeacher={props.onPressBookTeacher}
         onPressSideMenu={props.onPressSideMenu}
         onPressNotification={props.onPressNotification}
+      />
+      <SchedulePopUp
+        isShowPopUp={props.isShowPopUp}
+        selectedSession={props.selectedSession}
+        onPreeJoinnowPopUp={props.onPreeJoinnowPopUp}
+        onPressHidePopUp={props.onPressHidePopUp}
       />
       <TouchableOpacity
         style={{

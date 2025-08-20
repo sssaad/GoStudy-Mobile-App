@@ -24,12 +24,13 @@ let timezonesApicall = 0;
 let profileCall = 0;
 let teacherRatingCall = 0;
 let allSlots: IBookTeacherAvailability[] = [];
+let selectedSlotDate = '';
 
 const BookTeacherProfileScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'BookTeacherProfile'>) => {
-  const {teacherId, selectedTeacher} = route.params;
+  const {teacherId, selectedTeacher, isTickFlag} = route.params;
   const {userInfo, updateRefresh, refresh} = useUserContext();
   const [loading, setLoading] = useState(true);
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
@@ -201,7 +202,65 @@ const BookTeacherProfileScreen = ({
     return allSlots.filter(slot => slot.day === dayName);
   };
 
-  const onSelectSlotSingle = (item: IBookTeacherAvailability) => {
+  // const onSelectSlotSingle = (
+  //   item: IBookTeacherAvailability,
+  //   date: string,
+  //   day: string,
+  //   month: string,
+  // ) => {
+  //   console.log('dat e:::', date);
+  //   console.log('Day :::', day);
+  //   console.log('month ::', month);
+
+  //   selectedSlotDate = date + day + month;
+
+  //   setSelectedSlot(item);
+  //   setSelectedGroupedSlot(null);
+  // };
+
+  const onSelectSlotSingle = (
+    item: IBookTeacherAvailability,
+    date: string, // e.g. "6"
+    day: string, // e.g. "Wednesday"
+    month: string, // e.g. "Aug,2025"
+  ) => {
+    // Ensure date is 2 digits (e.g. "06")
+    const paddedDate = date.padStart(2, '0');
+
+    // Extract month and year
+    const [monthStr, year] = month.split(','); // "Aug", "2025"
+
+    // Convert short month to month number
+    const monthMap: Record<string, string> = {
+      Jan: '01',
+      Feb: '02',
+      Mar: '03',
+      Apr: '04',
+      May: '05',
+      Jun: '06',
+      Jul: '07',
+      Aug: '08',
+      Sep: '09',
+      Oct: '10',
+      Nov: '11',
+      Dec: '12',
+    };
+
+    const monthNum = monthMap[monthStr]; // "08"
+
+    // Construct full date
+    const fullDate = `${year}-${monthNum}-${paddedDate}`; // "2025-08-06"
+
+    // Format times (remove seconds)
+    const formatTime = (time: string) => time.slice(0, 5);
+    const startTime = formatTime(item.timefrom); // "03:00"
+    const endTime = formatTime(item.timeto); // "04:00"
+
+    // Final display string
+    const finalDisplay = `${day}, ${fullDate} at ${startTime} - ${endTime}`;
+    console.log(finalDisplay); // ✅ Your desired output
+
+    selectedSlotDate = finalDisplay;
     setSelectedSlot(item);
     setSelectedGroupedSlot(null);
   };
@@ -235,7 +294,49 @@ const BookTeacherProfileScreen = ({
     const newDays = [previous, ...visibleDaysGrouped.slice(0, -1)];
     setVisibleDaysGrouped(newDays);
   };
-  const onSelectSlotGrouped = (item: IBookTeacherAvailability) => {
+
+  const onSelectSlotGrouped = (
+    item: IBookTeacherAvailability,
+    date: string, // e.g. "6"
+    day: string, // e.g. "Wednesday"
+    month: string, // e.g. "Aug,2025"
+  ) => {
+    const paddedDate = date.padStart(2, '0');
+
+    // Extract month and year
+    const [monthStr, year] = month.split(','); // "Aug", "2025"
+
+    // Convert short month to month number
+    const monthMap: Record<string, string> = {
+      Jan: '01',
+      Feb: '02',
+      Mar: '03',
+      Apr: '04',
+      May: '05',
+      Jun: '06',
+      Jul: '07',
+      Aug: '08',
+      Sep: '09',
+      Oct: '10',
+      Nov: '11',
+      Dec: '12',
+    };
+
+    const monthNum = monthMap[monthStr]; // "08"
+
+    // Construct full date
+    const fullDate = `${year}-${monthNum}-${paddedDate}`; // "2025-08-06"
+
+    // Format times (remove seconds)
+    const formatTime = (time: string) => time.slice(0, 5);
+    const startTime = formatTime(item.timefrom); // "03:00"
+    const endTime = formatTime(item.timeto); // "04:00"
+
+    // Final display string
+    const finalDisplay = `${day}, ${fullDate} at ${startTime} - ${endTime}`;
+    console.log(finalDisplay); // ✅ Your desired output
+
+    selectedSlotDate = finalDisplay;
     setSelectedGroupedSlot(item);
     setSelectedSlot(null);
   };
@@ -296,9 +397,14 @@ const BookTeacherProfileScreen = ({
     if (!selectedSlotSingle && !selectedSlotGroupSlot) {
       showToast(AppMessages.selectSlot);
     } else {
-      navigation.navigate('Payment', {
+      console.log('checl selected slot:::', selectedSlotSingle);
+      navigation.navigate('BookPayment', {
         item: selectedTeacher,
+        selectedSlotDate: selectedSlotDate,
       });
+      // navigation.navigate('Payment', {
+      //   item: selectedTeacher,
+      // });
     }
   };
   const onPressTalk = () => {
@@ -309,9 +415,13 @@ const BookTeacherProfileScreen = ({
     setIsShowTalkPopup(false);
   };
 
+  const onPressBack = () => {
+    navigation.goBack();
+  };
   return (
     <BookTeacherProfile
       loading={loading}
+      isTickFlag={isTickFlag}
       slots={slots}
       teacherProfile={teacherProfile}
       teacherRating={teacherRating}
@@ -347,6 +457,7 @@ const BookTeacherProfileScreen = ({
       handleBackDateGrouped={handleBackDateGrouped}
       onSelectSlotGrouped={onSelectSlotGrouped}
       onPressOkTalkPopUp={onPressOkTalkPopUp}
+      onPressBack={onPressBack}
     />
   );
 };

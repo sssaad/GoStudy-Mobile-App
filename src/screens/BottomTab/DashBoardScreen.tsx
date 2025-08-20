@@ -1,13 +1,17 @@
 import React, {useEffect, useState} from 'react';
 import {useUserContext} from '../../context/Context';
 import {
+  acceptRequestService,
   allAssignmentsService,
   bookTeacherParentService,
   bookTeacherService,
   countSerivice,
+  DeleteInvite,
   getallperformanceService,
+  getChildRequestService,
   getParentRequestService,
   messagesServices,
+  sentParentInvite,
   sessionService,
   upcomingAssignmentService,
   userProfileService,
@@ -26,6 +30,42 @@ import DashBoard from '../../components/BottomTab/DashBoard';
 import {AppScreenProps} from '../../@types/NavigationTypes';
 import {ref} from '@react-native-firebase/database';
 import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
+import {showToast} from '../../utils/CommonFunctions';
+import {AppMessages} from '../../constants/AppMessages';
+
+const scoreMap: Record<string, number> = {
+  Excellent: 20,
+  Good: 16,
+  Satisfactory: 12,
+  Poor: 8,
+  'Very Poor': 4,
+};
+type FeedbackEntry = {
+  created_at: string;
+  punctuality: string;
+  engagement: string;
+  behaviour: string;
+  understanding: string;
+  final_class_grade: string;
+  teachername: string;
+  id: number;
+  sessionid: number;
+  studentid: number;
+  teacherid: number;
+  teacher_feedback: string;
+  studentname: string;
+  studentimage: string;
+};
+
+type ChartDataItem = {
+  value: number;
+  label: string; // e.g., "Apr 24"
+};
+type Assignment = {
+  id: number;
+  marks_obtained: number | null;
+  status: string;
+};
 let orignalchildList: IChild[] = [];
 const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const {
@@ -56,6 +96,13 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const [isAddChild, setIsAddChild] = useState(false);
   const [showChildEmailField, setShowChildEmailField] = useState(false);
   const [childEmail, setChildEmail] = useState('');
+  const [childListorignal, setChildListOrignal] = useState<IChild[]>([]);
+  const [parentRequestlist, setParentRequestList] = useState<IChild[]>([]);
+  const [isSentInvite, setIsSendInvite] = useState(false);
+  const [totalPercentageAssignment, setTotalPercentageAssignment] =
+    useState<number>(0);
+  const [chartData, setChartData] = useState<ChartDataItem[]>([]);
+  const [isShowChildSection, setIsShowChildSection] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -63,20 +110,41 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     promise.push(getUpcomingSessions());
     promise.push(getUpcomingAssignments());
     if (userInfo?.roleid === 4) {
-      promise.push(getbookedTeachersListParentSection());
+      // promise.push(getbookedTeachersListParentSection());
       promise.push(getParentRequest());
-      promise.push(getAllPerformance());
     } else {
+      promise.push(getAllPerformance(userInfo?.id!));
+      promise.push(getChildRequest());
       promise.push(getbookedTeachersList());
     }
 
     promise.push(getAllAssignments());
     promise.push(getCounts());
     promise.push(getUserProfile());
+
     Promise.all(promise).finally(() => {
       setLoading(false);
     });
   }, [refresh]);
+
+  const getChildRequest = async () => {
+    try {
+      let data = {
+        studentid: userInfo?.id,
+      };
+
+      const response = await getChildRequestService(data);
+      console.log('get parent request : : :', response);
+      if (response.statusCode === 200) {
+        setParentRequestList(response.data.parent_data);
+      }
+
+      if (response.statusCode === 200) {
+      }
+    } catch (error) {
+      console.log('Error arises on getting parent  request', error);
+    }
+  };
   const getUpcomingAssignments = async () => {
     try {
       let data = {
@@ -91,7 +159,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
             : '-1',
       };
       const response = await upcomingAssignmentService(data);
-      // console.log('Resposne of upcoming assignments :::', response);
+      console.log('Resposne of upcoming assignments :::', response);
       if (response.statusCode === 200) {
         setUpcomingAssignments(response.data.upcoming_assignment_data[0]);
       } else {
@@ -205,10 +273,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       console.log('Error arises on getting teachers list', error);
     }
   };
-  const getbookedTeachersListParentSection = async () => {
+  const getbookedTeachersListParentSection = async (id: number) => {
     try {
       let data = {
-        studentid: '85',
+        studentid: id,
         teacherid: '',
       };
 
@@ -242,9 +310,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
 
       const response = await getParentRequestService(data);
 
-      // console.log('get parent request : :', response);
+      console.log('get parent request : :', response);
       if (response.statusCode === 200) {
         orignalchildList = response.data.student_data;
+        setChildListOrignal(orignalchildList);
         const updateArray: ISelectedChild[] = [];
         response.data.student_data.forEach(item => {
           const obj = {
@@ -261,6 +330,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
             ' ' +
             response.data.student_data[0].lastname,
         });
+        await getAllPerformance(response.data.student_data[0].userid);
+        await getbookedTeachersListParentSection(
+          response.data.student_data[0].userid,
+        );
       }
     } catch (error) {
       console.log('Error arises on getting teachers list', error);
@@ -285,26 +358,96 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       // console.log('Reposne of all assignments :::', response);
       if (response.statusCode === 200) {
         updateAllAssignments(response.data.assignment_data);
+        setTotalPercentageAssignment(
+          calculateAssignmentPercentage(response.data.assignment_data),
+        );
       }
     } catch (error) {
       console.log('error arises on getting all assignments ');
     }
   };
-  const getAllPerformance = async () => {
+
+  const calculateAssignmentPercentage = (assignments: Assignment[]): number => {
+    const uniqueAssignments = new Map<number, Assignment>();
+
+    assignments.forEach(assignment => {
+      if (!uniqueAssignments.has(assignment.id)) {
+        uniqueAssignments.set(assignment.id, assignment);
+      }
+    });
+
+    const filteredAssignments = Array.from(uniqueAssignments.values());
+
+    const totalAssignments = filteredAssignments.length;
+    if (totalAssignments === 0) return 0;
+
+    const totalObtainedMarks = filteredAssignments.reduce((sum, item) => {
+      return sum + (item.marks_obtained ?? 0);
+    }, 0);
+
+    const totalPossibleMarks = totalAssignments * 100;
+    const percentage = (totalObtainedMarks / totalPossibleMarks) * 100;
+
+    return parseFloat(percentage.toFixed(2));
+  };
+
+  const getAllPerformance = async (id: number) => {
     try {
       let data = {
-        studentid: '58',
+        studentid: id,
       };
+      console.log('get all performance is called ::::::');
 
       const response = await getallperformanceService(data);
-      console.log('Reposne of all performnace  ::::', response);
+
+      // console.log('Reposne of all performnace  ::::', response);
       if (response.statusCode === 200) {
         setchildPerformance(response.data);
-        // updateAllAssignments(response.data.assignment_data);
+        const result = transformFeedbackToChartData(response.data);
+        setChartData(result);
       }
     } catch (error) {
       console.log('error arises on getting all assignments ');
     }
+  };
+
+  const transformFeedbackToChartData = (
+    data: FeedbackEntry[],
+  ): ChartDataItem[] => {
+    const uniqueSessions = new Map<string, FeedbackEntry>();
+
+    data.forEach(entry => {
+      const uniqueKey = `${entry.created_at}-${entry.teachername}`;
+      if (!uniqueSessions.has(uniqueKey)) {
+        uniqueSessions.set(uniqueKey, entry);
+      }
+    });
+
+    const finalList = Array.from(uniqueSessions.values());
+    console.log('final list ::::', finalList);
+
+    return finalList.map(entry => {
+      const totalScore =
+        (scoreMap[entry.punctuality] ?? 0) +
+        (scoreMap[entry.engagement] ?? 0) +
+        (scoreMap[entry.behaviour] ?? 0) +
+        (scoreMap[entry.understanding] ?? 0) +
+        (scoreMap[entry.final_class_grade] ?? 0);
+
+      const percentage = (totalScore / 100) * 100; // max 100
+
+      const date = new Date(entry.created_at);
+      // const formattedLabel = date.toLocaleDateString('en-US', {
+      //   month: 'short',
+      //   day: 'numeric',
+      // }); // e.g., "Apr 24"
+      const formattedLabel = entry.teachername;
+
+      return {
+        value: percentage,
+        label: formattedLabel,
+      };
+    });
   };
   const getUserProfile = async () => {
     try {
@@ -327,8 +470,12 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     // });
   };
   const onPressJoinSession = (item: IUpcommingSession) => {
-    navigation.navigate('Video', {
-      information: item,
+    // navigation.navigate('Video', {
+    //   information: item,
+    // });
+
+    navigation.navigate('MeritHubVideo', {
+      item: item,
     });
   };
   const onPressBookTeacher = () => {
@@ -346,6 +493,13 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   ) => {
     setSelectedChild(item);
     setIsShowChildDropDown(false);
+    setLoading(true);
+    let promise: Promise<any>[] = [];
+    promise.push(getAllPerformance(item.id));
+    promise.push(getbookedTeachersListParentSection(item.id));
+    Promise.all(promise).finally(() => {
+      setLoading(false);
+    });
   };
   const onhideDropDownchild = () => {
     setIsShowChildDropDown(false);
@@ -371,16 +525,144 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     setIsAddChild(false);
     setShowChildEmailField(false);
     setChildEmail('');
+    handleSentInvite();
   };
+  const handleSentInvite = async () => {
+    try {
+      setLoading(true);
+      let data = {
+        student_email: childEmail,
+        parentid: userInfo?.id!,
+      };
+
+      const response = await sentParentInvite(data);
+      console.log('Reposne of invite send :::', response);
+      if (response.statusCode === 200) {
+        await getParentRequest();
+        setIsSendInvite(true);
+        // showToast(`We invited ${childEmail} and are waiting for a response.`);
+      } else if (response.statusCode === 404) {
+        showToast(`An invitation has already been sent.`);
+      } else {
+        showToast(`Invalid Email Address`);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Error arises on handle send invite ', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onPressDeleteChild = async (id: number) => {
+    try {
+      setLoading(true);
+      let data = {
+        tablename: 'userrelation',
+        conditions: [{id: id}],
+      };
+
+      const response = await DeleteInvite(data);
+      console.log('Reposne of delete invite :::', response);
+      setChildListOrignal(prev => {
+        let filter = prev.filter(item => item.request_id !== id);
+        orignalchildList = filter;
+        return filter;
+      });
+      if (response.statusCode === 200) {
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      console.log('Erorr arises on deleting invite ');
+      showToast(AppMessages.wentWrong);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onPressAcceptRequest = async (item: IChild) => {
+    try {
+      setLoading(true);
+      let data = {
+        tablename: 'userrelation',
+        conditions: [
+          {
+            id: item.request_id,
+            studentid: userInfo?.id,
+            parentid: item.userid,
+          },
+        ],
+        updatedata: [{status: 'Accepted'}],
+      };
+      console.log('Data :::', data);
+      const response = await acceptRequestService(data);
+      console.log('Reposne of accept request :::', response);
+      if (response.statusCode === 200) {
+        showToast('You Accept the request');
+        setParentRequestList([]);
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Errro arises on accepting request ', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onPressDenyRequest = async (item: IChild) => {
+    try {
+      setLoading(true);
+      let data = {
+        tablename: 'userrelation',
+        conditions: [
+          {id: item.request_id, studentid: userInfo?.id, parentid: item.userid},
+        ],
+        updatedata: [{status: 'Rejected'}],
+      };
+      const response = await DeleteInvite(data);
+      console.log('Reposne of accept request :::', response);
+      if (response.statusCode === 200) {
+        showToast('You Reject the request');
+        setParentRequestList([]);
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Errro arises on accepting request ', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const onPressAnotherChild = () => {
+    setIsSendInvite(false);
+  };
+
+  const onpressShowChildSection = () => {
+    setIsShowChildSection(true);
+  };
+
+  const onpressHideChildSection = () => {
+    setIsShowChildSection(false);
+    setIsAddChild(false);
+    setShowChildEmailField(false);
+    setChildEmail('');
+  };
+
   return (
     <DashBoard
       loading={loading}
       counts={counts}
+      chartData={chartData}
       userInfo={userInfo}
+      totalPercentageAssignment={totalPercentageAssignment}
+      isSentInvite={isSentInvite}
       allAssignments={allAssignments}
       childList={childList}
+      parentRequestlist={parentRequestlist}
       selectedChild={selectedChild}
       isAddChild={isAddChild}
+      childListorignal={childListorignal}
       showChildEmailField={showChildEmailField}
       childEmail={childEmail}
       childPerformance={childPerformance}
@@ -401,6 +683,13 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       onpressaddChild={onpressaddChild}
       onChangeChildEmail={onChangeChildEmail}
       onPressSentinvite={onPressSentinvite}
+      onPressDeleteChild={onPressDeleteChild}
+      onPressAcceptRequest={onPressAcceptRequest}
+      onPressDenyRequest={onPressDenyRequest}
+      onPressAnotherChild={onPressAnotherChild}
+      onpressShowChildSection={onpressShowChildSection}
+      onpressHideChildSection={onpressHideChildSection}
+      isShowChildSection={isShowChildSection}
     />
   );
 };

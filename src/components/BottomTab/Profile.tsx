@@ -69,6 +69,18 @@ const Profile = (props: IProps) => {
                   flex: 1,
                 }}>
                 <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'First Name'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
+
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -82,7 +94,7 @@ const Profile = (props: IProps) => {
                       },
                     ]}
                     maxLength={25}
-                    placeholder=""
+                    placeholder="First Name"
                     placeholderTextColor={AppColors.placeholderColor}
                     value={props.userProfile?.profile[0]?.firstname}
                     fontFamily="medium"
@@ -94,6 +106,17 @@ const Profile = (props: IProps) => {
                 </View>
 
                 <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Last Name'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -107,7 +130,7 @@ const Profile = (props: IProps) => {
                       },
                     ]}
                     maxLength={25}
-                    placeholder=""
+                    placeholder="Last Name"
                     placeholderTextColor={AppColors.placeholderColor}
                     value={props.userProfile?.profile[0]?.lastname}
                     fontFamily="medium"
@@ -118,6 +141,17 @@ const Profile = (props: IProps) => {
                   />
                 </View>
                 <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Email'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -131,7 +165,7 @@ const Profile = (props: IProps) => {
                       },
                     ]}
                     maxLength={25}
-                    placeholder=""
+                    placeholder="Email"
                     placeholderTextColor={AppColors.placeholderColor}
                     value={props.userProfile?.profile[0]?.email}
                     fontFamily="medium"
@@ -141,55 +175,19 @@ const Profile = (props: IProps) => {
                     }
                   />
                 </View>
+
                 <View style={styles.textInpuViews}>
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder=""
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0]?.country}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Date of Birth'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
                   />
-                </View>
-                <View style={styles.textInpuViews}>
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder=""
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.nationality}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-                <View style={styles.textInpuViews}>
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -216,6 +214,17 @@ const Profile = (props: IProps) => {
                   />
                 </View>
                 <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Phone Number'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -229,7 +238,112 @@ const Profile = (props: IProps) => {
                       },
                     ]}
                     maxLength={25}
-                    placeholder=""
+                    placeholder="Phone Number"
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.phonenumber}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Passport Id'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder="Passport Id"
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.passportid}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Driving License'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder="Driving License"
+                    placeholderTextColor={AppColors.placeholderColor}
+                    value={props.userProfile?.profile[0]?.drivinglicense}
+                    fontFamily="medium"
+                    onChangeText={
+                      (val: string) => {}
+                      // props.handleInputChange('name', val)
+                    }
+                  />
+                </View>
+                <View style={styles.textInpuViews}>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Gender'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(7),
+                      marginTop: normalizeHeight(5),
+                    }}
+                  />
+                  <CustomTextInput
+                    editable={false}
+                    style={[
+                      styles.textInput,
+                      {
+                        borderColor:
+                          //  props.inputError?.name
+                          //   ? AppColors.errorRed
+                          //   :
+                          AppColors.borderColor,
+                      },
+                    ]}
+                    maxLength={25}
+                    placeholder="Gender"
                     placeholderTextColor={AppColors.placeholderColor}
                     value={props.userProfile?.profile[0].gender}
                     fontFamily="medium"
@@ -239,31 +353,8 @@ const Profile = (props: IProps) => {
                     }
                   />
                 </View>
-                <View style={styles.textInpuViews}>
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder=""
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.language}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-                <View style={styles.textInpuViews}>
+
+                {/* <View style={styles.textInpuViews}>
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -286,7 +377,7 @@ const Profile = (props: IProps) => {
                       // props.handleInputChange('name', val)
                     }
                   />
-                </View>
+                </View> */}
                 <View
                   style={{
                     width: '100%',
@@ -307,7 +398,7 @@ const Profile = (props: IProps) => {
                     <CustomText
                       fontSize={15}
                       fontType="medium"
-                      text={'Update or see all'}
+                      text={'Update'}
                       color={AppColors.white}
                     />
                   </TouchableOpacity>

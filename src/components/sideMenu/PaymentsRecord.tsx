@@ -15,8 +15,11 @@ import {
 import {AppColors} from '../../constants/AppColors';
 import {IPaymentRecord} from '../../@types/ApiInterfaces/ISideMenu';
 import Loader from '../common/reuseable/Loader';
+import SimpleHeader from '../common/SimpleHeader';
+import {IsimpleHeader} from '../../@types/CommonTypes';
+import CustomText from '../common/reuseable/CustomText';
 
-interface Iprops {
+interface Iprops extends IsimpleHeader {
   loading: boolean;
   list: IPaymentRecord[];
 }
@@ -93,16 +96,45 @@ const PaymentsRecord = (props: Iprops) => {
         backgroundColor: AppColors.parentbg,
       }}>
       <Loader loading={props.loading} isnotTransparent />
+      <SimpleHeader title={'Payments'} onPressBack={props.onPressBack} />
       <View style={styles.container}>
-        <RenderHeader />
+        <CustomText
+          fontSize={18}
+          fontType="bold"
+          text={`My Payments`}
+          numberOfLines={1}
+          color={AppColors.black}
+          style={{
+            marginBottom: normalizeHeight(30),
+          }}
+        />
+        {props.list.length > 0 && <RenderHeader />}
+
         <FlatList
           data={props.list}
           renderItem={({item, index}) => {
             return <RenderItem item={item} />;
           }}
           keyExtractor={item => item.id}
-          ListFooterComponent={() => {
-            return <View style={{height: normalizeHeight(80)}}></View>;
+          ListEmptyComponent={() => {
+            return (
+              <View
+                style={{
+                  width: '100%',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 1,
+                  marginTop: normalizeHeight(300),
+                }}>
+                <CustomText
+                  fontSize={16}
+                  fontType="semiBold"
+                  text={`No payment records available.`}
+                  numberOfLines={1}
+                  color={AppColors.black}
+                />
+              </View>
+            );
           }}
         />
       </View>

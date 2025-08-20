@@ -60,7 +60,7 @@ export function TalkPopup(props: IProps) {
               fontSize={14}
               fontType="regular"
               text={props.description}
-              color={AppColors.white}
+              color={AppColors.black}
               style={{
                 textAlign: 'center',
                 marginHorizontal: normalizeWidth(25),
@@ -87,16 +87,17 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     // backgroundColor: 'rgba(0,0,0,0.3)',
-    backgroundColor: AppColors.parentbg,
+    backgroundColor: AppColors.white,
     justifyContent: 'center',
     paddingHorizontal: normalizeHeight(15),
   },
   modalContent: {
-    backgroundColor: AppColors.backgorundColor,
+    backgroundColor: AppColors.white,
     borderRadius: normalizeFont(10),
     paddingVertical: normalizeHeight(30),
     borderWidth: 1,
     borderColor: AppColors.borderColor,
     minHeight: normalizeHeight(390),
+    elevation: 10,
   },
 });

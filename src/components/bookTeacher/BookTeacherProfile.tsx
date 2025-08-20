@@ -17,7 +17,6 @@ import Loader from '../common/reuseable/Loader';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import Video from 'react-native-video';
 import {
-  extractYouTubeId,
   normalizeFont,
   normalizeHeight,
   normalizeWidth,
@@ -30,14 +29,21 @@ import FontAwsome from 'react-native-vector-icons/FontAwesome';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {CustomDropdown} from '../common/popups/GenderPopup';
 import moment from 'moment';
-import {ISlots} from '../../@types/CommonTypes';
+import {IsimpleHeader, ISlots} from '../../@types/CommonTypes';
 import {AlertPopUp} from '../common/popups/Alert';
 import {TalkPopup} from '../common/popups/TalkPopUp';
 import {ITeachersProfile} from '../../@types/ApiInterfaces/IBookTeachers';
+import SimpleHeader from '../common/SimpleHeader';
 
-interface IProps extends IRating, ICert, ISingleSchedule, isGroupSchedule {
+interface IProps
+  extends IRating,
+    ICert,
+    ISingleSchedule,
+    isGroupSchedule,
+    IsimpleHeader {
   loading: boolean;
   isShowBookingPopUp: boolean;
+  isTickFlag: number | null;
   isShowTalkPopup: boolean;
   isSHowSingleSchedulePopUp: boolean;
   isSHowGroupSchedulePopUp: boolean;
@@ -79,11 +85,17 @@ interface ISingleSchedule extends IRenderavailabiltyCommon {
 }
 interface IRenderavailabilty extends IRenderavailabiltyCommon {
   item: moment.Moment;
+  month: string;
 }
 interface IRenderavailabiltyCommon {
   selectedSlotSingle: IBookTeacherAvailability | null;
   getSlotsForDay: (dayName: string) => IBookTeacherAvailability[];
-  onSelectSlotSingle: (item: IBookTeacherAvailability) => void;
+  onSelectSlotSingle: (
+    item: IBookTeacherAvailability,
+    date: string,
+    day: string,
+    month: string,
+  ) => void;
 }
 interface IVideoProps {
   teacherProfile: IBookTeacherProfile | null;
@@ -101,12 +113,18 @@ interface isGroupSchedule extends IRenderavailabiltyGroupCommon {
 }
 interface IRenderavailabiltyGroup extends IRenderavailabiltyGroupCommon {
   item: moment.Moment;
+  month: string;
 }
 
 interface IRenderavailabiltyGroupCommon {
   selectedSlotGroupSlot: IBookTeacherAvailability | null;
   getSlotsForDay: (dayName: string) => IBookTeacherAvailability[];
-  onSelectSlotGrouped: (item: IBookTeacherAvailability) => void;
+  onSelectSlotGrouped: (
+    item: IBookTeacherAvailability,
+    date: string, // e.g. "6"
+    day: string, // e.g. "Wednesday"
+    month: string,
+  ) => void;
 }
 
 const CertificationSection = (props: ICert) => {
@@ -341,7 +359,12 @@ const RenderAvailabilty = (props: IRenderavailabilty) => {
                     justifyContent: 'center',
                   }}
                   onPress={() => {
-                    props.onSelectSlotSingle(subitem);
+                    props.onSelectSlotSingle(
+                      subitem,
+                      dateNum,
+                      dayName,
+                      props.month,
+                    );
                   }}>
                   <CustomText
                     fontSize={12}
@@ -501,6 +524,7 @@ const ScheduleSingle = (props: ISingleSchedule) => {
               selectedSlotSingle={props.selectedSlotSingle}
               getSlotsForDay={props.getSlotsForDay}
               onSelectSlotSingle={props.onSelectSlotSingle}
+              month={props.visibleDaysSingle[0].format('MMM,YYYY')}
             />
           );
         }}
@@ -564,7 +588,12 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
                     justifyContent: 'center',
                   }}
                   onPress={() => {
-                    props.onSelectSlotGrouped(subitem);
+                    props.onSelectSlotGrouped(
+                      subitem,
+                      dateNum,
+                      dayName,
+                      props.month,
+                    );
                   }}>
                   <CustomText
                     fontSize={12}
@@ -597,6 +626,8 @@ const RenderAvailabiltyGroup = (props: IRenderavailabiltyGroup) => {
           color={AppColors.black}
           style={{
             marginTop: normalizeHeight(17),
+
+            marginBottom: normalizeHeight(50),
           }}
         />
       )}
@@ -727,6 +758,7 @@ const ScheduleGroup = (props: isGroupSchedule) => {
               selectedSlotGroupSlot={props.selectedSlotGroupSlot}
               getSlotsForDay={props.getSlotsForDay}
               onSelectSlotGrouped={props.onSelectSlotGrouped}
+              month={props.visibleDaysGrouped[0].format('MMM,YYYY')}
             />
           );
         }}
@@ -736,18 +768,25 @@ const ScheduleGroup = (props: isGroupSchedule) => {
 };
 
 const VideoSection = (props: IVideoProps) => {
+  const extractYouTubeId = (url: string): string | null => {
+    const match = url.match(
+      /(?:youtube\.com\/.*[?&]v=|youtu\.be\/)([^&\n?#]+)/,
+    );
+
+    return match ? match[1] : null;
+  };
   return (
     <View style={style.videoPlayerView}>
-      {props.teacherProfile?.video[0]?.videopath?.includes('youtube') ? (
+      {props.teacherProfile?.video[0]?.videolink?.includes('youtube') ? (
         <YoutubePlayer
           height={normalizeHeight(300)}
           play={false}
-          videoId={extractYouTubeId(props.teacherProfile?.video[0]?.videopath)}
+          videoId={extractYouTubeId(props.teacherProfile?.video[0]?.videolink)}
         />
       ) : (
         <Video
           source={{
-            uri: props.teacherProfile?.video[0]?.videopath,
+            uri: props.teacherProfile?.video[0]?.videolink,
           }}
           style={{width: '100%', height: normalizeHeight(300)}}
           controls
@@ -762,6 +801,8 @@ const BookTeacherProfile = (props: IProps) => {
   return (
     <View style={style.parentView}>
       <Loader loading={props.loading} isnotTransparent />
+      <SimpleHeader title={'Teacher Profile'} onPressBack={props.onPressBack} />
+
       <AlertPopUp
         isVisible={props.isShowBookingPopUp}
         onhidePopUp={props.hidebookingPopUp}
@@ -806,12 +847,28 @@ const BookTeacherProfile = (props: IProps) => {
         <VideoSection teacherProfile={props.teacherProfile} />
         <View style={style.infoParentView}>
           <View style={style.namemainView}>
-            <CustomText
-              fontSize={18}
-              fontType="medium"
-              text={`${props.teacherProfile?.profile[0].firstname}  ${props.teacherProfile?.profile[0].lastname}`}
-              color={AppColors.black}
-            />
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+              <CustomText
+                fontSize={18}
+                fontType="medium"
+                text={`${props.teacherProfile?.profile[0].firstname}  ${props.teacherProfile?.profile[0].lastname}`}
+                color={AppColors.black}
+              />
+              {props.isTickFlag === 1 && (
+                <Image
+                  source={require('../../assets/images/bookteacher/tick.png')}
+                  style={{
+                    width: normalizeWidth(25),
+                    height: normalizeWidth(25),
+                    marginLeft: normalizeWidth(7),
+                  }}
+                />
+              )}
+            </View>
 
             <CustomText
               fontSize={13}
@@ -910,16 +967,14 @@ const BookTeacherProfile = (props: IProps) => {
           style={{
             backgroundColor: AppColors.lightBlueText,
             paddingHorizontal: normalizeWidth(20),
-            paddingVertical: normalizeHeight(7),
+            paddingVertical: normalizeHeight(12),
             borderRadius: normalizeFont(10),
-            // marginHorizontal: normalizeWidth(15),
           }}>
           <CustomText
-            fontSize={13}
+            fontSize={15}
             fontType="medium"
-            text={`Free Trial \n lession`}
+            text={`Free Trial`}
             color={AppColors.white}
-            lineHeight={14}
           />
         </TouchableOpacity>
         <TouchableOpacity

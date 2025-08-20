@@ -4,7 +4,15 @@ import {IMessage, IUpcommingSession} from './ApiInterfaces/IDashBoard';
 import {ITeachersProfile} from './ApiInterfaces/IBookTeachers';
 
 export type RootStackParamList = {
-  Walkthrough: undefined;
+  Walkthrough: {
+    navigationstate: 'Login' | 'Register';
+  };
+  Notes: undefined;
+  Onboarding: undefined;
+  MeritHubVideo: {
+    item: IUpcommingSession;
+    // id: number;
+  };
   Register: undefined;
   Login: undefined;
   ForgetPassword: undefined;
@@ -18,6 +26,10 @@ export type RootStackParamList = {
   };
   BookTeacher: undefined;
   PaymentRecords: undefined;
+  BookPayment: {
+    item: ITeachersProfile;
+    selectedSlotDate: string;
+  };
   SideMenu: undefined;
   CompleteProfile: {
     isFromLogin: boolean;
@@ -29,6 +41,7 @@ export type RootStackParamList = {
   BookTeacherProfile: {
     teacherId: number;
     selectedTeacher: ITeachersProfile;
+    isTickFlag: number | null;
   };
   Notification: undefined;
   Chat: {

@@ -1,8 +1,9 @@
 import React, {useEffect, useRef} from 'react';
-import {Animated, View} from 'react-native';
+import {Animated, ImageBackground, View} from 'react-native';
 import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {AppColors} from '../../constants/AppColors';
+import FastImage from 'react-native-fast-image';
 
 const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -24,7 +25,8 @@ const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
   }, [fadeAnim, scaleAnim]);
   useEffect(() => {
     setTimeout(() => {
-      navigation.replace('Walkthrough');
+      // navigation.replace('Walkthrough');
+      navigation.replace('Onboarding');
     }, 2000);
   }, []);
 
@@ -34,8 +36,19 @@ const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: AppColors.parentbg,
-      }}>
+        backgroundColor: AppColors.white,
+      }}
+      // source={require('../../assets/images/onboarding/splashscreenbg.webp')}
+      // resizeMode="cover"
+    >
+      {/* <FastImage
+        source={require('../../assets/images/gifs/splash.gif')}
+        style={{
+          height: '100%',
+          width: '100%',
+        }}
+        resizeMode="contain"
+      /> */}
       <Animated.Image
         source={require('../../assets/images/subscription/learnImage.png')}
         style={{

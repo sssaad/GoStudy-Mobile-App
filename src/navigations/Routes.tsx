@@ -25,6 +25,10 @@ import PaymentScreen from '../screens/payment/PaymentScreen';
 import BookTeacherProfileScreen from '../screens/sideMenu/bookTeacher/BookTeacherProfileScreen';
 import NotificationScreen from '../screens/notifications/NotificationScreen';
 import ChatScreen from '../screens/notifications/ChatScreen';
+import MeritHubVideoScreen from '../screens/meritHub/MeritHubVideoScreen';
+import NotesScreen from '../screens/sideMenu/NotesScreen';
+import OnboardingScreen from '../screens/onboarding/OnBoardingScreen';
+import BookPaymentScreen from '../screens/sideMenu/bookTeacher/BookPaymentScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -60,6 +64,10 @@ export const StackNavigation = () => {
       <Stack.Screen name="Payment" component={PaymentScreen} />
       <Stack.Screen name="Notification" component={NotificationScreen} />
       <Stack.Screen name="Chat" component={ChatScreen} />
+      <Stack.Screen name="MeritHubVideo" component={MeritHubVideoScreen} />
+      <Stack.Screen name="Notes" component={NotesScreen} />
+      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+      <Stack.Screen name="BookPayment" component={BookPaymentScreen} />
     </Stack.Navigator>
   );
 };

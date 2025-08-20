@@ -8,14 +8,16 @@ import FastImage from 'react-native-fast-image';
 const Loader = (props: ILoader) => {
   return (
     <Modal
-      transparent={props.isnotTransparent ? false : true}
+      // transparent={props.isnotTransparent ? false : true}
+      transparent
       visible={props.loading}>
       <View
         style={{
           ...style.parentContaineer,
-          backgroundColor: props.isnotTransparent
-            ? AppColors.white
-            : AppColors.transparentBg,
+          backgroundColor: AppColors.transparentBg,
+          // backgroundColor: props.isnotTransparent
+          //   ? AppColors.white
+          //   : AppColors.transparentBg,
         }}>
         <FastImage
           source={require('../../../assets/images/gifs/loader.gif')}

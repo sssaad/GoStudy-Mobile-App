@@ -33,6 +33,8 @@ export interface IUpcommingSession {
   sessionid: number | null;
   teacherimage: string;
   participant: SessionParticipant[];
+  session_link: string;
+  studentname?: string | null;
 }
 
 export interface IUpCommingSessionResponse extends Icommon {
@@ -248,8 +250,9 @@ export interface IUserProfile {
   availability: string | null;
   language?: string;
   nationality?: string;
-
   level?: string;
+  drivinglicense: string;
+  passportid: string;
 }
 export interface ICertification {
   id: string;
@@ -382,6 +385,12 @@ export interface IParentChildsResponse extends Icommon {
   };
 }
 
+export interface IChildsRequestResponse extends Icommon {
+  data: {
+    parent_data: IChild[];
+  };
+}
+
 export interface IChild {
   userid: number;
   firstname: string;
@@ -409,4 +418,18 @@ export interface IChildPerformance {
   teachername: string;
   studentname: string;
   studentimage: string;
+}
+
+export interface IInviteSentResponse {
+  statusCode: number;
+  message: string;
+  data?: any;
+}
+
+export interface IAcceptRequestResponse {
+  statusCode: number;
+  message: string;
+  data: {
+    id: number;
+  };
 }
