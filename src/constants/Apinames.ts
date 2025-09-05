@@ -30,4 +30,5 @@ export const Apinames = {
   childRequest: 'get_child_requests',
   updateDynamic: 'update_dynamic_data',
   notes: 'getallnotesbyuserid',
+  paymentDetails: 'get_lookup_data',
 };

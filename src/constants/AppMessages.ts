@@ -60,4 +60,5 @@ export const AppMessages = {
   uploadFail: 'Upload failed. Please try again.',
   selectSlot: 'Please select slot',
   slotended: 'This slot has ended.',
+  paymentUpdateSuccess: 'Payment Details updated successfully',
 };

@@ -65,3 +65,28 @@ export interface ISelectedChild {
   id: string;
   childName: string;
 }
+
+export interface IPaymnetResponse {
+  statusCode: number;
+  message: string;
+  data: IPaymentDetail[];
+}
+
+export interface IPaymentDetail {
+  id: string;
+  userid: string;
+  bankname: string;
+  accounttitle: string;
+  bankaccountno: string;
+  iban: string;
+  sortcode: string;
+  swiftcode: string;
+  createdby: string | null;
+  createddate: string;
+  modifiedby: string | null;
+  modifieddate: string | null;
+}
+
+export interface IUpdatePaymentDetails extends Icommon {
+  data: {id: string};
+}

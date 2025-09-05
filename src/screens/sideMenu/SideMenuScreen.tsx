@@ -7,6 +7,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   const {
     isInternetConnected,
     updateRoles,
+    userInfo,
     updateUserInfo,
     updateBookedTeachersList,
     updateUserProfile,
@@ -42,6 +43,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   };
   return (
     <SideMenu
+      userInfo={userInfo}
       onPressBack={onPressBack}
       onPressPayments={onPressPayments}
       onPressNotes={onPressNotes}

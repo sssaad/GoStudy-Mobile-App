@@ -98,6 +98,16 @@ const AssignmentCard = memo(
           />
           <CustomText
             fontSize={7}
+            text={
+              userInfo?.roleid === 2
+                ? `Student : ${item.studentname}`
+                : `Teacher : ${item.teachername}`
+            }
+            fontType={'semiBold'}
+            color={AppColors.black}
+          />
+          <CustomText
+            fontSize={7}
             text={`Course: ${item.subjectname}`}
             fontType={'semiBold'}
             color={AppColors.black}
@@ -216,6 +226,7 @@ const Header = memo(
 );
 
 const Assignment: FC<IProps> = props => {
+  console.log('+++', props.allAssignments);
   return (
     <View
       style={{

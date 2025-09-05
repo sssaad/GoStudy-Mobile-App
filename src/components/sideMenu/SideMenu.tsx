@@ -10,7 +10,9 @@ import {
 import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
 import Ionic from 'react-native-vector-icons/Ionicons';
+import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 interface Iprops {
+  userInfo: IUser | null;
   onPressBack: () => void;
   onPressLogout: () => void;
   onPressNotes: () => void;
@@ -45,7 +47,7 @@ const SideMenu = (props: Iprops) => {
         <CustomText
           fontSize={18}
           fontType="medium"
-          text={'Profile'}
+          text={'My Profile'}
           style={{
             marginLeft: 15,
           }}
@@ -53,25 +55,27 @@ const SideMenu = (props: Iprops) => {
         />
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.menuItem}
-        activeOpacity={activeOpacity}
-        onPress={props.onPressPayments}>
-        <Icon
-          name="credit-card-outline"
-          size={normalizeFont(25)}
-          color={greenColor}
-        />
-        <CustomText
-          fontSize={18}
-          fontType="medium"
-          text={'Payments'}
-          style={{
-            marginLeft: 15,
-          }}
-          color={greenColor}
-        />
-      </TouchableOpacity>
+      {props.userInfo?.roleid !== 2 && (
+        <TouchableOpacity
+          style={styles.menuItem}
+          activeOpacity={activeOpacity}
+          onPress={props.onPressPayments}>
+          <Icon
+            name="credit-card-outline"
+            size={normalizeFont(25)}
+            color={greenColor}
+          />
+          <CustomText
+            fontSize={18}
+            fontType="medium"
+            text={'Payments'}
+            style={{
+              marginLeft: 15,
+            }}
+            color={greenColor}
+          />
+        </TouchableOpacity>
+      )}
 
       <TouchableOpacity
         style={styles.menuItem}

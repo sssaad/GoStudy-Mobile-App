@@ -5,6 +5,7 @@ import {
   IProfileSubjectsResponse,
   ITimeZoneResposne,
   IUpdateImageResponse,
+  IUpdatePaymentDetails,
   IUpdateRecordReposne,
 } from '../@types/ApiInterfaces/IProfileInterfaces';
 import {Apinames} from '../constants/Apinames';
@@ -79,6 +80,14 @@ export const addUserprofileService = async (data: {}) => {
 export const addParentService = async (data: {}) => {
   let {data: response}: {data: IUpdateRecordReposne} = await postRequest(
     Apinames.dynamicData,
+    data,
+  );
+  return response;
+};
+
+export const updateUserPaymentDetailsService = async (data: {}) => {
+  let {data: response}: {data: IUpdatePaymentDetails} = await postRequest(
+    Apinames.updateDynamic,
     data,
   );
   return response;

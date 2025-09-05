@@ -90,9 +90,15 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                 <CustomText
                   fontSize={14}
                   fontType="medium"
-                  text={`Teacher : ${capitalizeWords(
-                    String(props.selectedSession?.teachername),
-                  )}`}
+                  text={
+                    props.userInfo?.roleid === 2
+                      ? `Student : ${capitalizeWords(
+                          String(props.selectedSession?.studentname),
+                        )}`
+                      : `Teacher : ${capitalizeWords(
+                          String(props.selectedSession?.teachername),
+                        )}`
+                  }
                   color={AppColors.black}
                 />{' '}
               </View>

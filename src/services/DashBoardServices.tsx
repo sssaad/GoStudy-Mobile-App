@@ -15,6 +15,7 @@ import {
   IUpcoomingAssignmentResponse,
   IUserProfileResponse,
 } from '../@types/ApiInterfaces/IDashBoard';
+import {IPaymnetResponse} from '../@types/ApiInterfaces/IProfileInterfaces';
 import {Apinames} from '../constants/Apinames';
 import {postRequest} from './NetworkServices';
 
@@ -62,6 +63,14 @@ export const allAssignmentsService = async (data: {}, isStudent: boolean) => {
 export const userProfileService = async (data: {}) => {
   let {data: response}: {data: IUserProfileResponse} = await postRequest(
     Apinames.teacherProfile,
+    data,
+  );
+  return response;
+};
+
+export const paymentdetailService = async (data: {}) => {
+  let {data: response}: {data: IPaymnetResponse} = await postRequest(
+    Apinames.paymentDetails,
     data,
   );
   return response;

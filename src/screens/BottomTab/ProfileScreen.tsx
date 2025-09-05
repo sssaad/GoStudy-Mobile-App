@@ -126,6 +126,7 @@ const ProfileScreen = ({navigation}: AppScreenProps<'MyProfile'>) => {
 
   return (
     <Profile
+      userInfo={userInfo}
       loading={loading}
       userProfile={userProfile}
       nationality={nationality}

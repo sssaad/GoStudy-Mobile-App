@@ -13,6 +13,7 @@ const BookPaymentScreen = ({
   const onpressBookNow = () => {
     navigation.navigate('Payment', {
       item: item,
+      selectedSlotDate: selectedSlotDate,
     });
   };
   const onPressBack = () => {

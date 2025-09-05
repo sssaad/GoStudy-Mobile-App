@@ -129,6 +129,7 @@ const BookTeacherScreen = ({
       teacherId: item.userid,
       selectedTeacher: item,
       isTickFlag: item.certified_flag,
+      isFromLogin: false,
     });
   };
 

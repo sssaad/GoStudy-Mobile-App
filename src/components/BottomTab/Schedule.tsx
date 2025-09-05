@@ -191,6 +191,7 @@ const Schedule = (props: Iprops) => {
         onPressNotification={props.onPressNotification}
       />
       <SchedulePopUp
+        userInfo={props.userInfo}
         isShowPopUp={props.isShowPopUp}
         selectedSession={props.selectedSession}
         onPreeJoinnowPopUp={props.onPreeJoinnowPopUp}

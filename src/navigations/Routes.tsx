@@ -29,6 +29,7 @@ import MeritHubVideoScreen from '../screens/meritHub/MeritHubVideoScreen';
 import NotesScreen from '../screens/sideMenu/NotesScreen';
 import OnboardingScreen from '../screens/onboarding/OnBoardingScreen';
 import BookPaymentScreen from '../screens/sideMenu/bookTeacher/BookPaymentScreen';
+import CategoriesScreen from '../screens/onboarding/CategoriesScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -68,6 +69,7 @@ export const StackNavigation = () => {
       <Stack.Screen name="Notes" component={NotesScreen} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
       <Stack.Screen name="BookPayment" component={BookPaymentScreen} />
+      <Stack.Screen name="Categories" component={CategoriesScreen} />
     </Stack.Navigator>
   );
 };

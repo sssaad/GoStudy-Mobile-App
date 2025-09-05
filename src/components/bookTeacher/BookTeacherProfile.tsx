@@ -154,6 +154,9 @@ const CertificationSection = (props: ICert) => {
           <CustomText
             fontSize={12}
             fontType="regular"
+            //           props.teacherProfile?.educationdeails?.[0]?.startdate
+            // ? moment(props.teacherProfile.educationdeails[0].startdate).format('YYYY')
+            // : ''
             text={props.teacherProfile?.educationdeails[0]?.startdate ?? ''}
             color={AppColors.black}
           />
@@ -807,9 +810,16 @@ const BookTeacherProfile = (props: IProps) => {
         isVisible={props.isShowBookingPopUp}
         onhidePopUp={props.hidebookingPopUp}
         title={'Successfully Booked!'}
-        description={
-          "You've booked a slot with David Thomas of 03:00 - 04:00 on 2025-07-02."
-        }
+        description={`You've booked a slot with David Thomas of ${
+          props.selectedSlotSingle
+            ? props.selectedSlotSingle?.timeto
+            : props.selectedSlotGroupSlot?.timeto
+        }-${props.selectedSlotSingle?.timefrom} on 
+          ${
+            props.selectedSlotSingle
+              ? props.selectedSlotSingle?.timeto
+              : props.selectedSlotGroupSlot?.timeto
+          }-${props.selectedSlotSingle?.timefrom}.`}
       />
       <TalkPopup
         isVisible={props.isShowTalkPopup}
@@ -842,7 +852,7 @@ const BookTeacherProfile = (props: IProps) => {
       />
       <ScrollView
         contentContainerStyle={{
-          paddingBottom: normalizeHeight(60),
+          paddingBottom: normalizeHeight(100),
         }}>
         <VideoSection teacherProfile={props.teacherProfile} />
         <View style={style.infoParentView}>

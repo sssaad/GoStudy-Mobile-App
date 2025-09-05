@@ -69,7 +69,7 @@ const WalkThroughScreen = ({
         handleFilterRoles(response.data) ?? [];
         console.log('Roles res:::', response);
         // setLoading(false);
-        navigation.replace(route.params?.navigationstate);
+        navigation.replace(route.params?.navigationstate as any);
       } else {
         showError();
       }

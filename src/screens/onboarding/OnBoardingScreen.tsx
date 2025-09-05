@@ -79,9 +79,11 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
     });
   };
   const handleRegister = () => {
-    navigation.replace('Walkthrough', {
-      navigationstate: 'Register',
-    });
+    navigation.replace('Categories');
+    // navigation.replace('Walkthrough', {
+    //   navigationstate: 'BookTeacher',
+    // });
+    // navigation.replace('BookTeacher');
   };
 
   const renderItem = ({item}: any) => (
@@ -212,7 +214,7 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
             }}>
             <CustomText
               fontSize={14}
-              text={'Register GoStudy Account'}
+              text={'Find a Tutor'}
               fontType={'bold'}
               color={AppColors.white}
               style={styles.title}

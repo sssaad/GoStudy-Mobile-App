@@ -1,7 +1,10 @@
 import CompleteProfile from '../../components/sideMenu/CompleteProfile';
 import {useEffect, useState} from 'react';
 import {useUserContext} from '../../context/Context';
-import {userProfileService} from '../../services/DashBoardServices';
+import {
+  paymentdetailService,
+  userProfileService,
+} from '../../services/DashBoardServices';
 import {
   addParentService,
   addUserprofileService,
@@ -12,12 +15,14 @@ import {
   timeZonesService,
   updateprofileRecordService,
   updateUserImageService,
+  updateUserPaymentDetailsService,
 } from '../../services/ProfileServices';
 import {
   ICertificationType,
   ILanguage,
   ILevel,
   INationnality,
+  IPaymentDetail,
   IsubjectProfile,
   ITimeZone,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
@@ -118,6 +123,9 @@ const CompleteProfileScreen = ({
   const [showCalender, setShowCalender] = useState(false);
   const [startDateIndex, setStartDateIndex] = useState(-1);
   const [endDtaeIndex, setEndDtaeIndex] = useState(-1);
+  const [paymentDetails, setPaymentDetails] = useState<IPaymentDetail | null>(
+    null,
+  );
 
   // education section
   const [educationalDetails, setEducationalDetails] = useState<
@@ -260,13 +268,31 @@ const CompleteProfileScreen = ({
       await getUserProfile();
       let promise: Promise<any>[] = [];
       // promise.push(getLanguages());
-      // promise.push(getNationalities());
+      promise.push(getNationalities());
+      promise.push(getPaymentDetails());
+
       // promise.push(getLevels());
       Promise.all(promise).finally(() => {
         setPersonalDetails(peronalDetailsParent);
         setLoading(false);
       });
     } catch (error) {}
+  };
+
+  const getPaymentDetails = async () => {
+    try {
+      let data = {
+        tablename: 'teacherpaymentinformation',
+        conditions: [{userid: userInfo?.id}],
+      };
+      const response = await paymentdetailService(data);
+      console.log('Response of user  profile ', response);
+      if (response.statusCode == 200) {
+        setPaymentDetails(response.data[0]);
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting payment profile');
+    }
   };
   const getSubjects = async () => {
     try {
@@ -624,6 +650,10 @@ const CompleteProfileScreen = ({
     level: '',
     drivinglicense: '',
     passportid: '',
+    area: '',
+    postcode: '',
+    street: '',
+    parentemail: '',
   };
 
   const handleSelectDropDownItem = (
@@ -676,13 +706,17 @@ const CompleteProfileScreen = ({
     }
   };
   const onchangeText = (text: string, key: keyof IUserProfile) => {
-    setPersonalDetails(prev => {
-      const currentDetails = prev ?? initialPersonalDetails;
-      return {
-        ...currentDetails,
-        [key]: text,
-      };
-    });
+    if (userInfo?.roleid === 2) {
+      setLoading(true);
+    } else {
+      setPersonalDetails(prev => {
+        const currentDetails = prev ?? initialPersonalDetails;
+        return {
+          ...currentDetails,
+          [key]: text,
+        };
+      });
+    }
   };
 
   // educational section
@@ -799,7 +833,7 @@ const CompleteProfileScreen = ({
     }
   };
 
-  const updateRecord = async () => {
+  const updateRecord = async (isFromTeacher?: boolean) => {
     try {
       setLoading(true);
       const result = {...peronalDetails!};
@@ -841,33 +875,38 @@ const CompleteProfileScreen = ({
           educationdeails: educationalDetails,
         };
         showToast(AppMessages.profileUpdateSuccess);
-        navigation.setParams({
-          isFromLogin: false,
-        }),
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 0,
-              routes: [
-                {
-                  name: 'bottomTabs',
-                  params: {screen: 'Dashboard'},
-                },
-              ],
-            }),
-          );
+        if (!isFromTeacher) {
+          navigation.setParams({
+            isFromLogin: false,
+          }),
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: 'bottomTabs',
+                    params: {screen: 'Dashboard'},
+                  },
+                ],
+              }),
+            );
+        }
         updateUserProfile(update);
+        return true;
       } else {
         showToast(AppMessages.wentWrong);
+        return false;
       }
     } catch (error) {
       showToast(AppMessages.wentWrong);
       console.log('Error arises on updating record', error);
+      return false;
     } finally {
       setLoading(false);
     }
   };
 
-  const AddUSerRecord = async () => {
+  const AddUSerRecord = async (isFromTeacher?: boolean) => {
     try {
       console.log('Add user record func is called');
       setLoading(true);
@@ -1023,23 +1062,28 @@ const CompleteProfileScreen = ({
         }
         showToast(AppMessages.profileUpdateSuccess);
         // navigation.replace('bottomTabs', {screen: 'Dashboard'});
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 0,
-            routes: [
-              {
-                name: 'bottomTabs',
-                params: {screen: 'Dashboard'},
-              },
-            ],
-          }),
-        );
+        if (!isFromTeacher) {
+          navigation.dispatch(
+            CommonActions.reset({
+              index: 0,
+              routes: [
+                {
+                  name: 'bottomTabs',
+                  params: {screen: 'Dashboard'},
+                },
+              ],
+            }),
+          );
+        }
+        return true;
       } else {
         showToast(AppMessages.wentWrong);
+        return false;
       }
     } catch (error) {
       showToast(AppMessages.wentWrong);
       console.log('Error arises on updating record');
+      return false;
     } finally {
       setLoading(false);
     }
@@ -1858,7 +1902,7 @@ const CompleteProfileScreen = ({
       console.log('Erro arises on adding slot single ', error);
     }
   };
-  const onpressSave = () => {
+  const onpressSave = async () => {
     if (screenShownumber === 1) {
       if (
         peronalDetails?.firstname &&
@@ -2038,12 +2082,76 @@ const CompleteProfileScreen = ({
         .filter(group => group.slots.length > 0);
       setAvailabiityList(groupedResult);
       getTimeZones();
+    } else if (screenShownumber === 7) {
+      if (
+        paymentDetails?.accounttitle &&
+        paymentDetails?.bankaccountno &&
+        paymentDetails?.bankname &&
+        paymentDetails?.iban &&
+        paymentDetails?.sortcode &&
+        paymentDetails?.swiftcode
+      ) {
+        handleUpdatePaymentetails();
+      } else {
+        showToast('Please fill in all required fields before continuing.');
+      }
     } else {
       if (isFromLogin) {
-        AddUSerRecord();
+        const result = await AddUSerRecord(true);
+        if (result) {
+          setScreenShowNumber(screenShownumber + 1);
+        }
       } else {
-        updateRecord();
+        const result = await updateRecord(true);
+        if (result) {
+          setScreenShowNumber(screenShownumber + 1);
+        }
       }
+    }
+  };
+  const handleUpdatePaymentetails = async () => {
+    try {
+      setLoading(true);
+      let data = {
+        tablename: 'teacherpaymentinformation',
+        conditions: [{id: '2', userid: userInfo?.id}],
+        updatedata: [
+          {
+            bankname: paymentDetails?.bankname,
+            bankaccountno: paymentDetails?.bankaccountno,
+            iban: paymentDetails?.iban,
+            sortcode: paymentDetails?.sortcode,
+            swiftcode: paymentDetails?.swiftcode,
+            accounttitle: paymentDetails?.accounttitle,
+          },
+        ],
+      };
+      const response = await updateUserPaymentDetailsService(data);
+      if (response.statusCode === 200) {
+        showToast(AppMessages.paymentUpdateSuccess);
+
+        navigation.setParams({
+          isFromLogin: false,
+        }),
+          navigation.dispatch(
+            CommonActions.reset({
+              index: 0,
+              routes: [
+                {
+                  name: 'bottomTabs',
+                  params: {screen: 'Dashboard'},
+                },
+              ],
+            }),
+          );
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      console.log('Error arises on updating payment details');
+      showToast(AppMessages.wentWrong);
+    } finally {
+      setLoading(false);
     }
   };
   const onPressBack = () => {
@@ -2209,6 +2317,205 @@ const CompleteProfileScreen = ({
     setTeachingProfileList(update);
   };
 
+  const openGalleryForPasspoertId = () => {
+    try {
+      let options: {
+        maxWidth: number;
+        maxHeight: number;
+        includeBase64: boolean;
+        mediaType: MediaType;
+      };
+
+      options = {
+        maxWidth: 300,
+        maxHeight: 300,
+        includeBase64: true,
+        mediaType: 'photo',
+      };
+
+      launchImageLibrary(options, res => {
+        if (res.didCancel) {
+          console.log('User cancelled image picker');
+        } else if (res.errorCode) {
+          console.warn('err');
+        } else {
+          // console.log('response of image picker ', res);
+          if (res.assets) {
+            if (res.assets[0]) {
+              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+              const fileName = res.assets[0].fileName;
+              const fileType = res.assets[0].type;
+              let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+
+              setTimeout(() => {
+                updatePassportid(fileName!, fileType!, imageUri!);
+              }, timeoutDelay);
+            }
+          }
+        }
+      });
+    } catch (error) {
+      console.log('Eror arises while opening gallerry');
+    }
+  };
+
+  const updatePassportid = async (
+    fileName: string,
+    fileType: string,
+    imageUri: string,
+  ) => {
+    let data = {};
+
+    data = {
+      uri: imageUri,
+      type: fileType,
+      name: 'uploadfile',
+      filename: fileName,
+    };
+
+    // console.log('Data educTION  ::::', data);
+    try {
+      setLoading(true);
+
+      const response = await updateUserImageService(data);
+      // console.log('eductaion  thumbnail  upload  response', response);
+      console.log(
+        'file path of upload education details :::::::',
+        response.data.file_path,
+      );
+      if (response.statusCode === 200) {
+        const update: IUserProfileData = {...userProfile!};
+
+        const updateItem = {
+          ...update.profile[0],
+          imagepath: response.data.file_path + '?t=' + Date.now(),
+        };
+        update.profile[0] = updateItem;
+
+        setPersonalDetails(prev => ({
+          ...prev!,
+          passportid: response.data?.file_path + '?t=' + Date.now(),
+        }));
+        updateUserProfile(update);
+      } else {
+        showToast(AppMessages.uploadFail);
+      }
+    } catch (error) {
+      showToast(AppMessages.uploadFail);
+      console.log('Error in update image', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const openGalleryForDrviningLicense = () => {
+    try {
+      let options: {
+        maxWidth: number;
+        maxHeight: number;
+        includeBase64: boolean;
+        mediaType: MediaType;
+      };
+
+      options = {
+        maxWidth: 300,
+        maxHeight: 300,
+        includeBase64: true,
+        mediaType: 'photo',
+      };
+
+      launchImageLibrary(options, res => {
+        if (res.didCancel) {
+          console.log('User cancelled image picker');
+        } else if (res.errorCode) {
+          console.warn('err');
+        } else {
+          // console.log('response of image picker ', res);
+          if (res.assets) {
+            if (res.assets[0]) {
+              // let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+              const fileName = res.assets[0].fileName;
+              const fileType = res.assets[0].type;
+              let imageUri = 'data:image/png;base64,' + res.assets[0].base64;
+
+              setTimeout(() => {
+                updateDrivingLicense(fileName!, fileType!, imageUri!);
+              }, timeoutDelay);
+            }
+          }
+        }
+      });
+    } catch (error) {
+      console.log('Eror arises while opening gallerry');
+    }
+  };
+
+  const updateDrivingLicense = async (
+    fileName: string,
+    fileType: string,
+    imageUri: string,
+  ) => {
+    let data = {};
+
+    data = {
+      uri: imageUri,
+      type: fileType,
+      name: 'uploadfile',
+      filename: fileName,
+    };
+
+    // console.log('Data educTION  ::::', data);
+    try {
+      setLoading(true);
+
+      const response = await updateUserImageService(data);
+      // console.log('eductaion  thumbnail  upload  response', response);
+      console.log(
+        'file path of upload education details :::::::',
+        response.data.file_path,
+      );
+      if (response.statusCode === 200) {
+        const update: IUserProfileData = {...userProfile!};
+
+        const updateItem = {
+          ...update.profile[0],
+          imagepath: response.data.file_path + '?t=' + Date.now(),
+        };
+        update.profile[0] = updateItem;
+
+        setPersonalDetails(prev => ({
+          ...prev!,
+          passportid: response.data?.file_path + '?t=' + Date.now(),
+        }));
+        updateUserProfile(update);
+      } else {
+        showToast(AppMessages.uploadFail);
+      }
+    } catch (error) {
+      showToast(AppMessages.uploadFail);
+      console.log('Error in update image', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onchangePaymentDetails = (text: string, key: keyof IPaymentDetail) => {
+    // if (userInfo?.roleid === 2) {
+    //   setLoading(true);
+    // } else {
+    setPaymentDetails(prev => {
+      if (!prev) {
+        return prev; // or return null if your state allows it
+      }
+
+      return {
+        ...prev,
+        [key]: text,
+      };
+    });
+    // }
+  };
+
   return (
     <CompleteProfile
       loading={loading}
@@ -2336,6 +2643,10 @@ const CompleteProfileScreen = ({
       openGalleryForEducation={openGalleryForEducation}
       onRemoveSubject={onRemoveSubject}
       onSelectSubject={onSelectSubject}
+      openGalleryForPasspoertId={openGalleryForPasspoertId}
+      openGalleryForDrviningLicense={openGalleryForDrviningLicense}
+      paymentDetails={paymentDetails}
+      onchangePaymentDetails={onchangePaymentDetails}
     />
   );
 };

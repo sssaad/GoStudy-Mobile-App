@@ -1,4 +1,4 @@
-import React, {memo} from 'react';
+import React, {memo, useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -38,6 +38,7 @@ import {
   ILanguage,
   ILevel,
   INationnality,
+  IPaymentDetail,
   IsubjectProfile,
   ITimeZone,
 } from '../../@types/ApiInterfaces/IProfileInterfaces';
@@ -56,6 +57,8 @@ import {heightPercentageToDP} from 'react-native-responsive-screen';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import SimpleHeader from '../common/SimpleHeader';
 import {ProfileSubjectPopUp} from '../common/popups/ProfileSubjectPopUp';
+import PhoneInput from 'react-native-phone-input';
+import CountryPicker, {Country} from 'react-native-country-picker-modal';
 
 interface IProps
   extends IPersonalDetails,
@@ -86,6 +89,8 @@ interface IProps
   timeZonelist: ITimeZone[];
   isShowGroupSlotsPopUp: boolean;
   WeekDaysList: {id: number; day: string}[];
+  paymentDetails: IPaymentDetail | null;
+  onchangePaymentDetails: (text: string, key: keyof IPaymentDetail) => void;
   onpressSave: () => void;
   onhideDegreeDropDown: () => void;
   onhideCertificationDropDown: () => void;
@@ -136,6 +141,8 @@ interface IPersonalDetails extends IImagepickerCommon {
   ) => void;
   onhideDropDown: () => void;
   onchangeText: (text: string, key: keyof IUserProfile) => void;
+  openGalleryForPasspoertId: () => void;
+  openGalleryForDrviningLicense: () => void;
 }
 interface IEducationDetails extends IRenderEducationalDetails {
   educationalDetails: IEducationDetail[];
@@ -143,6 +150,7 @@ interface IEducationDetails extends IRenderEducationalDetails {
   openGalleryForEducation: (index: number) => void;
 }
 interface IRenderEducationalDetails {
+  userInfo: IUser | null;
   showStartDateCalender: boolean;
   showendDateCalender: boolean;
   startDateIndex: number;
@@ -714,6 +722,31 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
 });
 
 const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
+  const [countryCode, setCountryCode] = useState<string>('PK'); // ISO2 code (cca2)
+  const [countryPickerVisible, setCountryPickerVisible] =
+    useState<boolean>(false);
+
+  const phoneInputRef = useRef<PhoneInput | null>(null);
+  useEffect(() => {
+    if (phoneInputRef.current) {
+      phoneInputRef.current.selectCountry(countryCode.toLowerCase());
+    }
+  }, [countryCode]);
+
+  const onSelectCountry = (country: Country): void => {
+    setCountryCode(country.cca2);
+    setSelectedCountry(country);
+    setCountryPickerVisible(false);
+
+    if (phoneInputRef.current) {
+      phoneInputRef.current.selectCountry(country.cca2.toLowerCase());
+    }
+  };
+
+  const toggleCountryPicker = (): void => {
+    setCountryPickerVisible(!countryPickerVisible);
+  };
+
   return (
     <View style={styles.innerContainer}>
       <View style={styles.detailsView}>
@@ -746,7 +779,45 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                 }}
               />
               <View style={styles.textInpuViews}>
-                <CustomTextInput
+                <PhoneInput
+                  initialCountry={countryCode.toLowerCase()}
+                  ref={phoneInputRef}
+                  onChangePhoneNumber={(text: string) => {
+                    props.onchangeText(text, 'phonenumber');
+                  }}
+                  onPressFlag={toggleCountryPicker}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: '#E6E6E6',
+                    paddingLeft: normalizeWidth(13),
+                    paddingRight: normalizeWidth(13),
+                    paddingVertical: normalizeHeight(15),
+                  }}
+                  textStyle={{
+                    fontSize: normalizeFont(14),
+                    color: AppColors.black,
+                    fontFamily: Fonts.regular,
+                  }}
+                  textProps={{
+                    placeholder: 'Enter a phone number...',
+                    maxLength: 20, // ✅ limit input length
+                    keyboardType: 'phone-pad',
+                  }}
+                />
+
+                {countryPickerVisible && (
+                  <CountryPicker
+                    countryCode={countryCode}
+                    withFilter
+                    withFlagButton={false}
+                    withCountryNameButton={false}
+                    onSelect={onSelectCountry}
+                    onClose={() => setCountryPickerVisible(false)}
+                    visible={countryPickerVisible}
+                  />
+                )}
+
+                {/* <CustomTextInput
                   style={[
                     styles.textInput,
                     {
@@ -765,75 +836,235 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                   onChangeText={text => {
                     props.onchangeText(text, 'phonenumber');
                   }}
-                />
+                /> */}
               </View>
               {/* passport id  */}
-              <CustomText
-                fontSize={15}
-                fontType="medium"
-                text={'Passport Id'}
-                color={AppColors.mainHeading}
-                style={{
-                  marginBottom: normalizeHeight(7),
-                  marginLeft: normalizeWidth(10),
-                }}
-              />
 
-              <View style={styles.textInpuViews}>
-                <CustomTextInput
-                  style={[
-                    styles.textInput,
-                    {
-                      borderColor:
-                        //  props.inputError?.name
-                        //   ? AppColors.errorRed
-                        //   :
-                        AppColors.borderColor,
-                    },
-                  ]}
-                  maxLength={25}
-                  placeholder="Passport Id"
-                  placeholderTextColor={AppColors.placeholderColor}
-                  value={props.peronalDetails?.passportid}
-                  fontFamily="medium"
-                  onChangeText={text => {
-                    props.onchangeText(text, 'passportid');
-                  }}
-                />
-              </View>
+              {
+                props.userInfo?.roleid === 2 ? (
+                  <>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Passport Id'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(10),
+                      }}
+                    />
+                    <View
+                      style={{
+                        width: '100%',
+                        flexDirection: 'row',
+                      }}>
+                      {/* fix */}
+                      <View
+                        style={{
+                          ...styles.textInpuViews,
+                          width: '75%',
+                          // width: '80%,',
+                          // borderWidth: 0.5,
+                        }}>
+                        <CustomTextInput
+                          style={[
+                            styles.textInput,
+                            {
+                              // borderColor:
+                              //  props.inputError?.name
+                              //   ? AppColors.errorRed
+                              //   :
+                              // AppColors.borderColor,
+                            },
+                          ]}
+                          maxLength={25}
+                          placeholder="Passport Id"
+                          placeholderTextColor={AppColors.placeholderColor}
+                          value={props.peronalDetails?.passportid}
+                          fontFamily="medium"
+                          onChangeText={text => {
+                            props.onchangeText(text, 'passportid');
+                          }}
+                        />
+                      </View>
+                      <TouchableOpacity
+                        activeOpacity={activeOpacity}
+                        style={{
+                          width: normalizeWidth(85),
+                          height: normalizeHeight(50),
+                          backgroundColor: AppColors.lightBlueText,
+                          borderRadius: normalizeWidth(5),
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          marginTop: normalizeHeight(8),
+                          marginLeft: normalizeWidth(10),
+                        }}
+                        onPress={() => {
+                          props.openGalleryForPasspoertId();
+                        }}>
+                        <CustomText
+                          text="Browse"
+                          fontSize={normalizeFont(13)}
+                          color={AppColors.white}
+                          fontType="medium"
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </>
+                ) : null
+                // <>
+                //   {props.userInfo?.roleid === 3 ? null : (
+                //     <>
+                //       <CustomText
+                //         fontSize={15}
+                //         fontType="medium"
+                //         text={'Passport Id'}
+                //         color={AppColors.mainHeading}
+                //         style={{
+                //           marginBottom: normalizeHeight(7),
+                //           marginLeft: normalizeWidth(10),
+                //         }}
+                //       />
+                //       <View style={styles.textInpuViews}>
+                //         <CustomTextInput
+                //           style={[
+                //             styles.textInput,
+                //             {
+                //               borderColor:
+                //                 //  props.inputError?.name
+                //                 //   ? AppColors.errorRed
+                //                 //   :
+                //                 AppColors.borderColor,
+                //             },
+                //           ]}
+                //           maxLength={25}
+                //           placeholder="Passport Id"
+                //           placeholderTextColor={AppColors.placeholderColor}
+                //           value={props.peronalDetails?.passportid}
+                //           fontFamily="medium"
+                //           onChangeText={text => {
+                //             props.onchangeText(text, 'passportid');
+                //           }}
+                //         />
+                //       </View>
+                //     </>
+                //   )}
+                // </>
+              }
               {/* driving license  */}
-              <CustomText
-                fontSize={15}
-                fontType="medium"
-                text={'Driving License'}
-                color={AppColors.mainHeading}
-                style={{
-                  marginBottom: normalizeHeight(7),
-                  marginLeft: normalizeWidth(10),
-                }}
-              />
-              <View style={styles.textInpuViews}>
-                <CustomTextInput
-                  style={[
-                    styles.textInput,
-                    {
-                      borderColor:
-                        //  props.inputError?.name
-                        //   ? AppColors.errorRed
-                        //   :
-                        AppColors.borderColor,
-                    },
-                  ]}
-                  maxLength={25}
-                  placeholder="Driving License"
-                  placeholderTextColor={AppColors.placeholderColor}
-                  value={props.peronalDetails?.drivinglicense}
-                  fontFamily="medium"
-                  onChangeText={text => {
-                    props.onchangeText(text, 'drivinglicense');
-                  }}
-                />
-              </View>
+
+              {
+                props.userInfo?.roleid === 2 ? (
+                  <>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Driving License'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(10),
+                      }}
+                    />
+                    <View
+                      style={{
+                        width: '100%',
+                        flexDirection: 'row',
+                      }}>
+                      {/* fix */}
+                      <View
+                        style={{
+                          ...styles.textInpuViews,
+                          width: '75%',
+                          // width: '80%,',
+                          // borderWidth: 0.5,
+                        }}>
+                        <CustomTextInput
+                          style={[
+                            styles.textInput,
+                            {
+                              borderColor:
+                                //  props.inputError?.name
+                                //   ? AppColors.errorRed
+                                //   :
+                                AppColors.borderColor,
+                            },
+                          ]}
+                          maxLength={25}
+                          placeholder="Driving License"
+                          placeholderTextColor={AppColors.placeholderColor}
+                          value={props.peronalDetails?.drivinglicense}
+                          fontFamily="medium"
+                          onChangeText={text => {
+                            props.onchangeText(text, 'drivinglicense');
+                          }}
+                        />
+                      </View>
+
+                      <TouchableOpacity
+                        activeOpacity={activeOpacity}
+                        style={{
+                          width: normalizeWidth(85),
+                          height: normalizeHeight(50),
+                          backgroundColor: AppColors.lightBlueText,
+                          borderRadius: normalizeWidth(5),
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          marginTop: normalizeHeight(8),
+                          marginLeft: normalizeWidth(10),
+                        }}
+                        onPress={() => {
+                          props.openGalleryForDrviningLicense();
+                        }}>
+                        <CustomText
+                          text="Browse"
+                          fontSize={normalizeFont(13)}
+                          color={AppColors.white}
+                          fontType="medium"
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </>
+                ) : null
+                // <>
+                //   {props.userInfo?.roleid === 3 ? null : (
+                //     <>
+                //       <CustomText
+                //         fontSize={15}
+                //         fontType="medium"
+                //         text={'Driving License'}
+                //         color={AppColors.mainHeading}
+                //         style={{
+                //           marginBottom: normalizeHeight(7),
+                //           marginLeft: normalizeWidth(10),
+                //         }}
+                //       />
+                //       <View style={styles.textInpuViews}>
+                //         <CustomTextInput
+                //           style={[
+                //             styles.textInput,
+                //             {
+                //               borderColor:
+                //                 //  props.inputError?.name
+                //                 //   ? AppColors.errorRed
+                //                 //   :
+                //                 AppColors.borderColor,
+                //             },
+                //           ]}
+                //           maxLength={25}
+                //           placeholder="Driving License"
+                //           placeholderTextColor={AppColors.placeholderColor}
+                //           value={props.peronalDetails?.drivinglicense}
+                //           fontFamily="medium"
+                //           onChangeText={text => {
+                //             props.onchangeText(text, 'drivinglicense');
+                //           }}
+                //         />
+                //       </View>
+                //     </>
+                //   )}
+                // </>
+              }
 
               {/* country --------- */}
               {/* <View style={styles.textInpuViews}>
@@ -861,7 +1092,17 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                 </TouchableOpacity>
               </View> */}
               {/* ---nationalit ---- */}
-              {/* <View style={styles.textInpuViews}>
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Nationality'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
                 <TouchableOpacity
                   style={styles.dropDownView}
                   activeOpacity={activeOpacity}
@@ -884,7 +1125,7 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                     color={AppColors.black}
                   />
                 </TouchableOpacity>
-              </View> */}
+              </View>
               {/* dob */}
               <CustomText
                 fontSize={15}
@@ -966,6 +1207,43 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                 </TouchableOpacity>
               </View>
 
+              {props.userInfo?.roleid === 3 && (
+                <>
+                  <CustomText
+                    fontSize={15}
+                    fontType="medium"
+                    text={'Parent Email'}
+                    color={AppColors.mainHeading}
+                    style={{
+                      marginBottom: normalizeHeight(7),
+                      marginLeft: normalizeWidth(10),
+                    }}
+                  />
+                  <View style={styles.textInpuViews}>
+                    <CustomTextInput
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder="Parent Email"
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={props.peronalDetails?.parentemail}
+                      fontFamily="medium"
+                      onChangeText={text => {
+                        props.onchangeText(text, 'parentemail');
+                      }}
+                    />
+                  </View>
+                </>
+              )}
+
               {/* language */}
               {/* <View style={styles.textInpuViews}>
                 <TouchableOpacity
@@ -1016,6 +1294,148 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                   />
                 </TouchableOpacity>
               </View> */}
+              <CustomText
+                fontSize={18}
+                fontType="medium"
+                text={'Address'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Street'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Street Address"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.street}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'street');
+                  }}
+                />
+              </View>
+              {/* area */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Area'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Area"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.area}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'area');
+                  }}
+                />
+              </View>
+              {/* postcode  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Postcode'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Phone Number"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.postcode}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'postcode');
+                  }}
+                />
+              </View>
+
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'City'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="City"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.peronalDetails?.city}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangeText(text, 'city');
+                  }}
+                />
+              </View>
               <View
                 style={{
                   width: '100%',
@@ -1038,6 +1458,20 @@ const RenderEducationDEtails = memo(
     return (
       <>
         {/* university */}
+        <CustomText
+          fontSize={15}
+          fontType="medium"
+          text={
+            props.userInfo?.roleid === 3
+              ? 'What school are You Studying in ?'
+              : 'University'
+          }
+          color={AppColors.mainHeading}
+          style={{
+            marginBottom: normalizeHeight(7),
+            marginLeft: normalizeWidth(10),
+          }}
+        />
         <View style={styles.textInpuViews}>
           <CustomTextInput
             style={[
@@ -1051,7 +1485,9 @@ const RenderEducationDEtails = memo(
               },
             ]}
             maxLength={25}
-            placeholder="University"
+            placeholder={
+              props.userInfo?.roleid === 3 ? 'School Name' : 'University'
+            }
             placeholderTextColor={AppColors.placeholderColor}
             value={item.university}
             fontFamily="medium"
@@ -1061,27 +1497,54 @@ const RenderEducationDEtails = memo(
           />
         </View>
         {/* degree type */}
-        <View style={styles.textInpuViews}>
-          <TouchableOpacity
-            style={styles.dropDownView}
-            activeOpacity={activeOpacity}
-            onPress={() => {
-              props.onshowDegreeDetailDropDown(index);
-            }}>
+        {props.userInfo?.roleid === 3 ? null : (
+          <>
             <CustomText
-              fontSize={14}
-              fontType="regular"
-              text={item.degreetype ? item.degreetype : 'Select Degree'}
-              color={AppColors.black}
+              fontSize={15}
+              fontType="medium"
+              text={'Select Degree'}
+              color={AppColors.mainHeading}
+              style={{
+                marginBottom: normalizeHeight(7),
+                marginLeft: normalizeWidth(10),
+              }}
             />
-            <Icon
-              name="arrow-drop-down"
-              size={normalizeFont(25)}
-              color={AppColors.black}
-            />
-          </TouchableOpacity>
-        </View>
+
+            <View style={styles.textInpuViews}>
+              <TouchableOpacity
+                style={styles.dropDownView}
+                activeOpacity={activeOpacity}
+                onPress={() => {
+                  props.onshowDegreeDetailDropDown(index);
+                }}>
+                <CustomText
+                  fontSize={14}
+                  fontType="regular"
+                  text={item.degreetype ? item.degreetype : 'Select Degree'}
+                  color={AppColors.black}
+                />
+                <Icon
+                  name="arrow-drop-down"
+                  size={normalizeFont(25)}
+                  color={AppColors.black}
+                />
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
         {/* Degreee */}
+        <CustomText
+          fontSize={15}
+          fontType="medium"
+          text={
+            props.userInfo?.roleid === 3 ? 'What Class are You in ?' : 'Degree'
+          }
+          color={AppColors.mainHeading}
+          style={{
+            marginBottom: normalizeHeight(7),
+            marginLeft: normalizeWidth(10),
+          }}
+        />
         <View style={styles.textInpuViews}>
           <CustomTextInput
             style={[
@@ -1095,9 +1558,15 @@ const RenderEducationDEtails = memo(
               },
             ]}
             maxLength={25}
-            placeholder="Degree"
+            placeholder={
+              props.userInfo?.roleid === 3
+                ? 'Class Name'
+                : item.degree
+                ? item.degree
+                : 'Degree'
+            }
             placeholderTextColor={AppColors.placeholderColor}
-            value={item.degree ?? 'Degree'}
+            value={item.degree}
             fontFamily="medium"
             onChangeText={text => {
               props.onChangeEducation(text, index, 'degree');
@@ -1105,6 +1574,16 @@ const RenderEducationDEtails = memo(
           />
         </View>
         {/* specialization */}
+        <CustomText
+          fontSize={15}
+          fontType="medium"
+          text={props.userInfo?.roleid === 3 ? 'Curricullum' : 'Specialization'}
+          color={AppColors.mainHeading}
+          style={{
+            marginBottom: normalizeHeight(7),
+            marginLeft: normalizeWidth(10),
+          }}
+        />
         <View style={styles.textInpuViews}>
           <CustomTextInput
             style={[
@@ -1118,7 +1597,9 @@ const RenderEducationDEtails = memo(
               },
             ]}
             maxLength={25}
-            placeholder="Specialization"
+            placeholder={
+              props.userInfo?.roleid === 3 ? 'Curricullum' : 'Specialization'
+            }
             placeholderTextColor={AppColors.placeholderColor}
             value={item.specialization}
             fontFamily="medium"
@@ -1195,51 +1676,53 @@ const RenderEducationDEtails = memo(
           />
         )} */}
         {/* brwose func */}
-        <View
-          style={{
-            ...styles.textInpuViews,
-            backgroundColor: AppColors.parentbg,
-            borderWidth: 0,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-          <Text
-            style={[
-              styles.textInput,
-              {
-                borderColor: AppColors.borderColor,
-                marginTop: normalizeHeight(10),
-                width: '60%',
-                fontSize: normalizeFont(11),
-                // backgroundColor: 'red',
-              },
-            ]}>
-            {item.docpath ? item.docpath : 'Upload Documnet (max size 20MB)'}
-          </Text>
-          <TouchableOpacity
-            activeOpacity={activeOpacity}
+        {props.userInfo?.roleid === 2 && (
+          <View
             style={{
-              width: normalizeWidth(85),
-              height: normalizeHeight(50),
-              backgroundColor: AppColors.lightBlueText,
-              borderRadius: normalizeWidth(5),
+              ...styles.textInpuViews,
+              backgroundColor: AppColors.parentbg,
+              borderWidth: 0,
+              flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              marginTop: normalizeHeight(8),
-              marginLeft: normalizeWidth(10),
-            }}
-            onPress={() => {
-              props.openGalleryForEducation(index);
             }}>
-            <CustomText
-              text="Browse"
-              fontSize={normalizeFont(13)}
-              color={AppColors.white}
-              fontType="medium"
-            />
-          </TouchableOpacity>
-        </View>
+            <Text
+              style={[
+                styles.textInput,
+                {
+                  borderColor: AppColors.borderColor,
+                  marginTop: normalizeHeight(10),
+                  width: '60%',
+                  fontSize: normalizeFont(11),
+                  // backgroundColor: 'red',
+                },
+              ]}>
+              {item.docpath ? item.docpath : 'Upload Documnet (max size 20MB)'}
+            </Text>
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              style={{
+                width: normalizeWidth(85),
+                height: normalizeHeight(50),
+                backgroundColor: AppColors.lightBlueText,
+                borderRadius: normalizeWidth(5),
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginTop: normalizeHeight(8),
+                marginLeft: normalizeWidth(10),
+              }}
+              onPress={() => {
+                props.openGalleryForEducation(index);
+              }}>
+              <CustomText
+                text="Browse"
+                fontSize={normalizeFont(13)}
+                color={AppColors.white}
+                fontType="medium"
+              />
+            </TouchableOpacity>
+          </View>
+        )}
         <View
           style={{
             width: '100%',
@@ -1288,6 +1771,7 @@ const EducationalDetails = memo((props: IEducationDetails) => {
             renderItem={({item, index}) => {
               return (
                 <RenderEducationDEtails
+                  userInfo={props.userInfo}
                   item={item}
                   index={index}
                   endDtaeIndex={props.endDtaeIndex}
@@ -1679,7 +2163,7 @@ const RenderTeachingProfile = memo(
               },
             ]}
             maxLength={400}
-            placeholder="Please write here"
+            placeholder="Lets Get to Know You"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.intro}
             fontFamily="medium"
@@ -1727,7 +2211,7 @@ const RenderTeachingProfile = memo(
               },
             ]}
             maxLength={400}
-            placeholder="Please write here"
+            placeholder="Tell us Little About Your Teaching and Tutoring Experience"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.teachexp}
             fontFamily="medium"
@@ -1775,7 +2259,7 @@ const RenderTeachingProfile = memo(
               },
             ]}
             maxLength={400}
-            placeholder="Please write here"
+            placeholder="How do You Motivate Your Students ?"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.motivedesc}
             fontFamily="medium"
@@ -1823,7 +2307,7 @@ const RenderTeachingProfile = memo(
               },
             ]}
             maxLength={400}
-            placeholder="Please write here"
+            placeholder="Write Something Fun and Interesting About Yourself"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.headline}
             fontFamily="medium"
@@ -1925,7 +2409,7 @@ const RenderVideoProfile = memo(
           style={{width: '100%'}}
         />
         <CustomText
-          text="Introduce yourself to your students in same language as your course offers."
+          text="Introduce yourself to your students in English language as your course offers."
           fontSize={normalizeFont(14)}
           color={AppColors.black}
           fontType="medium"
@@ -2120,7 +2604,7 @@ const RenderVideoProfile = memo(
           <CustomText
             text="Write a short description (optional)"
             fontSize={normalizeFont(16)}
-            color={AppColors.white}
+            color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
@@ -2866,6 +3350,247 @@ const Availabilitysection = memo((props: IAvailability) => {
     </View>
   );
 });
+interface IPaymentDetsila {
+  paymentDetails: IPaymentDetail;
+  onchangePaymentDetails: (text: string, key: keyof IPaymentDetail) => void;
+}
+const PaymentSectionRender = memo((props: IPaymentDetsila) => {
+  return (
+    <View style={styles.innerContainer}>
+      <View style={styles.detailsView}>
+        <View style={styles.userInformationView}>
+          <CustomText
+            text="Payment Details"
+            fontSize={normalizeFont(18)}
+            color={AppColors.blueText}
+            fontType="medium"
+            style={{
+              marginBottom: normalizeHeight(28),
+            }}
+          />
+
+          <View style={styles.valuesView}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              style={{
+                flex: 1,
+              }}>
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Account Title'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter Account Title"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.accounttitle}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'accounttitle');
+                  }}
+                />
+              </View>
+              {/* last name  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Bank Name'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter Bank Name"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.bankname}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'bankname');
+                  }}
+                />
+              </View>
+              {/* email */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Bank Account Number'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter Bank Account Number"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.bankaccountno}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'bankaccountno');
+                  }}
+                />
+              </View>
+              {/* IBAN  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'IBAN'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter IBAN"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.iban}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'iban');
+                  }}
+                />
+              </View>
+
+              {/* Sort code  */}
+
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Sort Code'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter Sort code"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.sortcode}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'sortcode');
+                  }}
+                />
+              </View>
+
+              {/* Swift code  */}
+              <CustomText
+                fontSize={15}
+                fontType="medium"
+                text={'Swift Code'}
+                color={AppColors.mainHeading}
+                style={{
+                  marginBottom: normalizeHeight(7),
+                  marginLeft: normalizeWidth(10),
+                }}
+              />
+              <View style={styles.textInpuViews}>
+                <CustomTextInput
+                  style={[
+                    styles.textInput,
+                    {
+                      borderColor:
+                        //  props.inputError?.name
+                        //   ? AppColors.errorRed
+                        //   :
+                        AppColors.borderColor,
+                    },
+                  ]}
+                  maxLength={25}
+                  placeholder="Enter Swift Code"
+                  placeholderTextColor={AppColors.placeholderColor}
+                  value={props.paymentDetails.sortcode}
+                  fontFamily="medium"
+                  onChangeText={text => {
+                    props.onchangePaymentDetails(text, 'sortcode');
+                  }}
+                />
+              </View>
+
+              <View
+                style={{
+                  width: '100%',
+                  marginBottom: normalizeHeight(70),
+                  marginTop: normalizeHeight(10),
+                }}></View>
+            </ScrollView>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+});
+
 const CompleteProfile = (props: IProps) => {
   return (
     <View style={styles.container}>
@@ -3000,6 +3725,8 @@ const CompleteProfile = (props: IProps) => {
           onPressDate={props.onPressDate}
           onChangeDate={props.onChangeDate}
           onchangeText={props.onchangeText}
+          openGalleryForPasspoertId={props.openGalleryForPasspoertId}
+          openGalleryForDrviningLicense={props.openGalleryForDrviningLicense}
         />
       ) : props.screenShownumber === 2 ? (
         <SubPersonalDetailsSection
@@ -3017,11 +3744,14 @@ const CompleteProfile = (props: IProps) => {
           onPressDate={props.onPressDate}
           onChangeDate={props.onChangeDate}
           onchangeText={props.onchangeText}
+          openGalleryForPasspoertId={props.openGalleryForPasspoertId}
+          openGalleryForDrviningLicense={props.openGalleryForDrviningLicense}
         />
       ) : (
         <ScrollView>
           {props.screenShownumber === 3 && (
             <EducationalDetails
+              userInfo={props.userInfo}
               educationalDetails={props.educationalDetails}
               showStartDateCalender={props.showStartDateCalender}
               showendDateCalender={props.showendDateCalender}
@@ -3108,6 +3838,21 @@ const CompleteProfile = (props: IProps) => {
               onPressAddSlotGroup={props.onPressAddSlotGroup}
               onPressSHowSlotsGroup={props.onPressSHowSlotsGroup}
             />
+          ) : props.userInfo?.roleid === 2 && props.screenShownumber === 7 ? (
+            // <PaymentSectionRender/>
+            <View
+              style={{
+                ...styles.innerContainer,
+                width: normalizeWidth(440),
+                paddingHorizontal: normalizeWidth(15),
+              }}>
+              {props.paymentDetails ? (
+                <PaymentSectionRender
+                  paymentDetails={props.paymentDetails}
+                  onchangePaymentDetails={props.onchangePaymentDetails}
+                />
+              ) : null}
+            </View>
           ) : null}
         </ScrollView>
       )}
@@ -3169,7 +3914,11 @@ const CompleteProfile = (props: IProps) => {
               <CustomText
                 fontSize={15}
                 fontType="medium"
-                text={'Back'}
+                text={
+                  props.userInfo?.roleid === 2 && props.screenShownumber === 7
+                    ? 'Cancel'
+                    : 'Back'
+                }
                 color={AppColors.white}
               />
             </TouchableOpacity>
@@ -3199,7 +3948,11 @@ const CompleteProfile = (props: IProps) => {
               <CustomText
                 fontSize={15}
                 fontType="medium"
-                text={props.buttonText}
+                text={
+                  props.userInfo?.roleid === 2 && props.screenShownumber === 7
+                    ? 'Submit'
+                    : props.buttonText
+                }
                 color={AppColors.white}
               />
             </TouchableOpacity>

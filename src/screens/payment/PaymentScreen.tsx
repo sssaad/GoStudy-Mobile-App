@@ -4,12 +4,13 @@ import {urlService} from '../../services/bookingTeacherServices';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import moment from 'moment';
 
 const PaymentScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'Payment'>) => {
-  const {item} = route?.params;
+  const {item, selectedSlotDate} = route?.params;
   const [loading, setLoading] = useState(true);
   const [paymentUrl, setPaymentUrl] = useState('');
   const [showWebView, setShowWebView] = useState(true);
@@ -44,22 +45,53 @@ const PaymentScreen = ({
       setLoading(false);
     }
   };
+
   const handleNavigationChange = (navState: any) => {
     const url = navState.url;
+
     if (url.includes('successpage') || url.includes('cancelpage')) {
       setShowWebView(false);
       setIsShowPoUp(true);
+
       if (url.includes('successpage')) {
-        setInfoText(
-          "You've booked a slot with " + item.firstname + item.lastname + '.',
-        );
-        setTitle('Successfully Booked!');
+        // selectedSlotDate example: "Saturday, 2025-09-06 at 10:00 - 11:00"
+        const regex = /(\d{4}-\d{2}-\d{2}) at (\d{2}:\d{2}) - (\d{2}:\d{2})/;
+        const match = selectedSlotDate.match(regex);
+
+        if (match) {
+          const [, datePart, startTime, endTime] = match;
+
+          const startDateTime = moment(
+            `${datePart} ${startTime}`,
+            'YYYY-MM-DD HH:mm',
+          );
+          const endDateTime = moment(
+            `${datePart} ${endTime}`,
+            'YYYY-MM-DD HH:mm',
+          );
+
+          const message = `You've booked a slot with ${item.firstname} ${
+            item.lastname
+          } of ${startDateTime.format('HH:mm')} - ${endDateTime.format(
+            'HH:mm',
+          )} on ${startDateTime.format('YYYY-MM-DD')}.`;
+
+          setInfoText(message);
+          setTitle('Successfully Booked!');
+        } else {
+          // Fallback if parsing fails
+          setInfoText(
+            `You've booked a slot with ${item.firstname} ${item.lastname}.`,
+          );
+          setTitle('Successfully Booked!');
+        }
       } else {
         setInfoText(AppMessages.wentWrong);
         setTitle('Alert');
       }
     }
   };
+
   const onpressHide = () => {
     setIsShowPoUp(false);
     navigation.replace('bottomTabs', {screen: 'Dashboard'});

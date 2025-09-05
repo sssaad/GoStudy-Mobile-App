@@ -14,7 +14,8 @@ import {userLoginService} from '../../services/AuthenticatonServices';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {userProfileService} from '../../services/DashBoardServices';
 
-const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
+const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
+  const {teacherId, selectedTeacher, isTickFlag} = route?.params ?? {};
   const {isInternetConnected, roles, updateUserInfo, updateUserProfile} =
     useUserContext();
   const [loading, setLoading] = useState<boolean>(false);
@@ -81,10 +82,10 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
       //   showToast(AppMessages.selectRole);
       //   return;
       // }
-      if (handleValidateFields()) {
-        setLoading(true);
-        handleLogin();
-      }
+      // if (handleValidateFields()) {
+      setLoading(true);
+      handleLogin();
+      // }
     } catch (error) {}
   };
   const handleLogin = async () => {
@@ -152,7 +153,16 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
         if (response.data.profile.length > 0) {
           updateUserProfile(response.data);
           navigation.pop();
-          navigation.replace('bottomTabs', {screen: 'Dashboard'});
+          if (teacherId || selectedTeacher) {
+            navigation.replace('BookTeacherProfile', {
+              teacherId: teacherId!,
+              selectedTeacher: selectedTeacher!,
+              isTickFlag: isTickFlag!,
+              isFromLogin: true,
+            });
+          } else {
+            navigation.replace('bottomTabs', {screen: 'Dashboard'});
+          }
         } else {
           setIsShowPopUp(true);
         }
@@ -168,7 +178,7 @@ const LoginScreen = ({navigation}: MainStackScreenProps<'Login'>) => {
   };
   const onHidePopUp = () => {
     setIsShowPopUp(false);
-    navigation.replace('Login');
+    // navigation.replace('Login');
   };
   const onPressGotoProfile = () => {
     navigation.replace('CompleteProfile', {

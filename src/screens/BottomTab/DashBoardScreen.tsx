@@ -13,6 +13,7 @@ import {
   messagesServices,
   sentParentInvite,
   sessionService,
+  teacherRatingServices,
   upcomingAssignmentService,
   userProfileService,
 } from '../../services/DashBoardServices';
@@ -22,6 +23,7 @@ import {
   IChild,
   IChildPerformance,
   ICount,
+  ITeacherRating,
   IUpcomminAssignment,
   IUpcommingSession,
 } from '../../@types/ApiInterfaces/IDashBoard';
@@ -103,6 +105,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     useState<number>(0);
   const [chartData, setChartData] = useState<ChartDataItem[]>([]);
   const [isShowChildSection, setIsShowChildSection] = useState(false);
+  const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
 
   useEffect(() => {
     setLoading(true);
@@ -118,6 +121,9 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       promise.push(getbookedTeachersList());
     }
 
+    if (userInfo?.roleid === 2) {
+      promise.push(getTeacherRating());
+    }
     promise.push(getAllAssignments());
     promise.push(getCounts());
     promise.push(getUserProfile());
@@ -126,6 +132,23 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       setLoading(false);
     });
   }, [refresh]);
+
+  const getTeacherRating = async () => {
+    try {
+      let data = {
+        teacherid: userInfo?.id,
+      };
+      const response = await teacherRatingServices(data);
+      //   console.log('Response of teacher rating ', response);
+      if (response.statusCode == 200) {
+        setTeacherRating(response.data);
+      } else {
+        setTeacherRating([]);
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting booking  teacher profile ', error);
+    }
+  };
 
   const getChildRequest = async () => {
     try {
@@ -652,6 +675,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   return (
     <DashBoard
       loading={loading}
+      teacherRating={teacherRating}
       counts={counts}
       chartData={chartData}
       userInfo={userInfo}

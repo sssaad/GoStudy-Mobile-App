@@ -1,3 +1,4 @@
+import {IUser} from './ApiInterfaces/IAuthentication';
 import {
   IBookTeacherAvailability,
   IUpcommingSession,
@@ -108,6 +109,7 @@ export interface IcurrentTimeIndex {
 
 export interface ISchedulePopUp {
   isShowPopUp: boolean;
+  userInfo: IUser | null;
   selectedSession: IUpcommingSession | null;
   onPreeJoinnowPopUp: (id: number) => void;
   onPressHidePopUp: () => void;

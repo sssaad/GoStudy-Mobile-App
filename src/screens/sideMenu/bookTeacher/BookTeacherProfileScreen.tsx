@@ -20,6 +20,7 @@ import {ISlots, IWeekDay} from '../../../@types/CommonTypes';
 import moment from 'moment';
 import {useUserContext} from '../../../context/Context';
 import {bookaTeacherService} from '../../../services/bookingTeacherServices';
+import {BackHandler} from 'react-native';
 let timezonesApicall = 0;
 let profileCall = 0;
 let teacherRatingCall = 0;
@@ -79,6 +80,29 @@ const BookTeacherProfileScreen = ({
       teacherRatingCall = 0;
     };
   }, []);
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      onPressBack,
+    );
+    return () => {
+      backHandler.remove();
+    };
+  }, [route.params.isFromLogin]);
+
+  const onPressBack = () => {
+    if (route.params.isFromLogin) {
+      // navigation.replace('bottomTabs', {screen: 'Dashboard'});
+      navigation.reset({
+        index: 0,
+        routes: [{name: 'bottomTabs', params: {screen: 'Dashboard'}}],
+      });
+    } else {
+      navigation.goBack();
+    }
+
+    return true;
+  };
   const getTeacherProfile = async () => {
     try {
       let data = {
@@ -342,6 +366,14 @@ const BookTeacherProfileScreen = ({
   };
 
   const onPressFreeTrial = () => {
+    if (!userInfo) {
+      navigation.navigate('Login', {
+        teacherId: teacherId,
+        selectedTeacher: selectedTeacher,
+        isTickFlag: isTickFlag,
+      });
+      return;
+    }
     if (!selectedSlotSingle) {
       if (selectedSlotGroupSlot) {
         return;
@@ -394,18 +426,25 @@ const BookTeacherProfileScreen = ({
   };
 
   const onpressBookNow = () => {
+    if (!userInfo) {
+      navigation.navigate('Login', {
+        teacherId: teacherId,
+        selectedTeacher: selectedTeacher,
+        isTickFlag: isTickFlag,
+      });
+      return;
+    }
     if (!selectedSlotSingle && !selectedSlotGroupSlot) {
       showToast(AppMessages.selectSlot);
     } else {
-      console.log('checl selected slot:::', selectedSlotSingle);
       navigation.navigate('BookPayment', {
         item: selectedTeacher,
         selectedSlotDate: selectedSlotDate,
       });
-      // navigation.navigate('Payment', {
-      //   item: selectedTeacher,
-      // });
     }
+    // navigation.navigate('Payment', {
+    //   item: selectedTeacher,
+    // });
   };
   const onPressTalk = () => {
     setIsShowTalkPopup(true);
@@ -415,9 +454,6 @@ const BookTeacherProfileScreen = ({
     setIsShowTalkPopup(false);
   };
 
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   return (
     <BookTeacherProfile
       loading={loading}

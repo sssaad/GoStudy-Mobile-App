@@ -217,7 +217,6 @@ export interface IUserProfile {
   email: string;
   phonenumber: string;
   country: string;
-  city: string;
   dob: string;
   gender: string;
   recoveryemail: string;
@@ -253,6 +252,11 @@ export interface IUserProfile {
   level?: string;
   drivinglicense: string;
   passportid: string;
+  area: string;
+  street: string;
+  city: string;
+  postcode: string;
+  parentemail: string;
 }
 export interface ICertification {
   id: string;

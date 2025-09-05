@@ -5,7 +5,7 @@ import {ITeachersProfile} from './ApiInterfaces/IBookTeachers';
 
 export type RootStackParamList = {
   Walkthrough: {
-    navigationstate: 'Login' | 'Register';
+    navigationstate: 'Login' | 'BookTeacher';
   };
   Notes: undefined;
   Onboarding: undefined;
@@ -13,8 +13,13 @@ export type RootStackParamList = {
     item: IUpcommingSession;
     // id: number;
   };
+  Categories: undefined;
   Register: undefined;
-  Login: undefined;
+  Login: {
+    teacherId?: number;
+    selectedTeacher?: ITeachersProfile;
+    isTickFlag?: number | null;
+  };
   ForgetPassword: undefined;
   ResetPassword: {
     email: string;
@@ -37,11 +42,13 @@ export type RootStackParamList = {
   Splash: undefined;
   Payment: {
     item: ITeachersProfile;
+    selectedSlotDate: string;
   };
   BookTeacherProfile: {
     teacherId: number;
     selectedTeacher: ITeachersProfile;
     isTickFlag: number | null;
+    isFromLogin: boolean;
   };
   Notification: undefined;
   Chat: {
