@@ -353,11 +353,11 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 marginTop: normalizeHeight(10),
               }}>
               <Image
-                source={require('../../assets/images/bookteacher/wallet.webp')}
+                source={require('../../assets/images/bookteacher/moneyicon.png')}
                 resizeMode="contain"
                 style={{
-                  width: normalizeWidth(35),
-                  height: normalizeHeight(35),
+                  width: normalizeWidth(30),
+                  height: normalizeHeight(30),
                 }}
               />
               <View
@@ -394,11 +394,11 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 marginTop: normalizeHeight(17),
               }}>
               <Image
-                source={require('../../assets/images/bookteacher/stars.webp')}
+                source={require('../../assets/images/bookteacher/staricon.png')}
                 resizeMode="contain"
                 style={{
-                  width: normalizeWidth(35),
-                  height: normalizeHeight(35),
+                  width: normalizeWidth(30),
+                  height: normalizeHeight(30),
                 }}
               />
               <View

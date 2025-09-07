@@ -2151,6 +2151,13 @@ const RenderTeachingProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
+           <CustomText
+            text="Introduction"
+            fontSize={normalizeFont(14)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
+          />
           <CustomTextInput
             style={[
               styles.textInput,
@@ -2198,6 +2205,13 @@ const RenderTeachingProfile = memo(
             color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+           <CustomText
+            text="Teaching Experience"
+            fontSize={normalizeFont(12)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
           />
           <CustomTextInput
             style={[
@@ -2247,6 +2261,13 @@ const RenderTeachingProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
+          <CustomText
+            text="Motivation Description"
+            fontSize={normalizeFont(12)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
+          />
           <CustomTextInput
             style={[
               styles.textInput,
@@ -2294,6 +2315,13 @@ const RenderTeachingProfile = memo(
             color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+          <CustomText
+            text="Headline"
+            fontSize={normalizeFont(12)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
           />
           <CustomTextInput
             style={[
@@ -2485,6 +2513,13 @@ const RenderVideoProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
+          <CustomText
+            text="Video Link"
+            fontSize={normalizeFont(14)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
+          />
           <CustomTextInput
             style={[
               styles.textInput,
@@ -2520,7 +2555,13 @@ const RenderVideoProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
-
+ <CustomText
+            text="Thumbnail"
+            fontSize={normalizeFont(14)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
+          />
           <View
             style={{
               ...styles.textInpuViews,
@@ -2607,6 +2648,13 @@ const RenderVideoProfile = memo(
             color={AppColors.black}
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
+          />
+           <CustomText
+            text="Description"
+            fontSize={normalizeFont(14)}
+            color={AppColors.placeholderColor}
+            fontType="medium"
+            style={{width: '100%', marginBottom: normalizeHeight(1)}}
           />
           <CustomTextInput
             style={[
