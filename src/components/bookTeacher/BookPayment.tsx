@@ -203,7 +203,7 @@ const BookPayment = (props: Iprops) => {
               <CustomText
                 fontSize={15}
                 fontType="regular"
-                text={props.selectedSlotDates.slice(10, 21)}
+                text={props.selectedSlotDates.slice(10, 19)}
                 color={AppColors.mainHeading}
               />
             </View>

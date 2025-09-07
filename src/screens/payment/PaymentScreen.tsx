@@ -54,37 +54,16 @@ const PaymentScreen = ({
       setIsShowPoUp(true);
 
       if (url.includes('successpage')) {
-        // selectedSlotDate example: "Saturday, 2025-09-06 at 10:00 - 11:00"
-        const regex = /(\d{4}-\d{2}-\d{2}) at (\d{2}:\d{2}) - (\d{2}:\d{2})/;
-        const match = selectedSlotDate.match(regex);
-
-        if (match) {
-          const [, datePart, startTime, endTime] = match;
-
-          const startDateTime = moment(
-            `${datePart} ${startTime}`,
-            'YYYY-MM-DD HH:mm',
-          );
-          const endDateTime = moment(
-            `${datePart} ${endTime}`,
-            'YYYY-MM-DD HH:mm',
-          );
-
-          const message = `You've booked a slot with ${item.firstname} ${
+        // Fallback if parsing fails
+        setInfoText(
+          `You've booked a slot with ${item.firstname} ${
             item.lastname
-          } of ${startDateTime.format('HH:mm')} - ${endDateTime.format(
-            'HH:mm',
-          )} on ${startDateTime.format('YYYY-MM-DD')}.`;
-
-          setInfoText(message);
-          setTitle('Successfully Booked!');
-        } else {
-          // Fallback if parsing fails
-          setInfoText(
-            `You've booked a slot with ${item.firstname} ${item.lastname}.`,
-          );
-          setTitle('Successfully Booked!');
-        }
+          } of ${selectedSlotDate.slice(-13)} on ${selectedSlotDate.slice(
+            10,
+            19,
+          )}.`,
+        );
+        setTitle('Successfully Booked!');
       } else {
         setInfoText(AppMessages.wentWrong);
         setTitle('Alert');

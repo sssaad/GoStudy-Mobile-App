@@ -85,6 +85,7 @@ interface IUpcommingCard {
 }
 interface IInfo {
   counts: ICount | null;
+  userInfo: IUser | null;
 }
 
 interface IUpcomingAssingment {
@@ -92,6 +93,7 @@ interface IUpcomingAssingment {
 }
 interface IUpcomingDeadlines {
   allAssignments: IAllAssignment[];
+  onDownloadFile: (url: string, fileName: string) => void;
 }
 interface ICourseInstrucotrs {
   bookedteachersList: IBookingTeacher[];
@@ -361,7 +363,11 @@ const InfoCard = memo((props: IInfo) => (
         />
         <CustomText
           fontSize={9}
-          text={'Enrolled Sessions'}
+          text={
+            props.userInfo?.roleid === 2
+              ? 'Enrolled Students'
+              : 'Enrolled Sessions'
+          }
           fontType={'bold'}
           color={AppColors.black}
           style={{marginLeft: normalizeWidth(13)}}
@@ -442,6 +448,10 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
         keyExtractor={(_, index) => index.toString()}
         showsVerticalScrollIndicator={false}
         renderItem={({item}: {item: IAllAssignment}) => {
+          const daysLeft = moment(item.duedate).diff(
+            moment().startOf('day'),
+            'days',
+          );
           return (
             <View style={{width: '100%', marginTop: normalizeHeight(10)}}>
               <View
@@ -458,31 +468,81 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                     borderRadius: 100,
                     marginRight: normalizeWidth(10),
                   }}></View>
-                <CustomText
-                  fontSize={14}
-                  fontType="medium"
-                  text={`${item.subjectname} Assignment`}
-                  lineHeight={14}
-                  color={AppColors.black}
-                />
-                <CustomText
-                  fontSize={11}
-                  fontType="regular"
-                  text={item.duedate}
+                <View>
+                  <CustomText
+                    fontSize={14}
+                    fontType="medium"
+                    text={`${item.subjectname} Assignment`}
+                    lineHeight={14}
+                    color={AppColors.black}
+                  />
+                  {daysLeft >= 0 && (
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      onPress={() => {
+                        props.onDownloadFile(
+                          item.assignmentpath,
+                          item.studentname ? item.studentname : '',
+                        );
+                      }}>
+                      <CustomText
+                        fontSize={13}
+                        fontType="medium"
+                        text={'Download'}
+                        lineHeight={14}
+                        color={AppColors.lightBlueText}
+                        style={{
+                          marginTop: normalizeHeight(5),
+                          marginLeft: normalizeWidth(5),
+                        }}
+                      />
+                    </TouchableOpacity>
+                  )}
+                </View>
+
+                <View
                   style={{
-                    marginTop: normalizeHeight(14),
-                    backgroundColor: 'rgba(235, 12, 12, 0.8)',
-                    // backgroundColor: AppColors.lightBlueText,
-                    borderRadius: normalizeWidth(32),
-                    paddingHorizontal: normalizeWidth(10),
-                    paddingTop: normalizeHeight(7),
-                    paddingBottom: normalizeHeight(5),
-                    color: AppColors.white,
-                    minWidth: normalizeWidth(110),
-                    textAlign: 'center',
-                    marginLeft: normalizeWidth(20),
-                  }}
-                />
+                    alignItems: 'center',
+                  }}>
+                  {daysLeft >= 0 && (
+                    <CustomText
+                      fontSize={10}
+                      fontType="light"
+                      text={
+                        daysLeft >= 0
+                          ? daysLeft === 0
+                            ? `Due Last Day`
+                            : daysLeft === 1
+                            ? `Due within 01 Day`
+                            : `Due in ${daysLeft} Days`
+                          : ''
+                      }
+                      lineHeight={14}
+                      color={AppColors.black}
+                      style={{
+                        marginBottom: normalizeHeight(-7),
+                      }}
+                    />
+                  )}
+                  <CustomText
+                    fontSize={11}
+                    fontType="regular"
+                    text={item.duedate}
+                    style={{
+                      marginTop: normalizeHeight(14),
+                      backgroundColor: 'rgba(235, 12, 12, 0.8)',
+                      // backgroundColor: AppColors.lightBlueText,
+                      borderRadius: normalizeWidth(32),
+                      paddingHorizontal: normalizeWidth(10),
+                      paddingTop: normalizeHeight(7),
+                      paddingBottom: normalizeHeight(5),
+                      color: AppColors.white,
+                      minWidth: normalizeWidth(110),
+                      textAlign: 'center',
+                      marginLeft: normalizeWidth(20),
+                    }}
+                  />
+                </View>
               </View>
             </View>
           );
@@ -1504,7 +1564,7 @@ const DashBoard = (props: IProps) => {
               justifyContent: 'space-between',
               marginHorizontal: normalizeWidth(10),
             }}>
-            <InfoCard counts={props.counts} />
+            <InfoCard counts={props.counts} userInfo={props.userInfo} />
           </View>
 
           {props.userInfo?.roleid === 3 &&
@@ -1671,7 +1731,10 @@ const DashBoard = (props: IProps) => {
           )}
           {/* upcoming deadlines  */}
           {props.userInfo?.roleid !== 4 && props.allAssignments.length > 0 && (
-            <UpcomingDeadlines allAssignments={props.allAssignments} />
+            <UpcomingDeadlines
+              allAssignments={props.allAssignments}
+              onDownloadFile={props.onDownloadFile}
+            />
           )}
           {/*  Course Instrucutor*/}
           <CourseInsctructor
@@ -1923,6 +1986,7 @@ const DashBoard = (props: IProps) => {
                           endFillColor="#FFFFFF"
                           startOpacity={0.7}
                           endOpacity={0}
+                          maxValue={100}
                           // yAxisTextStyle={{color: AppColors.lightBlueText}}
                           xAxisLabelTextStyle={{
                             // color: AppColors.lightBlueText,

@@ -34,6 +34,7 @@ import {ref} from '@react-native-firebase/database';
 import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
+import RNFS from 'react-native-fs';
 
 const scoreMap: Record<string, number> = {
   Excellent: 20,
@@ -672,6 +673,37 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     setChildEmail('');
   };
 
+  const onDownloadFile = async (url: string, fileName: string) => {
+    try {
+      if (url === '') {
+        showToast('File not available. Please try again later.');
+        return;
+      }
+
+      const filePath = RNFS.DocumentDirectoryPath + `/${fileName}`;
+
+      const download = RNFS.downloadFile({
+        fromUrl: url,
+        toFile: filePath,
+        background: true,
+        discretionary: true,
+      });
+
+      const result = await download.promise;
+      if (result.statusCode === 200) {
+        console.log('File downloaded to:', filePath);
+        showToast('File downloaded Successfully');
+        // you can open it with react-native-file-viewer if needed
+      } else {
+        showToast(AppMessages.wentWrong);
+        console.log('Download failed:', result.statusCode);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.error(error);
+    }
+  };
+
   return (
     <DashBoard
       loading={loading}
@@ -714,6 +746,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       onpressShowChildSection={onpressShowChildSection}
       onpressHideChildSection={onpressHideChildSection}
       isShowChildSection={isShowChildSection}
+      onDownloadFile={onDownloadFile}
     />
   );
 };
