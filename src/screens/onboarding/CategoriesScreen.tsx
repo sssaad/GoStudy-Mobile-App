@@ -463,7 +463,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
           }}>
           <CustomText
             text="Brilliant tutors who bring"
-            fontSize={normalizeFont(16)}
+            fontSize={normalizeFont(14)}
             color={AppColors.white}
             fontType="medium"
             style={{
@@ -485,7 +485,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
           />
           <CustomText
             text="We handpick only the best-qualified and most-experienced tutors to provide you with inspiring lessons that make learning easier."
-            fontSize={normalizeFont(13)}
+            fontSize={normalizeFont(12)}
             color={AppColors.white}
             fontType="medium"
             style={{
@@ -659,7 +659,7 @@ const style = StyleSheet.create({
     fontSize: normalizeFont(14),
     color: AppColors.lightBlueText,
     fontFamily: Fonts.regular,
-    backgroundColor: AppColors.innerCardBg,
+    backgroundColor: AppColors.green,
     borderRadius: borderRadius,
   },
 });

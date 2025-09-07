@@ -46,6 +46,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
+import { upcomingAssignmentService } from '../../services/DashBoardServices';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -1889,9 +1890,10 @@ const DashBoard = (props: IProps) => {
                   </View>
                 </View>
               </View>
-              {props.userInfo?.roleid === 3 &&
-                props.upcomingAssignments?.assignmentpath && (
+              {props.userInfo?.roleid === 3 &&(
+                //  props.upcomingAssignments.assignmentpath && (
                   <TouchableOpacity
+              
                     style={{
                       width: '90%',
                       alignSelf: 'center',

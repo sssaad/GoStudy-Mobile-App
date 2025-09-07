@@ -42,6 +42,7 @@ const RatingPopUp = (props: Iprops) => {
           style={styles.overlay}
           // onPress={props.onhidePopup}
           activeOpacity={1}>
+            
           <TouchableOpacity
             activeOpacity={1}
             style={{
@@ -53,6 +54,25 @@ const RatingPopUp = (props: Iprops) => {
               paddingVertical: normalizeHeight(40),
               borderRadius: normalizeFont(7),
             }}>
+              <View
+  style={{
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  }}>
+  <TouchableOpacity
+    onPress={props.onPressSaveReview}
+    activeOpacity={activeOpacity}
+    style={{
+      position: 'absolute',
+      top: normalizeHeight(-32),
+      right: normalizeWidth(-2),
+      padding: normalizeWidth(10),
+      zIndex: 1,
+    }}>
+    <Icon name="close" size={normalizeFont(22)} color={AppColors.black} />
+  </TouchableOpacity>
+</View>
             <CustomText
               fontSize={18}
               fontType="bold"
@@ -107,6 +127,7 @@ const RatingPopUp = (props: Iprops) => {
               }}
               multiline
               placeholder="Write your review here..."
+              placeholderTextColor={AppColors.borderColor}
               value={props.reviewInput}
               numberOfLines={10}
               onChangeText={props.onChangeReviewText}

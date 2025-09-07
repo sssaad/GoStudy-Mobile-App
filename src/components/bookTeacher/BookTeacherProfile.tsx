@@ -807,7 +807,7 @@ const BookTeacherProfile = (props: IProps) => {
       <SimpleHeader title={'Teacher Profile'} onPressBack={props.onPressBack} />
 
       <AlertPopUp
-        isVisible={props.isShowBookingPopUp}
+          isVisible={props.isShowBookingPopUp}
         onhidePopUp={props.hidebookingPopUp}
         title={'Successfully Booked!'}
         description={`You've booked a slot with David Thomas of ${

@@ -192,7 +192,7 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
               />
 
               <CustomText
-                fontSize={14}
+                fontSize={18}
                 text={"Let's Get Started"}
                 fontType={'bold'}
                 color={AppColors.white}
@@ -213,7 +213,7 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
               borderWidth: 0.6,
             }}>
             <CustomText
-              fontSize={14}
+              fontSize={20}
               text={'Find a Tutor'}
               fontType={'bold'}
               color={AppColors.white}
@@ -279,6 +279,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    textAlign: 'center',
+    alignItems:"center",
+    textAlign:"center",
+    marginTop:normalizeHeight(7)
   },
 });
