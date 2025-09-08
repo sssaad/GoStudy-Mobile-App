@@ -105,6 +105,7 @@ export interface IAssignmentData {
 
 export interface IUpcomminAssignment {
   id: number;
+  userid: number;
   assignmentpath: string;
   title: string;
   studentid: number;

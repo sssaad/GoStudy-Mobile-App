@@ -70,6 +70,7 @@ type Assignment = {
   status: string;
 };
 let orignalchildList: IChild[] = [];
+let childId = -1;
 const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const {
     userInfo,
@@ -109,10 +110,14 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
 
   useEffect(() => {
+    console.log('+++', userInfo?.roleid);
     setLoading(true);
     let promise: Promise<any>[] = [];
     promise.push(getUpcomingSessions());
-    promise.push(getUpcomingAssignments());
+    if (userInfo?.roleid !== 4) {
+      promise.push(getUpcomingAssignments());
+    }
+
     if (userInfo?.roleid === 4) {
       // promise.push(getbookedTeachersListParentSection());
       promise.push(getParentRequest());
@@ -132,6 +137,9 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     Promise.all(promise).finally(() => {
       setLoading(false);
     });
+    return () => {
+      childId = -1;
+    };
   }, [refresh]);
 
   const getTeacherRating = async () => {
@@ -172,14 +180,14 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const getUpcomingAssignments = async () => {
     try {
       let data = {
-        userid: userInfo?.id!,
+        userid: userInfo?.roleid === 4 ? childId : userInfo?.id!,
         type:
           userInfo?.roleid === 2
             ? 'teacher'
             : userInfo?.roleid === 3
             ? 'student'
             : userInfo?.roleid === 4
-            ? 'parent'
+            ? 'student'
             : '-1',
       };
       const response = await upcomingAssignmentService(data);
@@ -187,6 +195,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       if (response.statusCode === 200) {
         setUpcomingAssignments(response.data.upcoming_assignment_data[0]);
       } else {
+        console.log('setting nullll');
         setUpcomingAssignments(null);
       }
     } catch (error) {
@@ -322,7 +331,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         updateBookedTeachersList(update);
       }
     } catch (error) {
-      console.log('Error arises on getting teachers list', error);
+      console.log(
+        'Error arises on getting parent section  teachers list',
+        error,
+      );
     }
   };
 
@@ -354,13 +366,15 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
             ' ' +
             response.data.student_data[0].lastname,
         });
+        childId = response.data.student_data[0].userid;
         await getAllPerformance(response.data.student_data[0].userid);
         await getbookedTeachersListParentSection(
           response.data.student_data[0].userid,
         );
+        await getUpcomingAssignments();
       }
     } catch (error) {
-      console.log('Error arises on getting teachers list', error);
+      console.log('Error arises on getting parent request list', error);
     }
   };
   const getAllAssignments = async () => {
@@ -521,6 +535,8 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     let promise: Promise<any>[] = [];
     promise.push(getAllPerformance(item.id));
     promise.push(getbookedTeachersListParentSection(item.id));
+    childId = item.id;
+    promise.push(getUpcomingAssignments());
     Promise.all(promise).finally(() => {
       setLoading(false);
     });

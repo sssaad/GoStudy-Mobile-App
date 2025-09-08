@@ -46,7 +46,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
-import { upcomingAssignmentService } from '../../services/DashBoardServices';
+import {upcomingAssignmentService} from '../../services/DashBoardServices';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -1846,7 +1846,7 @@ const DashBoard = (props: IProps) => {
                     />
                     <CustomText
                       fontSize={14}
-                      text={props.upcomingAssignments?.duedate ?? '0000-00000'}
+                      text={props.upcomingAssignments?.duedate ?? ''}
                       fontType={'medium'}
                       color={AppColors.white}
                     />
@@ -1890,29 +1890,38 @@ const DashBoard = (props: IProps) => {
                   </View>
                 </View>
               </View>
-              {props.userInfo?.roleid === 3 &&(
+              {props.userInfo?.roleid === 3 && (
                 //  props.upcomingAssignments.assignmentpath && (
-                  <TouchableOpacity
-              
-                    style={{
-                      width: '90%',
-                      alignSelf: 'center',
-                      borderRadius: normalizeFont(100),
-                      paddingVertical: normalizeHeight(15),
-                      backgroundColor: AppColors.lightBlueText,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginTop: normalizeHeight(60),
-                      marginBottom: normalizeHeight(20),
-                    }}>
-                    <CustomText
-                      fontSize={14}
-                      text={`Download`}
-                      fontType={'bold'}
-                      color={AppColors.white}
-                    />
-                  </TouchableOpacity>
-                )}
+                <TouchableOpacity
+                  onPress={() => {
+                    props.onDownloadFile(
+                      props.upcomingAssignments?.assignmentpath
+                        ? props.upcomingAssignments?.assignmentpath
+                        : '',
+                      props.upcomingAssignments?.subjectname
+                        ? props.upcomingAssignments?.subjectname
+                        : '',
+                    );
+                  }}
+                  style={{
+                    width: '90%',
+                    alignSelf: 'center',
+                    borderRadius: normalizeFont(100),
+                    paddingVertical: normalizeHeight(15),
+                    backgroundColor: AppColors.lightBlueText,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginTop: normalizeHeight(60),
+                    marginBottom: normalizeHeight(20),
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    text={`Download`}
+                    fontType={'bold'}
+                    color={AppColors.white}
+                  />
+                </TouchableOpacity>
+              )}
             </LinearGradient>
           )}
 
