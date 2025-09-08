@@ -367,7 +367,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 <CustomText
                   fontSize={14}
                   fontType="medium"
-                  text={props.item.fees ? `$${props.item.fees}` : ''}
+                  text={props.item.fees ? `AED${props.item.fees}` : ''}
                   lineHeight={normalizeFont(14)}
                   numberOfLines={1}
                   color={AppColors.white}

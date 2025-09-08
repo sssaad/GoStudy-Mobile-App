@@ -485,17 +485,23 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                           item.assignmentpath,
                           item.studentname ? item.studentname : '',
                         );
+                      }}
+                      style={{
+                        borderRadius: normalizeFont(6),
+                        paddingVertical: normalizeHeight(6),
+                        paddingHorizontal: normalizeWidth(10),
+                        backgroundColor: AppColors.lightBlueText,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginTop: normalizeHeight(5),
+                        marginLeft: normalizeWidth(5),
                       }}>
                       <CustomText
                         fontSize={13}
                         fontType="medium"
                         text={'Download'}
                         lineHeight={14}
-                        color={AppColors.lightBlueText}
-                        style={{
-                          marginTop: normalizeHeight(5),
-                          marginLeft: normalizeWidth(5),
-                        }}
+                        color={AppColors.white}
                       />
                     </TouchableOpacity>
                   )}
