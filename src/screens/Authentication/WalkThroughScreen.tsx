@@ -9,26 +9,33 @@ import {AppMessages} from '../../constants/AppMessages';
 import {
   getRoleService,
   getTokenService,
+  userLoginService,
 } from '../../services/AuthenticatonServices';
-import {
-  MainStackScreenProps,
-  RootStackParamList,
-} from '../../@types/NavigationTypes';
+import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
+import {mmkv, showToast} from '../../utils/CommonFunctions';
+import {userProfileService} from '../../services/DashBoardServices';
 const WalkThroughScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'Walkthrough'>) => {
-  const {updateIsInternetConnected, updateRoles} = useUserContext();
+  const {
+    updateIsInternetConnected,
+    updateRoles,
+    updateUserProfile,
+    updateUserInfo,
+  } = useUserContext();
+  useUserContext();
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     initialization();
-  }, []);
+  }, [route.params]);
 
   const initialization = async () => {
     try {
+      console.log('Patrams on walkthrough ::', route.params);
       handleNetworkInfo();
       getToken();
     } catch (e) {
@@ -38,11 +45,13 @@ const WalkThroughScreen = ({
 
   const handleNetworkInfo = async () => {
     try {
-      addEventListener(state => {
-        console.log('Connection type', state.type);
-        console.log('Is connected?', state.isConnected);
-        updateIsInternetConnected(state.isConnected!);
-      });
+      setTimeout(() => {
+        addEventListener(state => {
+          console.log('Connection type', state.type);
+          console.log('Is connected?', state.isConnected);
+          updateIsInternetConnected(state.isConnected!);
+        });
+      }, 100);
     } catch (error) {
       console.log('Error arises on checking network info');
     }
@@ -69,7 +78,22 @@ const WalkThroughScreen = ({
         handleFilterRoles(response.data) ?? [];
         console.log('Roles res:::', response);
         // setLoading(false);
-        navigation.replace(route.params?.navigationstate as any);
+        const mmkvresult = mmkv.getString('creds');
+        let parseResult;
+
+        if (route.params?.navigationstate === 'BookTeacher') {
+          navigation.replace('BookTeacher', {
+            subjectname: route.params?.subjectname,
+          });
+          return;
+        }
+
+        if (mmkvresult) {
+          parseResult = JSON.parse(mmkvresult);
+          handleLogin();
+        } else {
+          navigation.replace(route.params?.navigationstate as any);
+        }
       } else {
         showError();
       }
@@ -95,6 +119,65 @@ const WalkThroughScreen = ({
     setLoading(true);
     setErrorMsg('');
     initialization();
+  };
+
+  const handleLogin = async () => {
+    try {
+      const mmkvresult = mmkv.getString('creds');
+      let parseResult;
+      if (mmkvresult) {
+        parseResult = JSON.parse(mmkvresult);
+      }
+
+      let data = {
+        userid: parseResult.userid,
+        password: parseResult.password,
+      };
+      const response = await userLoginService(data);
+      // console.log('Rep of login ::', response);
+      if (response.statusCode === 200) {
+        // mmkv.set('token', global.token);
+        updateUserInfo(response.data.userdata[0]);
+        getUserProfile(Number(response.data.userdata[0].id));
+      } else {
+        if (response.message.includes('Invalid Login')) {
+          showToast(AppMessages.invalidCreds);
+        } else {
+          showToast(AppMessages.unableLogin);
+        }
+        setLoading(false);
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      setLoading(false);
+      console.log('Error arises on login ', error);
+    }
+  };
+  const getUserProfile = async (id: number) => {
+    try {
+      let data = {
+        teacherid: id,
+      };
+      const response = await userProfileService(data);
+      // console.log('Response of user  profile ', response);
+      if (response.statusCode == 200) {
+        if (response.data.profile.length > 0) {
+          updateUserProfile(response.data);
+          // navigation.pop();
+
+          navigation.replace('bottomTabs', {screen: 'Dashboard'});
+        } else {
+          // setIsShowPopUp(true);
+        }
+      } else {
+        showToast(AppMessages.unableLogin);
+      }
+    } catch (error) {
+      showToast(AppMessages.unableLogin);
+      console.log('Erorr arises on getting teacher profile');
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <View style={styles.container}>

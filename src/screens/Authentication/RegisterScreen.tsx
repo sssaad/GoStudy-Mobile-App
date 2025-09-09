@@ -13,7 +13,7 @@ import {
   userLoginService,
 } from '../../services/AuthenticatonServices';
 import Register from '../../components/authentication/Register';
-import {handleGoogleLogin, showToast} from '../../utils/CommonFunctions';
+import {handleGoogleLogin, mmkv, showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
@@ -96,11 +96,15 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     } else if (password !== confirmPassword) {
       newErrors.confirmPassword = AppMessages.passwordNotMatch;
     }
+    console.log('phonr nuu ', phoneNumber.length);
     if (!phoneNumber.trim()) {
       newErrors.phoneNumber = AppMessages.phoneNumRequired;
-    } else if (!phoneNumberRegex.test(phoneNumber)) {
-      newErrors.phoneNumber = AppMessages.invalidNumber;
-    } else if (phoneNumber.length !== 11) {
+    }
+
+    // else if (!phoneNumberRegex.test(phoneNumber)) {
+    //   newErrors.phoneNumber = AppMessages.invalidNumber;
+    // }
+    else if (phoneNumber.length < 9) {
       newErrors.phoneNumber = AppMessages.numberLength;
     }
 
@@ -168,6 +172,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       const response = await userLoginService(data);
       // console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
+        mmkv.set('creds', JSON.stringify(data));
         updateUserInfo(response.data.userdata[0]);
         getUserProfile(Number(response.data.userdata[0].id));
       } else {
@@ -235,7 +240,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     }
   };
   const onPressLogin = () => {
-    navigation.replace('Login');
+    navigation.replace('Login', {});
   };
 
   const onPressSelectRole = () => {
@@ -243,7 +248,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   };
   const onHidePopUp = () => {
     setIsShowPopUp(false);
-    navigation.replace('Login');
+    navigation.replace('Login', {});
   };
   const onPressGotoProfile = () => {
     navigation.replace('CompleteProfile', {

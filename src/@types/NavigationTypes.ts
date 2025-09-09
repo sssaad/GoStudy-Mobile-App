@@ -6,6 +6,7 @@ import {ITeachersProfile} from './ApiInterfaces/IBookTeachers';
 export type RootStackParamList = {
   Walkthrough: {
     navigationstate: 'Login' | 'BookTeacher';
+    subjectname: string;
   };
   Notes: undefined;
   Onboarding: undefined;
@@ -29,7 +30,9 @@ export type RootStackParamList = {
     information: IUpcommingSession;
     // id: number;
   };
-  BookTeacher: undefined;
+  BookTeacher: {
+    subjectname?: string;
+  };
   PaymentRecords: undefined;
   BookPayment: {
     item: ITeachersProfile;

@@ -23,12 +23,15 @@ import {AppColors} from '../../constants/AppColors';
 import RenderLoginMethod from '../resuableComponents/RenderLoginMethod';
 import {ILoader} from '../../@types/CommonTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
-import {activeOpacity} from '../../constants/AppConstants';
+import {activeOpacity, borderRadius} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {ProfilePopUp} from '../common/popups/ProfilePopUp';
 import Feather from 'react-native-vector-icons/Feather';
 import FastImage from 'react-native-fast-image';
+import PhoneInput from 'react-native-phone-input';
+import CountryPicker, {Country} from 'react-native-country-picker-modal';
+import {useEffect, useRef, useState} from 'react';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -60,6 +63,28 @@ interface IUserInfo {
 }
 
 const Register = (props: IProps) => {
+  const [countryCode, setCountryCode] = useState<string>('PK'); // ISO2 code (cca2)
+  const [countryPickerVisible, setCountryPickerVisible] =
+    useState<boolean>(false);
+
+  const phoneInputRef = useRef<PhoneInput | null>(null);
+  useEffect(() => {
+    if (phoneInputRef.current) {
+      phoneInputRef.current.selectCountry(countryCode.toLowerCase());
+    }
+  }, [countryCode]);
+  const onSelectCountry = (country: Country): void => {
+    setCountryCode(country.cca2);
+    setCountryPickerVisible(false);
+    if (phoneInputRef.current) {
+      phoneInputRef.current.selectCountry(country.cca2.toLowerCase());
+    }
+  };
+
+  const toggleCountryPicker = (): void => {
+    setCountryPickerVisible(!countryPickerVisible);
+  };
+
   return (
     <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
@@ -395,7 +420,7 @@ const Register = (props: IProps) => {
                 marginTop: normalizeHeight(-3),
               }}
             />
-            <TextInput
+            {/* <TextInput
               style={styles.textInputStyling}
               keyboardType="phone-pad"
               maxLength={11}
@@ -403,7 +428,55 @@ const Register = (props: IProps) => {
               placeholderTextColor={AppColors.placeholder}
               placeholder="Phone Number"
               onChangeText={text => props.onChange('phoneNumber', text)}
-            />
+            /> */}
+            <View
+              style={{
+                ...styles.textInputStyling,
+
+                // borderColor: AppColors.borderColor,
+                // borderWidth: 0,
+                borderRadius: normalizeFont(7),
+              }}>
+              <PhoneInput
+                initialCountry={countryCode.toLowerCase()}
+                ref={phoneInputRef}
+                onChangePhoneNumber={(text: string) => {
+                  props.onChange('phoneNumber', text);
+                }}
+                onPressFlag={toggleCountryPicker}
+                style={
+                  {
+                    // borderWidth: 1,
+                    // borderColor: '#E6E6E6',
+                    // paddingLeft: normalizeWidth(13),
+                    // paddingRight: normalizeWidth(13),
+                    // paddingVertical: normalizeHeight(15),
+                  }
+                }
+                textStyle={{
+                  fontSize: normalizeFont(14),
+                  color: AppColors.black,
+                  fontFamily: Fonts.regular,
+                }}
+                textProps={{
+                  placeholder: 'Enter a phone number...',
+                  maxLength: 20, // ✅ limit input length
+                  keyboardType: 'phone-pad',
+                }}
+              />
+
+              {countryPickerVisible && (
+                <CountryPicker
+                  countryCode={countryCode}
+                  withFilter
+                  withFlagButton={false}
+                  withCountryNameButton={false}
+                  onSelect={onSelectCountry}
+                  onClose={() => setCountryPickerVisible(false)}
+                  visible={countryPickerVisible}
+                />
+              )}
+            </View>
             <CustomText
               fontSize={12}
               text={props.errors.phoneNumber}
@@ -500,5 +573,12 @@ const styles = StyleSheet.create({
     height: normalizeWidth(88.1),
     position: 'absolute',
     bottom: normalizeHeight(-25),
+  },
+  textInpuViews: {
+    marginBottom: normalizeHeight(15),
+    // backgroundColor: AppColors.innerCardBg,
+    borderRadius: borderRadius,
+    borderColor: AppColors.borderColor,
+    borderWidth: 1,
   },
 });

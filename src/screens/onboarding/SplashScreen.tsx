@@ -1,6 +1,10 @@
 import React, {useEffect, useRef} from 'react';
 import {Animated, ImageBackground, View} from 'react-native';
-import {normalizeHeight, normalizeWidth} from '../../utils/CommonFunctions';
+import {
+  mmkv,
+  normalizeHeight,
+  normalizeWidth,
+} from '../../utils/CommonFunctions';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {AppColors} from '../../constants/AppColors';
 import FastImage from 'react-native-fast-image';
@@ -26,7 +30,17 @@ const SplashScreen = ({navigation}: MainStackScreenProps<'Splash'>) => {
   useEffect(() => {
     setTimeout(() => {
       // navigation.replace('Walkthrough');
-      navigation.replace('Onboarding');
+      const mmkvresult = mmkv.getString('creds');
+      let parseResult;
+      if (mmkvresult) {
+        parseResult = JSON.parse(mmkvresult);
+        navigation.replace('Walkthrough', {
+          navigationstate: 'Login',
+          subjectname: '',
+        });
+      } else {
+        navigation.replace('Onboarding');
+      }
     }, 2000);
   }, []);
 

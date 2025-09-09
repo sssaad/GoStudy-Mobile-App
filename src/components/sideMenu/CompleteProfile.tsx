@@ -2151,7 +2151,7 @@ const RenderTeachingProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
-           <CustomText
+          <CustomText
             text="Introduction"
             fontSize={normalizeFont(14)}
             color={AppColors.placeholderColor}
@@ -2206,7 +2206,7 @@ const RenderTeachingProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
-           <CustomText
+          <CustomText
             text="Teaching Experience"
             fontSize={normalizeFont(12)}
             color={AppColors.placeholderColor}
@@ -2555,7 +2555,7 @@ const RenderVideoProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
- <CustomText
+          <CustomText
             text="Thumbnail"
             fontSize={normalizeFont(14)}
             color={AppColors.placeholderColor}
@@ -2649,7 +2649,7 @@ const RenderVideoProfile = memo(
             fontType="medium"
             style={{width: '100%', marginBottom: normalizeHeight(8)}}
           />
-           <CustomText
+          <CustomText
             text="Description"
             fontSize={normalizeFont(14)}
             color={AppColors.placeholderColor}

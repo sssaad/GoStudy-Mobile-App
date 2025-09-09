@@ -22,10 +22,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SimpleHeader from '../../components/common/SimpleHeader';
-import { useUserContext } from '../../context/Context';
+import {useUserContext} from '../../context/Context';
 const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
   const {top, bottom} = useSafeAreaInsets();
-  
+
   const {userInfo, updateRefresh, refresh} = useUserContext();
   const [visibleState, setVisibleState] = useState(0);
   const [categories, setCategories] = useState([
@@ -405,48 +405,52 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
   }, [visibleState]);
 
   const onBackPress = () => {
-  console.log('Check ::', visibleState);
+    console.log('Check ::', visibleState);
 
-  if (visibleState === 0) {
-    // Replace current screen with Walkthrough and pass navigationstate param
-    navigation.replace('Walkthrough', {
-      navigationstate: 'Login',
-    });
-  } else if (visibleState === 1) {
-    setVisibleState(0);
-  } else {
-    setVisibleState(1);
-  }
+    if (visibleState === 0) {
+      // Replace current screen with Walkthrough and pass navigationstate param
+      navigation.replace('Walkthrough', {
+        navigationstate: 'Login',
+        subjectname: '',
+      });
+    } else if (visibleState === 1) {
+      setVisibleState(0);
+    } else {
+      setVisibleState(1);
+    }
 
-  return true;
-};
+    return true;
+  };
 
-  const onPressCategory = (id: number) => {
+  const onPressCategory = (id: number, item: any) => {
     const result = subCategories.filter(item => item.categoryId === id);
     setList(result);
     if (result.length > 0) {
       setVisibleState(1);
     } else {
-       navigation.replace('Walkthrough', {
+      navigation.replace('Walkthrough', {
         navigationstate: 'BookTeacher',
+        subjectname: item.title,
       });
     }
   };
-  const onPressSubject = (subId: number) => {
+  const onPressSubject = (subId: number, item: any) => {
     const result = lastcategories.filter(item => item.subCategoryId === subId);
     setlastCat(result);
-    
+
     if (result.length > 0) {
       setVisibleState(2);
     } else {
       navigation.replace('Walkthrough', {
-        navigationstate: 'BookTeacher',     
+        navigationstate: 'BookTeacher',
+        subjectname: item.title,
       });
     }
   };
-  const onPressSubCategory = () => {
+  const onPressSubCategory = (item: any) => {
     navigation.replace('Walkthrough', {
-      navigationstate: 'BookTeacher',       
+      navigationstate: 'BookTeacher',
+      subjectname: item.title,
     });
   };
   return (
@@ -516,7 +520,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   onPress={() => {
-                    onPressCategory(item.id);
+                    onPressCategory(item.id, item);
                   }}
                   style={{
                     ...style.textInpuViews,
@@ -563,7 +567,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   onPress={() => {
-                    onPressSubject(item.categoryId);
+                    onPressSubject(item.categoryId, item);
                   }}
                   style={{
                     ...style.textInpuViews,
@@ -610,7 +614,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   onPress={() => {
-                    onPressSubCategory();
+                    onPressSubCategory(item);
                   }}
                   style={{
                     ...style.textInpuViews,

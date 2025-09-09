@@ -4,7 +4,7 @@ import {teacherProfilesService} from '../../../services/bookingTeacherServices';
 import {ITeachersProfile} from '../../../@types/ApiInterfaces/IBookTeachers';
 import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 import {preferencesClearAll} from '@react-native-firebase/app';
-import { useUserContext } from '../../../context/Context';
+import {useUserContext} from '../../../context/Context';
 
 interface Ifilters {
   searchText: string;
@@ -52,12 +52,11 @@ const timeRanges = {
 //   evening: {start: 18, end: 3}, // 18:00 to 03:00 (wrap past midnight)
 // };
 const BookTeacherScreen = ({
-
- navigation,
- 
+  navigation,
+  route,
 }: MainStackScreenProps<'BookTeacher'>) => {
-    const {userInfo, updateRefresh, refresh} = useUserContext();
-   
+  const {userInfo, updateRefresh, refresh} = useUserContext();
+
   const [loading, setLoading] = useState(true);
   const [teacherProfilesList, setTeacherProfilesList] = useState<
     ITeachersProfile[]
@@ -112,7 +111,7 @@ const BookTeacherScreen = ({
 
   useEffect(() => {
     getTechersProfiles();
-  }, []);
+  }, [route.params]);
   const getTechersProfiles = async () => {
     try {
       setLoading(true);
@@ -120,19 +119,27 @@ const BookTeacherScreen = ({
       // console.log('teacher profiles list ::', response);
       orignalList = response.data!;
       setTeacherProfilesList(response.data!);
+
+      if (route.params.subjectname) {
+        setSearchValue(route.params.subjectname);
+        filters.searchText = route.params.subjectname;
+        applyFilters();
+      }
     } catch (error) {
       console.log('Error arises on getting teachers profile ');
     } finally {
       setLoading(false);
     }
-  };  
+  };
   const onPressBack = () => {
-     if (!userInfo) {
-     navigation.replace('Walkthrough', { navigationstate: 'Login', });
+    if (!userInfo) {
+      navigation.replace('Walkthrough', {
+        navigationstate: 'Login',
+        subjectname: '',
+      });
       return;
     }
     navigation.goBack();
-    
   };
   const onPressBook = (item: ITeachersProfile) => {
     navigation.navigate('BookTeacherProfile', {

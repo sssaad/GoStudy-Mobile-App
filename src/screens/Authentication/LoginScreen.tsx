@@ -98,6 +98,7 @@ const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
       // console.log('Rep of login ::', response);
       if (response.statusCode === 200) {
         // mmkv.set('token', global.token);
+        mmkv.set('creds', JSON.stringify(data));
         updateUserInfo(response.data.userdata[0]);
         getUserProfile(Number(response.data.userdata[0].id));
       } else {
