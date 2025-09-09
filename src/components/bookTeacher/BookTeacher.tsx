@@ -356,8 +356,8 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                 source={require('../../assets/images/bookteacher/moneyicon.png')}
                 resizeMode="contain"
                 style={{
-                  width: normalizeWidth(30),
-                  height: normalizeHeight(30),
+                  width: normalizeWidth(25),
+                  height: normalizeHeight(25),
                 }}
               />
               <View
@@ -365,12 +365,16 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   alignItems: 'center',
                 }}>
                 <CustomText
+                 style={{
+                    marginHorizontal: normalizeHeight(10),
+                  }}
                   fontSize={14}
                   fontType="medium"
-                  text={props.item.fees ? `AED${props.item.fees}` : ''}
+                  text={props.item.fees ? `AED ${props.item.fees}` : ''}
                   lineHeight={normalizeFont(14)}
                   numberOfLines={1}
                   color={AppColors.white}
+                  
                 />
                 <CustomText
                   fontSize={12}

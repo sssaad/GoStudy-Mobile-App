@@ -22,8 +22,11 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SimpleHeader from '../../components/common/SimpleHeader';
+import { useUserContext } from '../../context/Context';
 const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
   const {top, bottom} = useSafeAreaInsets();
+  
+  const {userInfo, updateRefresh, refresh} = useUserContext();
   const [visibleState, setVisibleState] = useState(0);
   const [categories, setCategories] = useState([
     {
@@ -402,16 +405,21 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
   }, [visibleState]);
 
   const onBackPress = () => {
-    console.log('Check ::', visibleState);
-    if (visibleState === 0) {
-      BackHandler.exitApp();
-    } else if (visibleState === 1) {
-      setVisibleState(0);
-    } else {
-      setVisibleState(1);
-    }
-    return true;
-  };
+  console.log('Check ::', visibleState);
+
+  if (visibleState === 0) {
+    // Replace current screen with Walkthrough and pass navigationstate param
+    navigation.replace('Walkthrough', {
+      navigationstate: 'Login',
+    });
+  } else if (visibleState === 1) {
+    setVisibleState(0);
+  } else {
+    setVisibleState(1);
+  }
+
+  return true;
+};
 
   const onPressCategory = (id: number) => {
     const result = subCategories.filter(item => item.categoryId === id);
@@ -419,7 +427,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
     if (result.length > 0) {
       setVisibleState(1);
     } else {
-      navigation.replace('Walkthrough', {
+       navigation.replace('Walkthrough', {
         navigationstate: 'BookTeacher',
       });
     }
@@ -427,17 +435,18 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
   const onPressSubject = (subId: number) => {
     const result = lastcategories.filter(item => item.subCategoryId === subId);
     setlastCat(result);
+    
     if (result.length > 0) {
       setVisibleState(2);
     } else {
       navigation.replace('Walkthrough', {
-        navigationstate: 'BookTeacher',
+        navigationstate: 'BookTeacher',     
       });
     }
   };
   const onPressSubCategory = () => {
     navigation.replace('Walkthrough', {
-      navigationstate: 'BookTeacher',
+      navigationstate: 'BookTeacher',       
     });
   };
   return (

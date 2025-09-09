@@ -4,6 +4,7 @@ import {teacherProfilesService} from '../../../services/bookingTeacherServices';
 import {ITeachersProfile} from '../../../@types/ApiInterfaces/IBookTeachers';
 import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 import {preferencesClearAll} from '@react-native-firebase/app';
+import { useUserContext } from '../../../context/Context';
 
 interface Ifilters {
   searchText: string;
@@ -51,8 +52,12 @@ const timeRanges = {
 //   evening: {start: 18, end: 3}, // 18:00 to 03:00 (wrap past midnight)
 // };
 const BookTeacherScreen = ({
-  navigation,
+
+ navigation,
+ 
 }: MainStackScreenProps<'BookTeacher'>) => {
+    const {userInfo, updateRefresh, refresh} = useUserContext();
+   
   const [loading, setLoading] = useState(true);
   const [teacherProfilesList, setTeacherProfilesList] = useState<
     ITeachersProfile[]
@@ -120,9 +125,14 @@ const BookTeacherScreen = ({
     } finally {
       setLoading(false);
     }
-  };
+  };  
   const onPressBack = () => {
+     if (!userInfo) {
+     navigation.replace('Walkthrough', { navigationstate: 'Login', });
+      return;
+    }
     navigation.goBack();
+    
   };
   const onPressBook = (item: ITeachersProfile) => {
     navigation.navigate('BookTeacherProfile', {
