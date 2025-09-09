@@ -1054,7 +1054,7 @@ const ChildSection = memo((props: IChildProps) => {
               </View>
               <CustomText
                 fontSize={13}
-                text={`These are your Childern's Accounts. Add your Childern's email to view their progress.`}
+                text={`These are your Childern Accounts. Add your Childern email to view their progress.`}
                 fontType={'medium'}
                 color={AppColors.black}
                 style={{
