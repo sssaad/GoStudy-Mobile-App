@@ -2,6 +2,7 @@ import {CommonActions} from '@react-navigation/native';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import SideMenu from '../../components/sideMenu/SideMenu';
 import {useUserContext} from '../../context/Context';
+import {mmkv} from '../../utils/CommonFunctions';
 
 const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   const {
@@ -31,6 +32,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
     updateUserProfile(null);
     updateMessages([]);
     updateAllAssignments([]);
+    mmkv.delete('creds');
     navigation.dispatch(
       CommonActions.reset({
         index: 0,

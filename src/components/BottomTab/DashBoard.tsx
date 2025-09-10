@@ -1224,193 +1224,199 @@ const ChildSection = memo((props: IChildProps) => {
                 </View>
               )}
 
-              <View
-                style={{
-                  width: '100%',
-                  backgroundColor: '#DBEAFE',
-                  paddingVertical: normalizeHeight(20),
-                  borderRadius: normalizeFont(6),
-                  paddingHorizontal: normalizeWidth(10),
-                  marginTop: normalizeHeight(20),
-                }}>
-                <CustomText
-                  fontSize={18}
-                  fontType="bold"
-                  text={'All Requests'}
-                  color={AppColors.black}
-                />
+              {props.childListorignal.length > 0 && (
+                <View
+                  style={{
+                    width: '100%',
+                    backgroundColor: '#DBEAFE',
+                    paddingVertical: normalizeHeight(20),
+                    borderRadius: normalizeFont(6),
+                    paddingHorizontal: normalizeWidth(10),
+                    marginTop: normalizeHeight(20),
+                  }}>
+                  <CustomText
+                    fontSize={18}
+                    fontType="bold"
+                    text={'All Requests'}
+                    color={AppColors.black}
+                  />
 
-                {props.childListorignal.map((item, index) => {
-                  return (
-                    <View
-                      style={{
-                        width: '100%',
-                        marginTop: normalizeHeight(10),
-                      }}>
+                  {props.childListorignal.map((item, index) => {
+                    return (
                       <View
                         style={{
                           width: '100%',
-                          // flexDirection: 'row',
-                          // alignItems: 'center',
-                          // justifyContent: 'space-between',
-                          // backgroundColor: 'red',
+                          marginTop: normalizeHeight(10),
                         }}>
-                        {item.status === 'Accepted' ? (
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                            }}>
-                            <CustomText
-                              fontSize={12}
-                              fontType="regular"
-                              text={`Request accepted by ${item.firstname} ${item.lastname}`}
-                              color={AppColors.black}
-                              style={{
-                                width: '60%',
-                              }}
-                            />
+                        <View
+                          style={{
+                            width: '100%',
+                            // flexDirection: 'row',
+                            // alignItems: 'center',
+                            // justifyContent: 'space-between',
+                            // backgroundColor: 'red',
+                          }}>
+                          {item.status === 'Accepted' ? (
                             <View
                               style={{
-                                width: normalizeWidth(70),
-                                height: normalizeHeight(40),
-                                borderColor: '#4ade80',
-                                backgroundColor: 'rgba(22, 163, 74, 0.2)',
-                                borderWidth: 0.6,
+                                flexDirection: 'row',
+                                justifyContent: 'space-between',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                borderRadius: normalizeFont(5),
                               }}>
                               <CustomText
-                                fontSize={11}
-                                fontType="light"
-                                text={'Accepted'}
-                                color={'#16a34a'}
+                                fontSize={12}
+                                fontType="regular"
+                                text={`Request accepted by ${item.firstname} ${item.lastname}`}
+                                color={AppColors.black}
+                                style={{
+                                  width: '60%',
+                                }}
                               />
+                              <View
+                                style={{
+                                  width: normalizeWidth(70),
+                                  height: normalizeHeight(40),
+                                  borderColor: '#4ade80',
+                                  backgroundColor: 'rgba(22, 163, 74, 0.2)',
+                                  borderWidth: 0.6,
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: normalizeFont(5),
+                                }}>
+                                <CustomText
+                                  fontSize={11}
+                                  fontType="light"
+                                  text={'Accepted'}
+                                  color={'#16a34a'}
+                                />
+                              </View>
+                              <TouchableOpacity
+                                activeOpacity={activeOpacity}
+                                onPress={() => {
+                                  props.onPressDeleteChild(item.request_id);
+                                }}
+                                style={{
+                                  width: normalizeWidth(50),
+                                  height: normalizeHeight(40),
+                                  borderColor: AppColors.danger,
+                                  backgroundColor: AppColors.white,
+                                  borderWidth: 0.6,
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: normalizeFont(5),
+                                }}>
+                                <Feather
+                                  name="trash-2"
+                                  size={normalizeFont(15)}
+                                  color={AppColors.danger}
+                                />
+                              </TouchableOpacity>
                             </View>
-                            <TouchableOpacity
-                              activeOpacity={activeOpacity}
-                              onPress={() => {
-                                props.onPressDeleteChild(item.request_id);
-                              }}
-                              style={{
-                                width: normalizeWidth(50),
-                                height: normalizeHeight(40),
-                                borderColor: AppColors.danger,
-                                backgroundColor: AppColors.white,
-                                borderWidth: 0.6,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                borderRadius: normalizeFont(5),
-                              }}>
-                              <Feather
-                                name="trash-2"
-                                size={normalizeFont(15)}
-                                color={AppColors.danger}
-                              />
-                            </TouchableOpacity>
-                          </View>
-                        ) : (
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                            }}>
-                            <CustomText
-                              fontSize={12}
-                              fontType="regular"
-                              text={`Request sent to ${item.firstname} ${item.lastname}`}
-                              color={AppColors.black}
-                              style={{
-                                width: '60%',
-                              }}
-                            />
+                          ) : (
                             <View
                               style={{
-                                width: normalizeWidth(70),
-                                height: normalizeHeight(40),
-                                borderColor: '#facc15',
-                                backgroundColor: 'rgba(250, 204, 21, 0.2)',
-                                borderWidth: 0.6,
+                                flexDirection: 'row',
+                                justifyContent: 'space-between',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                borderRadius: normalizeFont(5),
                               }}>
                               <CustomText
-                                fontSize={11}
-                                fontType="light"
-                                text={item.status}
-                                color={'#ca8a04'}
+                                fontSize={12}
+                                fontType="regular"
+                                text={`Request sent to ${item.firstname} ${item.lastname}`}
+                                color={AppColors.black}
+                                style={{
+                                  width: '60%',
+                                }}
                               />
+                              <View
+                                style={{
+                                  width: normalizeWidth(70),
+                                  height: normalizeHeight(40),
+                                  borderColor: '#facc15',
+                                  backgroundColor: 'rgba(250, 204, 21, 0.2)',
+                                  borderWidth: 0.6,
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: normalizeFont(5),
+                                }}>
+                                <CustomText
+                                  fontSize={11}
+                                  fontType="light"
+                                  text={item.status}
+                                  color={'#ca8a04'}
+                                />
+                              </View>
+                              <TouchableOpacity
+                                activeOpacity={activeOpacity}
+                                onPress={() => {
+                                  props.onPressDeleteChild(item.request_id);
+                                }}
+                                style={{
+                                  width: normalizeWidth(50),
+                                  height: normalizeHeight(40),
+                                  borderColor: AppColors.danger,
+                                  backgroundColor: AppColors.white,
+                                  borderWidth: 0.6,
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: normalizeFont(5),
+                                }}>
+                                <Feather
+                                  name="trash-2"
+                                  size={normalizeFont(15)}
+                                  color={AppColors.danger}
+                                />
+                              </TouchableOpacity>
                             </View>
-                            <TouchableOpacity
-                              activeOpacity={activeOpacity}
-                              onPress={() => {
-                                props.onPressDeleteChild(item.request_id);
-                              }}
-                              style={{
-                                width: normalizeWidth(50),
-                                height: normalizeHeight(40),
-                                borderColor: AppColors.danger,
-                                backgroundColor: AppColors.white,
-                                borderWidth: 0.6,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                borderRadius: normalizeFont(5),
-                              }}>
-                              <Feather
-                                name="trash-2"
-                                size={normalizeFont(15)}
-                                color={AppColors.danger}
-                              />
-                            </TouchableOpacity>
-                          </View>
-                        )}
+                          )}
+                        </View>
                       </View>
-                    </View>
-                  );
-                })}
-              </View>
+                    );
+                  })}
+                </View>
+              )}
             </>
           )}
 
           {/* selected child */}
-          <CustomText
-            fontSize={18}
-            fontType="bold"
-            text={'Selected Child'}
-            color={AppColors.black}
-            style={{
-              marginTop: normalizeHeight(10),
-            }}
-          />
-
-          <View style={styles.textInpuViews}>
-            <TouchableOpacity
-              style={styles.dropDownView}
-              activeOpacity={activeOpacity}
-              onPress={() => {
-                props.onShowChildDropDown();
-              }}>
+          {props.selectedChild && (
+            <>
               <CustomText
-                fontSize={14}
-                fontType="regular"
-                text={
-                  props.selectedChild?.childName
-                    ? props.selectedChild?.childName
-                    : ''
-                }
+                fontSize={18}
+                fontType="bold"
+                text={'Selected Child'}
                 color={AppColors.black}
+                style={{
+                  marginTop: normalizeHeight(10),
+                }}
               />
-              <Icon
-                name="arrow-drop-down"
-                size={normalizeFont(25)}
-                color={AppColors.black}
-              />
-            </TouchableOpacity>
-          </View>
+
+              <View style={styles.textInpuViews}>
+                <TouchableOpacity
+                  style={styles.dropDownView}
+                  activeOpacity={activeOpacity}
+                  onPress={() => {
+                    props.onShowChildDropDown();
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    fontType="regular"
+                    text={
+                      props.selectedChild?.childName
+                        ? props.selectedChild?.childName
+                        : ''
+                    }
+                    color={AppColors.black}
+                  />
+                  <Icon
+                    name="arrow-drop-down"
+                    size={normalizeFont(25)}
+                    color={AppColors.black}
+                  />
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
 
           {!props.isShowChildSection && (
             <TouchableOpacity
@@ -1564,15 +1570,17 @@ const DashBoard = (props: IProps) => {
         <View style={styles.innerConatiner}>
           <MainBanner userInfo={props.userInfo} />
 
-          <View
-            style={{
-              marginTop: normalizeHeight(22),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginHorizontal: normalizeWidth(10),
-            }}>
-            <InfoCard counts={props.counts} userInfo={props.userInfo} />
-          </View>
+          {props.counts && (
+            <View
+              style={{
+                marginTop: normalizeHeight(22),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginHorizontal: normalizeWidth(10),
+              }}>
+              <InfoCard counts={props.counts} userInfo={props.userInfo} />
+            </View>
+          )}
 
           {props.userInfo?.roleid === 3 &&
             props.parentRequestlist.length > 0 &&
@@ -1744,10 +1752,12 @@ const DashBoard = (props: IProps) => {
             />
           )}
           {/*  Course Instrucutor*/}
-          <CourseInsctructor
-            bookedteachersList={props.bookedteachersList}
-            userInfo={props.userInfo}
-          />
+          {props.bookedteachersList.length > 0 && (
+            <CourseInsctructor
+              bookedteachersList={props.bookedteachersList}
+              userInfo={props.userInfo}
+            />
+          )}
           {props.teacherRating && props.teacherRating?.length > 0 && (
             <RatingSection teacherRating={props.teacherRating} />
           )}
@@ -2027,83 +2037,84 @@ const DashBoard = (props: IProps) => {
               </View>
             )}
 
-          {props.userInfo?.roleid !== 2 && (
-            <View
-              style={{
-                width: '100%',
-              }}>
-              <CustomText
-                fontSize={18}
-                text={'Performance'}
-                fontType={'semiBold'}
-                color={AppColors.black}
-                style={{
-                  marginVertical: normalizeHeight(20),
-                }}
-              />
-
+          {props.userInfo?.roleid !== 2 &&
+            props.totalPercentageAssignment !== -1 && (
               <View
                 style={{
                   width: '100%',
-                  borderColor: AppColors.borderColor,
-                  borderWidth: 0.6,
-                  borderRadius: normalizeFont(4),
-                  paddingHorizontal: normalizeWidth(10),
-                  paddingTop: normalizeHeight(10),
-
-                  paddingBottom: normalizeHeight(20),
-                  marginBottom: normalizeHeight(20),
                 }}>
+                <CustomText
+                  fontSize={18}
+                  text={'Performance'}
+                  fontType={'semiBold'}
+                  color={AppColors.black}
+                  style={{
+                    marginVertical: normalizeHeight(20),
+                  }}
+                />
+
                 <View
                   style={{
                     width: '100%',
-                    flexDirection: 'row',
-                    alignItems: 'center',
+                    borderColor: AppColors.borderColor,
+                    borderWidth: 0.6,
+                    borderRadius: normalizeFont(4),
+                    paddingHorizontal: normalizeWidth(10),
+                    paddingTop: normalizeHeight(10),
+
+                    paddingBottom: normalizeHeight(20),
+                    marginBottom: normalizeHeight(20),
                   }}>
                   <View
                     style={{
-                      width: normalizeWidth(10),
-                      height: normalizeWidth(10),
-                      backgroundColor: '#F37AB4',
-                      marginRight: normalizeWidth(5),
-                      borderRadius: 100,
-                    }}
-                  />
-                  <CustomText
-                    fontSize={14}
-                    text={'Assignment Submission Performance'}
-                    fontType={'regular'}
-                    color={AppColors.black}
+                      width: '100%',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}>
+                    <View
+                      style={{
+                        width: normalizeWidth(10),
+                        height: normalizeWidth(10),
+                        backgroundColor: '#F37AB4',
+                        marginRight: normalizeWidth(5),
+                        borderRadius: 100,
+                      }}
+                    />
+                    <CustomText
+                      fontSize={14}
+                      text={'Assignment Submission Performance'}
+                      fontType={'regular'}
+                      color={AppColors.black}
+                      style={{
+                        marginVertical: normalizeHeight(10),
+                      }}
+                    />
+                  </View>
+                  <View
                     style={{
-                      marginVertical: normalizeHeight(10),
-                    }}
-                  />
-                </View>
-                <View
-                  style={{
-                    width: '100%',
-                    alignItems: 'center',
-                  }}>
-                  <PieChart
-                    data={performanceData}
-                    donut
-                    radius={70}
-                    innerRadius={50}
-                    centerLabelComponent={() => (
-                      <Text
-                        style={{
-                          fontSize: normalizeFont(18),
-                          fontWeight: 'bold',
-                          color: '#F37AB4',
-                        }}>
-                        {props.totalPercentageAssignment}%
-                      </Text>
-                    )}
-                  />
+                      width: '100%',
+                      alignItems: 'center',
+                    }}>
+                    <PieChart
+                      data={performanceData}
+                      donut
+                      radius={70}
+                      innerRadius={50}
+                      centerLabelComponent={() => (
+                        <Text
+                          style={{
+                            fontSize: normalizeFont(18),
+                            fontWeight: 'bold',
+                            color: '#F37AB4',
+                          }}>
+                          {props.totalPercentageAssignment}%
+                        </Text>
+                      )}
+                    />
+                  </View>
                 </View>
               </View>
-            </View>
-          )}
+            )}
         </View>
       </ScrollView>
     </View>

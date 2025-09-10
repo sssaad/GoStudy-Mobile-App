@@ -18,7 +18,7 @@ const AssignmentScreen = ({navigation}: AppScreenProps<'Assignments'>) => {
     navigation.navigate('Notification');
   };
   const onPressBookTeacher = () => {
-    navigation.navigate('BookTeacher');
+    navigation.navigate('BookTeacher', {subjectname: ''});
   };
   return (
     <Assignment

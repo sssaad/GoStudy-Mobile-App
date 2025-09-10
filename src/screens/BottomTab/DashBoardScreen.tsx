@@ -80,6 +80,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     updateUserProfile,
     updateMessages,
     updateAllAssignments,
+    updateRefresh,
     refresh,
   } = useUserContext();
   const [loading, setLoading] = useState(false);
@@ -104,13 +105,12 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const [parentRequestlist, setParentRequestList] = useState<IChild[]>([]);
   const [isSentInvite, setIsSendInvite] = useState(false);
   const [totalPercentageAssignment, setTotalPercentageAssignment] =
-    useState<number>(0);
+    useState<number>(-1);
   const [chartData, setChartData] = useState<ChartDataItem[]>([]);
   const [isShowChildSection, setIsShowChildSection] = useState(false);
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
 
   useEffect(() => {
-    console.log('+++', userInfo?.roleid);
     setLoading(true);
     let promise: Promise<any>[] = [];
     promise.push(getUpcomingSessions());
@@ -131,7 +131,9 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       promise.push(getTeacherRating());
     }
     promise.push(getAllAssignments());
-    promise.push(getCounts());
+    if (userInfo?.roleid !== 4) {
+      promise.push(getCounts());
+    }
     promise.push(getUserProfile());
 
     Promise.all(promise).finally(() => {
@@ -208,6 +210,10 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       if (userInfo?.roleid === 2) {
         data = {
           teacherid: userInfo?.id!,
+        };
+      } else if (userInfo?.roleid === 4) {
+        data = {
+          studentid: childId,
         };
       } else {
         data = {
@@ -346,9 +352,14 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
 
       const response = await getParentRequestService(data);
 
-      console.log('get parent request : :', response);
+      console.log('get parent request ::::::::::: : :', response);
       if (response.statusCode === 200) {
-        orignalchildList = response.data.student_data;
+        const acceptedChildren = response.data.student_data.filter(
+          item => item.status === 'Accepted',
+        );
+
+        if (acceptedChildren.length > 0)
+          orignalchildList = response.data.student_data;
         setChildListOrignal(orignalchildList);
         const updateArray: ISelectedChild[] = [];
         response.data.student_data.forEach(item => {
@@ -358,19 +369,21 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
           };
           updateArray.push(obj);
         });
+
         setChildList(updateArray);
         setSelectedChild({
           id: String(response.data.student_data[0].userid),
           childName:
-            response.data.student_data[0].firstname +
-            ' ' +
-            response.data.student_data[0].lastname,
+            acceptedChildren[0].firstname + ' ' + acceptedChildren[0].lastname,
         });
-        childId = response.data.student_data[0].userid;
-        await getAllPerformance(response.data.student_data[0].userid);
-        await getbookedTeachersListParentSection(
-          response.data.student_data[0].userid,
-        );
+        childId = acceptedChildren[0].userid;
+
+        if (userInfo?.roleid === 4) {
+          await getAllAssignments();
+          await getCounts();
+        }
+        await getAllPerformance(acceptedChildren[0].userid);
+        await getbookedTeachersListParentSection(acceptedChildren[0].userid);
         await getUpcomingAssignments();
       }
     } catch (error) {
@@ -386,7 +399,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         };
       } else {
         data = {
-          studentid: userInfo?.roleid === 4 ? '58' : userInfo?.id!,
+          studentid: userInfo?.roleid === 4 ? childId : userInfo?.id!,
         };
       }
       const response = await allAssignmentsService(
@@ -517,7 +530,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     });
   };
   const onPressBookTeacher = () => {
-    navigation.navigate('BookTeacher');
+    navigation.navigate('BookTeacher', {subjectname: ''});
   };
   const onPressSideMenu = () => {
     navigation.navigate('SideMenu');
@@ -532,10 +545,11 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     setSelectedChild(item);
     setIsShowChildDropDown(false);
     setLoading(true);
+    childId = item.id;
     let promise: Promise<any>[] = [];
     promise.push(getAllPerformance(item.id));
     promise.push(getbookedTeachersListParentSection(item.id));
-    childId = item.id;
+    promise.push(getCounts());
     promise.push(getUpcomingAssignments());
     Promise.all(promise).finally(() => {
       setLoading(false);
@@ -582,7 +596,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         setIsSendInvite(true);
         // showToast(`We invited ${childEmail} and are waiting for a response.`);
       } else if (response.statusCode === 404) {
-        showToast(`An invitation has already been sent.`);
+        showToast(response?.message);
       } else {
         showToast(`Invalid Email Address`);
       }
@@ -596,29 +610,53 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const onPressDeleteChild = async (id: number) => {
     try {
       setLoading(true);
-      let data = {
+
+      const data = {
         tablename: 'userrelation',
-        conditions: [{id: id}],
+        conditions: [{id}],
       };
 
       const response = await DeleteInvite(data);
-      console.log('Reposne of delete invite :::', response);
-      setChildListOrignal(prev => {
-        let filter = prev.filter(item => item.request_id !== id);
-        orignalchildList = filter;
-        return filter;
-      });
+      console.log('Response of delete invite :::', response);
+
       if (response.statusCode === 200) {
+        // filter list first
+        const filtered = childListorignal.filter(
+          item => item.request_id !== id,
+        );
+
+        // update state
+        setChildListOrignal(filtered);
+
+        // update selected child from filtered list
+        if (filtered.length > 0) {
+          setSelectedChild({
+            id: String(filtered[0].userid),
+            childName: `${filtered[0].firstname} ${filtered[0].lastname}`,
+          });
+        } else {
+          setSelectedChild(null);
+        }
+        childId = -1;
+        setchildPerformance([]);
+        updateRefresh(!refresh);
+        setUpcomingAssignments(null);
+        updateBookedTeachersList([]);
+        setchildPerformance([]);
+        setChartData([]);
+        setCounts(null);
+        setTotalPercentageAssignment(-1);
       } else {
         showToast(AppMessages.wentWrong);
       }
     } catch (error) {
-      console.log('Erorr arises on deleting invite ');
+      console.log('Error arises on deleting invite ', error);
       showToast(AppMessages.wentWrong);
     } finally {
       setLoading(false);
     }
   };
+
   const onPressAcceptRequest = async (item: IChild) => {
     try {
       setLoading(true);
