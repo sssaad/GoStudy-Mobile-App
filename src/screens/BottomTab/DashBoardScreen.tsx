@@ -70,7 +70,7 @@ type Assignment = {
   status: string;
 };
 let orignalchildList: IChild[] = [];
-let childId = -1;
+global.childId = -1;
 const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const {
     userInfo,
@@ -140,7 +140,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       setLoading(false);
     });
     return () => {
-      childId = -1;
+      global.childId = -1;
     };
   }, [refresh]);
 
@@ -213,7 +213,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         };
       } else if (userInfo?.roleid === 4) {
         data = {
-          studentid: childId,
+          studentid: global.childId,
         };
       } else {
         data = {
@@ -376,7 +376,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
           childName:
             acceptedChildren[0].firstname + ' ' + acceptedChildren[0].lastname,
         });
-        childId = acceptedChildren[0].userid;
+        global.childId = acceptedChildren[0].userid;
 
         if (userInfo?.roleid === 4) {
           await getAllAssignments();
@@ -399,7 +399,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         };
       } else {
         data = {
-          studentid: userInfo?.roleid === 4 ? childId : userInfo?.id!,
+          studentid: userInfo?.roleid === 4 ? global.childId : userInfo?.id!,
         };
       }
       const response = await allAssignmentsService(
@@ -545,7 +545,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     setSelectedChild(item);
     setIsShowChildDropDown(false);
     setLoading(true);
-    childId = item.id;
+    global.childId = item.id;
     let promise: Promise<any>[] = [];
     promise.push(getAllPerformance(item.id));
     promise.push(getbookedTeachersListParentSection(item.id));
@@ -637,7 +637,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         } else {
           setSelectedChild(null);
         }
-        childId = -1;
+        global.childId = -1;
         setchildPerformance([]);
         updateRefresh(!refresh);
         setUpcomingAssignments(null);

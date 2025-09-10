@@ -239,21 +239,25 @@ const Schedule = (props: Iprops) => {
               ))}
             </>
           ) : (
-            <View
-              style={{
-                width: '100%',
-                alignSelf: 'center',
+            <>
+              {props.loading ? null : (
+                <View
+                  style={{
+                    width: '100%',
+                    alignSelf: 'center',
 
-                marginTop: normalizeHeight(200),
-              }}>
-              <CustomText
-                fontSize={normalizeFont(17)}
-                fontType="semiBold"
-                style={{textAlign: 'center'}}
-                text={'No schedules available at the moment.'}
-                color={AppColors.black}
-              />
-            </View>
+                    marginTop: normalizeHeight(200),
+                  }}>
+                  <CustomText
+                    fontSize={normalizeFont(17)}
+                    fontType="semiBold"
+                    style={{textAlign: 'center'}}
+                    text={'No schedules available at the moment.'}
+                    color={AppColors.black}
+                  />
+                </View>
+              )}
+            </>
           )}
         </View>
       </ScrollView>

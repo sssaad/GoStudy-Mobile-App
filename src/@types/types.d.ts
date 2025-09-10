@@ -9,4 +9,5 @@ declare module '*.png' {
 
 declare module globalThis {
   var token: string;
+  var childId: number;
 }

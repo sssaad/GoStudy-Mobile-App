@@ -1,5 +1,5 @@
 import Schedule from '../../components/BottomTab/Schedule';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import moment, {Moment} from 'moment';
 import {useUserContext} from '../../context/Context';
 import {sessionService} from '../../services/DashBoardServices';
@@ -10,6 +10,7 @@ import {
 } from '../../@types/NavigationTypes';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
+import {useFocusEffect} from '@react-navigation/native';
 interface DayBoxProps {
   date: string;
   dayOfWeek: string;
@@ -30,15 +31,18 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
   const [selectedSession, setSelectedSession] =
     useState<IUpcommingSession | null>(null);
 
-  useEffect(() => {
-    getSessions();
-  }, [refresh]);
+  useFocusEffect(
+    useCallback(() => {
+      getSessions();
+    }, [refresh, userInfo]),
+  );
   const getSessions = async () => {
     try {
+      setLoading(true);
       let data = {};
       if (userInfo?.roleid === 4) {
         data = {
-          studentid: userInfo?.id!,
+          studentid: global.childId,
           teacherid: '',
         };
       } else {
@@ -60,7 +64,8 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
         buildCalenderData(response.data.session_data, selectedMonth);
       } else {
         // error
-        setScheduleList([]);
+        buildCalenderData([], selectedMonth);
+        // setScheduleList([]);
       }
     } catch (error) {
       console.log('Eror arises on getting session');
@@ -82,6 +87,7 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
         const date = startOfMonth.clone().add(i, 'days');
         const dateStr = date.format('YYYY-MM-DD');
         const sessions = sessionList.filter(item => item.bookdate === dateStr);
+        console.log('also check filter  session ::', sessions);
         newData.push({
           date: dateStr,
           dayOfWeek: date.format('ddd'),
@@ -90,8 +96,11 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
       }
 
       setScheduleList(newData);
+      console.log('Check updted schdule ::', newData);
     } catch (error) {
       console.error('Error building calendar data:', error);
+    } finally {
+      setLoading(false);
     }
   };
   const openPicker = () => {
@@ -113,7 +122,7 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
     navigation.navigate('Notification');
   };
   const onPressBookTeacher = () => {
-    navigation.navigate('BookTeacher');
+    navigation.navigate('BookTeacher', {});
   };
   const onPressJoinSession = (id: number) => {
     if (userInfo?.roleid === 4) {
