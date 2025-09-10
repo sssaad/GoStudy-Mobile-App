@@ -354,6 +354,26 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
           </TouchableOpacity>
         </View>
 
+ {/* <View style={{paddingVertical:10, marginTop:10}}>
+  <Text style={{fontSize:22, fontWeight:"bold", color:AppColors.green}}>
+    Tutor with good photos get more students.
+  </Text>
+   <Text style={{fontSize:18,marginTop:10}}>
+    Pick out a well-lit, professional photo and show us your best smile.
+  </Text>
+</View> */}
+
+{props.userInfo?.roleid === 2 && (
+  <View style={{paddingVertical: 10, marginTop: 10}}>
+    <Text style={{fontSize: 22, fontWeight: "bold", color: AppColors.green}}>
+      Tutor with good photos get more students.
+    </Text>
+    <Text style={{fontSize: 18, marginTop: 10}}>
+      Pick out a well-lit, professional photo and show us your best smile.
+    </Text>
+  </View>
+)}
+
         <View style={styles.userInformationView}>
           <CustomText
             text="Personal Information"
@@ -749,8 +769,10 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
 
   return (
     <View style={styles.innerContainer}>
+      
       <View style={styles.detailsView}>
         <View style={styles.userInformationView}>
+         
           <CustomText
             text="Personal Information"
             fontSize={normalizeFont(18)}
@@ -3936,7 +3958,7 @@ const CompleteProfile = (props: IProps) => {
             justifyContent: 'space-between',
           }}>
           <LinearGradient
-            colors={['#2399F3', '#062E52']}
+            colors={[AppColors.blueText, AppColors.blueText]}
             locations={[0, 0.5, 0.5, 1]}
             start={{x: 0, y: 0}} // left
             end={{x: 1, y: 0}}
@@ -3972,7 +3994,7 @@ const CompleteProfile = (props: IProps) => {
             </TouchableOpacity>
           </LinearGradient>
           <LinearGradient
-            colors={['#2399F3', '#062E52']}
+             colors={[AppColors.blueText, AppColors.blueText]}
             locations={[0, 0.5, 0.5, 1]}
             start={{x: 0, y: 0}} // left
             end={{x: 1, y: 0}}

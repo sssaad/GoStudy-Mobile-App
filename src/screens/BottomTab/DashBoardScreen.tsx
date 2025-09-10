@@ -607,7 +607,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       setLoading(false);
     }
   };
-  const onPressDeleteChild = async (id: number) => {
+    const onPressDeleteChild = async (id: number) => {    
     try {
       setLoading(true);
 

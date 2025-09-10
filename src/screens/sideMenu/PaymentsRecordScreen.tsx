@@ -25,6 +25,7 @@ const PaymentRecordScreen = ({
 
       const response = await paymentRecordService(data);
       console.log('Response of messages ::::', response);
+       console.log('API Response for Payment Records:', response);
       if (response.statusCode === 200) {
         setList(response.data);
       }

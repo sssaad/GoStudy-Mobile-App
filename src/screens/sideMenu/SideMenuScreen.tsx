@@ -1,3 +1,4 @@
+import React, {useState} from 'react';
 import {CommonActions} from '@react-navigation/native';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import SideMenu from '../../components/sideMenu/SideMenu';
@@ -5,6 +6,9 @@ import {useUserContext} from '../../context/Context';
 import {mmkv} from '../../utils/CommonFunctions';
 
 const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
+  // State to control the visibility of the logout popup
+  const [isLogoutPopupVisible, setIsLogoutPopupVisible] = useState(false);
+
   const {
     isInternetConnected,
     updateRoles,
@@ -15,6 +19,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
     updateMessages,
     updateAllAssignments,
   } = useUserContext();
+
   const onPressBack = () => {
     navigation.goBack();
   };
@@ -25,8 +30,14 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   const onPressNotes = () => {
     navigation.navigate('Notes');
   };
+
+  // This function is called to open the popup, not to log out immediately
   const onPressLogout = () => {
-    // updateRoles([]);
+    setIsLogoutPopupVisible(true);
+  };
+
+  // This function is triggered when the user confirms logout
+  const onConfirmLogout = () => {
     updateUserInfo(null);
     updateBookedTeachersList([]);
     updateUserProfile(null);
@@ -39,10 +50,19 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
         routes: [{name: 'Login'}],
       }),
     );
+    // Hide the popup after the action is complete
+    setIsLogoutPopupVisible(false);
   };
+
+  // This function is triggered when the user cancels logout
+  const onCancelLogout = () => {
+    setIsLogoutPopupVisible(false);
+  };
+
   const onpressProfile = () => {
     navigation.navigate('CompleteProfile', {isFromLogin: false});
   };
+
   return (
     <SideMenu
       userInfo={userInfo}
@@ -51,6 +71,10 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
       onPressNotes={onPressNotes}
       onPressLogout={onPressLogout}
       onpressProfile={onpressProfile}
+      // Pass the state and handler functions to the SideMenu component
+      isLogoutPopupVisible={isLogoutPopupVisible}
+      onConfirmLogout={onConfirmLogout}
+      onCancelLogout={onCancelLogout}
     />
   );
 };

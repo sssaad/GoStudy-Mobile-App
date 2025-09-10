@@ -1,4 +1,3 @@
-// LogoutPopUp.tsx
 import React from 'react';
 import {
   Modal,
@@ -16,26 +15,26 @@ import {
 import CustomText from '../reuseable/CustomText';
 
 interface ILogoutPopUp {
-  isShowPopUp: boolean;
-  onPressHidePopUp: () => void;
-  onPressLogout: () => void;
+  isLogoutPopupVisible: boolean;
+  onConfirmLogout: () => void;
+  onCancelLogout: () => void;
 }
 
-const LogoutPopUp = (props: ILogoutPopUp) => {
+const LogoutPopUp = ({isLogoutPopupVisible, onConfirmLogout, onCancelLogout}: ILogoutPopUp) => {
   return (
     <Modal
-      visible={props.isShowPopUp}
+      visible={isLogoutPopupVisible}
       transparent
       animationType="fade"
-      onRequestClose={props.onPressHidePopUp}>
+      onRequestClose={onCancelLogout}>
       <TouchableOpacity
         style={styles.overlay}
-        onPress={props.onPressHidePopUp}
+        onPress={onCancelLogout}
         activeOpacity={1}>
         <TouchableOpacity style={styles.modalContent} activeOpacity={1}>
           <View style={{width: '100%'}}>
             <CustomText
-              fontSize={18}
+              fontSize={22}
               fontType="bold"
               text={'Logout'}
               color={AppColors.lightBlueText}
@@ -61,17 +60,18 @@ const LogoutPopUp = (props: ILogoutPopUp) => {
                 paddingHorizontal: normalizeWidth(20),
               }}>
               <Image
-                source={require('../../../assets/images/sidemenu/logout.png')}
+                source={require('../../../assets/images/sidemenu/exit.png')}
                 style={{
-                  width: normalizeWidth(60),
-                  height: normalizeWidth(60),
+                  width: normalizeWidth(80),
+                  height: normalizeWidth(80),
                   marginBottom: normalizeHeight(20),
+                  
                 }}
                 resizeMode="contain"
-                tintColor={AppColors.danger}
+                // tintColor={AppColors.blueText}
               />
               <CustomText
-                fontSize={15}
+                fontSize={18}
                 fontType="medium"
                 text={'Are you sure you want to logout?'}
                 color={AppColors.black}
@@ -87,7 +87,7 @@ const LogoutPopUp = (props: ILogoutPopUp) => {
                 marginBottom: normalizeHeight(20),
               }}>
               <TouchableOpacity
-                onPress={props.onPressHidePopUp}
+                onPress={onCancelLogout}
                 style={{
                   flex: 0.45,
                   paddingVertical: normalizeHeight(12),
@@ -104,18 +104,18 @@ const LogoutPopUp = (props: ILogoutPopUp) => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                onPress={props.onPressLogout}
+                onPress={onConfirmLogout}
                 style={{
                   flex: 0.45,
                   paddingVertical: normalizeHeight(12),
-                  backgroundColor: AppColors.danger,
+                  backgroundColor: AppColors.blueText,
                   alignItems: 'center',
                   borderRadius: normalizeWidth(100),
                 }}>
                 <CustomText
                   fontSize={14}
                   fontType="medium"
-                  text={'Logout'}
+                  text={'Yes, Logout'}
                   color={AppColors.white}
                 />
               </TouchableOpacity>

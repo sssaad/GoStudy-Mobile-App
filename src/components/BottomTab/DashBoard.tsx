@@ -47,6 +47,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
 import {upcomingAssignmentService} from '../../services/DashBoardServices';
+import DeletePopup from '../common/popups/DeletePopup';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -1186,7 +1187,9 @@ const ChildSection = memo((props: IChildProps) => {
                   />
                   <CustomText
                     fontSize={14}
-                    text={`We invited ${props.childEmail} and are waiting for a response.`}
+                    // text={`We invited ${props.childEmail} and are waiting for a response.`}
+                    text={`The invitation has been sent Successfully.`}
+
                     fontType={'medium'}
                     color={AppColors.white}
                     style={{

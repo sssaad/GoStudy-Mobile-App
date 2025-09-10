@@ -121,7 +121,7 @@ export const AppMessages = {
     'Please allow camera access to use this feature.',
   imageUpdateSuccess: 'Image updated successfully.',
   imageUpdateFail: 'Image update failed. Please try again later.',
-  profileUpdateSuccess: 'Profile updated successfully.',
+  profileUpdateSuccess: 'Profile has been updated successfully.',
   uploadFail: 'Upload failed. Please try again.',
   selectSlot: 'Please select a slot.',
   slotended: 'This slot has ended.',
