@@ -183,7 +183,7 @@ const Header = memo(
             />
           </TouchableOpacity>
         )}
-        {userInfo?.roleid !== 4 && (
+        {/* {userInfo?.roleid !== 4 && (
           <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={onPressNotification}>
@@ -193,7 +193,7 @@ const Header = memo(
               resizeMode="contain"
             />
           </TouchableOpacity>
-        )}
+        )} */}
       </View>
     </LinearGradient>
   ),
@@ -1054,7 +1054,7 @@ const ChildSection = memo((props: IChildProps) => {
               </View>
               <CustomText
                 fontSize={13}
-                text={`These are your Childern Accounts. Add your Childern email to view their progress.`}
+                text={`These are your Children Accounts. Add your Children email to view their progress.`}
                 fontType={'medium'}
                 color={AppColors.black}
                 style={{
@@ -2200,7 +2200,7 @@ const styles = StyleSheet.create({
     // backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
-    paddingVertical: normalizeHeight(10),
+    paddingVertical: normalizeHeight(15),
     paddingHorizontal: normalizeWidth(20),
     justifyContent: 'space-between',
     alignItems: 'center',

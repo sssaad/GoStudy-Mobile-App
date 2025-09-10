@@ -282,10 +282,10 @@ const Register = (props: IProps) => {
             )}
           </View>
           <Image
-            source={require('../../assets/images/subscription/learnImage.png')}
+            source={require('../../assets/images/subscription/learnImageLogin.png')}
             style={{
               alignSelf: 'center',
-              width: normalizeWidth(177),
+              width: normalizeWidth(206),
               height: normalizeWidth(106),
               marginTop: normalizeHeight(18),
             }}

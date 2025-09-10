@@ -60,7 +60,7 @@ const RatingPopUp = (props: Iprops) => {
     flexDirection: 'row',
     justifyContent: 'flex-end',
   }}>
-  <TouchableOpacity
+  {/* <TouchableOpacity
     onPress={props.onPressSaveReview}
     activeOpacity={activeOpacity}
     style={{
@@ -71,7 +71,7 @@ const RatingPopUp = (props: Iprops) => {
       zIndex: 1,
     }}>
     <Icon name="close" size={normalizeFont(22)} color={AppColors.black} />
-  </TouchableOpacity>
+  </TouchableOpacity> */}
 </View>
             <CustomText
               fontSize={18}

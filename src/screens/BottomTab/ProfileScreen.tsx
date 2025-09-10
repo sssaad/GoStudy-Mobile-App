@@ -123,7 +123,10 @@ const ProfileScreen = ({navigation}: AppScreenProps<'MyProfile'>) => {
       isFromLogin: false,
     });
   };
-
+const onPressBack = () => {
+  
+    navigation.goBack();
+  };
   return (
     <Profile
       userInfo={userInfo}
@@ -133,6 +136,7 @@ const ProfileScreen = ({navigation}: AppScreenProps<'MyProfile'>) => {
       language={language}
       level={level}
       onPressButton={onPressButton}
+      onPressBack ={onPressBack }
     />
   );
 };

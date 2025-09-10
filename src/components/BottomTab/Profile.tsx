@@ -15,6 +15,7 @@ import {
 } from '../../utils/CommonFunctions';
 import {AppColors} from '../../constants/AppColors';
 import Loader from '../common/reuseable/Loader';
+import SimpleHeader from '../common/SimpleHeader';
 import {Fonts} from '../../constants/AppFonts';
 import {activeOpacity} from '../../constants/AppConstants';
 import CustomTextInput from '../common/reuseable/CustomTextInput';
@@ -29,11 +30,17 @@ interface IProps {
   level: string;
   userProfile: IUserProfileData | null;
   onPressButton: () => void;
+  onPressBack: () => void;
 }
 const Profile = (props: IProps) => {
   return (
     <View style={styles.container}>
       <Loader loading={props.loading} isnotTransparent />
+      <SimpleHeader
+        title={'My Profile'}
+        onPressBack={props.onPressBack}
+        backgroundColor="#0B1A2A"
+      />
       <View style={styles.innerContainer}>
         <View style={styles.detailsView}>
           <View style={styles.userImageShadowView}>

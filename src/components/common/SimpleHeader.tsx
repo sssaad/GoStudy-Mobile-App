@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   headerConatiner: {
     width: '100%',
     flexDirection: 'row',
-    paddingVertical: normalizeHeight(10),
+    paddingVertical: normalizeHeight(15),
     paddingHorizontal: normalizeWidth(20),
     justifyContent: 'center',
     alignItems: 'center',
