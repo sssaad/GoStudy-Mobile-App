@@ -156,7 +156,8 @@ const Header = memo(
           fontSize={20}
           text={'Dashboard'}
           fontType={'medium'}
-          style={{marginLeft: normalizeWidth(16)}}
+         style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
+              justifyContent: 'center', }}
           color={AppColors.white}
         />
       </View>
