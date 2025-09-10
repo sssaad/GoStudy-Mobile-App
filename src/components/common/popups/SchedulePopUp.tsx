@@ -8,6 +8,7 @@ import {
   normalizeWidth,
 } from '../../../utils/CommonFunctions';
 import CustomText from '../reuseable/CustomText';
+import React from 'react';
 
 const SchedulePopUp = (props: ISchedulePopUp) => {
   return (
@@ -58,9 +59,10 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                 <Image
                   source={require('../../../assets/images/popupicons/calendar-icon.png')}
                   style={{
-                    width: normalizeWidth(20),
-                    height: normalizeWidth(20),
-                    marginRight: normalizeWidth(7),
+                    width: normalizeWidth(25),
+                    height: normalizeWidth(25),
+                    marginRight: normalizeWidth(12),
+                    
                   }}
                   resizeMode="contain"
                 />
@@ -69,22 +71,23 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                   fontType="medium"
                   text={`Book Date : ${props.selectedSession?.bookdate}`}
                   color={AppColors.black}
+                  style={{marginTop:normalizeHeight(5)}}
                 />
               </View>
               <View
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  marginTop: normalizeHeight(10),
+                  marginTop: normalizeHeight(15),
                 }}>
                 <Image
                   source={require('../../../assets/images/popupicons/user-icon.png')}
                   style={{
-                    width: normalizeWidth(20),
-                    height: normalizeWidth(20),
-                    marginRight: normalizeWidth(7),
+                    width: normalizeWidth(22),
+                    height: normalizeWidth(22),
+                    marginRight: normalizeWidth(13),
                   }}
-                  tintColor={AppColors.green}
+                  tintColor={AppColors.blueText}
                   resizeMode="contain"
                 />
                 <CustomText
@@ -100,22 +103,23 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                         )}`
                   }
                   color={AppColors.black}
+                  style={{marginTop:normalizeHeight(7)}}
                 />{' '}
               </View>
               <View
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  marginTop: normalizeHeight(10),
+                  marginTop: normalizeHeight(15),
                 }}>
                 <Image
                   source={require('../../../assets/images/popupicons/Timer-icon.png')}
                   style={{
-                    width: normalizeWidth(20),
-                    height: normalizeWidth(20),
-                    marginRight: normalizeWidth(7),
+                    width: normalizeWidth(25),
+                    height: normalizeWidth(25),
+                    marginRight: normalizeWidth(12),
                   }}
-                  tintColor={AppColors.green}
+                  tintColor={AppColors.darkYellow}
                   resizeMode="contain"
                 />
                 <CustomText
@@ -124,7 +128,7 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                   text={`Time : ${props.selectedSession?.slot_start} - ${props.selectedSession?.slot_end}`}
                   color={AppColors.black}
                   style={{
-                    marginTop: normalizeHeight(10),
+                    marginTop: normalizeHeight(6),
                   }}
                 />{' '}
               </View>
@@ -132,16 +136,16 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  marginTop: normalizeHeight(10),
+                  marginTop: normalizeHeight(15),
                 }}>
                 <Image
                   source={require('../../../assets/images/popupicons/check-icon.png')}
                   style={{
-                    width: normalizeWidth(20),
-                    height: normalizeWidth(20),
-                    marginRight: normalizeWidth(7),
+                    width: normalizeWidth(25),
+                    height: normalizeWidth(25),
+                    marginRight: normalizeWidth(13),
                   }}
-                  tintColor={AppColors.green}
+                  tintColor={AppColors.blueText}
                   resizeMode="contain"
                 />
                 <CustomText
@@ -150,7 +154,7 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                   text={`Booking ID : ${props.selectedSession?.bookingid}`}
                   color={AppColors.black}
                   style={{
-                    marginTop: normalizeHeight(10),
+                    marginTop: normalizeHeight(6),
                   }}
                 />{' '}
               </View>
@@ -159,16 +163,16 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  marginTop: normalizeHeight(10),
+                  marginTop: normalizeHeight(15),
                 }}>
                 <Image
                   source={require('../../../assets/images/popupicons/credit-card-icon.png')}
                   style={{
-                    width: normalizeWidth(20),
-                    height: normalizeWidth(20),
-                    marginRight: normalizeWidth(7),
+                    width: normalizeWidth(25),
+                    height: normalizeWidth(25),
+                    marginRight: normalizeWidth(12),
                   }}
-                  tintColor={AppColors.green}
+                  tintColor={AppColors.danger}
                   resizeMode="contain"
                 />
                 <CustomText
@@ -177,7 +181,7 @@ const SchedulePopUp = (props: ISchedulePopUp) => {
                   text={`Payment : ${props.selectedSession?.payment_status}`}
                   color={AppColors.black}
                   style={{
-                    marginTop: normalizeHeight(10),
+                    marginTop: normalizeHeight(6),
                   }}
                 />{' '}
               </View>

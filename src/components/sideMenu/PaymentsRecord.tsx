@@ -26,67 +26,40 @@ interface Iprops extends IsimpleHeader {
 
 const RenderHeader = memo(() => (
   <View style={styles.row}>
-    <Text style={styles.headerCell}>Booking ID</Text>
+    {/* <Text style={styles.headerCell}>Booking ID</Text>
     <Text style={styles.headerCell}>Amount</Text>
     <Text style={{...styles.headerCell, width: normalizeWidth(90)}}>
       Created Date
     </Text>
     <Text style={styles.headerCell}>Session Count</Text>
-    <Text style={styles.headerCell}>Status</Text>
+    <Text style={styles.headerCell}>Status</Text> */}
   </View>
 ));
 const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
-  <View
-    style={{
-      ...styles.row,
-      paddingTop: normalizeHeight(15),
-      paddingBottom: normalizeHeight(10),
-      alignItems: 'center',
-    }}>
-    <Text style={styles.cell} numberOfLines={1} ellipsizeMode="tail">
-      {item.bookingid}
-    </Text>
-    <Text style={styles.cell} ellipsizeMode="tail">
-      {item.amount}
-    </Text>
-    <Text
-      style={{
-        ...styles.cell,
-        width: normalizeWidth(90),
-        paddingHorizontal: normalizeWidth(5),
-      }}>
-      {item.createdby.replace(' ', '\n')}
-    </Text>
-    <Text style={styles.cell}>{item.sessionscount}</Text>
-    <View
-      style={{
-        ...styles.cell,
-        // backgroundColor: AppColors.lightBlueText,
-        alignItems: 'center',
-        flexDirection: 'row',
-        borderRadius: 100,
-        justifyContent: 'center',
-        paddingVertical: normalizeHeight(3),
-      }}>
-      <View
-        style={{
-          width: normalizeWidth(8),
-          height: normalizeWidth(8),
-          backgroundColor: AppColors.lightBlueText,
-          borderRadius: 100,
-          marginRight: normalizeWidth(5),
-        }}
+  <View style={styles.card}>
+    <View style={styles.cardHeader}>
+      <CustomText
+        fontSize={18}
+        fontType="bold"
+        color={AppColors.black} // use your theme color
+        text={`Booking ID: ${item.bookingid}`}
       />
-      <Text
-        style={{
-          fontSize: normalizeFont(13),
-          color: AppColors.black,
-        }}>
-        {'Active'}
-      </Text>
+
+      <View style={styles.statusContainer}>
+        <View style={styles.statusDot} />
+        <Text style={styles.statusText}>Active</Text>
+      </View>
     </View>
+<View style={{flexDirection:"row"}}>
+    <Text style={styles.amountText}>Amount: </Text>
+    <Text style={styles.AEDText}>AED {item.amount}</Text>
+    </View>
+    <Text style={styles.metaText}>Created: {item.createddate}</Text>
+    <Text style={styles.metaText}>Sessions: {item.sessionscount}</Text>
   </View>
 ));
+
+
 
 const PaymentsRecord = (props: Iprops) => {
   return (
@@ -148,8 +121,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    borderBottomWidth: 0.8,
-    borderBottomColor: AppColors.borderColor,
+   
   },
   headerCell: {
     width: normalizeWidth(80),
@@ -165,6 +137,62 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(13),
     color: AppColors.black,
     textAlign: 'center',
+  },
+  card: {
+    marginVertical:5,
+    backgroundColor: AppColors.white,
+    borderRadius: 10,
+    padding: 15,
+    marginBottom: 15,
+    marginHorizontal:5,
+     shadowColor: '#000',
+     shadowOpacity: 0.05,
+     shadowRadius: 4,
+    shadowOffset: {width: 0, height: 2},
+    elevation: 4,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  statusContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#D4FCE3', // light green background
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 20,
+  },
+  statusDot: {
+    width: 8,
+    height: 8,
+    backgroundColor: 'green',
+    borderRadius: 50,
+    marginRight: 5,
+  },
+  statusText: {
+    fontSize: 13,
+    color: 'green',
+  },
+  amountText: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#8c8c8c',
+    marginBottom: 4,
+  },
+    AEDText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: AppColors.black,
+    marginBottom: 4,
+  },
+  metaText: {
+    fontSize: 13,
+    fontWeight: '400',
+    color: '#8c8c8c', // gray text
+    marginBottom: 2,
   },
 });
 
