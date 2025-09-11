@@ -20,7 +20,9 @@ const PaymentRecordScreen = ({
     try {
       let data = {
         tablename: 'paymentdetails',
-        conditions: [{userid: userInfo?.id}],
+        conditions: [
+          {userid: userInfo?.roleid === 4 ? global.childId : userInfo?.id},
+        ],
       };
 
       const response = await paymentRecordService(data);

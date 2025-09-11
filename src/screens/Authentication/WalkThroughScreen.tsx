@@ -148,7 +148,8 @@ const WalkThroughScreen = ({
         setLoading(false);
       }
     } catch (error) {
-      showToast(AppMessages.unableLogin);
+      // showToast(AppMessages.unableLogin);
+      setErrorMsg(AppMessages.initializationFailed);
       setLoading(false);
       console.log('Error arises on login ', error);
     }

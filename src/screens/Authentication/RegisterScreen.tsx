@@ -49,6 +49,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     password: '',
     confirmPassword: '',
     phoneNumber: '',
+    parentemail: '',
   });
   const [errors, setErrors] = useState({
     name: '',
@@ -56,6 +57,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     password: '',
     confirmPassword: '',
     phoneNumber: '',
+    parentemail: '',
   });
 
   useEffect(() => {
@@ -137,6 +139,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
         lastname: userInfo.name,
         // country: 'pak',
         roleid: selectedRole?.roleid!,
+        parentemail: userInfo.parentemail,
         // city: 'rwp',
       };
       const response = await addUserService(data);

@@ -50,16 +50,14 @@ const RenderItem = memo(({item}: {item: IPaymentRecord}) => (
         <Text style={styles.statusText}>Active</Text>
       </View>
     </View>
-<View style={{flexDirection:"row"}}>
-    <Text style={styles.amountText}>Amount: </Text>
-    <Text style={styles.AEDText}>AED {item.amount}</Text>
+    <View style={{flexDirection: 'row'}}>
+      <Text style={styles.amountText}>Amount: </Text>
+      <Text style={styles.AEDText}>AED {item.amount}</Text>
     </View>
     <Text style={styles.metaText}>Created: {item.createddate}</Text>
     <Text style={styles.metaText}>Sessions: {item.sessionscount}</Text>
   </View>
 ));
-
-
 
 const PaymentsRecord = (props: Iprops) => {
   return (
@@ -85,6 +83,9 @@ const PaymentsRecord = (props: Iprops) => {
 
         <FlatList
           data={props.list}
+          contentContainerStyle={{
+            paddingBottom: normalizeHeight(140),
+          }}
           renderItem={({item, index}) => {
             return <RenderItem item={item} />;
           }}
@@ -121,7 +122,6 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-   
   },
   headerCell: {
     width: normalizeWidth(80),
@@ -139,15 +139,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   card: {
-    marginVertical:5,
+    marginVertical: 5,
     backgroundColor: AppColors.white,
     borderRadius: 10,
     padding: 15,
     marginBottom: 15,
-    marginHorizontal:5,
-     shadowColor: '#000',
-     shadowOpacity: 0.05,
-     shadowRadius: 4,
+    marginHorizontal: 5,
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
     shadowOffset: {width: 0, height: 2},
     elevation: 4,
   },
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     color: '#8c8c8c',
     marginBottom: 4,
   },
-    AEDText: {
+  AEDText: {
     fontSize: 14,
     fontWeight: '600',
     color: AppColors.black,

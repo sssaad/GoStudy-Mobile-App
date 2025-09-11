@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   FlatList,
   Image,
@@ -60,6 +61,7 @@ interface IUserInfo {
   password: string;
   confirmPassword: string;
   phoneNumber: string;
+  parentemail: string;
 }
 
 const Register = (props: IProps) => {
@@ -342,6 +344,25 @@ const Register = (props: IProps) => {
                 marginTop: normalizeHeight(-3),
               }}
             />
+            <TextInput
+              style={styles.textInputStyling}
+              value={props.userInfo.email}
+              placeholderTextColor={AppColors.placeholder}
+              maxLength={255}
+              keyboardType="email-address"
+              placeholder="Parent Email"
+              onChangeText={text => props.onChange('parentemail', text)}
+            />
+            <CustomText
+              fontSize={12}
+              text={props.errors.parentemail}
+              fontType={'light'}
+              style={{
+                width: normalizeWidth(292),
+                color: AppColors.danger,
+                marginTop: normalizeHeight(-3),
+              }}
+            />
 
             <View>
               <TextInput
@@ -440,7 +461,7 @@ const Register = (props: IProps) => {
               <PhoneInput
                 initialCountry={countryCode.toLowerCase()}
                 ref={phoneInputRef}
-                 autoFormat={true} 
+                autoFormat={true}
                 onChangePhoneNumber={(text: string) => {
                   props.onChange('phoneNumber', text);
                 }}
@@ -452,14 +473,13 @@ const Register = (props: IProps) => {
                     // paddingLeft: normalizeWidth(13),
                     // paddingRight: normalizeWidth(13),
                     // paddingVertical: normalizeHeight(15),
-                    
                   }
                 }
                 textStyle={{
                   fontSize: normalizeFont(14),
                   color: AppColors.black,
                   fontFamily: Fonts.regular,
-                  marginTop: normalizeHeight(6)
+                  marginTop: normalizeHeight(6),
                 }}
                 textProps={{
                   placeholder: 'Enter a phone number...',
@@ -553,7 +573,6 @@ const styles = StyleSheet.create({
     color: AppColors.black,
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
-   
   },
   registerInnerContainer: {
     alignItems: 'center',

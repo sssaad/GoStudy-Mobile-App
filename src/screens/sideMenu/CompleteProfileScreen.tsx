@@ -840,6 +840,9 @@ const CompleteProfileScreen = ({
       result.nationality = peronalDetails?.nationalityid?.toString();
       result.language = peronalDetails?.languageid?.toString();
       result.level = peronalDetails?.levelid?.toString();
+      result.phonenumber = peronalDetails?.phonenumber
+        ? peronalDetails?.phonenumber
+        : '';
       let data = {};
       if (userInfo?.roleid === 3) {
         data = {

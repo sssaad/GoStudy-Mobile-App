@@ -244,6 +244,8 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       data = {
         teacherid: userInfo?.id!,
       };
+    } else if (userInfo?.roleid === 4) {
+      data = {studentid: global.childId, teacherid: '', cdate: '2025-09-11'};
     } else {
       data = {
         studentid: userInfo?.id!,
@@ -357,34 +359,39 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         const acceptedChildren = response.data.student_data.filter(
           item => item.status === 'Accepted',
         );
+        orignalchildList = response.data.student_data;
 
-        if (acceptedChildren.length > 0)
-          orignalchildList = response.data.student_data;
-        setChildListOrignal(orignalchildList);
-        const updateArray: ISelectedChild[] = [];
-        response.data.student_data.forEach(item => {
-          const obj = {
-            id: String(item.userid),
-            childName: item.firstname + ' ' + item.lastname,
-          };
-          updateArray.push(obj);
-        });
+        if (acceptedChildren.length > 0) {
+          setChildListOrignal(orignalchildList);
+          const updateArray: ISelectedChild[] = [];
+          acceptedChildren.forEach(item => {
+            const obj = {
+              id: String(item.userid),
+              childName: item.firstname + ' ' + item.lastname,
+            };
+            updateArray.push(obj);
+          });
 
-        setChildList(updateArray);
-        setSelectedChild({
-          id: String(response.data.student_data[0].userid),
-          childName:
-            acceptedChildren[0].firstname + ' ' + acceptedChildren[0].lastname,
-        });
-        global.childId = acceptedChildren[0].userid;
+          setChildList(updateArray);
+          setSelectedChild({
+            id: String(acceptedChildren[0].userid),
+            childName:
+              acceptedChildren[0].firstname +
+              ' ' +
+              acceptedChildren[0].lastname,
+          });
+          global.childId = acceptedChildren[0].userid;
 
-        if (userInfo?.roleid === 4) {
-          await getAllAssignments();
-          await getCounts();
+          if (userInfo?.roleid === 4) {
+            await getAllAssignments();
+            await getCounts();
+          }
+          await getAllPerformance(acceptedChildren[0].userid);
+          await getbookedTeachersListParentSection(acceptedChildren[0].userid);
+          await getUpcomingAssignments();
+          await getUpcomingSessions();
+          await getAllPerformance(acceptedChildren[0].userid);
         }
-        await getAllPerformance(acceptedChildren[0].userid);
-        await getbookedTeachersListParentSection(acceptedChildren[0].userid);
-        await getUpcomingAssignments();
       }
     } catch (error) {
       console.log('Error arises on getting parent request list', error);
@@ -607,7 +614,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       setLoading(false);
     }
   };
-    const onPressDeleteChild = async (id: number) => {    
+  const onPressDeleteChild = async (id: number) => {
     try {
       setLoading(true);
 
@@ -646,6 +653,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         setChartData([]);
         setCounts(null);
         setTotalPercentageAssignment(-1);
+        updateRefresh(!refresh);
       } else {
         showToast(AppMessages.wentWrong);
       }
@@ -758,6 +766,40 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
     }
   };
 
+  const onRefresh = () => {
+    try {
+      setLoading(true);
+      let promise: Promise<any>[] = [];
+      promise.push(getUpcomingSessions());
+      if (userInfo?.roleid !== 4) {
+        promise.push(getUpcomingAssignments());
+      }
+
+      if (userInfo?.roleid === 4) {
+        // promise.push(getbookedTeachersListParentSection());
+        promise.push(getParentRequest());
+      } else {
+        promise.push(getAllPerformance(userInfo?.id!));
+        promise.push(getChildRequest());
+        promise.push(getbookedTeachersList());
+      }
+
+      if (userInfo?.roleid === 2) {
+        promise.push(getTeacherRating());
+      }
+      promise.push(getAllAssignments());
+      if (userInfo?.roleid !== 4) {
+        promise.push(getCounts());
+      }
+      promise.push(getUserProfile());
+
+      Promise.all(promise).finally(() => {
+        setLoading(false);
+      });
+    } catch (error) {
+      setLoading(false);
+    }
+  };
   return (
     <DashBoard
       loading={loading}
@@ -801,6 +843,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       onpressHideChildSection={onpressHideChildSection}
       isShowChildSection={isShowChildSection}
       onDownloadFile={onDownloadFile}
+      onRefresh={onRefresh}
     />
   );
 };

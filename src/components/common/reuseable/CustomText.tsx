@@ -2,7 +2,7 @@ import {Text, TextProps} from 'react-native';
 import {Fonts} from '../../../constants/AppFonts';
 import {normalizeFont} from '../../../utils/CommonFunctions';
 import {AppColors} from '../../../constants/AppColors';
-
+import React from 'react';
 interface IProps extends TextProps {
   color?: string;
   fontSize: number;

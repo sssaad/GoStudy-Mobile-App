@@ -10,6 +10,7 @@ import {
   Touchable,
   TouchableOpacity,
   TextInput,
+  RefreshControl,
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -78,6 +79,7 @@ interface IProps
   onhideDropDownchild: () => void;
   onPressAcceptRequest: (item: IChild) => void;
   onPressDenyRequest: (item: IChild) => void;
+  onRefresh: () => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -423,7 +425,13 @@ const MainBanner = memo((props: IBanner) => {
           />
           <CustomText
             fontSize={11}
-            text={'Always stay updated in your student portal'}
+            text={`Always stay updated in your ${
+              props.userInfo?.roleid === 2
+                ? 'teacher'
+                : props.userInfo?.roleid === 3
+                ? 'student'
+                : 'parent'
+            }  portal`}
             fontType={'regular'}
             color="white"
             style={{marginTop: normalizeHeight(3)}}
@@ -1570,7 +1578,14 @@ const DashBoard = (props: IProps) => {
         placeholder=""
         onhideDropDown={props.onhideDropDownchild}
       />
-      <ScrollView style={{marginBottom: 100}}>
+      <ScrollView
+        style={{marginBottom: 100}}
+        refreshControl={
+          <RefreshControl
+            refreshing={props.loading}
+            onRefresh={props.onRefresh}
+          />
+        }>
         <View style={styles.innerConatiner}>
           <MainBanner userInfo={props.userInfo} />
 

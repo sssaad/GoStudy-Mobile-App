@@ -354,7 +354,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
           </TouchableOpacity>
         </View>
 
- {/* <View style={{paddingVertical:10, marginTop:10}}>
+        {/* <View style={{paddingVertical:10, marginTop:10}}>
   <Text style={{fontSize:22, fontWeight:"bold", color:AppColors.green}}>
     Tutor with good photos get more students.
   </Text>
@@ -363,16 +363,22 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
   </Text>
 </View> */}
 
-{props.userInfo?.roleid === 2 && (
-  <View style={{paddingVertical: 10, marginTop: 10}}>
-    <Text style={{fontSize: 22, fontWeight: "bold", color: AppColors.green}}>
-      Tutor with good photos get more students.
-    </Text>
-    <Text style={{fontSize: 18, marginTop: 10}}>
-      Pick out a well-lit, professional photo and show us your best smile.
-    </Text>
-  </View>
-)}
+        {props.userInfo?.roleid === 2 && (
+          <View style={{paddingVertical: 10, marginTop: 10}}>
+            <Text
+              style={{
+                fontSize: 22,
+                fontWeight: 'bold',
+                color: AppColors.green,
+              }}>
+              Tutor with good photos get more students.
+            </Text>
+            <Text style={{fontSize: 18, marginTop: 10}}>
+              Pick out a well-lit, professional photo and show us your best
+              smile.
+            </Text>
+          </View>
+        )}
 
         <View style={styles.userInformationView}>
           <CustomText
@@ -749,13 +755,17 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
   const phoneInputRef = useRef<PhoneInput | null>(null);
   useEffect(() => {
     if (phoneInputRef.current) {
-      phoneInputRef.current.selectCountry(countryCode.toLowerCase());
+      phoneInputRef.current.selectCountry(
+        props.peronalDetails?.phonenumber
+          ? props.peronalDetails?.phonenumber
+          : countryCode.toLowerCase() + props.peronalDetails?.phonenumber,
+      );
     }
-  }, [countryCode]);
+  }, [countryCode, props.peronalDetails?.phonenumber]);
 
   const onSelectCountry = (country: Country): void => {
     setCountryCode(country.cca2);
-    setSelectedCountry(country);
+    // setSelectedCountry(country);
     setCountryPickerVisible(false);
 
     if (phoneInputRef.current) {
@@ -769,10 +779,8 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
 
   return (
     <View style={styles.innerContainer}>
-      
       <View style={styles.detailsView}>
         <View style={styles.userInformationView}>
-         
           <CustomText
             text="Personal Information"
             fontSize={normalizeFont(18)}
@@ -803,6 +811,7 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
               <View style={styles.textInpuViews}>
                 <PhoneInput
                   initialCountry={countryCode.toLowerCase()}
+                  initialValue={props.peronalDetails?.phonenumber}
                   ref={phoneInputRef}
                   onChangePhoneNumber={(text: string) => {
                     props.onchangeText(text, 'phonenumber');
@@ -3994,7 +4003,7 @@ const CompleteProfile = (props: IProps) => {
             </TouchableOpacity>
           </LinearGradient>
           <LinearGradient
-             colors={[AppColors.blueText, AppColors.blueText]}
+            colors={[AppColors.blueText, AppColors.blueText]}
             locations={[0, 0.5, 0.5, 1]}
             start={{x: 0, y: 0}} // left
             end={{x: 1, y: 0}}

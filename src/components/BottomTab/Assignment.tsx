@@ -22,8 +22,10 @@ import {AppColors} from '../../constants/AppColors';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import LinearGradient from 'react-native-linear-gradient';
 import {activeOpacity} from '../../constants/AppConstants';
+import Loader from '../common/reuseable/Loader';
 
 interface IProps {
+  loading: boolean;
   allAssignments: IAllAssignment[];
   selectedSubject: number;
   userInfo: IUser | null;
@@ -226,7 +228,6 @@ const Header = memo(
 );
 
 const Assignment: FC<IProps> = props => {
-  console.log('+++', props.allAssignments);
   return (
     <View
       style={{
@@ -241,6 +242,7 @@ const Assignment: FC<IProps> = props => {
         onPressSideMenu={props.onPressSideMenu}
         onPressNotification={props.onPressNotification}
       />
+      <Loader loading={props.loading} isnotTransparent />
       <View style={styles.innerConatiner}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={styles.assignmentMainContainer}>
