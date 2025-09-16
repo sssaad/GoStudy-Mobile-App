@@ -8,6 +8,10 @@ import {
   IUpdatePaymentDetails,
   IUpdateRecordReposne,
 } from '../@types/ApiInterfaces/IProfileInterfaces';
+import {
+  IMeritAssignmentResponse,
+  ITeacherFeedbackResponse,
+} from '../@types/CommonTypes';
 import {Apinames} from '../constants/Apinames';
 import {
   postRequest,
@@ -86,6 +90,30 @@ export const addParentService = async (data: {}) => {
 };
 
 export const updateUserPaymentDetailsService = async (data: {}) => {
+  let {data: response}: {data: IUpdatePaymentDetails} = await postRequest(
+    Apinames.updateDynamic,
+    data,
+  );
+  return response;
+};
+
+export const getAssignmentService = async (data: {}) => {
+  let {data: response}: {data: IMeritAssignmentResponse} = await postRequest(
+    Apinames.getLookUpData,
+    data,
+  );
+  return response;
+};
+
+export const getPerformanceService = async (data: {}) => {
+  let {data: response}: {data: ITeacherFeedbackResponse} = await postRequest(
+    Apinames.getLookUpData,
+    data,
+  );
+  return response;
+};
+
+export const updatemeritPerformance = async (data: {}) => {
   let {data: response}: {data: IUpdatePaymentDetails} = await postRequest(
     Apinames.updateDynamic,
     data,

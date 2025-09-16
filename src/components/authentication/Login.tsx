@@ -30,6 +30,7 @@ import {ProfilePopUp} from '../common/popups/ProfilePopUp';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import FastImage from 'react-native-fast-image';
+import React from 'react';
 
 interface IProps extends ILoader {
   roles: IRole[];

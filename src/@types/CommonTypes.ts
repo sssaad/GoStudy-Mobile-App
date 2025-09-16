@@ -114,3 +114,47 @@ export interface ISchedulePopUp {
   onPreeJoinnowPopUp: (id: number) => void;
   onPressHidePopUp: () => void;
 }
+
+export interface IMeritAssignmentResponse {
+  statusCode: number;
+  message: string;
+  data: IMeritAssignment[];
+}
+
+export interface IMeritAssignment {
+  id: string;
+  session_id: string;
+  teacherid: string;
+  studentid: string;
+  title: string;
+  description: string;
+  duedate: string; // "0000-00-00" or valid date
+  marks_obtained: number | null;
+  assignmentpath: string;
+  status: string;
+  createdby: string;
+  createddate: string;
+  modifiedby: string | null;
+  modifieddate: string | null;
+  deleted: string;
+}
+
+export interface ITeacherFeedbackResponse {
+  statusCode: number;
+  message: string;
+  data: IMeritPerformance[];
+}
+
+export interface IMeritPerformance {
+  id: string;
+  sessionid: string;
+  studentid: string;
+  teacherid: string;
+  punctuality: string;
+  engagement: string;
+  behaviour: string;
+  understanding: string;
+  final_class_grade: string;
+  teacher_feedback: string;
+  created_at: string; // keep as string, or convert to Date later
+}

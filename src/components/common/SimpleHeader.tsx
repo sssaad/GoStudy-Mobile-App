@@ -9,6 +9,7 @@ import CustomText from './reuseable/CustomText';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import {AppColors} from '../../constants/AppColors';
 import LinearGradient from 'react-native-linear-gradient';
+import React from 'react';
 
 const SimpleHeader = (props: ISimpleHeaderProps) => {
   return (
