@@ -2,6 +2,8 @@ import React from 'react';
 import {UserProvider} from './src/context/Context';
 import {StackNavigation} from './src/navigations/Routes';
 import {NavigationContainer} from '@react-navigation/native';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {KeyboardProvider} from 'react-native-keyboard-controller';
 
 export default function App() {
   return (
@@ -9,7 +11,11 @@ export default function App() {
     // ref={navigationRef}
     >
       <UserProvider>
-        <StackNavigation />
+        <KeyboardProvider>
+          <SafeAreaProvider>
+            <StackNavigation />
+          </SafeAreaProvider>
+        </KeyboardProvider>
       </UserProvider>
     </NavigationContainer>
   );

@@ -19,6 +19,7 @@ import {AppColors} from '../../constants/AppColors';
 import {ILoader} from '../../@types/CommonTypes';
 import Loader from '../common/reuseable/Loader';
 import {Dispatch, SetStateAction} from 'react';
+import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 
 interface IProps extends ILoader, IOtpSection {
   userInfo: IUserInfo;
@@ -86,94 +87,95 @@ const ForgetPassword = (props: IProps) => {
   return (
     <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
-      <ScrollView
-        style={styles.innerContainer}
-        showsVerticalScrollIndicator={false}>
-        <ImageBackground
-          source={require('../../assets/images/subscription/password.png')}
-          resizeMode="stretch"
-          style={{
-            height: imageAspectHeight(402, 407),
-            paddingVertical: normalizeHeight(46),
-            alignItems: 'center',
-            width: '100%',
-          }}>
-          {/* <Image
+      <KeyboardAvoidingView behavior="height">
+        <ScrollView
+          style={styles.innerContainer}
+          showsVerticalScrollIndicator={false}>
+          <ImageBackground
+            source={require('../../assets/images/subscription/password.png')}
+            resizeMode="stretch"
+            style={{
+              height: imageAspectHeight(402, 407),
+              paddingVertical: normalizeHeight(46),
+              alignItems: 'center',
+              width: '100%',
+            }}>
+            {/* <Image
             source={require('../../assets/images/subscription/password.png')}
             style={{
               width: normalizeWidth(332),
               height: imageAspectHeight(332, 298),
             }}
           /> */}
-        </ImageBackground>
+          </ImageBackground>
 
-        <View style={styles.registerContainer}>
-          <Image
-            source={require('../../assets/images/subscription/learnImage.png')}
-            style={{
-              alignSelf: 'center',
-              width: normalizeWidth(177),
-              height: normalizeWidth(106),
-              marginTop: normalizeHeight(18),
-            }}
-            resizeMode="contain"
-          />
-          <View style={styles.registerInnerContainer}>
-            <CustomText
-              fontSize={20}
-              text={'Forgot Password '}
-              fontType={'semiBold'}
-              color={AppColors.black}
+          <View style={styles.registerContainer}>
+            <Image
+              source={require('../../assets/images/subscription/learnImage.png')}
+              style={{
+                alignSelf: 'center',
+                width: normalizeWidth(177),
+                height: normalizeWidth(106),
+                marginTop: normalizeHeight(18),
+              }}
+              resizeMode="contain"
             />
-            {!props.isotpScreen ? (
-              <>
-                <TextInput
-                  style={styles.textInputStyling}
-                  value={props.userInfo.email}
-                  placeholderTextColor={AppColors.black}
-                  keyboardType="email-address"
-                  placeholder="Your Email"
-                  onChangeText={text => props.onChange('email', text)}
-                />
-                <CustomText
-                  fontSize={12}
-                  text={props.errors.email}
-                  fontType={'light'}
-                  style={{
-                    width: normalizeWidth(292),
-                    color: AppColors.danger,
-                    marginTop: normalizeHeight(-3),
-                  }}
-                />
-
-                <CustomTouchableOpacity
-                  style={{
-                    marginTop: normalizeHeight(28.1),
-                    width: normalizeWidth(292),
-                  }}
-                  text={'Send Recovery Link'}
-                  fontSize={16}
-                  textColor={AppColors.white}
-                  paddingHorizontal={12}
-                  paddingVertical={11}
-                  backgroundColor={AppColors.lightBlueText}
-                  fontType={'bold'}
-                  onPress={props.onPressRecovery}
-                />
-              </>
-            ) : (
-              <OtpSection
-                otp={props.otp}
-                otpRefs={props.otpRefs}
-                onChangeOtp={props.onChangeOtp}
-                handleBackspace={props.handleBackspace}
-                onPressVerify={props.onPressVerify}
+            <View style={styles.registerInnerContainer}>
+              <CustomText
+                fontSize={20}
+                text={'Forgot Password '}
+                fontType={'semiBold'}
+                color={AppColors.black}
               />
-            )}
+              {!props.isotpScreen ? (
+                <>
+                  <TextInput
+                    style={styles.textInputStyling}
+                    value={props.userInfo.email}
+                    placeholderTextColor={AppColors.black}
+                    keyboardType="email-address"
+                    placeholder="Your Email"
+                    onChangeText={text => props.onChange('email', text)}
+                  />
+                  <CustomText
+                    fontSize={12}
+                    text={props.errors.email}
+                    fontType={'light'}
+                    style={{
+                      width: normalizeWidth(292),
+                      color: AppColors.danger,
+                      marginTop: normalizeHeight(-3),
+                    }}
+                  />
+
+                  <CustomTouchableOpacity
+                    style={{
+                      marginTop: normalizeHeight(28.1),
+                      width: normalizeWidth(292),
+                    }}
+                    text={'Send Recovery Link'}
+                    fontSize={16}
+                    textColor={AppColors.white}
+                    paddingHorizontal={12}
+                    paddingVertical={11}
+                    backgroundColor={AppColors.lightBlueText}
+                    fontType={'bold'}
+                    onPress={props.onPressRecovery}
+                  />
+                </>
+              ) : (
+                <OtpSection
+                  otp={props.otp}
+                  otpRefs={props.otpRefs}
+                  onChangeOtp={props.onChangeOtp}
+                  handleBackspace={props.handleBackspace}
+                  onPressVerify={props.onPressVerify}
+                />
+              )}
+            </View>
           </View>
-        </View>
-        {/* Copyright */}
-        {/* <CustomText
+          {/* Copyright */}
+          {/* <CustomText
           fontSize={14}
           text={'© 2024 Learn Your Language. All Rights Reserved'}
           fontType={'regular'}
@@ -183,7 +185,8 @@ const ForgetPassword = (props: IProps) => {
             marginBottom: normalizeHeight(10),
           }}
         /> */}
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 };

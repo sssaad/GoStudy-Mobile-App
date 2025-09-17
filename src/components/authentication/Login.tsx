@@ -31,6 +31,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import FastImage from 'react-native-fast-image';
 import React from 'react';
+import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -69,101 +70,102 @@ const Login = (props: IProps) => {
         title=""
         onPressGotoProfile={props.onPressGotoProfile}
       />
-      <ScrollView
-        style={styles.innerContainer}
-        showsVerticalScrollIndicator={false}>
-        <ImageBackground
-          source={
-            props.selectedRole?.rolename.includes('student')
-              ? require('../../assets/images/subscription/studentbg.png')
-              : props.selectedRole?.rolename.includes('teacher')
-              ? require('../../assets/images/subscription/teacherbg.png')
-              : require('../../assets/images/subscription/parentbg.png')
-          }
-          resizeMode="stretch"
-          style={{
-            height: imageAspectHeight(402, 407),
-            paddingTop: normalizeHeight(46),
-            alignItems: 'center',
-            width: '100%',
-            justifyContent: 'flex-end',
-            paddingBottom: normalizeHeight(5),
-          }}>
-          <View
+      <KeyboardAvoidingView behavior="height">
+        <ScrollView
+          style={styles.innerContainer}
+          showsVerticalScrollIndicator={false}>
+          <ImageBackground
+            source={
+              props.selectedRole?.rolename.includes('student')
+                ? require('../../assets/images/subscription/studentbg.png')
+                : props.selectedRole?.rolename.includes('teacher')
+                ? require('../../assets/images/subscription/teacherbg.png')
+                : require('../../assets/images/subscription/parentbg.png')
+            }
+            resizeMode="stretch"
             style={{
-              width: '100%',
-              flexDirection: 'row',
+              height: imageAspectHeight(402, 407),
+              paddingTop: normalizeHeight(46),
               alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <TouchableOpacity
-              onPress={() => {
-                props.onSelectRole(props.roles[1]);
-              }}>
-              <FastImage
-                source={require('../../assets/images/subscription/studentGif.gif')}
-                style={{
-                  width: props.selectedRole?.rolename.includes('student')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  height: props.selectedRole?.rolename.includes('student')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  borderRadius: 100,
-                }}
-                resizeMode="contain"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                props.onSelectRole(props.roles[0]);
-              }}>
-              <FastImage
-                source={require('../../assets/images/subscription/teacherGif.gif')}
-                style={{
-                  width: props.selectedRole?.rolename.includes('teacher')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  height: props.selectedRole?.rolename.includes('teacher')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  marginHorizontal: normalizeWidth(20),
-                  borderRadius: 100,
-                }}
-                resizeMode="contain"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                props.onSelectRole(props.roles[2]);
-              }}>
-              <FastImage
-                source={require('../../assets/images/subscription/parentGif.gif')}
-                style={{
-                  width: props.selectedRole?.rolename.includes('parent')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  height: props.selectedRole?.rolename.includes('parent')
-                    ? normalizeWidth(60)
-                    : normalizeWidth(45),
-                  borderRadius: 100,
-                }}
-                resizeMode="contain"
-              />
-            </TouchableOpacity>
-          </View>
-        </ImageBackground>
-
-        <View style={styles.registerContainer}>
-          <View
-            style={{
               width: '100%',
-              flexDirection: 'row',
-              alignItems: 'center',
               justifyContent: 'flex-end',
-              paddingHorizontal: normalizeWidth(20),
+              paddingBottom: normalizeHeight(5),
             }}>
-            {/* <CustomText
+            <View
+              style={{
+                width: '100%',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[1]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/studentGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('student')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('student')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[0]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/teacherGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('teacher')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('teacher')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    marginHorizontal: normalizeWidth(20),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[2]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/parentGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('parent')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('parent')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+            </View>
+          </ImageBackground>
+
+          <View style={styles.registerContainer}>
+            <View
+              style={{
+                width: '100%',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                paddingHorizontal: normalizeWidth(20),
+              }}>
+              {/* <CustomText
               fontSize={14}
               text={
                 props.selectedRole?.rolename
@@ -173,173 +175,175 @@ const Login = (props: IProps) => {
               fontType={'semiBold'}
               color={AppColors.black}
             /> */}
-            <TouchableOpacity
-              onPress={props.onPressSelectRole}
-              activeOpacity={activeOpacity}
-              style={{
-                paddingHorizontal: normalizeWidth(15),
-                paddingVertical: normalizeHeight(6),
-                borderRadius: normalizeFont(32),
-                borderColor: AppColors.borderColor,
-                borderWidth: 0.6,
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
-              <CustomText
-                fontSize={14}
-                text={
-                  props.selectedRole?.rolename
-                    ? capitalizeWords(props.selectedRole?.rolename)
-                    : ''
-                }
-                fontType={'semiBold'}
-                color={AppColors.lightBlueText}
-              />
-              <Icon
-                name="arrow-drop-down"
-                size={normalizeFont(20)}
-                color={AppColors.lightBlueText}
-                style={{marginLeft: normalizeWidth(10)}}
-              />
-            </TouchableOpacity>
-            {props.isSHow && (
-              <View
+              <TouchableOpacity
+                onPress={props.onPressSelectRole}
+                activeOpacity={activeOpacity}
                 style={{
-                  width: normalizeWidth(150),
-                  backgroundColor: AppColors.white,
-                  paddingHorizontal: 10,
-                  borderRadius: normalizeFont(10),
-                  marginTop: normalizeHeight(240),
-                  position: 'absolute',
-                  right: 0,
-                  zIndex: 99999,
+                  paddingHorizontal: normalizeWidth(15),
+                  paddingVertical: normalizeHeight(6),
+                  borderRadius: normalizeFont(32),
                   borderColor: AppColors.borderColor,
                   borderWidth: 0.6,
+                  flexDirection: 'row',
+                  alignItems: 'center',
                 }}>
-                {props.roles.map(item => {
-                  const isSelected =
-                    props.selectedRole &&
-                    props.selectedRole.roleid === item.roleid;
-
-                  return (
-                    <TouchableOpacity
-                      key={item.roleid}
-                      onPress={() => {
-                        props.onSelectRole(item);
-                        // setDropdownVisible(false);
-                      }}
-                      style={{
-                        paddingVertical: 10,
-                      }}>
-                      <CustomText
-                        fontSize={18}
-                        text={capitalizeWords(item.rolename)}
-                        fontType="regular"
-                        color={
-                          isSelected ? AppColors.lightBlueText : AppColors.black
-                        }
-                      />
-                      {isSelected && (
-                        <View
-                          style={{
-                            height: 1,
-                            backgroundColor: AppColors.lightBlueText,
-                            marginTop: 3,
-                          }}
-                        />
-                      )}
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-            )}
-          </View>
-
-          <Image
-            source={require('../../assets/images/subscription/learnImageLogin.png')}
-            style={{
-              alignSelf: 'center',
-              width: normalizeWidth(226),
-              height: normalizeWidth(106),
-              marginTop: normalizeHeight(18),
-            }}
-            resizeMode="contain"
-          />
-          <View style={styles.registerInnerContainer}>
-            <CustomText
-              fontSize={20}
-              text={'Login Your Account '}
-              fontType={'semiBold'}
-              color={AppColors.black}
-            />
-
-            <TextInput
-              style={styles.textInputStyling}
-              value={props.userInfo.email}
-              placeholderTextColor={AppColors.placeholder}
-              keyboardType="email-address"
-              placeholder="Your Email"
-              onChangeText={text => props.onChange('email', text)}
-            />
-            <CustomText
-              fontSize={12}
-              text={props.errors.email}
-              fontType={'light'}
-              style={{
-                width: normalizeWidth(292),
-                color: AppColors.danger,
-                marginTop: normalizeHeight(-3),
-              }}
-            />
-            <View>
-              <TextInput
-                style={styles.textInputStyling}
-                value={props.userInfo.password}
-                placeholderTextColor={AppColors.placeholder}
-                secureTextEntry={props.isShowPassword}
-                placeholder="Password"
-                onChangeText={text => props.onChange('password', text)}
-              />
-              <TouchableOpacity
-                activeOpacity={1}
-                onPress={props.onPressTogglePassword}
-                style={{
-                  position: 'absolute',
-                  right: normalizeWidth(10),
-                  top: normalizeHeight(0),
-                  // paddingVertical: normalizeHeight(10),
-                  paddingTop: normalizeHeight(30),
-                }}>
-                <Feather
-                  name={props.isShowPassword ? 'eye-off' : 'eye'}
+                <CustomText
+                  fontSize={14}
+                  text={
+                    props.selectedRole?.rolename
+                      ? capitalizeWords(props.selectedRole?.rolename)
+                      : ''
+                  }
+                  fontType={'semiBold'}
+                  color={AppColors.lightBlueText}
+                />
+                <Icon
+                  name="arrow-drop-down"
                   size={normalizeFont(20)}
-                  color={AppColors.borderColor}
+                  color={AppColors.lightBlueText}
+                  style={{marginLeft: normalizeWidth(10)}}
                 />
               </TouchableOpacity>
-            </View>
-            <CustomText
-              fontSize={12}
-              text={props.errors.password}
-              fontType={'light'}
-              style={{
-                width: normalizeWidth(292),
-                color: AppColors.danger,
-                marginTop: normalizeHeight(-3),
-              }}
-            />
+              {props.isSHow && (
+                <View
+                  style={{
+                    width: normalizeWidth(150),
+                    backgroundColor: AppColors.white,
+                    paddingHorizontal: 10,
+                    borderRadius: normalizeFont(10),
+                    marginTop: normalizeHeight(240),
+                    position: 'absolute',
+                    right: 0,
+                    zIndex: 99999,
+                    borderColor: AppColors.borderColor,
+                    borderWidth: 0.6,
+                  }}>
+                  {props.roles.map(item => {
+                    const isSelected =
+                      props.selectedRole &&
+                      props.selectedRole.roleid === item.roleid;
 
-            <CustomTouchableOpacity
-              style={{marginTop: normalizeHeight(28.1), borderRadius: 40}}
-              text={'Login'}
-              fontSize={16}
-              textColor={AppColors.white}
-              paddingHorizontal={120}
-              paddingVertical={11}
-              backgroundColor={AppColors.lightBlueText}
-              fontType={'bold'}
-              onPress={props.onPressLogin}
+                    return (
+                      <TouchableOpacity
+                        key={item.roleid}
+                        onPress={() => {
+                          props.onSelectRole(item);
+                          // setDropdownVisible(false);
+                        }}
+                        style={{
+                          paddingVertical: 10,
+                        }}>
+                        <CustomText
+                          fontSize={18}
+                          text={capitalizeWords(item.rolename)}
+                          fontType="regular"
+                          color={
+                            isSelected
+                              ? AppColors.lightBlueText
+                              : AppColors.black
+                          }
+                        />
+                        {isSelected && (
+                          <View
+                            style={{
+                              height: 1,
+                              backgroundColor: AppColors.lightBlueText,
+                              marginTop: 3,
+                            }}
+                          />
+                        )}
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              )}
+            </View>
+
+            <Image
+              source={require('../../assets/images/subscription/learnImageLogin.png')}
+              style={{
+                alignSelf: 'center',
+                width: normalizeWidth(226),
+                height: normalizeWidth(106),
+                marginTop: normalizeHeight(18),
+              }}
+              resizeMode="contain"
             />
-            {/* <Text style={styles.loginText}>
+            <View style={styles.registerInnerContainer}>
+              <CustomText
+                fontSize={20}
+                text={'Login Your Account '}
+                fontType={'semiBold'}
+                color={AppColors.black}
+              />
+
+              <TextInput
+                style={styles.textInputStyling}
+                value={props.userInfo.email}
+                placeholderTextColor={AppColors.placeholder}
+                keyboardType="email-address"
+                placeholder="Your Email"
+                onChangeText={text => props.onChange('email', text)}
+              />
+              <CustomText
+                fontSize={12}
+                text={props.errors.email}
+                fontType={'light'}
+                style={{
+                  width: normalizeWidth(292),
+                  color: AppColors.danger,
+                  marginTop: normalizeHeight(-3),
+                }}
+              />
+              <View>
+                <TextInput
+                  style={styles.textInputStyling}
+                  value={props.userInfo.password}
+                  placeholderTextColor={AppColors.placeholder}
+                  secureTextEntry={props.isShowPassword}
+                  placeholder="Password"
+                  onChangeText={text => props.onChange('password', text)}
+                />
+                <TouchableOpacity
+                  activeOpacity={1}
+                  onPress={props.onPressTogglePassword}
+                  style={{
+                    position: 'absolute',
+                    right: normalizeWidth(10),
+                    top: normalizeHeight(0),
+                    // paddingVertical: normalizeHeight(10),
+                    paddingTop: normalizeHeight(30),
+                  }}>
+                  <Feather
+                    name={props.isShowPassword ? 'eye-off' : 'eye'}
+                    size={normalizeFont(20)}
+                    color={AppColors.borderColor}
+                  />
+                </TouchableOpacity>
+              </View>
+              <CustomText
+                fontSize={12}
+                text={props.errors.password}
+                fontType={'light'}
+                style={{
+                  width: normalizeWidth(292),
+                  color: AppColors.danger,
+                  marginTop: normalizeHeight(-3),
+                }}
+              />
+
+              <CustomTouchableOpacity
+                style={{marginTop: normalizeHeight(28.1), borderRadius: 40}}
+                text={'Login'}
+                fontSize={16}
+                textColor={AppColors.white}
+                paddingHorizontal={120}
+                paddingVertical={11}
+                backgroundColor={AppColors.lightBlueText}
+                fontType={'bold'}
+                onPress={props.onPressLogin}
+              />
+              {/* <Text style={styles.loginText}>
               Trouble logging in?{' '}
               <Text
                 style={[styles.loginText, {color: AppColors.primaryColor}]}
@@ -347,39 +351,40 @@ const Login = (props: IProps) => {
                 Forgot Password!{' '}
               </Text>
             </Text> */}
-            <Text style={styles.loginText}>
-              <Text
-                style={[styles.loginText, {color: AppColors.lightBlueText}]}
-                onPress={props.onPressForget}>
-                Forgot Password!{' '}
-              </Text>
-              <Text style={{color: '#000'}}>or</Text>
+              <Text style={styles.loginText}>
+                <Text
+                  style={[styles.loginText, {color: AppColors.lightBlueText}]}
+                  onPress={props.onPressForget}>
+                  Forgot Password!{' '}
+                </Text>
+                <Text style={{color: '#000'}}>or</Text>
 
-              <Text
-                style={[styles.loginText, {color: AppColors.lightBlueText}]}
-                onPress={props.onPressRegister}>
-                {' '}
-                Register Now
+                <Text
+                  style={[styles.loginText, {color: AppColors.lightBlueText}]}
+                  onPress={props.onPressRegister}>
+                  {' '}
+                  Register Now
+                </Text>
               </Text>
-            </Text>
 
-            <View style={{marginTop: normalizeHeight(16)}}>
-              <RenderLoginMethod onpressGoogle={props.onpressGoogle} />
+              <View style={{marginTop: normalizeHeight(16)}}>
+                <RenderLoginMethod onpressGoogle={props.onpressGoogle} />
+              </View>
             </View>
           </View>
-        </View>
-        {/* Copyright */}
-        <CustomText
-          fontSize={14}
-          text={'© 2025 Go Study. All Rights Reserved'}
-          fontType={'regular'}
-          color="grey"
-          style={{
-            textAlign: 'center',
-            marginBottom: normalizeHeight(10),
-          }}
-        />
-      </ScrollView>
+          {/* Copyright */}
+          <CustomText
+            fontSize={14}
+            text={'© 2025 Go Study. All Rights Reserved'}
+            fontType={'regular'}
+            color="grey"
+            style={{
+              textAlign: 'center',
+              marginBottom: normalizeHeight(10),
+            }}
+          />
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 };
