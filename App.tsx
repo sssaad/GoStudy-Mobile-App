@@ -10,13 +10,13 @@ export default function App() {
     <NavigationContainer
     // ref={navigationRef}
     >
-      <UserProvider>
-        <KeyboardProvider>
+      <KeyboardProvider navigationBarTranslucent={false}>
+        <UserProvider>
           <SafeAreaProvider>
             <StackNavigation />
           </SafeAreaProvider>
-        </KeyboardProvider>
-      </UserProvider>
+        </UserProvider>
+      </KeyboardProvider>
     </NavigationContainer>
   );
 }

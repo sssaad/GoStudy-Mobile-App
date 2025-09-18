@@ -142,11 +142,11 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
 
   return (
     <View style={{flex: 1}}>
-      <StatusBar
+      {/* <StatusBar
         translucent
         backgroundColor="transparent"
         barStyle="light-content"
-      />
+      /> */}
 
       <View style={styles.container}>
         {renderDots()}
@@ -279,8 +279,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    alignItems:"center",
-    textAlign:"center",
-    marginTop:normalizeHeight(7)
+    alignItems: 'center',
+    textAlign: 'center',
+    marginTop: normalizeHeight(7),
   },
 });

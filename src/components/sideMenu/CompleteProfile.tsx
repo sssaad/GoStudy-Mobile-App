@@ -53,7 +53,10 @@ import YoutubePlayer from 'react-native-youtube-iframe';
 import Video from 'react-native-video';
 import * as Progress from 'react-native-progress';
 import LinearGradient from 'react-native-linear-gradient';
-import {heightPercentageToDP} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP,
+  widthPercentageToDP,
+} from 'react-native-responsive-screen';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import SimpleHeader from '../common/SimpleHeader';
 import {ProfileSubjectPopUp} from '../common/popups/ProfileSubjectPopUp';
@@ -303,7 +306,11 @@ interface IRenderavailabiltyGroupCommon {
 }
 const PersonalDetailsSection = memo((props: IPersonalDetails) => {
   return (
-    <View style={styles.innerContainer}>
+    <View
+      style={{
+        ...styles.innerContainer,
+        width: props.userInfo?.roleid === 2 ? '95%' : widthPercentageToDP(90),
+      }}>
       <View style={styles.detailsView}>
         <View style={styles.userImageShadowView}>
           <TouchableOpacity
@@ -778,7 +785,11 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
   };
 
   return (
-    <View style={styles.innerContainer}>
+    <View
+      style={{
+        ...styles.innerContainer,
+        width: props.userInfo?.roleid === 2 ? '95%' : widthPercentageToDP(90),
+      }}>
       <View style={styles.detailsView}>
         <View style={styles.userInformationView}>
           <CustomText
@@ -3670,394 +3681,381 @@ const PaymentSectionRender = memo((props: IPaymentDetsila) => {
 
 const CompleteProfile = (props: IProps) => {
   return (
-    <KeyboardAvoidingView
-      style={{
-        flex: 1,
-      }}
-      behavior="height">
-      <View style={styles.container}>
-        <Loader loading={props.loading} isnotTransparent />
-        <SimpleHeader title={'Profile'} onPressBack={props.onPressBack} />
-        <ImagePickerPopup
-          isImagePickerPopupVisible={props.isImagePickerPopupVisible}
-          onChangeImagePressed={props.onChangeImagePressed}
-          onImagePickerPopupClose={props.onImagePickerPopupClose}
-        />
-        <CustomDropdown<INationnality>
-          isVisible={props.isShowDropDown === 'nationality'}
-          data={props.nationalities}
-          labelKey="nationality"
-          selectedItem={{
-            id: props.peronalDetails?.nationalityid?.toString() ?? '',
-            nationality: props.peronalDetails?.nationality ?? '',
-          }}
-          onSelect={props.handleSelectDropDownItem}
-          placeholder=""
-          onhideDropDown={props.onhideDropDown}
-        />
-        <CustomDropdown<ILanguage>
-          isVisible={props.isShowDropDown === 'language'}
-          data={props.languages}
-          labelKey="language"
-          selectedItem={{
-            id: props.peronalDetails?.languageid?.toString() ?? '',
-            language: props.peronalDetails?.language ?? '',
-          }}
-          onSelect={props.handleSelectDropDownItem}
-          placeholder=""
-          onhideDropDown={props.onhideDropDown}
-        />
-        <CustomDropdown<ILevel>
-          isVisible={props.isShowDropDown === 'level'}
-          data={props.levels}
-          labelKey="level"
-          selectedItem={{
-            id: props.peronalDetails?.levelid?.toString() ?? '',
-            level: props.peronalDetails?.level ?? '',
-          }}
-          onSelect={props.handleSelectDropDownItem}
-          placeholder=""
-          onhideDropDown={props.onhideDropDown}
-        />
+    <View style={styles.container}>
+      <Loader loading={props.loading} isnotTransparent />
+      <SimpleHeader title={'Profile'} onPressBack={props.onPressBack} />
+      <ImagePickerPopup
+        isImagePickerPopupVisible={props.isImagePickerPopupVisible}
+        onChangeImagePressed={props.onChangeImagePressed}
+        onImagePickerPopupClose={props.onImagePickerPopupClose}
+      />
+      <CustomDropdown<INationnality>
+        isVisible={props.isShowDropDown === 'nationality'}
+        data={props.nationalities}
+        labelKey="nationality"
+        selectedItem={{
+          id: props.peronalDetails?.nationalityid?.toString() ?? '',
+          nationality: props.peronalDetails?.nationality ?? '',
+        }}
+        onSelect={props.handleSelectDropDownItem}
+        placeholder=""
+        onhideDropDown={props.onhideDropDown}
+      />
+      <CustomDropdown<ILanguage>
+        isVisible={props.isShowDropDown === 'language'}
+        data={props.languages}
+        labelKey="language"
+        selectedItem={{
+          id: props.peronalDetails?.languageid?.toString() ?? '',
+          language: props.peronalDetails?.language ?? '',
+        }}
+        onSelect={props.handleSelectDropDownItem}
+        placeholder=""
+        onhideDropDown={props.onhideDropDown}
+      />
+      <CustomDropdown<ILevel>
+        isVisible={props.isShowDropDown === 'level'}
+        data={props.levels}
+        labelKey="level"
+        selectedItem={{
+          id: props.peronalDetails?.levelid?.toString() ?? '',
+          level: props.peronalDetails?.level ?? '',
+        }}
+        onSelect={props.handleSelectDropDownItem}
+        placeholder=""
+        onhideDropDown={props.onhideDropDown}
+      />
 
-        <CustomDropdown<{id: string; gender: string}>
-          isVisible={props.isShowDropDown === 'gender'}
-          data={[
-            {id: '1', gender: 'Male'},
-            {id: '2', gender: 'Female'},
-          ]}
-          labelKey="gender"
-          selectedItem={{
-            id: props.peronalDetails?.gender === 'Male' ? '1' : '2',
-            gender: props.peronalDetails?.gender ?? '',
-          }}
-          onSelect={props.handleSelectDropDownItem}
-          placeholder=""
-          onhideDropDown={props.onhideDropDown}
-        />
-        <CustomDropdown<IDegreeType>
-          isVisible={props.isShowDegreeDropDown}
-          data={props.deegreTypelist}
-          labelKey="title"
-          selectedItem={props.selectedDegreeType}
-          onSelect={props.onSelectDegreetype}
-          placeholder=""
-          onhideDropDown={props.onhideDegreeDropDown}
-        />
-        <CustomDropdown<ICertificationType>
-          isVisible={props.isShowCertificationDropDown}
-          data={props.certificationtypelist}
-          labelKey="title"
-          selectedItem={props.selectedCertificationType}
-          onSelect={props.onSelectCertificationtype}
-          placeholder=""
-          onhideDropDown={props.onhideCertificationDropDown}
-        />
-        <ProfileSubjectPopUp<IsubjectProfile>
-          isVisible={props.isShowTeacherDropDown}
-          data={props.filteredTeacherSubjects}
-          labelKey="subjectname"
-          selectedItem={props.selectedSubject}
-          onSelectSubject={props.onSelectSubject}
-          placeholder=""
-          onhideDropDown={props.onhideCertificationDropDown}
-        />
-        <CustomDropdown<{id: number; day: string}>
-          isVisible={props.isShowSingleSlotsPopUp}
-          data={props.WeekDaysList}
-          labelKey="day"
-          selectedItem={props.singleSelectedWeekDay}
-          onSelect={props.onSelectSingleWeekDay}
-          placeholder=""
-          onhideDropDown={props.onhideSingleWeekDayPopUp}
-        />
+      <CustomDropdown<{id: string; gender: string}>
+        isVisible={props.isShowDropDown === 'gender'}
+        data={[
+          {id: '1', gender: 'Male'},
+          {id: '2', gender: 'Female'},
+        ]}
+        labelKey="gender"
+        selectedItem={{
+          id: props.peronalDetails?.gender === 'Male' ? '1' : '2',
+          gender: props.peronalDetails?.gender ?? '',
+        }}
+        onSelect={props.handleSelectDropDownItem}
+        placeholder=""
+        onhideDropDown={props.onhideDropDown}
+      />
+      <CustomDropdown<IDegreeType>
+        isVisible={props.isShowDegreeDropDown}
+        data={props.deegreTypelist}
+        labelKey="title"
+        selectedItem={props.selectedDegreeType}
+        onSelect={props.onSelectDegreetype}
+        placeholder=""
+        onhideDropDown={props.onhideDegreeDropDown}
+      />
+      <CustomDropdown<ICertificationType>
+        isVisible={props.isShowCertificationDropDown}
+        data={props.certificationtypelist}
+        labelKey="title"
+        selectedItem={props.selectedCertificationType}
+        onSelect={props.onSelectCertificationtype}
+        placeholder=""
+        onhideDropDown={props.onhideCertificationDropDown}
+      />
+      <ProfileSubjectPopUp<IsubjectProfile>
+        isVisible={props.isShowTeacherDropDown}
+        data={props.filteredTeacherSubjects}
+        labelKey="subjectname"
+        selectedItem={props.selectedSubject}
+        onSelectSubject={props.onSelectSubject}
+        placeholder=""
+        onhideDropDown={props.onhideCertificationDropDown}
+      />
+      <CustomDropdown<{id: number; day: string}>
+        isVisible={props.isShowSingleSlotsPopUp}
+        data={props.WeekDaysList}
+        labelKey="day"
+        selectedItem={props.singleSelectedWeekDay}
+        onSelect={props.onSelectSingleWeekDay}
+        placeholder=""
+        onhideDropDown={props.onhideSingleWeekDayPopUp}
+      />
 
-        <CustomDropdown<{id: number; day: string}>
-          isVisible={props.isShowGroupSlotsPopUp}
-          data={props.WeekDaysList}
-          labelKey="day"
-          selectedItem={props.groupSelectedWeekDay}
-          onSelect={props.onSelectGroupWeekDay}
-          placeholder=""
-          onhideDropDown={props.onhideGroupWeekDayPopUp}
-        />
-        <CustomDropdown<ITimeZone>
-          isVisible={props.isShowTimeZonePopUp}
-          data={props.timeZonelist}
-          labelKey="timezone"
-          selectedItem={props.selectedTmeZone}
-          onSelect={props.handleSelectTimeDropDown}
-          placeholder=""
-          onhideDropDown={props.onPressHidetimeZonepopup}
-        />
+      <CustomDropdown<{id: number; day: string}>
+        isVisible={props.isShowGroupSlotsPopUp}
+        data={props.WeekDaysList}
+        labelKey="day"
+        selectedItem={props.groupSelectedWeekDay}
+        onSelect={props.onSelectGroupWeekDay}
+        placeholder=""
+        onhideDropDown={props.onhideGroupWeekDayPopUp}
+      />
+      <CustomDropdown<ITimeZone>
+        isVisible={props.isShowTimeZonePopUp}
+        data={props.timeZonelist}
+        labelKey="timezone"
+        selectedItem={props.selectedTmeZone}
+        onSelect={props.handleSelectTimeDropDown}
+        placeholder=""
+        onhideDropDown={props.onPressHidetimeZonepopup}
+      />
 
-        <ScrollView>
-          {props.screenShownumber === 1 ? (
-            <PersonalDetailsSection
-              peronalDetails={props.peronalDetails}
-              showCalender={props.showCalender}
-              userInfo={props.userInfo}
-              isImagePickerPopupVisible={props.isImagePickerPopupVisible}
-              onChangeImagePressed={props.onChangeImagePressed}
-              onImagePickerOpen={props.onImagePickerOpen}
-              onImagePickerPopupClose={props.onImagePickerPopupClose}
-              userProfile={props.userProfile}
-              onpressDropDown={props.onpressDropDown}
-              handleSelectDropDownItem={props.handleSelectDropDownItem}
-              onhideDropDown={props.onhideDropDown}
-              onPressDate={props.onPressDate}
-              onChangeDate={props.onChangeDate}
-              onchangeText={props.onchangeText}
-              openGalleryForPasspoertId={props.openGalleryForPasspoertId}
-              openGalleryForDrviningLicense={
-                props.openGalleryForDrviningLicense
-              }
-            />
-          ) : props.screenShownumber === 2 ? (
-            <SubPersonalDetailsSection
-              peronalDetails={props.peronalDetails}
-              showCalender={props.showCalender}
-              userInfo={props.userInfo}
-              isImagePickerPopupVisible={props.isImagePickerPopupVisible}
-              onChangeImagePressed={props.onChangeImagePressed}
-              onImagePickerOpen={props.onImagePickerOpen}
-              onImagePickerPopupClose={props.onImagePickerPopupClose}
-              userProfile={props.userProfile}
-              onpressDropDown={props.onpressDropDown}
-              handleSelectDropDownItem={props.handleSelectDropDownItem}
-              onhideDropDown={props.onhideDropDown}
-              onPressDate={props.onPressDate}
-              onChangeDate={props.onChangeDate}
-              onchangeText={props.onchangeText}
-              openGalleryForPasspoertId={props.openGalleryForPasspoertId}
-              openGalleryForDrviningLicense={
-                props.openGalleryForDrviningLicense
-              }
-            />
-          ) : (
-            <>
-              {props.screenShownumber === 3 && (
-                <EducationalDetails
-                  userInfo={props.userInfo}
-                  educationalDetails={props.educationalDetails}
-                  showStartDateCalender={props.showStartDateCalender}
-                  showendDateCalender={props.showendDateCalender}
-                  endDtaeIndex={props.endDtaeIndex}
-                  startDateIndex={props.startDateIndex}
-                  onChangeEducation={props.onChangeEducation}
-                  onshowDegreeDetailDropDown={props.onshowDegreeDetailDropDown}
-                  onPresDegreeEndDate={props.onPresDegreeEndDate}
-                  onPresDegreestartDate={props.onPresDegreestartDate}
-                  onChangeDegreeEndDate={props.onChangeDegreeEndDate}
-                  onChangeDegreeStartDate={props.onChangeDegreeStartDate}
-                  onAddanother={props.onAddanother}
-                  openGalleryForEducation={props.openGalleryForEducation}
-                />
-              )}
-              {props.userInfo?.roleid === 2 && props.screenShownumber === 2 ? (
-                <></>
-              ) : // <CerificationsDetails
-              //   certificationlist={props.certificationlist}
-              //   showStartDateCertificationCalender={
-              //     props.showStartDateCertificationCalender
-              //   }
-              //   showendDateCertificationCalender={
-              //     props.showendDateCertificationCalender
-              //   }
-              //   endDateCertificationIndex={props.endDateCertificationIndex}
-              //   startDateCertificationIndex={props.startDateCertificationIndex}
-              //   onAddanotherCertification={props.onAddanotherCertification}
-              //   onChangeCertification={props.onChangeCertification}
-              //   onshowcertificationDropDown={props.onshowcertificationDropDown}
-              //   onPresCertificationtartDate={props.onPresCertificationtartDate}
-              //   onPresCertificationEndDate={props.onPresCertificationEndDate}
-              //   onChangecertificationStartDate={
-              //     props.onChangecertificationStartDate
-              //   }
-              //   onChangeCertificationEndDate={props.onChangeCertificationEndDate}
-              // />
-              props.userInfo?.roleid === 2 && props.screenShownumber === 4 ? (
-                <TeachingProfile
-                  teachingProfilelist={props.teachingProfilelist}
-                  subjects={props.subjects}
-                  selectedSubject={props.selectedSubject}
-                  onchangeTeacherProfileInputs={
-                    props.onchangeTeacherProfileInputs
-                  }
-                  onshowSubjectDropDown={props.onshowSubjectDropDown}
-                  onRemoveSubject={props.onRemoveSubject}
-                />
-              ) : props.userInfo?.roleid === 2 &&
-                props.screenShownumber === 5 ? (
-                <VideoProfile
-                  videoInfoList={props.videoInfoList}
-                  onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
-                  openGallery={props.openGallery}
-                  onpressDeleteThumbnail={props.onpressDeleteThumbnail}
-                />
-              ) : props.userInfo?.roleid === 2 &&
-                props.screenShownumber === 6 ? (
-                <Availabilitysection
-                  availabiityList={props.availabiityList}
-                  selectedTmeZone={props.selectedTmeZone}
-                  isShowEndtimeSingle={props.isShowEndtimeSingle}
-                  isShowStarttimeSingle={props.isShowStarttimeSingle}
-                  endtimecurrentindexSingle={props.endtimecurrentindexSingle}
-                  starttimecurrentindexSingle={
-                    props.starttimecurrentindexSingle
-                  }
-                  endtimecurrentindexGroup={props.endtimecurrentindexGroup}
-                  isShowEndtimeGroup={props.isShowEndtimeGroup}
-                  isShowStarttimeGroup={props.isShowStarttimeGroup}
-                  starttimecurrentindexGroup={props.starttimecurrentindexGroup}
-                  onPressShowtimeZonepopup={props.onPressShowtimeZonepopup}
-                  onPressEndTimeSingle={props.onPressEndTimeSingle}
-                  onPressStartTimeSingle={props.onPressStartTimeSingle}
-                  onSelectEndTimeSingle={props.onSelectEndTimeSingle}
-                  onSelectStartTimeSingle={props.onSelectStartTimeSingle}
-                  onPressEndTimeGroup={props.onPressEndTimeGroup}
-                  onPressStartTimeGroup={props.onPressStartTimeGroup}
-                  onSelectEndTimeGroup={props.onSelectEndTimeGroup}
-                  onSelectStartTimeGroup={props.onSelectStartTimeGroup}
-                  onDeleteGroupSlot={props.onDeleteGroupSlot}
-                  onDeleteSingleSlot={props.onDeleteSingleSlot}
-                  onPressAddAnotherGroup={props.onPressAddAnotherGroup}
-                  onPressAddAnotherSingle={props.onPressAddAnotherSingle}
-                  isShowSingleSlotsPopUp={props.isShowSingleSlotsPopUp}
-                  singleSelectedWeekDay={props.singleSelectedWeekDay}
-                  onPressSHowSlotsSingle={props.onPressSHowSlotsSingle}
-                  onPressAddSlotSingle={props.onPressAddSlotSingle}
-                  groupSelectedWeekDay={props.groupSelectedWeekDay}
-                  onPressAddSlotGroup={props.onPressAddSlotGroup}
-                  onPressSHowSlotsGroup={props.onPressSHowSlotsGroup}
-                />
-              ) : props.userInfo?.roleid === 2 &&
-                props.screenShownumber === 7 ? (
-                // <PaymentSectionRender/>
-                <View
-                  style={{
-                    ...styles.innerContainer,
-                    width: normalizeWidth(440),
-                    paddingHorizontal: normalizeWidth(15),
-                  }}>
-                  {props.paymentDetails ? (
-                    <PaymentSectionRender
-                      paymentDetails={props.paymentDetails}
-                      onchangePaymentDetails={props.onchangePaymentDetails}
-                    />
-                  ) : null}
-                </View>
-              ) : null}
-            </>
-          )}
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: normalizeHeight(10),
+        }}>
+        {props.screenShownumber === 1 ? (
+          <PersonalDetailsSection
+            peronalDetails={props.peronalDetails}
+            showCalender={props.showCalender}
+            userInfo={props.userInfo}
+            isImagePickerPopupVisible={props.isImagePickerPopupVisible}
+            onChangeImagePressed={props.onChangeImagePressed}
+            onImagePickerOpen={props.onImagePickerOpen}
+            onImagePickerPopupClose={props.onImagePickerPopupClose}
+            userProfile={props.userProfile}
+            onpressDropDown={props.onpressDropDown}
+            handleSelectDropDownItem={props.handleSelectDropDownItem}
+            onhideDropDown={props.onhideDropDown}
+            onPressDate={props.onPressDate}
+            onChangeDate={props.onChangeDate}
+            onchangeText={props.onchangeText}
+            openGalleryForPasspoertId={props.openGalleryForPasspoertId}
+            openGalleryForDrviningLicense={props.openGalleryForDrviningLicense}
+          />
+        ) : props.screenShownumber === 2 ? (
+          <SubPersonalDetailsSection
+            peronalDetails={props.peronalDetails}
+            showCalender={props.showCalender}
+            userInfo={props.userInfo}
+            isImagePickerPopupVisible={props.isImagePickerPopupVisible}
+            onChangeImagePressed={props.onChangeImagePressed}
+            onImagePickerOpen={props.onImagePickerOpen}
+            onImagePickerPopupClose={props.onImagePickerPopupClose}
+            userProfile={props.userProfile}
+            onpressDropDown={props.onpressDropDown}
+            handleSelectDropDownItem={props.handleSelectDropDownItem}
+            onhideDropDown={props.onhideDropDown}
+            onPressDate={props.onPressDate}
+            onChangeDate={props.onChangeDate}
+            onchangeText={props.onchangeText}
+            openGalleryForPasspoertId={props.openGalleryForPasspoertId}
+            openGalleryForDrviningLicense={props.openGalleryForDrviningLicense}
+          />
+        ) : (
+          <>
+            {props.screenShownumber === 3 && (
+              <EducationalDetails
+                userInfo={props.userInfo}
+                educationalDetails={props.educationalDetails}
+                showStartDateCalender={props.showStartDateCalender}
+                showendDateCalender={props.showendDateCalender}
+                endDtaeIndex={props.endDtaeIndex}
+                startDateIndex={props.startDateIndex}
+                onChangeEducation={props.onChangeEducation}
+                onshowDegreeDetailDropDown={props.onshowDegreeDetailDropDown}
+                onPresDegreeEndDate={props.onPresDegreeEndDate}
+                onPresDegreestartDate={props.onPresDegreestartDate}
+                onChangeDegreeEndDate={props.onChangeDegreeEndDate}
+                onChangeDegreeStartDate={props.onChangeDegreeStartDate}
+                onAddanother={props.onAddanother}
+                openGalleryForEducation={props.openGalleryForEducation}
+              />
+            )}
+            {props.userInfo?.roleid === 2 && props.screenShownumber === 2 ? (
+              <></>
+            ) : // <CerificationsDetails
+            //   certificationlist={props.certificationlist}
+            //   showStartDateCertificationCalender={
+            //     props.showStartDateCertificationCalender
+            //   }
+            //   showendDateCertificationCalender={
+            //     props.showendDateCertificationCalender
+            //   }
+            //   endDateCertificationIndex={props.endDateCertificationIndex}
+            //   startDateCertificationIndex={props.startDateCertificationIndex}
+            //   onAddanotherCertification={props.onAddanotherCertification}
+            //   onChangeCertification={props.onChangeCertification}
+            //   onshowcertificationDropDown={props.onshowcertificationDropDown}
+            //   onPresCertificationtartDate={props.onPresCertificationtartDate}
+            //   onPresCertificationEndDate={props.onPresCertificationEndDate}
+            //   onChangecertificationStartDate={
+            //     props.onChangecertificationStartDate
+            //   }
+            //   onChangeCertificationEndDate={props.onChangeCertificationEndDate}
+            // />
+            props.userInfo?.roleid === 2 && props.screenShownumber === 4 ? (
+              <TeachingProfile
+                teachingProfilelist={props.teachingProfilelist}
+                subjects={props.subjects}
+                selectedSubject={props.selectedSubject}
+                onchangeTeacherProfileInputs={
+                  props.onchangeTeacherProfileInputs
+                }
+                onshowSubjectDropDown={props.onshowSubjectDropDown}
+                onRemoveSubject={props.onRemoveSubject}
+              />
+            ) : props.userInfo?.roleid === 2 && props.screenShownumber === 5 ? (
+              <VideoProfile
+                videoInfoList={props.videoInfoList}
+                onchangeVideoProfileInputs={props.onchangeVideoProfileInputs}
+                openGallery={props.openGallery}
+                onpressDeleteThumbnail={props.onpressDeleteThumbnail}
+              />
+            ) : props.userInfo?.roleid === 2 && props.screenShownumber === 6 ? (
+              <Availabilitysection
+                availabiityList={props.availabiityList}
+                selectedTmeZone={props.selectedTmeZone}
+                isShowEndtimeSingle={props.isShowEndtimeSingle}
+                isShowStarttimeSingle={props.isShowStarttimeSingle}
+                endtimecurrentindexSingle={props.endtimecurrentindexSingle}
+                starttimecurrentindexSingle={props.starttimecurrentindexSingle}
+                endtimecurrentindexGroup={props.endtimecurrentindexGroup}
+                isShowEndtimeGroup={props.isShowEndtimeGroup}
+                isShowStarttimeGroup={props.isShowStarttimeGroup}
+                starttimecurrentindexGroup={props.starttimecurrentindexGroup}
+                onPressShowtimeZonepopup={props.onPressShowtimeZonepopup}
+                onPressEndTimeSingle={props.onPressEndTimeSingle}
+                onPressStartTimeSingle={props.onPressStartTimeSingle}
+                onSelectEndTimeSingle={props.onSelectEndTimeSingle}
+                onSelectStartTimeSingle={props.onSelectStartTimeSingle}
+                onPressEndTimeGroup={props.onPressEndTimeGroup}
+                onPressStartTimeGroup={props.onPressStartTimeGroup}
+                onSelectEndTimeGroup={props.onSelectEndTimeGroup}
+                onSelectStartTimeGroup={props.onSelectStartTimeGroup}
+                onDeleteGroupSlot={props.onDeleteGroupSlot}
+                onDeleteSingleSlot={props.onDeleteSingleSlot}
+                onPressAddAnotherGroup={props.onPressAddAnotherGroup}
+                onPressAddAnotherSingle={props.onPressAddAnotherSingle}
+                isShowSingleSlotsPopUp={props.isShowSingleSlotsPopUp}
+                singleSelectedWeekDay={props.singleSelectedWeekDay}
+                onPressSHowSlotsSingle={props.onPressSHowSlotsSingle}
+                onPressAddSlotSingle={props.onPressAddSlotSingle}
+                groupSelectedWeekDay={props.groupSelectedWeekDay}
+                onPressAddSlotGroup={props.onPressAddSlotGroup}
+                onPressSHowSlotsGroup={props.onPressSHowSlotsGroup}
+              />
+            ) : props.userInfo?.roleid === 2 && props.screenShownumber === 7 ? (
+              // <PaymentSectionRender/>
+              <View
+                style={{
+                  ...styles.innerContainer,
+                  width: normalizeWidth(440),
+                  paddingHorizontal: normalizeWidth(15),
+                }}>
+                {props.paymentDetails ? (
+                  <PaymentSectionRender
+                    paymentDetails={props.paymentDetails}
+                    onchangePaymentDetails={props.onchangePaymentDetails}
+                  />
+                ) : null}
+              </View>
+            ) : null}
+          </>
+        )}
+        <View
+          style={{
+            width: '100%',
+            position: 'absolute',
+            bottom: normalizeHeight(0),
+            backgroundColor: AppColors.white,
+            paddingBottom: normalizeHeight(15),
+          }}>
           <View
             style={{
               width: '100%',
-              position: 'absolute',
-              bottom: normalizeHeight(0),
-              backgroundColor: AppColors.white,
-              paddingBottom: normalizeHeight(15),
+              alignItems: 'center',
             }}>
-            <View
+            <Progress.Bar
+              progress={props.progress / 100}
+              width={heightPercentageToDP(100)}
+              unfilledColor="#2399F3"
+              color="#062E52"
+              height={normalizeHeight(5)}
+              borderWidth={0}
+            />
+          </View>
+          <View
+            style={{
+              width: '100%',
+              backgroundColor: AppColors.parentbg,
+              paddingTop: normalizeHeight(10),
+              alignItems: 'center',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}>
+            <LinearGradient
+              colors={[AppColors.blueText, AppColors.blueText]}
+              locations={[0, 0.5, 0.5, 1]}
+              start={{x: 0, y: 0}} // left
+              end={{x: 1, y: 0}}
               style={{
-                width: '100%',
+                // width: '90%',
                 alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: AppColors.lightBlueText,
+                borderRadius: 100,
+                marginRight: normalizeWidth(25),
+                marginLeft: normalizeWidth(15),
               }}>
-              <Progress.Bar
-                progress={props.progress / 100}
-                width={heightPercentageToDP(100)}
-                unfilledColor="#2399F3"
-                color="#062E52"
-                height={normalizeHeight(5)}
-                borderWidth={0}
-              />
-            </View>
-            <View
+              <TouchableOpacity
+                onPress={props.onPressBack}
+                activeOpacity={activeOpacity}
+                style={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingVertical: normalizeHeight(12),
+                  borderRadius: 100,
+                  paddingHorizontal: normalizeWidth(30),
+                }}>
+                <CustomText
+                  fontSize={15}
+                  fontType="medium"
+                  text={
+                    props.userInfo?.roleid === 2 && props.screenShownumber === 7
+                      ? 'Cancel'
+                      : 'Back'
+                  }
+                  color={AppColors.white}
+                />
+              </TouchableOpacity>
+            </LinearGradient>
+            <LinearGradient
+              colors={[AppColors.blueText, AppColors.blueText]}
+              locations={[0, 0.5, 0.5, 1]}
+              start={{x: 0, y: 0}} // left
+              end={{x: 1, y: 0}}
               style={{
-                width: '100%',
-                backgroundColor: AppColors.parentbg,
-                paddingTop: normalizeHeight(10),
                 alignItems: 'center',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
+                justifyContent: 'center',
+                borderRadius: 100,
+                marginRight: normalizeWidth(15),
               }}>
-              <LinearGradient
-                colors={[AppColors.blueText, AppColors.blueText]}
-                locations={[0, 0.5, 0.5, 1]}
-                start={{x: 0, y: 0}} // left
-                end={{x: 1, y: 0}}
+              <TouchableOpacity
+                onPress={props.onpressSave}
+                activeOpacity={activeOpacity}
                 style={{
                   // width: '90%',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  backgroundColor: AppColors.lightBlueText,
+                  paddingVertical: normalizeHeight(12),
                   borderRadius: 100,
-                  marginRight: normalizeWidth(25),
-                  marginLeft: normalizeWidth(15),
+                  paddingHorizontal: normalizeWidth(30),
                 }}>
-                <TouchableOpacity
-                  onPress={props.onPressBack}
-                  activeOpacity={activeOpacity}
-                  style={{
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingVertical: normalizeHeight(12),
-                    borderRadius: 100,
-                    paddingHorizontal: normalizeWidth(30),
-                  }}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={
-                      props.userInfo?.roleid === 2 &&
-                      props.screenShownumber === 7
-                        ? 'Cancel'
-                        : 'Back'
-                    }
-                    color={AppColors.white}
-                  />
-                </TouchableOpacity>
-              </LinearGradient>
-              <LinearGradient
-                colors={[AppColors.blueText, AppColors.blueText]}
-                locations={[0, 0.5, 0.5, 1]}
-                start={{x: 0, y: 0}} // left
-                end={{x: 1, y: 0}}
-                style={{
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: 100,
-                  marginRight: normalizeWidth(15),
-                }}>
-                <TouchableOpacity
-                  onPress={props.onpressSave}
-                  activeOpacity={activeOpacity}
-                  style={{
-                    // width: '90%',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingVertical: normalizeHeight(12),
-                    borderRadius: 100,
-                    paddingHorizontal: normalizeWidth(30),
-                  }}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={
-                      props.userInfo?.roleid === 2 &&
-                      props.screenShownumber === 7
-                        ? 'Submit'
-                        : props.buttonText
-                    }
-                    color={AppColors.white}
-                  />
-                </TouchableOpacity>
-              </LinearGradient>
-            </View>
+                <CustomText
+                  fontSize={15}
+                  fontType="medium"
+                  text={
+                    props.userInfo?.roleid === 2 && props.screenShownumber === 7
+                      ? 'Submit'
+                      : props.buttonText
+                  }
+                  color={AppColors.white}
+                />
+              </TouchableOpacity>
+            </LinearGradient>
           </View>
-        </ScrollView>
-      </View>
-    </KeyboardAvoidingView>
+        </View>
+      </ScrollView>
+    </View>
   );
 };
 
