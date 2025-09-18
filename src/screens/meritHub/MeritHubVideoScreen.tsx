@@ -81,8 +81,10 @@ const MeritHubVideoScreen = ({
   >('');
   useEffect(() => {
     setVideoUrl(item.session_link);
-    getPerformnace();
-    getassignment();
+    if (userInfo?.roleid === 2) {
+      getPerformnace();
+      getassignment();
+    }
     return () => {
       checkShowpopUp = false;
       assignmentId = -1;
@@ -109,20 +111,20 @@ const MeritHubVideoScreen = ({
       const response = await getPerformanceService(data);
       console.log('Reoosne of  performanxce::', response);
       if (response.statusCode === 200) {
-        let item = response.data[0];
-        setTeacherFormList(prev => ({
-          ...prev,
-          behaviour: item.behaviour,
-          engagement: item.engagement,
-          final_class_grade: item.final_class_grade,
-          punctuality: item.punctuality,
-          teacher_feedback: item.teacher_feedback,
-          understanding: item.understanding,
-        }));
+        if (response.data && response.data?.length > 0) {
+          let item = response.data[0];
+          setTeacherFormList(prev => ({
+            ...prev,
+            behaviour: item.behaviour,
+            engagement: item.engagement,
+            final_class_grade: item.final_class_grade,
+            punctuality: item.punctuality,
+            teacher_feedback: item.teacher_feedback,
+            understanding: item.understanding,
+          }));
+        }
       }
     } catch (error) {
-      showToast(AppMessages.wentWrong);
-
       console.log('Error arises on getting performance');
     }
   };
@@ -133,22 +135,22 @@ const MeritHubVideoScreen = ({
         conditions: [{session_id: item.bookingid}],
       };
       const response = await getAssignmentService(data);
-      console.log('Reoosne of  performanxce::', response);
+      console.log('Reoosne of  assignment::', response);
       if (response.statusCode === 200) {
-        assignmentId = Number(response.data[0].id);
-        let item = response.data[0];
-        setAssignment(prev => ({
-          ...prev,
-          assignmentpath: item.assignmentpath,
-          description: item.description,
-          duedate: item.duedate,
-          title: item.title,
-        }));
+        if (response.data && response.data.length > 0) {
+          assignmentId = Number(response.data[0].id);
+          let item = response.data[0];
+          setAssignment(prev => ({
+            ...prev,
+            assignmentpath: item.assignmentpath,
+            description: item.description,
+            duedate: item.duedate,
+            title: item.title,
+          }));
+        }
       }
     } catch (error) {
-      showToast(AppMessages.wentWrong);
-
-      console.log('Error arises on getting languages');
+      console.log('Error arises on getting assignment');
     }
   };
 
