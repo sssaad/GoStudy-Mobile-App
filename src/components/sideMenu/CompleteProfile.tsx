@@ -1504,7 +1504,7 @@ const RenderEducationDEtails = memo(
           fontType="medium"
           text={
             props.userInfo?.roleid === 3
-              ? 'What school are You Studying in ?'
+              ? 'What school are you Studying in?'
               : 'University'
           }
           color={AppColors.mainHeading}
@@ -1578,7 +1578,7 @@ const RenderEducationDEtails = memo(
           fontSize={15}
           fontType="medium"
           text={
-            props.userInfo?.roleid === 3 ? 'What Class are You in ?' : 'Degree'
+            props.userInfo?.roleid === 3 ? 'What Class are you in?' : 'Degree'
           }
           color={AppColors.mainHeading}
           style={{
@@ -1618,7 +1618,7 @@ const RenderEducationDEtails = memo(
         <CustomText
           fontSize={15}
           fontType="medium"
-          text={props.userInfo?.roleid === 3 ? 'Curricullum' : 'Specialization'}
+          text={props.userInfo?.roleid === 3 ? 'Curriculum' : 'Specialization'}
           color={AppColors.mainHeading}
           style={{
             marginBottom: normalizeHeight(7),
@@ -1639,7 +1639,7 @@ const RenderEducationDEtails = memo(
             ]}
             maxLength={25}
             placeholder={
-              props.userInfo?.roleid === 3 ? 'Curricullum' : 'Specialization'
+              props.userInfo?.roleid === 3 ? 'Curriculum' : 'Specialization'
             }
             placeholderTextColor={AppColors.placeholderColor}
             value={item.specialization}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import {
   View,
   Text,
@@ -22,6 +22,7 @@ import CustomTextInput from '../common/reuseable/CustomTextInput';
 import {IUserProfileData} from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
+import LinearGradient from 'react-native-linear-gradient';
 interface IProps {
   userInfo: IUser | null;
   loading: boolean;
@@ -31,15 +32,101 @@ interface IProps {
   userProfile: IUserProfileData | null;
   onPressButton: () => void;
   onPressBack: () => void;
+  onPressBookTeacher: () => void;
+  onPressSideMenu: () => void;
+  onPressNotification: () => void;
 }
+const Header = memo(
+  ({
+    userInfo,
+    onPressBookTeacher,
+    onPressSideMenu,
+    onPressNotification,
+  }: {
+    userInfo: IUser | null;
+    onPressBookTeacher: () => void;
+    onPressSideMenu: () => void;
+    onPressNotification: () => void;
+  }) => (
+    <LinearGradient
+      // colors={['#062E52', '#062E52', '#2399F3', '#2399F3']}
+      colors={['#2399F3', '#062E52']}
+      locations={[0, 0.5, 0.5, 1]}
+      start={{x: 0, y: 0}} // left
+      end={{x: 1, y: 0}}
+      style={styles.headerConatiner}>
+      <View style={styles.iconConatiner}>
+        <TouchableOpacity
+          activeOpacity={activeOpacity}
+          onPress={onPressSideMenu}>
+          <Image
+            source={require('../../assets/images/home/navigationIcon.webp')}
+            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+            resizeMode="contain"
+            tintColor={AppColors.white}
+          />
+        </TouchableOpacity>
+        <CustomText
+          fontSize={20}
+          text={'Dashboard'}
+          fontType={'medium'}
+           style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
+                        justifyContent: 'center', }}
+          color={AppColors.white}
+        />
+      </View>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        {userInfo?.roleid !== 2 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressBookTeacher}
+            style={{
+              width: normalizeWidth(110),
+              height: normalizeHeight(35),
+              // backgroundColor: AppColors.darkYellow,
+              backgroundColor: AppColors.lightBlueText,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: normalizeFont(7),
+              marginRight: normalizeWidth(10),
+            }}>
+            <CustomText
+              fontSize={12}
+              fontType="medium"
+              text={'Book a Teacher'}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
+        )}
+        {userInfo?.roleid !== 4 && (
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={onPressNotification}>
+            {/* <Image
+              source={require('../../assets/images/home/notificationIcon.webp')}
+              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+              resizeMode="contain"
+            /> */}
+          </TouchableOpacity>
+        )}
+      </View>
+    </LinearGradient>
+  ),
+);
 const Profile = (props: IProps) => {
   return (
     <View style={styles.container}>
       <Loader loading={props.loading} isnotTransparent />
-      <SimpleHeader
+      {/* <SimpleHeader
         title={'My Profile'}
         onPressBack={props.onPressBack}
         backgroundColor="#0B1A2A"
+      /> */}
+       <Header
+        userInfo={props.userInfo}
+        onPressBookTeacher={props.onPressBookTeacher}
+        onPressSideMenu={props.onPressSideMenu}
+        onPressNotification={props.onPressNotification}
       />
       <View style={styles.innerContainer}>
         <View style={styles.detailsView}>
@@ -554,5 +641,23 @@ const styles = StyleSheet.create({
   },
   titleView: {
     marginBottom: normalizeHeight(12),
+  },
+    headerConatiner: {
+    backgroundColor: '#D0EBCB',
+    // backgroundColor: AppColors.backgorundColor,
+    width: '100%',
+    flexDirection: 'row',
+    paddingVertical: normalizeHeight(15),
+    paddingHorizontal: normalizeWidth(20),
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  innerConatiner: {
+    paddingHorizontal: normalizeWidth(20),
+  },
+  iconConatiner: {
+    flexDirection: 'row',
+
+    alignItems: 'center',
   },
 });

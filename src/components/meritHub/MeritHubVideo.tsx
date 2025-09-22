@@ -217,7 +217,7 @@ const MeritHubVideo = (props: Iprops) => {
               width: '90%',
               alignSelf: 'center',
               backgroundColor: AppColors.white,
-              height: normalizeHeight(600),
+              height: normalizeHeight(800),
               borderRadius: normalizeFont(10),
               paddingVertical: normalizeHeight(25),
               paddingHorizontal: normalizeWidth(10),
@@ -234,29 +234,31 @@ const MeritHubVideo = (props: Iprops) => {
                   justifyContent: 'center',
                   flexDirection: 'row',
                 }}>
-                <CustomText
-                  fontSize={18}
-                  text={'Performance Review'}
-                  fontType={'medium'}
-                  style={{marginLeft: normalizeWidth(16)}}
-                  color={AppColors.black}
-                />
-
-                <TouchableOpacity
+                  <TouchableOpacity
                   onPress={props.onHideTeacherModal}
                   style={{
                     padding: normalizeHeight(10),
                     position: 'absolute',
-                    right: normalizeWidth(10),
+                    right: normalizeWidth(1),
+                    marginBottom:normalizeHeight(55)
                   }}>
                   <Icon name="close" size={24} color="#000" />
                 </TouchableOpacity>
+                <CustomText
+                  fontSize={18}
+                  text={'Performance Review'}
+                  fontType={"bold"}
+                  style={{marginLeft: normalizeWidth(16),marginTop:normalizeHeight(30),marginBottom:normalizeHeight(18)}}
+                  color={AppColors.black}
+                />
+
+                
               </View>
               {/* ----------  Punctuality*/}
               <View>
                 <CustomText
                   fontSize={15}
-                  fontType="medium"
+                  fontType={"bold"}
                   text={'Punctuality'}
                   color={AppColors.mainHeading}
                   style={{
@@ -294,7 +296,7 @@ const MeritHubVideo = (props: Iprops) => {
               <View>
                 <CustomText
                   fontSize={15}
-                  fontType="medium"
+                  fontType={"bold"}
                   text={'Engagement'}
                   color={AppColors.mainHeading}
                   style={{
@@ -332,7 +334,7 @@ const MeritHubVideo = (props: Iprops) => {
               <View>
                 <CustomText
                   fontSize={15}
-                  fontType="medium"
+                  fontType="bold"
                   text={'Behaviour'}
                   color={AppColors.mainHeading}
                   style={{
@@ -370,7 +372,7 @@ const MeritHubVideo = (props: Iprops) => {
               <View>
                 <CustomText
                   fontSize={15}
-                  fontType="medium"
+                   fontType="bold"
                   text={'Understanding'}
                   color={AppColors.mainHeading}
                   style={{
@@ -408,7 +410,7 @@ const MeritHubVideo = (props: Iprops) => {
               <View>
                 <CustomText
                   fontSize={15}
-                  fontType="medium"
+                   fontType="bold"
                   text={'Final_Class_Grade'}
                   color={AppColors.mainHeading}
                   style={{
@@ -446,6 +448,8 @@ const MeritHubVideo = (props: Iprops) => {
               {/* feedback  */}
               <TextInput
                 placeholder="Enter address..."
+                
+                  placeholderTextColor={AppColors.placeholderColor}
                 multiline
                 numberOfLines={4}
                 style={styles.textArea}
@@ -463,7 +467,7 @@ const MeritHubVideo = (props: Iprops) => {
               <CustomText
                 fontSize={18}
                 text={'Assignment'}
-                fontType={'medium'}
+                fontType={"bold"}
                 style={{
                   textAlign: 'center',
                   marginVertical: normalizeHeight(20),
@@ -474,7 +478,7 @@ const MeritHubVideo = (props: Iprops) => {
               {/* Title  */}
               <CustomText
                 fontSize={15}
-                fontType="medium"
+                fontType={"bold"}
                 text={'Title'}
                 color={AppColors.mainHeading}
                 style={{
@@ -507,7 +511,7 @@ const MeritHubVideo = (props: Iprops) => {
               {/* desceription */}
               <CustomText
                 fontSize={15}
-                fontType="medium"
+                fontType={"bold"}
                 text={'Description'}
                 color={AppColors.mainHeading}
                 style={{
@@ -547,7 +551,7 @@ const MeritHubVideo = (props: Iprops) => {
                   onPress={props.onPressShowCalender}>
                   <CustomText
                     fontSize={14}
-                    fontType="regular"
+                    fontType={"bold"}
                     text={
                       props.assgiment?.duedate
                         ? props.assgiment?.duedate
@@ -591,7 +595,7 @@ const MeritHubVideo = (props: Iprops) => {
                 {/* onBrowse */}
                 <CustomText
                   fontSize={14}
-                  fontType="regular"
+                  fontType={"bold"}
                   text={'Upload File'}
                   color={AppColors.white}
                 />
@@ -612,8 +616,8 @@ const MeritHubVideo = (props: Iprops) => {
                 }}>
                 {/* onBrowse */}
                 <CustomText
-                  fontSize={14}
-                  fontType="regular"
+                  fontSize={16}
+                  fontType={"bold"}
                   text={'Submit'}
                   color={AppColors.white}
                 />
@@ -688,6 +692,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    // backgroundColor:AppColors.white
   },
   textArea: {
     height: 100,
@@ -698,6 +703,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     fontSize: 14,
     color: '#000',
+    marginVertical:normalizeHeight(20)
   },
 });
 

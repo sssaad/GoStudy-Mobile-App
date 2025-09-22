@@ -133,7 +133,8 @@ const Header = memo(
           fontSize={20}
           text={'Dashboard'}
           fontType={'medium'}
-          style={{marginLeft: normalizeWidth(16)}}
+           style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
+                        justifyContent: 'center', }}
           color={AppColors.white}
         />
       </View>
@@ -164,11 +165,11 @@ const Header = memo(
           <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={onPressNotification}>
-            <Image
+            {/* <Image
               source={require('../../assets/images/home/notificationIcon.webp')}
               style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
               resizeMode="contain"
-            />
+            /> */}
           </TouchableOpacity>
         )}
       </View>
@@ -325,7 +326,7 @@ const styles = StyleSheet.create({
     // backgroundColor: AppColors.backgorundColor,
     width: '100%',
     flexDirection: 'row',
-    paddingVertical: normalizeHeight(10),
+    paddingVertical: normalizeHeight(15),
     paddingHorizontal: normalizeWidth(20),
     justifyContent: 'space-between',
     alignItems: 'center',

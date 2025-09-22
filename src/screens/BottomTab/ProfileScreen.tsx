@@ -127,8 +127,20 @@ const onPressBack = () => {
   
     navigation.goBack();
   };
+  const onPressSideMenu = () => {
+    navigation.navigate('SideMenu');
+  };
+  const onPressNotification = () => {
+    navigation.navigate('Notification');
+  };
+  const onPressBookTeacher = () => {
+    navigation.navigate('BookTeacher', {subjectname: ''});
+  };
   return (
     <Profile
+    onPressSideMenu={onPressSideMenu}
+    onPressNotification={onPressNotification}
+    onPressBookTeacher={onPressBookTeacher}
       userInfo={userInfo}
       loading={loading}
       userProfile={userProfile}
