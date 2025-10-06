@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "152661386565",
+    "firebase_url": "https://learnyourlanguage-13ef4-default-rtdb.firebaseio.com",
+    "project_id": "learnyourlanguage-13ef4",
+    "storage_bucket": "learnyourlanguage-13ef4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152661386565:android:7e40b705c27f74e8d88a2c",
+        "android_client_info": {
+          "package_name": "com.gostudy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwoRHB1iZ1dyNfuUlaPmBsU3QHgNevjzk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "152661386565-6vc8vvh9ei903kbs7qt5319ornbpdu03.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
