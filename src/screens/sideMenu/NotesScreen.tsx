@@ -4,6 +4,7 @@ import Notes from '../../components/sideMenu/Notes';
 import {useUserContext} from '../../context/Context';
 import {notesService} from './SideMenuServices';
 import {INote} from '../../@types/ApiInterfaces/ISideMenu';
+import React from 'react';
 
 const NotesScreen = ({navigation}: MainStackScreenProps<'Notes'>) => {
   const {userInfo} = useUserContext();

@@ -5,6 +5,8 @@ import {ITeachersProfile} from '../../../@types/ApiInterfaces/IBookTeachers';
 import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 import {preferencesClearAll} from '@react-native-firebase/app';
 import {useUserContext} from '../../../context/Context';
+import React from 'react';
+import {timeoutDelay} from '../../../constants/Config';
 
 interface Ifilters {
   searchText: string;
@@ -184,7 +186,9 @@ const BookTeacherScreen = ({
 
   const onPressPopularity = () => {
     setIsshowSuperTutor(false);
-    setIsshowPopularity(true);
+    setTimeout(() => {
+      setIsshowPopularity(true);
+    }, timeoutDelay);
   };
   const onHidePopularity = () => {
     setIsshowPopularity(false);
@@ -204,7 +208,9 @@ const BookTeacherScreen = ({
 
   const onPressSuperTutor = () => {
     setIsshowPopularity(false);
-    setIsshowSuperTutor(true);
+    setTimeout(() => {
+      setIsshowSuperTutor(true);
+    }, timeoutDelay);
   };
   const onHideSuperTutor = () => {
     setIsshowSuperTutor(false);

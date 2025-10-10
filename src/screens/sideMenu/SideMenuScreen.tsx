@@ -4,6 +4,7 @@ import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import SideMenu from '../../components/sideMenu/SideMenu';
 import {useUserContext} from '../../context/Context';
 import {mmkv} from '../../utils/CommonFunctions';
+import {timeoutDelay} from '../../constants/Config';
 
 const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
   // State to control the visibility of the logout popup
@@ -51,7 +52,9 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
       }),
     );
     // Hide the popup after the action is complete
-    setIsLogoutPopupVisible(false);
+    setTimeout(() => {
+      setIsLogoutPopupVisible(false);
+    }, timeoutDelay);
   };
 
   // This function is triggered when the user cancels logout

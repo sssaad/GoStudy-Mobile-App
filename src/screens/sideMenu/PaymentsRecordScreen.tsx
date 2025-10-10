@@ -4,6 +4,7 @@ import {useUserContext} from '../../context/Context';
 import {paymentRecordService} from './SideMenuServices';
 import {IPaymentRecord} from '../../@types/ApiInterfaces/ISideMenu';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import React from 'react';
 
 const PaymentRecordScreen = ({
   navigation,
@@ -27,7 +28,7 @@ const PaymentRecordScreen = ({
 
       const response = await paymentRecordService(data);
       console.log('Response of messages ::::', response);
-       console.log('API Response for Payment Records:', response);
+      console.log('API Response for Payment Records:', response);
       if (response.statusCode === 200) {
         setList(response.data);
       }

@@ -7,7 +7,7 @@ import {
   statusCodes,
 } from '@react-native-google-signin/google-signin';
 
-import {webClientId} from '../../constants/Config';
+import {timeoutDelay, webClientId} from '../../constants/Config';
 import {
   addUserService,
   userLoginService,
@@ -25,6 +25,7 @@ import {
 } from '../../constants/Regex';
 import {CommonActions} from '@react-navigation/native';
 import {userProfileService} from '../../services/DashBoardServices';
+import React from 'react';
 
 GoogleSignin.configure({
   webClientId: webClientId,
@@ -204,9 +205,13 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
         if (response.data.profile.length > 0) {
           updateUserProfile(response.data);
           navigation.pop();
-          navigation.replace('bottomTabs', {screen: 'Dashboard'});
+          setTimeout(() => {
+            navigation.replace('bottomTabs', {screen: 'Dashboard'});
+          }, timeoutDelay);
         } else {
-          setIsShowPopUp(true);
+          setTimeout(() => {
+            setIsShowPopUp(true);
+          }, timeoutDelay);
         }
       } else {
         showToast(AppMessages.unableLogin);

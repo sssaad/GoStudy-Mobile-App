@@ -50,6 +50,7 @@ import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {IWeekDay} from '../../@types/CommonTypes';
 import {BackHandler} from 'react-native';
 import {CommonActions} from '@react-navigation/native';
+import React from 'react';
 
 let isImagePickerDisabled = false;
 let degreeIndex = -1;
@@ -2136,17 +2137,19 @@ const CompleteProfileScreen = ({
         navigation.setParams({
           isFromLogin: false,
         }),
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 0,
-              routes: [
-                {
-                  name: 'bottomTabs',
-                  params: {screen: 'Dashboard'},
-                },
-              ],
-            }),
-          );
+          setTimeout(() => {
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: 'bottomTabs',
+                    params: {screen: 'Dashboard'},
+                  },
+                ],
+              }),
+            );
+          }, timeoutDelay);
       } else {
         showToast(AppMessages.wentWrong);
       }

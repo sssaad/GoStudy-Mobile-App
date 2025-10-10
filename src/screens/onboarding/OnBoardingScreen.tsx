@@ -76,6 +76,7 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
   const handleLogin = () => {
     navigation.replace('Walkthrough', {
       navigationstate: 'Login',
+      subjectname: '',
     });
   };
   const handleRegister = () => {

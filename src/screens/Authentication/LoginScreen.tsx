@@ -13,6 +13,8 @@ import {emailRegex, simplePasswordRegex} from '../../constants/Regex';
 import {userLoginService} from '../../services/AuthenticatonServices';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {userProfileService} from '../../services/DashBoardServices';
+import React from 'react';
+import {timeoutDelay} from '../../constants/Config';
 
 const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
   const {teacherId, selectedTeacher, isTickFlag} = route?.params ?? {};
@@ -23,18 +25,18 @@ const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
   const [isSHow, setIsShow] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(true);
 
-  // const [userInfo, setUserInfo] = useState({
-  //   email: 'aakashrokas17@gmail.com',
-  //   password: 'Bismahaps@17',
-  // });
+  const [userInfo, setUserInfo] = useState({
+    email: 'aakashrokas17@gmail.com',
+    password: 'Bismahaps@17',
+  });
   // const [userInfo, setUserInfo] = useState({
   //   email: 'aakashde@gmail.com',
   //   password: 'aakashde123',
   // });
-  const [userInfo, setUserInfo] = useState({
-    email: '',
-    password: '',
-  });
+  // const [userInfo, setUserInfo] = useState({
+  //   email: '',
+  //   password: '',
+  // });
   // const [userInfo, setUserInfo] = useState({
   //   email: 'saad.malik70@gmail.com',
   //   password: '0Lyl1234',
@@ -155,17 +157,23 @@ const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
           updateUserProfile(response.data);
           navigation.pop();
           if (teacherId || selectedTeacher) {
-            navigation.replace('BookTeacherProfile', {
-              teacherId: teacherId!,
-              selectedTeacher: selectedTeacher!,
-              isTickFlag: isTickFlag!,
-              isFromLogin: true,
-            });
+            setTimeout(() => {
+              navigation.replace('BookTeacherProfile', {
+                teacherId: teacherId!,
+                selectedTeacher: selectedTeacher!,
+                isTickFlag: isTickFlag!,
+                isFromLogin: true,
+              });
+            }, timeoutDelay);
           } else {
-            navigation.replace('bottomTabs', {screen: 'Dashboard'});
+            setTimeout(() => {
+              navigation.replace('bottomTabs', {screen: 'Dashboard'});
+            }, timeoutDelay);
           }
         } else {
-          setIsShowPopUp(true);
+          setTimeout(() => {
+            setIsShowPopUp(true);
+          }, timeoutDelay);
         }
       } else {
         showToast(AppMessages.unableLogin);

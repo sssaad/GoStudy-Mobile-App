@@ -21,6 +21,8 @@ import moment from 'moment';
 import {useUserContext} from '../../../context/Context';
 import {bookaTeacherService} from '../../../services/bookingTeacherServices';
 import {BackHandler} from 'react-native';
+import React from 'react';
+import {timeoutDelay} from '../../../constants/Config';
 let timezonesApicall = 0;
 let profileCall = 0;
 let teacherRatingCall = 0;
@@ -422,7 +424,9 @@ const BookTeacherProfileScreen = ({
   const hidebookingPopUp = () => {
     setIsShowBookingPopUp(false);
     updateRefresh(!refresh);
-    navigation.replace('bottomTabs', {screen: 'Dashboard'});
+    setTimeout(() => {
+      navigation.replace('bottomTabs', {screen: 'Dashboard'});
+    }, timeoutDelay);
   };
 
   const onpressBookNow = () => {

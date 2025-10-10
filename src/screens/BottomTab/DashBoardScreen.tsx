@@ -35,6 +35,7 @@ import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import RNFS from 'react-native-fs';
+import {timeoutDelay} from '../../constants/Config';
 
 const scoreMap: Record<string, number> = {
   Excellent: 20,

@@ -11,6 +11,7 @@ import {
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {useFocusEffect} from '@react-navigation/native';
+import {timeoutDelay} from '../../constants/Config';
 interface DayBoxProps {
   date: string;
   dayOfWeek: string;
@@ -146,9 +147,11 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
       };
       setIsShowPopUp(false);
 
-      navigation.navigate('MeritHubVideo', {
-        item: item,
-      });
+      setTimeout(() => {
+        navigation.navigate('MeritHubVideo', {
+          item: item,
+        });
+      }, timeoutDelay);
     }
   };
   const onPressHidePopUp = () => {

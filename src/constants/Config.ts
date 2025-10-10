@@ -1,3 +1,5 @@
+import {Platform} from 'react-native';
+
 export const baseUrl =
   'https://api.learnyourlanguage.org/RestController_Thirdparty.php?view=';
 
@@ -9,7 +11,7 @@ export const agoraAppId = '657a11665536414aa071877acb459a0e';
 // export const agoraAppId = '9875a76218284c9d8f2fe2bf20da901e';
 
 export const requestTimeout = 60 * 1000;
-export const timeoutDelay: number = 500;
+export const timeoutDelay = Platform.OS === 'ios' ? 250 : 0;
 
 export const CardColors = {
   upCommingCardThemes: [

@@ -5,6 +5,8 @@ import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import moment from 'moment';
+import React from 'react';
+import {timeoutDelay} from '../../constants/Config';
 
 const PaymentScreen = ({
   navigation,
@@ -51,7 +53,9 @@ const PaymentScreen = ({
 
     if (url.includes('successpage') || url.includes('cancelpage')) {
       setShowWebView(false);
-      setIsShowPoUp(true);
+      setTimeout(() => {
+        setIsShowPoUp(true);
+      }, timeoutDelay);
 
       if (url.includes('successpage')) {
         // Fallback if parsing fails
@@ -73,7 +77,9 @@ const PaymentScreen = ({
 
   const onpressHide = () => {
     setIsShowPoUp(false);
-    navigation.replace('bottomTabs', {screen: 'Dashboard'});
+    setTimeout(() => {
+      navigation.replace('bottomTabs', {screen: 'Dashboard'});
+    }, timeoutDelay);
   };
   return (
     <Payment

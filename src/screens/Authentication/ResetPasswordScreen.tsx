@@ -12,6 +12,8 @@ import {
 import {simplePasswordRegex} from '../../constants/Regex';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {resetPasswordService} from '../../services/AuthenticatonServices';
+import React from 'react';
+import {timeoutDelay} from '../../constants/Config';
 
 const ResetPasswordScreen = ({
   navigation,
@@ -87,7 +89,9 @@ const ResetPasswordScreen = ({
   const onPressLogin = () => {
     navigation.pop();
     navigation.pop();
-    navigation.navigate('Login');
+    setTimeout(() => {
+      navigation.navigate('Login', {});
+    }, timeoutDelay);
   };
 
   return (
