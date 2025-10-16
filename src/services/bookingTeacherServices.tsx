@@ -1,4 +1,5 @@
 import {
+  IMyWhiteBoardResponse,
   IPaymentUrlResponse,
   IReviewResponse,
   ITeacherbookingResponse,
@@ -34,6 +35,14 @@ export const bookaTeacherService = async (data: {}) => {
 export const ReviewService = async (data: {}) => {
   let {data: response}: {data: IReviewResponse} = await postRequest(
     Apinames.updateDynamic,
+    data,
+  );
+  return response;
+};
+
+export const myWhiteBoardService = async (data: {}) => {
+  let {data: response}: {data: IMyWhiteBoardResponse} = await postRequest(
+    Apinames.getLookUpData,
     data,
   );
   return response;

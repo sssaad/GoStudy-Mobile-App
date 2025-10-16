@@ -25,14 +25,14 @@ const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
   const [isSHow, setIsShow] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(true);
 
-  const [userInfo, setUserInfo] = useState({
-    email: 'aakashrokas17@gmail.com',
-    password: 'Bismahaps@17',
-  });
   // const [userInfo, setUserInfo] = useState({
-  //   email: 'aakashde@gmail.com',
-  //   password: 'aakashde123',
+  //   email: 'aakashrokas17@gmail.com',
+  //   password: 'Bismahaps@17',
   // });
+  const [userInfo, setUserInfo] = useState({
+    email: 'aakashde@gmail.com',
+    password: 'aakashde123',
+  });
   // const [userInfo, setUserInfo] = useState({
   //   email: '',
   //   password: '',

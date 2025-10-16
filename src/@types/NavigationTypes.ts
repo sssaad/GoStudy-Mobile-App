@@ -47,6 +47,8 @@ export type RootStackParamList = {
     item: ITeachersProfile;
     selectedSlotDate: string;
   };
+
+  WhiteBoard: undefined;
   BookTeacherProfile: {
     teacherId: number;
     selectedTeacher: ITeachersProfile;

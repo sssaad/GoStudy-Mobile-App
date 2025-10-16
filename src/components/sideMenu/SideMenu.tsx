@@ -1,5 +1,11 @@
 import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, ScrollView} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionic from 'react-native-vector-icons/Ionicons';
 import {AppColors} from '../../constants/AppColors';
@@ -24,6 +30,7 @@ interface Iprops {
   isLogoutPopupVisible: boolean;
   onConfirmLogout: () => void;
   onCancelLogout: () => void;
+  onpressMyWhiteBoard: () => void;
 }
 
 const greenColor = AppColors.white;
@@ -33,7 +40,9 @@ const SideMenu = (props: Iprops) => {
       <ScrollView>
         {/* Back Button */}
         <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton} onPress={props.onPressBack}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={props.onPressBack}>
             <Icon
               name="arrow-left"
               size={normalizeFont(25)}
@@ -85,21 +94,39 @@ const SideMenu = (props: Iprops) => {
           </TouchableOpacity>
         )}
 
-        <TouchableOpacity
-          style={styles.menuItem}
-          activeOpacity={activeOpacity}
-          onPress={props.onPressNotes}>
-          <Icon name="note-text-outline" size={24} color={greenColor} />
-          <CustomText
-            fontSize={18}
-            fontType="medium"
-            text={'Notes'}
-            style={{
-              marginLeft: 15,
-            }}
-            color={greenColor}
-          />
-        </TouchableOpacity>
+        {props.userInfo?.roleid === 2 ? (
+          <TouchableOpacity
+            style={styles.menuItem}
+            activeOpacity={activeOpacity}
+            onPress={props.onpressMyWhiteBoard}>
+            <Icon name="note-text-outline" size={24} color={greenColor} />
+            <CustomText
+              fontSize={18}
+              fontType="medium"
+              text={'My WhiteBoard'}
+              style={{
+                marginLeft: 15,
+              }}
+              color={greenColor}
+            />
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            style={styles.menuItem}
+            activeOpacity={activeOpacity}
+            onPress={props.onPressNotes}>
+            <Icon name="note-text-outline" size={24} color={greenColor} />
+            <CustomText
+              fontSize={18}
+              fontType="medium"
+              text={'Notes'}
+              style={{
+                marginLeft: 15,
+              }}
+              color={greenColor}
+            />
+          </TouchableOpacity>
+        )}
 
         <TouchableOpacity
           style={styles.menuItem}

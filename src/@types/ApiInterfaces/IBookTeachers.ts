@@ -63,3 +63,29 @@ export interface IReviewResponse {
     id: number;
   };
 }
+
+export interface ICommonLinks {
+  commonHostLink: string;
+  commonModeratorLink: string;
+  commonParticipantLink: string;
+}
+
+export interface IParsedResponseData {
+  classId: string;
+  commonLinks: ICommonLinks;
+  hostLink: string;
+}
+
+export interface IMyWhiteBoardData {
+  id: string;
+  userid: string;
+  hostLink: string;
+  response: string;
+  parsedResponse?: IParsedResponseData;
+}
+
+export interface IMyWhiteBoardResponse {
+  statusCode: number;
+  message: string;
+  data: IMyWhiteBoardData[];
+}

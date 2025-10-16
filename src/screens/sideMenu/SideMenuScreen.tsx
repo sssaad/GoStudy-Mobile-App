@@ -66,6 +66,10 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
     navigation.navigate('CompleteProfile', {isFromLogin: false});
   };
 
+  const onpressMyWhiteBoard = () => {
+    navigation.navigate('WhiteBoard');
+  };
+
   return (
     <SideMenu
       userInfo={userInfo}
@@ -78,6 +82,7 @@ const SideMenuScreen = ({navigation}: MainStackScreenProps<'SideMenu'>) => {
       isLogoutPopupVisible={isLogoutPopupVisible}
       onConfirmLogout={onConfirmLogout}
       onCancelLogout={onCancelLogout}
+      onpressMyWhiteBoard={onpressMyWhiteBoard}
     />
   );
 };

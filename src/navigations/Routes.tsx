@@ -30,6 +30,8 @@ import NotesScreen from '../screens/sideMenu/NotesScreen';
 import OnboardingScreen from '../screens/onboarding/OnBoardingScreen';
 import BookPaymentScreen from '../screens/sideMenu/bookTeacher/BookPaymentScreen';
 import CategoriesScreen from '../screens/onboarding/CategoriesScreen';
+import React from 'react';
+import MyWhiteBoardScreen from '../screens/sideMenu/MyWhiteBoardScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -70,6 +72,7 @@ export const StackNavigation = () => {
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
       <Stack.Screen name="BookPayment" component={BookPaymentScreen} />
       <Stack.Screen name="Categories" component={CategoriesScreen} />
+      <Stack.Screen name="WhiteBoard" component={MyWhiteBoardScreen} />
     </Stack.Navigator>
   );
 };

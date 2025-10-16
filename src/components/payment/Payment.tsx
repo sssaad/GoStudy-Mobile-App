@@ -3,6 +3,7 @@ import Loader from '../common/reuseable/Loader';
 import WebView from 'react-native-webview';
 import {useState} from 'react';
 import {AlertPopUp} from '../common/popups/Alert';
+import React from 'react';
 
 interface IProps {
   loading: boolean;
