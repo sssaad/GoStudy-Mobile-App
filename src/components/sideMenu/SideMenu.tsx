@@ -110,23 +110,23 @@ const SideMenu = (props: Iprops) => {
               color={greenColor}
             />
           </TouchableOpacity>
-        ) : (
-          <TouchableOpacity
-            style={styles.menuItem}
-            activeOpacity={activeOpacity}
-            onPress={props.onPressNotes}>
-            <Icon name="note-text-outline" size={24} color={greenColor} />
-            <CustomText
-              fontSize={18}
-              fontType="medium"
-              text={'Notes'}
-              style={{
-                marginLeft: 15,
-              }}
-              color={greenColor}
-            />
-          </TouchableOpacity>
-        )}
+        ) : null
+        // <TouchableOpacity
+        //   style={styles.menuItem}
+        //   activeOpacity={activeOpacity}
+        //   onPress={props.onPressNotes}>
+        //   <Icon name="note-text-outline" size={24} color={greenColor} />
+        //   <CustomText
+        //     fontSize={18}
+        //     fontType="medium"
+        //     text={'Notes'}
+        //     style={{
+        //       marginLeft: 15,
+        //     }}
+        //     color={greenColor}
+        //   />
+        // </TouchableOpacity>
+        }
 
         <TouchableOpacity
           style={styles.menuItem}
