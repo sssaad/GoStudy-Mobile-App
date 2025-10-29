@@ -187,7 +187,7 @@ const Header = memo(
             />
           </TouchableOpacity>
         )}
-        {/* {userInfo?.roleid !== 4 && (
+        {userInfo?.roleid !== 4 && (
           <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={onPressNotification}>
@@ -197,7 +197,7 @@ const Header = memo(
               resizeMode="contain"
             />
           </TouchableOpacity>
-        )} */}
+        )}
       </View>
     </LinearGradient>
   ),

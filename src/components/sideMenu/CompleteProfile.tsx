@@ -9,6 +9,8 @@ import {
   FlatList,
 } from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
+import CurriculumDropdown from '../common/reuseable/CurruculmDropdown';
+
 import {
   normalizeFont,
   normalizeHeight,
@@ -1504,7 +1506,7 @@ const RenderEducationDEtails = memo(
           fontType="medium"
           text={
             props.userInfo?.roleid === 3
-              ? 'What school are you Studying in?'
+              ? 'Which school are you studying at?'
               : 'University'
           }
           color={AppColors.mainHeading}
@@ -1578,7 +1580,7 @@ const RenderEducationDEtails = memo(
           fontSize={15}
           fontType="medium"
           text={
-            props.userInfo?.roleid === 3 ? 'What Class are you in?' : 'Degree'
+            props.userInfo?.roleid === 3 ? 'Which year group or grade are you in?' : 'Degree'
           }
           color={AppColors.mainHeading}
           style={{
@@ -1618,37 +1620,19 @@ const RenderEducationDEtails = memo(
         <CustomText
           fontSize={15}
           fontType="medium"
-          text={props.userInfo?.roleid === 3 ? 'Curriculum' : 'Specialization'}
+          text={props.userInfo?.roleid === 3 ? 'Which curriculum are you studying' : 'Specialization'}
           color={AppColors.mainHeading}
           style={{
             marginBottom: normalizeHeight(7),
             marginLeft: normalizeWidth(10),
           }}
         />
-        <View style={styles.textInpuViews}>
-          <CustomTextInput
-            style={[
-              styles.textInput,
-              {
-                borderColor:
-                  //  props.inputError?.name
-                  //   ? AppColors.errorRed
-                  //   :
-                  AppColors.borderColor,
-              },
-            ]}
-            maxLength={25}
-            placeholder={
-              props.userInfo?.roleid === 3 ? 'Curriculum' : 'Specialization'
-            }
-            placeholderTextColor={AppColors.placeholderColor}
-            value={item.specialization}
-            fontFamily="medium"
-            onChangeText={text => {
-              props.onChangeEducation(text, index, 'specialization');
-            }}
-          />
-        </View>
+       <CurriculumDropdown
+  value={item.specialization}
+  onSelect={(selectedValue) =>
+    props.onChangeEducation(selectedValue, index, 'specialization')
+  }
+/>
         {/* start date  */}
         {/* <View style={styles.textInpuViews}>
           <TouchableOpacity

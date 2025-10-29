@@ -216,11 +216,11 @@ const Header = memo(
           <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={onPressNotification}>
-            {/* <Image
+            <Image
               source={require('../../assets/images/home/notificationIcon.webp')}
               style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
               resizeMode="contain"
-            /> */}
+            />
           </TouchableOpacity>
         )}
       </View>
