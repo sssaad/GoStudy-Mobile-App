@@ -1,4 +1,5 @@
 import {
+  IGradesResponse,
   ILanguagesResposne,
   ILevelsResposne,
   INationalitiesResposne,
@@ -116,6 +117,14 @@ export const getPerformanceService = async (data: {}) => {
 export const updatemeritPerformance = async (data: {}) => {
   let {data: response}: {data: IUpdatePaymentDetails} = await postRequest(
     Apinames.updateDynamic,
+    data,
+  );
+  return response;
+};
+
+export const GradeService = async (data: {}) => {
+  let {data: response}: {data: IGradesResponse} = await postRequest(
+    Apinames.grades,
     data,
   );
   return response;

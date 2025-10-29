@@ -90,3 +90,20 @@ export interface IPaymentDetail {
 export interface IUpdatePaymentDetails extends Icommon {
   data: {id: string};
 }
+
+export interface IGradesResponse extends Icommon {
+  data: IGrade[];
+}
+
+export interface IGrade {
+  id: string;
+  Year: number;
+  price_per_hour: number;
+  price_per_month: number;
+  is_deleted: number;
+}
+
+export interface IGradeUpdate {
+  id: string;
+  title: string;
+}

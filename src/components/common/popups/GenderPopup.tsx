@@ -13,6 +13,7 @@ interface DropdownProps<T> {
   isVisible: boolean;
   data: T[];
   labelKey: keyof T; // e.g. 'name', 'title'
+  addYear?: boolean;
   onSelect: (
     field: 'level' | 'nationality' | 'language' | 'gender' | 'country',
     item: any,
@@ -28,6 +29,7 @@ export function CustomDropdown<T extends {id: string | number}>({
   labelKey,
   onSelect,
   selectedItem,
+  addYear,
   placeholder = 'Select an option',
   onhideDropDown,
 }: DropdownProps<T>) {
@@ -81,7 +83,9 @@ export function CustomDropdown<T extends {id: string | number}>({
                       //   ? AppColors.lightBlueText
                       //   : AppColors.white,
                     }}>
-                    {String(item[labelKey])}
+                    {addYear
+                      ? `Year ${String(item[labelKey])}`
+                      : `${String(item[labelKey])}`}
                   </Text>
                 </TouchableOpacity>
               )}

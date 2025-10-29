@@ -1540,47 +1540,105 @@ const RenderEducationDEtails = memo(
           />
         </View>
         {/* degree type */}
-        {props.userInfo?.roleid === 3 ? null : (
+        {/* degree type */}
+
+        <>
+          <CustomText
+            fontSize={15}
+            fontType="medium"
+            text={
+              props.userInfo?.roleid === 3
+                ? 'Which year group or grade are you in ?'
+                : 'Select Degree'
+            }
+            color={AppColors.mainHeading}
+            style={{
+              marginBottom: normalizeHeight(7),
+              marginLeft: normalizeWidth(10),
+            }}
+          />
+
+          <View style={styles.textInpuViews}>
+            <TouchableOpacity
+              style={styles.dropDownView}
+              activeOpacity={activeOpacity}
+              onPress={() => {
+                props.onshowDegreeDetailDropDown(index);
+              }}>
+              <CustomText
+                fontSize={14}
+                fontType="regular"
+                text={
+                  props.userInfo?.roleid === 3
+                    ? item.degree
+                      ? `Year ${item.degree}`
+                      : 'Select Year'
+                    : item.degreetype
+                    ? item.degreetype
+                    : 'Select Degree'
+                }
+                color={AppColors.black}
+              />
+              <Icon
+                name="arrow-drop-down"
+                size={normalizeFont(25)}
+                color={AppColors.black}
+              />
+            </TouchableOpacity>
+          </View>
+        </>
+
+        {/* Degreee */}
+        {props.userInfo?.roleid !== 3 && (
           <>
             <CustomText
               fontSize={15}
               fontType="medium"
-              text={'Select Degree'}
+              text={'Degree'}
               color={AppColors.mainHeading}
               style={{
                 marginBottom: normalizeHeight(7),
                 marginLeft: normalizeWidth(10),
               }}
             />
-
             <View style={styles.textInpuViews}>
-              <TouchableOpacity
-                style={styles.dropDownView}
-                activeOpacity={activeOpacity}
-                onPress={() => {
-                  props.onshowDegreeDetailDropDown(index);
-                }}>
-                <CustomText
-                  fontSize={14}
-                  fontType="regular"
-                  text={item.degreetype ? item.degreetype : 'Select Degree'}
-                  color={AppColors.black}
-                />
-                <Icon
-                  name="arrow-drop-down"
-                  size={normalizeFont(25)}
-                  color={AppColors.black}
-                />
-              </TouchableOpacity>
+              <CustomTextInput
+                style={[
+                  styles.textInput,
+                  {
+                    borderColor:
+                      //  props.inputError?.name
+                      //   ? AppColors.errorRed
+                      //   :
+                      AppColors.borderColor,
+                  },
+                ]}
+                maxLength={25}
+                placeholder={
+                  props.userInfo?.roleid === 3
+                    ? 'Class Name'
+                    : item.degree
+                    ? item.degree
+                    : 'Degree'
+                }
+                placeholderTextColor={AppColors.placeholderColor}
+                value={item.degree}
+                fontFamily="medium"
+                onChangeText={text => {
+                  props.onChangeEducation(text, index, 'degree');
+                }}
+              />
             </View>
           </>
         )}
-        {/* Degreee */}
+        {/* specialization */}
         <CustomText
           fontSize={15}
           fontType="medium"
           text={
-            props.userInfo?.roleid === 3 ? 'Which year group or grade are you in?' : 'Degree'
+            props.userInfo?.roleid === 3
+              ? 'Which curriculum are you studying'
+              : 'Specialization'
           }
           color={AppColors.mainHeading}
           style={{
@@ -1588,51 +1646,12 @@ const RenderEducationDEtails = memo(
             marginLeft: normalizeWidth(10),
           }}
         />
-        <View style={styles.textInpuViews}>
-          <CustomTextInput
-            style={[
-              styles.textInput,
-              {
-                borderColor:
-                  //  props.inputError?.name
-                  //   ? AppColors.errorRed
-                  //   :
-                  AppColors.borderColor,
-              },
-            ]}
-            maxLength={25}
-            placeholder={
-              props.userInfo?.roleid === 3
-                ? 'Class Name'
-                : item.degree
-                ? item.degree
-                : 'Degree'
-            }
-            placeholderTextColor={AppColors.placeholderColor}
-            value={item.degree}
-            fontFamily="medium"
-            onChangeText={text => {
-              props.onChangeEducation(text, index, 'degree');
-            }}
-          />
-        </View>
-        {/* specialization */}
-        <CustomText
-          fontSize={15}
-          fontType="medium"
-          text={props.userInfo?.roleid === 3 ? 'Which curriculum are you studying' : 'Specialization'}
-          color={AppColors.mainHeading}
-          style={{
-            marginBottom: normalizeHeight(7),
-            marginLeft: normalizeWidth(10),
-          }}
+        <CurriculumDropdown
+          value={item.specialization}
+          onSelect={selectedValue =>
+            props.onChangeEducation(selectedValue, index, 'specialization')
+          }
         />
-       <CurriculumDropdown
-  value={item.specialization}
-  onSelect={(selectedValue) =>
-    props.onChangeEducation(selectedValue, index, 'specialization')
-  }
-/>
         {/* start date  */}
         {/* <View style={styles.textInpuViews}>
           <TouchableOpacity
@@ -3728,6 +3747,7 @@ const CompleteProfile = (props: IProps) => {
       <CustomDropdown<IDegreeType>
         isVisible={props.isShowDegreeDropDown}
         data={props.deegreTypelist}
+        addYear={props.userInfo?.roleid === 3}
         labelKey="title"
         selectedItem={props.selectedDegreeType}
         onSelect={props.onSelectDegreetype}

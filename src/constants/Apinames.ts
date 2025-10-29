@@ -31,4 +31,6 @@ export const Apinames = {
   updateDynamic: 'update_dynamic_data',
   notes: 'getallnotesbyuserid',
   paymentDetails: 'get_lookup_data',
+
+  grades: 'get_pricing',
 };

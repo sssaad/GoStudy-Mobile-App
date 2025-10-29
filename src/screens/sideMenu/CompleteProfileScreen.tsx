@@ -8,6 +8,7 @@ import {
 import {
   addParentService,
   addUserprofileService,
+  GradeService,
   languageService,
   levelService,
   nationalitiesService,
@@ -19,6 +20,8 @@ import {
 } from '../../services/ProfileServices';
 import {
   ICertificationType,
+  IGrade,
+  IGradeUpdate,
   ILanguage,
   ILevel,
   INationnality,
@@ -62,7 +65,7 @@ let levelsapicall = 0;
 let timezonesApicall = 0;
 let subjectsApicall = 0;
 let peronalDetailsParent: IUserProfile | null = null;
-const deegreTypelist = [
+let deegreTypelistStatic = [
   {
     id: '1',
     title: "Master's Degree",
@@ -84,6 +87,7 @@ const deegreTypelist = [
     title: 'Doctoral Degree',
   },
 ];
+let deegreTypelistGlobal: IGradeUpdate[] = [];
 const weekdays: IWeekDay[] = [
   'Monday',
   'Tuesday',
@@ -223,6 +227,7 @@ const CompleteProfileScreen = ({
   const [filteredTeacherSubjects, setfilteredteachersubjects] = useState<
     IsubjectProfile[]
   >([]);
+  const [deegreTypelist, setDeegreTypelist] = useState<IGradeUpdate[]>([]);
 
   useEffect(() => {
     const backHandler = BackHandler.addEventListener(
@@ -250,6 +255,7 @@ const CompleteProfileScreen = ({
   useEffect(() => {
     handleInitialization();
     return () => {
+      deegreTypelistGlobal = [];
       degreeIndex = -1;
       certificationIndex = -1;
       subjectIndex = -1;
@@ -271,6 +277,12 @@ const CompleteProfileScreen = ({
       // promise.push(getLanguages());
       promise.push(getNationalities());
       promise.push(getPaymentDetails());
+      if (userInfo?.roleid === 3) {
+        promise.push(getGrades());
+      } else {
+        deegreTypelistGlobal = deegreTypelistStatic;
+        setDeegreTypelist(deegreTypelistStatic);
+      }
 
       // promise.push(getLevels());
       Promise.all(promise).finally(() => {
@@ -290,6 +302,27 @@ const CompleteProfileScreen = ({
       console.log('Response of user  profile ', response);
       if (response.statusCode == 200) {
         setPaymentDetails(response.data[0]);
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting payment profile');
+    }
+  };
+  const getGrades = async () => {
+    try {
+      const response = await GradeService({});
+      console.log('Response of Grades ', response);
+      if (response.statusCode == 200) {
+        const result = response.data.map(it => {
+          let data = {
+            id: String(it.id),
+            title: `${it.Year}`,
+          };
+          return data;
+        });
+
+        deegreTypelistGlobal = result;
+        console.log('check updated result ::::::::', result);
+        setDeegreTypelist(result);
       }
     } catch (error) {
       console.log('Erorr arises on getting payment profile');
@@ -738,9 +771,19 @@ const CompleteProfileScreen = ({
 
   const onshowDegreeDetailDropDown = (index: number) => {
     degreeIndex = index;
-    const find = deegreTypelist.find(
-      item => item.title === educationalDetails[index].degreetype,
-    );
+
+    let find;
+
+    if (userInfo?.roleid === 3) {
+      find = deegreTypelistGlobal.find(
+        item => item.title === educationalDetails[index].degree,
+      );
+    } else {
+      find = deegreTypelistGlobal.find(
+        item => item.title === educationalDetails[index].degreetype,
+      );
+    }
+
     if (find) {
       setDegreeType(find);
     } else {
@@ -769,10 +812,17 @@ const CompleteProfileScreen = ({
         return prev;
       }
 
-      updated[degreeIndex] = {
-        ...updated[degreeIndex],
-        degreetype: item.title,
-      };
+      if (userInfo?.roleid === 3) {
+        updated[degreeIndex] = {
+          ...updated[degreeIndex],
+          degree: item.title,
+        };
+      } else {
+        updated[degreeIndex] = {
+          ...updated[degreeIndex],
+          degreetype: item.title,
+        };
+      }
 
       return updated;
     });
