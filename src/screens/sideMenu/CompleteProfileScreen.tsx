@@ -992,7 +992,7 @@ const CompleteProfileScreen = ({
           degreetype: item.degreetype,
           docpath: item.docpath ?? '',
           enddate: item.enddate,
-          specialization: item.specialization,
+          Specialization: item.Specialization,
           startdate: item.startdate,
           university: item.university,
           userid: userInfo?.id,
@@ -1201,7 +1201,7 @@ const CompleteProfileScreen = ({
         university: '',
         degree: '',
         degreetype: '',
-        specialization: '',
+        Specialization: '',
         startdate: '',
         enddate: '',
         docpath: '',
@@ -2016,7 +2016,7 @@ const CompleteProfileScreen = ({
             university: '',
             degree: '',
             degreetype: '',
-            specialization: '',
+            Specialization: '',
             startdate: '',
             enddate: '',
             docpath: '',
@@ -2058,7 +2058,7 @@ const CompleteProfileScreen = ({
       const check = educationalDetails.every(item => {
         if (
           (item.degree && item.degreetype,
-          item.specialization && item.university)
+          item.Specialization && item.university)
         ) {
           return true;
         } else {

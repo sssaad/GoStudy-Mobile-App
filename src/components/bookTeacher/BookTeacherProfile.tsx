@@ -971,7 +971,7 @@ const BookTeacherProfile = (props: IProps) => {
             color={AppColors.lightBlueText}
           />
         </TouchableOpacity>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={props.onPressFreeTrial}
           activeOpacity={activeOpacity}
           style={{
@@ -986,7 +986,7 @@ const BookTeacherProfile = (props: IProps) => {
             text={`Free Trial`}
             color={AppColors.white}
           />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={props.onpressBookNow}
           activeOpacity={activeOpacity}
