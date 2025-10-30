@@ -1549,7 +1549,7 @@ const RenderEducationDEtails = memo(
             text={
               props.userInfo?.roleid === 3
                 ? 'Which year group or grade are you in ?'
-                : 'Select Degree'
+                : 'Degree Type'
             }
             color={AppColors.mainHeading}
             style={{
@@ -1631,14 +1631,14 @@ const RenderEducationDEtails = memo(
             </View>
           </>
         )}
-        {/* specialization */}
+        {/* Specialization */}
         <CustomText
           fontSize={15}
           fontType="medium"
           text={
             props.userInfo?.roleid === 3
               ? 'Which curriculum are you studying'
-              : 'Specialization'
+              : 'Specialisation'
           }
           color={AppColors.mainHeading}
           style={{
@@ -1647,9 +1647,9 @@ const RenderEducationDEtails = memo(
           }}
         />
         <CurriculumDropdown
-          value={item.specialization}
+          value={item.Specialization}
           onSelect={selectedValue =>
-            props.onChangeEducation(selectedValue, index, 'specialization')
+            props.onChangeEducation(selectedValue, index, 'Specialisation')
           }
         />
         {/* start date  */}
@@ -1721,6 +1721,19 @@ const RenderEducationDEtails = memo(
         )} */}
         {/* brwose func */}
         {props.userInfo?.roleid === 2 && (
+          <View>
+             <CustomText
+          fontSize={15}
+          fontType="medium"
+          text="Teaching Qualification Certificate
+"
+          color={AppColors.mainHeading}
+          style={{
+            marginBottom: normalizeHeight(1),
+            marginLeft: normalizeWidth(10),
+            marginTop:(10)
+          }}
+        />
           <View
             style={{
               ...styles.textInpuViews,
@@ -1730,6 +1743,7 @@ const RenderEducationDEtails = memo(
               alignItems: 'center',
               justifyContent: 'center',
             }}>
+              
             <Text
               style={[
                 styles.textInput,
@@ -1741,6 +1755,7 @@ const RenderEducationDEtails = memo(
                   // backgroundColor: 'red',
                 },
               ]}>
+                
               {item.docpath ? item.docpath : 'Upload Documnet (max size 20MB)'}
             </Text>
             <TouchableOpacity
@@ -1765,6 +1780,7 @@ const RenderEducationDEtails = memo(
                 fontType="medium"
               />
             </TouchableOpacity>
+          </View>
           </View>
         )}
         <View
@@ -1913,7 +1929,7 @@ const RenderCertificationDEtails = memo(
             }}
           />
         </View>
-        {/* specialization */}
+        {/* Specialization */}
         <View style={styles.textInpuViews}>
           <CustomTextInput
             style={[
@@ -1927,7 +1943,7 @@ const RenderCertificationDEtails = memo(
               },
             ]}
             maxLength={25}
-            placeholder="Specialization"
+            placeholder="Specialisation"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.issuedby ?? 'Issued By'}
             fontFamily="medium"
