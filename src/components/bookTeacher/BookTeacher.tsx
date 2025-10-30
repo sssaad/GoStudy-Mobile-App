@@ -498,7 +498,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
               <CustomText
                 fontSize={12}
                 fontType="semiBold"
-                text={'Let’s Talk'}
+                text={'Trial Class'}
                 color={greenColor}
               />
             </TouchableOpacity>
