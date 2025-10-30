@@ -10,6 +10,7 @@ import {
 import {timeoutDelay, webClientId} from '../../constants/Config';
 import {
   addUserService,
+  registerOtpService,
   userLoginService,
 } from '../../services/AuthenticatonServices';
 import Register from '../../components/authentication/Register';
@@ -145,84 +146,101 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       };
       const response = await addUserService(data);
       if (response.statusCode === 200) {
-        handleLogin();
-        // navigation.dispatch(
-        //   CommonActions.reset({
-        //     index: 0,
-        //     routes: [{name: 'Login'}],
-        //   }),
-        // );
+        getOtp(response.data.id);
       } else {
         if (response.message.includes('Duplicate entry')) {
+          setLoading(false);
           showToast(AppMessages.emailExist);
         } else {
+          setLoading(false);
           showToast(AppMessages.unableRegister);
         }
       }
     } catch (error) {
+      setLoading(false);
       showToast(AppMessages.unableRegister);
       console.log('Erorr arises on adding user');
-    } finally {
-      setLoading(false);
     }
   };
 
-  const handleLogin = async () => {
+  const getOtp = async (userId: number) => {
     try {
-      let data = {
-        userid: userInfo.email,
-        password: userInfo.password,
-      };
-      const response = await userLoginService(data);
-      // console.log('Rep of login ::', response);
+      const response = await registerOtpService({userId: userId});
+      console.log('otp resposn e:::::::', response);
       if (response.statusCode === 200) {
-        mmkv.set('creds', JSON.stringify(data));
-        updateUserInfo(response.data.userdata[0]);
-        getUserProfile(Number(response.data.userdata[0].id));
+        navigation.navigate('ForgetPassword', {
+          isFromRegister: true,
+          password: userInfo.password,
+          email: userInfo.email,
+          Registerotp: response.data.otp,
+        });
       } else {
-        if (response.message.includes('Invalid Login')) {
-          showToast(AppMessages.invalidCreds);
-        } else {
-          showToast(AppMessages.unableLogin);
-        }
-        setLoading(false);
+        showToast(AppMessages.wentWrong);
       }
     } catch (error) {
-      showToast(AppMessages.unableLogin);
-      setLoading(false);
-      console.log('Error arises on login ', error);
-    }
-  };
-
-  const getUserProfile = async (id: number) => {
-    try {
-      let data = {
-        teacherid: id,
-      };
-      const response = await userProfileService(data);
-      // console.log('Response of user  profile ', response);
-      if (response.statusCode == 200) {
-        if (response.data.profile.length > 0) {
-          updateUserProfile(response.data);
-          navigation.pop();
-          setTimeout(() => {
-            navigation.replace('bottomTabs', {screen: 'Dashboard'});
-          }, timeoutDelay);
-        } else {
-          setTimeout(() => {
-            setIsShowPopUp(true);
-          }, timeoutDelay);
-        }
-      } else {
-        showToast(AppMessages.unableLogin);
-      }
-    } catch (error) {
-      showToast(AppMessages.unableLogin);
-      console.log('Erorr arises on getting teacher profile');
+      showToast(AppMessages.wentWrong);
+      console.log('Erorr arises on getting otp ::::::', error);
     } finally {
       setLoading(false);
     }
   };
+
+  // const handleLogin = async () => {
+  //   try {
+  //     let data = {
+  //       userid: userInfo.email,
+  //       password: userInfo.password,
+  //     };
+  //     const response = await userLoginService(data);
+  //     // console.log('Rep of login ::', response);
+  //     if (response.statusCode === 200) {
+  //       mmkv.set('creds', JSON.stringify(data));
+  //       updateUserInfo(response.data.userdata[0]);
+  //       getUserProfile(Number(response.data.userdata[0].id));
+  //     } else {
+  //       if (response.message.includes('Invalid Login')) {
+  //         showToast(AppMessages.invalidCreds);
+  //       } else {
+  //         showToast(AppMessages.unableLogin);
+  //       }
+  //       setLoading(false);
+  //     }
+  //   } catch (error) {
+  //     showToast(AppMessages.unableLogin);
+  //     setLoading(false);
+  //     console.log('Error arises on login ', error);
+  //   }
+  // };
+
+  // const getUserProfile = async (id: number) => {
+  //   try {
+  //     let data = {
+  //       teacherid: id,
+  //     };
+  //     const response = await userProfileService(data);
+  //     // console.log('Response of user  profile ', response);
+  //     if (response.statusCode == 200) {
+  //       if (response.data.profile.length > 0) {
+  //         updateUserProfile(response.data);
+  //         navigation.pop();
+  //         setTimeout(() => {
+  //           navigation.replace('bottomTabs', {screen: 'Dashboard'});
+  //         }, timeoutDelay);
+  //       } else {
+  //         setTimeout(() => {
+  //           setIsShowPopUp(true);
+  //         }, timeoutDelay);
+  //       }
+  //     } else {
+  //       showToast(AppMessages.unableLogin);
+  //     }
+  //   } catch (error) {
+  //     showToast(AppMessages.unableLogin);
+  //     console.log('Erorr arises on getting teacher profile');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const onSelectRole = (role: IRole) => {
     setSelectedrole(role);
     setIsShow(false);

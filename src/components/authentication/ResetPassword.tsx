@@ -26,12 +26,14 @@ import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
+import React from 'react';
 
 interface IProps extends ILoader {
   roles: IRole[];
   userInfo: IUserInfo;
   errors: IUserInfo;
   isResetSuccess: boolean;
+
   onChange: (key: string, value: string) => void;
   onPressReset: () => void;
   onPressLogin: () => void;
@@ -62,23 +64,12 @@ const ResetPassword = (props: IProps) => {
               paddingVertical: normalizeHeight(46),
               alignItems: 'center',
               width: '100%',
-            }}>
-            {/* <Image
-            source={
-              props.isResetSuccess
-                ? require('../../assets/images/subscription/resetSuccess.png')
-                : require('../../assets/images/subscription/password.png')
-            }
-            style={{
-              width: normalizeWidth(332),
-              height: imageAspectHeight(332, 298),
-            }}
-          /> */}
-          </ImageBackground>
+            }}></ImageBackground>
 
           <View style={styles.registerContainer}>
             <Image
-              source={require('../../assets/images/subscription/learnImage.png')}
+              // source={require('../../assets/images/subscription/learnImage.png')}
+              source={require('../../assets/images/subscription/learnImageLogin.png')}
               style={{
                 alignSelf: 'center',
                 width: normalizeWidth(177),

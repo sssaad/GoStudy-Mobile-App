@@ -140,7 +140,7 @@ const LoginScreen = ({navigation, route}: MainStackScreenProps<'Login'>) => {
     }
   };
   const onPressForget = () => {
-    navigation.navigate('ForgetPassword');
+    navigation.navigate('ForgetPassword', {isFromRegister: false});
   };
   const onPressRegister = () => {
     navigation.navigate('Register');

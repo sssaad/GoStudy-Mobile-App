@@ -110,6 +110,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const [chartData, setChartData] = useState<ChartDataItem[]>([]);
   const [isShowChildSection, setIsShowChildSection] = useState(false);
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
+  const [haveaChildren, setHaveaChildren] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -363,6 +364,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
         orignalchildList = response.data.student_data;
 
         if (acceptedChildren.length > 0) {
+          setHaveaChildren(true);
           setChildListOrignal(orignalchildList);
           const updateArray: ISelectedChild[] = [];
           acceptedChildren.forEach(item => {
@@ -392,6 +394,8 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
           await getUpcomingAssignments();
           await getUpcomingSessions();
           await getAllPerformance(acceptedChildren[0].userid);
+        } else {
+          setHaveaChildren(false);
         }
       }
     } catch (error) {
@@ -815,6 +819,7 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       parentRequestlist={parentRequestlist}
       selectedChild={selectedChild}
       isAddChild={isAddChild}
+      haveaChildren={haveaChildren}
       childListorignal={childListorignal}
       showChildEmailField={showChildEmailField}
       childEmail={childEmail}

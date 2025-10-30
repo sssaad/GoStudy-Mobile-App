@@ -69,36 +69,76 @@ const DayBox: React.FC<DayBoxProps> = ({
   sessions,
   onScrollStateChange,
   onPressJoinSession,
-}) => (
-  <View style={styles.dayBox}>
-    <Text style={styles.dayOfWeek}>{dayOfWeek}</Text>
-    <Text style={styles.date}>{moment(date).format('D')}</Text>
+}) => {
+  const calenderdate = new Date(date); // or s.sessiondate
+  const nowDtae = new Date();
+  const isFuture = calenderdate > nowDtae;
+  return (
+    <View style={styles.dayBox}>
+      <Text style={styles.dayOfWeek}>{dayOfWeek}</Text>
+      <Text style={styles.date}>{moment(date).format('D')}</Text>
 
-    <View style={styles.subjectRow}>
-      <ScrollView
-        style={styles.subjectList}
-        showsVerticalScrollIndicator
-        nestedScrollEnabled
-        contentContainerStyle={{paddingRight: 4}}
-        onScrollBeginDrag={() => onScrollStateChange?.(false)}
-        onScrollEndDrag={() => onScrollStateChange?.(true)}
-        onTouchStart={() => onScrollStateChange?.(false)}
-        onTouchEnd={() => onScrollStateChange?.(true)}>
-        {sessions.map((s, index) => (
-          <TouchableOpacity
-            activeOpacity={activeOpacity}
-            onPress={() => {
-              onPressJoinSession?.(s.bookingid);
-            }}
-            key={index}
-            style={styles.subjectBox}>
-            <Text style={styles.subjectText}>{s.subjectname}</Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+      <View style={styles.subjectRow}>
+        <ScrollView
+          style={styles.subjectList}
+          showsVerticalScrollIndicator
+          nestedScrollEnabled
+          contentContainerStyle={{paddingRight: 4}}
+          onScrollBeginDrag={() => onScrollStateChange?.(false)}
+          onScrollEndDrag={() => onScrollStateChange?.(true)}
+          onTouchStart={() => onScrollStateChange?.(false)}
+          onTouchEnd={() => onScrollStateChange?.(true)}>
+          {sessions.length > 0 ? (
+            sessions.map((s, index) => {
+              const sessionDate = new Date(s.bookdate); // or s.sessiondate
+              const now = new Date();
+              const isPast = sessionDate < now;
+              return (
+                <>
+                  {!isPast ? (
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      onPress={() => {
+                        onPressJoinSession?.(s.bookingid);
+                      }}
+                      key={index}
+                      style={styles.subjectBox}>
+                      <Text style={styles.subjectText}>{s.subjectname}</Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <CustomText
+                      fontSize={10}
+                      fontType="medium"
+                      text={'No Available slots'}
+                      color={AppColors.borderColor}
+                      style={{
+                        marginTop: normalizeHeight(20),
+                      }}
+                    />
+                  )}
+                </>
+              );
+            })
+          ) : (
+            <>
+              {!isFuture && (
+                <CustomText
+                  fontSize={10}
+                  fontType="medium"
+                  text={'No Available slots'}
+                  color={AppColors.borderColor}
+                  style={{
+                    marginTop: normalizeHeight(20),
+                  }}
+                />
+              )}
+            </>
+          )}
+        </ScrollView>
+      </View>
     </View>
-  </View>
-);
+  );
+};
 const Header = memo(
   ({
     userInfo,
@@ -133,8 +173,12 @@ const Header = memo(
           fontSize={20}
           text={'Dashboard'}
           fontType={'medium'}
-           style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
-                        justifyContent: 'center', }}
+          style={{
+            marginLeft: normalizeWidth(16),
+            marginTop: normalizeWidth(5),
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
           color={AppColors.white}
         />
       </View>
@@ -178,6 +222,7 @@ const Header = memo(
 );
 
 const Schedule = (props: Iprops) => {
+  console.log('++++', props.scheduleList);
   return (
     <View
       style={{

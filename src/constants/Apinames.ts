@@ -33,4 +33,5 @@ export const Apinames = {
   paymentDetails: 'get_lookup_data',
 
   grades: 'get_pricing',
+  registerOtp: 'send_email_otp',
 };

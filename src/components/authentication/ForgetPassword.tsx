@@ -20,14 +20,20 @@ import {ILoader} from '../../@types/CommonTypes';
 import Loader from '../common/reuseable/Loader';
 import {Dispatch, SetStateAction} from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
+import React from 'react';
+import {ProfilePopUp} from '../common/popups/ProfilePopUp';
 
 interface IProps extends ILoader, IOtpSection {
   userInfo: IUserInfo;
   errors: IUserInfo;
   timer: number;
+  isFromRegister: boolean | undefined;
+  isShowPopUp: boolean;
   isotpScreen: boolean;
   onChange: (key: string, value: string) => void;
   onPressRecovery: () => void;
+  onHidePopUp: () => void;
+  onPressGotoProfile: () => void;
 }
 
 interface IUserInfo {
@@ -87,31 +93,49 @@ const ForgetPassword = (props: IProps) => {
   return (
     <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
+
+      <ProfilePopUp
+        description="Complete your profile to use all features."
+        isVisible={props.isShowPopUp}
+        onhidePopUp={props.onHidePopUp}
+        title=""
+        onPressGotoProfile={props.onPressGotoProfile}
+      />
       <KeyboardAvoidingView behavior="height">
         <ScrollView
           style={styles.innerContainer}
           showsVerticalScrollIndicator={false}>
-          <ImageBackground
-            source={require('../../assets/images/subscription/password.png')}
-            resizeMode="stretch"
-            style={{
-              height: imageAspectHeight(402, 407),
-              paddingVertical: normalizeHeight(46),
-              alignItems: 'center',
-              width: '100%',
-            }}>
-            {/* <Image
-            source={require('../../assets/images/subscription/password.png')}
-            style={{
-              width: normalizeWidth(332),
-              height: imageAspectHeight(332, 298),
-            }}
-          /> */}
-          </ImageBackground>
+          {props.isFromRegister ? (
+            <CustomText
+              fontSize={16}
+              text={
+                'A verification code has been sent to your email address. Kindly enter the code to proceed with verification. '
+              }
+              fontType={'medium'}
+              color={AppColors.black}
+              style={{
+                textAlign: 'center',
+                width: '70%',
+                alignSelf: 'center',
+                marginTop: normalizeHeight(200),
+              }}
+            />
+          ) : (
+            <ImageBackground
+              source={require('../../assets/images/subscription/password.png')}
+              resizeMode="stretch"
+              style={{
+                height: imageAspectHeight(402, 407),
+                paddingVertical: normalizeHeight(46),
+                alignItems: 'center',
+                width: '100%',
+              }}></ImageBackground>
+          )}
 
           <View style={styles.registerContainer}>
             <Image
-              source={require('../../assets/images/subscription/learnImage.png')}
+              // source={require('../../assets/images/subscription/learnImage.png')}
+              source={require('../../assets/images/subscription/learnImageLogin.png')}
               style={{
                 alignSelf: 'center',
                 width: normalizeWidth(177),

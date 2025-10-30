@@ -62,6 +62,7 @@ interface IProps
     IUpcomingDeadlines,
     IChildProps {
   loading: boolean;
+  haveaChildren: boolean;
   totalPercentageAssignment: number;
   isShowChildDropDown: boolean;
   chartData: ChartDataItem[];
@@ -128,11 +129,13 @@ interface IChildProps {
 const Header = memo(
   ({
     userInfo,
+    haveaChildren,
     onPressBookTeacher,
     onPressSideMenu,
     onPressNotification,
   }: {
     userInfo: IUser | null;
+    haveaChildren: boolean;
     onPressBookTeacher: () => void;
     onPressSideMenu: () => void;
     onPressNotification: () => void;
@@ -159,13 +162,18 @@ const Header = memo(
           fontSize={20}
           text={'Dashboard'}
           fontType={'medium'}
-         style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
-              justifyContent: 'center', }}
+          style={{
+            marginLeft: normalizeWidth(16),
+            marginTop: normalizeWidth(5),
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
           color={AppColors.white}
         />
       </View>
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        {userInfo?.roleid !== 2 && (
+        {(userInfo?.roleid === 3 ||
+          (userInfo?.roleid === 4 && haveaChildren)) && (
           <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={onPressBookTeacher}
@@ -1197,7 +1205,6 @@ const ChildSection = memo((props: IChildProps) => {
                     fontSize={14}
                     // text={`We invited ${props.childEmail} and are waiting for a response.`}
                     text={`The invitation has been sent Successfully.`}
-
                     fontType={'medium'}
                     color={AppColors.white}
                     style={{
@@ -1563,6 +1570,7 @@ const DashBoard = (props: IProps) => {
     <View style={styles.mainConatiner}>
       <Header
         userInfo={props.userInfo}
+        haveaChildren={props.haveaChildren}
         onPressBookTeacher={props.onPressBookTeacher}
         onPressSideMenu={props.onPressSideMenu}
         onPressNotification={props.onPressNotification}

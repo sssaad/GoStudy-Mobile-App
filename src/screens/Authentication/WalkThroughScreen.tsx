@@ -15,6 +15,7 @@ import {MainStackScreenProps} from '../../@types/NavigationTypes';
 import {IRole} from '../../@types/ApiInterfaces/IAuthentication';
 import {mmkv, showToast} from '../../utils/CommonFunctions';
 import {userProfileService} from '../../services/DashBoardServices';
+import React from 'react';
 const WalkThroughScreen = ({
   navigation,
   route,
@@ -169,6 +170,7 @@ const WalkThroughScreen = ({
           navigation.replace('bottomTabs', {screen: 'Dashboard'});
         } else {
           // setIsShowPopUp(true);
+          navigation.replace('Login', {});
         }
       } else {
         showToast(AppMessages.unableLogin);

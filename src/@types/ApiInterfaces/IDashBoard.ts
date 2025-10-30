@@ -258,6 +258,7 @@ export interface IUserProfile {
   city: string;
   postcode: string;
   parentemail: string;
+  timezoneid: string;
 }
 export interface ICertification {
   id: string;

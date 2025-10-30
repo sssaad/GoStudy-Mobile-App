@@ -21,7 +21,12 @@ export type RootStackParamList = {
     selectedTeacher?: ITeachersProfile;
     isTickFlag?: number | null;
   };
-  ForgetPassword: undefined;
+  ForgetPassword: {
+    email?: string;
+    isFromRegister?: boolean;
+    password?: string;
+    Registerotp?: number;
+  };
   ResetPassword: {
     email: string;
   };

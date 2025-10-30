@@ -1,18 +1,29 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import ForgetPassword from '../../components/authentication/ForgetPassword';
 import {useUserContext} from '../../context/Context';
-import {showToast} from '../../utils/CommonFunctions';
+import {mmkv, showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import {emailRegex} from '../../constants/Regex';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
-import {checkEmailService} from '../../services/AuthenticatonServices';
+import {
+  checkEmailService,
+  userLoginService,
+} from '../../services/AuthenticatonServices';
 import {otpTimer} from '../../constants/AppConstants';
 import {TextInput} from 'react-native';
+import React from 'react';
+import {userProfileService} from '../../services/DashBoardServices';
+import {timeoutDelay} from '../../constants/Config';
+import {BackHandler} from 'react-native';
 
 const ForgetPasswordScreen = ({
   navigation,
+  route,
 }: MainStackScreenProps<'ForgetPassword'>) => {
-  const {isInternetConnected} = useUserContext();
+  const {isInternetConnected, roles, updateUserInfo, updateUserProfile} =
+    useUserContext();
+
+  const {isFromRegister, password, Registerotp, email} = route.params || {};
   let otp1 = useRef<TextInput>(null);
   const otp2 = useRef<TextInput>(null);
   const otp3 = useRef<TextInput>(null);
@@ -23,6 +34,7 @@ const ForgetPasswordScreen = ({
   const [loading, setLoading] = useState<boolean>(false);
   const [timer, setTimer] = useState(otpTimer);
   const [isotpScreen, setIsOtpScreen] = useState(false);
+  const [isShowPopUp, setIsShowPopUp] = useState(false);
   const [userInfo, setUserInfo] = useState({
     email: '',
   });
@@ -40,6 +52,9 @@ const ForgetPasswordScreen = ({
   ];
   const [otpFromResp, setOtpFromResp] = useState('');
   useEffect(() => {
+    if (isFromRegister) {
+      setIsOtpScreen(true);
+    }
     let interval: ReturnType<typeof setInterval> | undefined;
     if (timer > 0 && isotpScreen) {
       interval = setInterval(() => {
@@ -127,14 +142,91 @@ const ForgetPasswordScreen = ({
   };
   const onPressVerify = () => {
     try {
-      if (otp.join('') === otpFromResp) {
-        navigation.replace('ResetPassword', {
-          email: userInfo.email,
-        });
+      if (isFromRegister) {
+        if (otp.join('') === String(Registerotp)) {
+          setLoading(true);
+          handleLogin();
+        } else {
+          showToast(AppMessages.invalidOtp);
+        }
       } else {
-        showToast(AppMessages.invalidOtp);
+        if (otp.join('') === otpFromResp) {
+          navigation.replace('ResetPassword', {
+            email: userInfo.email,
+          });
+        } else {
+          showToast(AppMessages.invalidOtp);
+        }
       }
     } catch (error) {}
+  };
+
+  const handleLogin = async () => {
+    try {
+      let data = {
+        userid: email!,
+        password: password!,
+      };
+      const response = await userLoginService(data);
+      // console.log('Rep of login ::', response);
+      if (response.statusCode === 200) {
+        mmkv.set('creds', JSON.stringify(data));
+        updateUserInfo(response.data.userdata[0]);
+        getUserProfile(Number(response.data.userdata[0].id));
+      } else {
+        if (response.message.includes('Invalid Login')) {
+          showToast(AppMessages.wentWrong);
+        } else {
+          showToast(AppMessages.wentWrong);
+        }
+        setLoading(false);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      setLoading(false);
+      console.log('Error arises on login ', error);
+    }
+  };
+
+  const getUserProfile = async (id: number) => {
+    try {
+      let data = {
+        teacherid: id,
+      };
+      const response = await userProfileService(data);
+      // console.log('Response of user  profile ', response);
+      if (response.statusCode == 200) {
+        if (response.data.profile.length > 0) {
+          updateUserProfile(response.data);
+          navigation.pop();
+          setTimeout(() => {
+            navigation.replace('bottomTabs', {screen: 'Dashboard'});
+          }, timeoutDelay);
+        } else {
+          setTimeout(() => {
+            setIsShowPopUp(true);
+          }, timeoutDelay);
+        }
+      } else {
+        showToast(AppMessages.wentWrong);
+      }
+    } catch (error) {
+      showToast(AppMessages.wentWrong);
+      console.log('Erorr arises on getting teacher profile');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onHidePopUp = () => {
+    setIsShowPopUp(false);
+    BackHandler.exitApp();
+    // navigation.replace('Login');
+  };
+  const onPressGotoProfile = () => {
+    navigation.replace('CompleteProfile', {
+      isFromLogin: true,
+    });
   };
 
   return (
@@ -144,13 +236,17 @@ const ForgetPasswordScreen = ({
       onChangeOtp={onChangeOtp}
       otp={otp}
       otpRefs={otpRefs}
+      isFromRegister={isFromRegister}
       isotpScreen={isotpScreen}
+      isShowPopUp={isShowPopUp}
       handleBackspace={handleBackspace}
       userInfo={userInfo}
       errors={errors}
       onChange={onChange}
       onPressRecovery={onPressRecovery}
       onPressVerify={onPressVerify}
+      onHidePopUp={onHidePopUp}
+      onPressGotoProfile={onPressGotoProfile}
     />
   );
 };

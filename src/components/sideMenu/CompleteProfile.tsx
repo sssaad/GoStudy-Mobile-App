@@ -151,9 +151,11 @@ interface IPersonalDetails extends IImagepickerCommon {
   openGalleryForDrviningLicense: () => void;
 }
 interface IEducationDetails extends IRenderEducationalDetails {
+  selectedTmeZone: ITimeZone | null;
   educationalDetails: IEducationDetail[];
   onAddanother: () => void;
   openGalleryForEducation: (index: number) => void;
+  onPressShowtimeZonepopup: () => void;
 }
 interface IRenderEducationalDetails {
   userInfo: IUser | null;
@@ -922,6 +924,7 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                           ]}
                           maxLength={25}
                           placeholder="Passport Id"
+                          editable={false}
                           placeholderTextColor={AppColors.placeholderColor}
                           value={props.peronalDetails?.passportid}
                           fontFamily="medium"
@@ -1034,6 +1037,7 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
                             },
                           ]}
                           maxLength={25}
+                          editable={false}
                           placeholder="Driving License"
                           placeholderTextColor={AppColors.placeholderColor}
                           value={props.peronalDetails?.drivinglicense}
@@ -1782,6 +1786,58 @@ const EducationalDetails = memo((props: IEducationDetails) => {
   return (
     <View style={styles.innerContainer}>
       <View style={styles.userInformationView}>
+        {props.userInfo?.roleid === 3 && (
+          <>
+            <CustomText
+              text="Is this your current time zone?"
+              fontSize={normalizeFont(16)}
+              color={AppColors.mainHeading}
+              fontType="medium"
+              style={{width: '100%', marginBottom: normalizeHeight(20)}}
+            />
+            <CustomText
+              text={
+                props.selectedTmeZone?.timezone
+                  ? props.selectedTmeZone?.timezone
+                  : 'Select TimeZone'
+              }
+              fontSize={normalizeFont(18)}
+              color={AppColors.black}
+              fontType="medium"
+              style={{
+                width: '100%',
+                backgroundColor: AppColors.borderColor,
+                textAlign: 'center',
+                paddingVertical: normalizeHeight(10),
+                marginBottom: normalizeHeight(20),
+              }}
+            />
+            <View style={styles.textInpuViews}>
+              <TouchableOpacity
+                style={styles.dropDownView}
+                activeOpacity={activeOpacity}
+                onPress={() => {
+                  props.onPressShowtimeZonepopup();
+                }}>
+                <CustomText
+                  fontSize={14}
+                  fontType="regular"
+                  text={
+                    props.selectedTmeZone?.timezone
+                      ? props.selectedTmeZone?.timezone
+                      : 'Select TimeZone'
+                  }
+                  color={AppColors.black}
+                />
+                <Icon
+                  name="arrow-drop-down"
+                  size={normalizeFont(25)}
+                  color={AppColors.black}
+                />
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
         <View style={styles.educationheader}>
           <CustomText
             text="Educational  Details"
@@ -3850,8 +3906,10 @@ const CompleteProfile = (props: IProps) => {
               <EducationalDetails
                 userInfo={props.userInfo}
                 educationalDetails={props.educationalDetails}
+                onPressShowtimeZonepopup={props.onPressShowtimeZonepopup}
                 showStartDateCalender={props.showStartDateCalender}
                 showendDateCalender={props.showendDateCalender}
+                selectedTmeZone={props.selectedTmeZone}
                 endDtaeIndex={props.endDtaeIndex}
                 startDateIndex={props.startDateIndex}
                 onChangeEducation={props.onChangeEducation}

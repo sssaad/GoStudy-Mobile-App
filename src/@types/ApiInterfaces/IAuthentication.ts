@@ -63,3 +63,9 @@ export interface ICheckEailReponse extends Icommon {
     email_return: string;
   };
 }
+
+export interface IGetOtpResponse extends Icommon {
+  data: {
+    otp: number;
+  };
+}

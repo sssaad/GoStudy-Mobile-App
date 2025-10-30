@@ -277,6 +277,7 @@ const CompleteProfileScreen = ({
       // promise.push(getLanguages());
       promise.push(getNationalities());
       promise.push(getPaymentDetails());
+      promise.push(getTimeZones());
       if (userInfo?.roleid === 3) {
         promise.push(getGrades());
       } else {
@@ -688,6 +689,7 @@ const CompleteProfileScreen = ({
     postcode: '',
     street: '',
     parentemail: '',
+    timezoneid: '',
   };
 
   const handleSelectDropDownItem = (
@@ -741,7 +743,8 @@ const CompleteProfileScreen = ({
   };
   const onchangeText = (text: string, key: keyof IUserProfile) => {
     if (userInfo?.roleid === 2) {
-      setLoading(true);
+      return;
+      // setLoading(true);
     } else {
       setPersonalDetails(prev => {
         const currentDetails = prev ?? initialPersonalDetails;
@@ -894,6 +897,7 @@ const CompleteProfileScreen = ({
       result.phonenumber = peronalDetails?.phonenumber
         ? peronalDetails?.phonenumber
         : '';
+      result.timezoneid = userInfo?.roleid === 3 ? selectedTmeZone?.id! : '';
       let data = {};
       if (userInfo?.roleid === 3) {
         data = {
@@ -979,6 +983,7 @@ const CompleteProfileScreen = ({
         email: peronalDetails?.email ? peronalDetails?.email : userInfo?.email,
         dob: peronalDetails?.dob,
         country: peronalDetails?.country,
+        timezoneid: userInfo?.roleid === 3 ? selectedTmeZone?.id : '',
       };
       const educationalDetailsArray: any = [];
       educationalDetails.forEach(item => {
@@ -1556,17 +1561,28 @@ const CompleteProfileScreen = ({
         tablename: 'timezones',
       };
       const response = await timeZonesService(data);
-      // console.log('Reoosne of  timezones ::', response);
+      console.log('Reoosne of  timezones ::', response);
       if (response.statusCode === 200) {
         setTimeZonelist(response.data);
 
         if (!isFromLogin) {
-          const find = response.data.find(
-            item => item.id === userProfile?.teacheravailability[0].timezoneid,
-          );
-          // console.log('FIn result ::::', find);
-          if (find) {
-            setSelectedtimeZone(find);
+          if (userInfo?.roleid === 3) {
+            const find = response.data.find(
+              item => item.id === String(userProfile?.profile[0].timezoneid),
+            );
+            console.log('FIn result ::::', find);
+            if (find) {
+              setSelectedtimeZone(find);
+            }
+          } else if (userInfo?.roleid === 2) {
+            const find = response.data.find(
+              item =>
+                item.id === userProfile?.teacheravailability[0].timezoneid,
+            );
+            console.log('FIn result ::::', find);
+            if (find) {
+              setSelectedtimeZone(find);
+            }
           }
         }
       }
@@ -1976,6 +1992,14 @@ const CompleteProfileScreen = ({
       }
     } else if (screenShownumber === 2) {
       if (peronalDetails?.dob && peronalDetails?.gender) {
+        if (
+          userInfo?.roleid === 2 &&
+          !peronalDetails.passportid &&
+          !peronalDetails.drivinglicense
+        ) {
+          showToast('Passport id or Driving license is madatory.');
+          return;
+        }
         if (userInfo?.roleid === 4) {
           setProgresss(100);
           if (isFromLogin) {
@@ -2135,7 +2159,7 @@ const CompleteProfileScreen = ({
         })
         .filter(group => group.slots.length > 0);
       setAvailabiityList(groupedResult);
-      getTimeZones();
+      // getTimeZones();
     } else if (screenShownumber === 7) {
       if (
         paymentDetails?.accounttitle &&

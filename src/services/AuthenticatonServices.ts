@@ -2,6 +2,7 @@ import {
   IAddUser,
   ICheckEailReponse,
   Icommon,
+  IGetOtpResponse,
   ILoginResponse,
   IResetPassword,
   IRolesResponse,
@@ -70,6 +71,15 @@ export const resetPasswordService = async (data: {
 }) => {
   const {data: response}: {data: IResetPassword} = await postRequest(
     Apinames.resetPassword,
+    data,
+  );
+
+  return response;
+};
+
+export const registerOtpService = async (data: {userId: number}) => {
+  const {data: response}: {data: IGetOtpResponse} = await postRequest(
+    Apinames.registerOtp,
     data,
   );
 
