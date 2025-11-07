@@ -1,4 +1,4 @@
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
+import {SafeAreaView, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {
   normalizeFont,
   normalizeHeight,
@@ -13,13 +13,11 @@ import React from 'react';
 
 const SimpleHeader = (props: ISimpleHeaderProps) => {
   return (
-    // <View
-    //   style={{
-    //     ...styles.headerConatiner,
-    //     backgroundColor: props.backgroundColor
-    //       ? props.backgroundColor
-    //       : AppColors.parentbg,
-    //   }}>
+   
+      <View
+      style={{
+        width:"100%"
+      }}>
     <LinearGradient
       colors={['#2399F3', '#062E52']}
       locations={[0, 0.5, 0.5, 1]}
@@ -28,7 +26,15 @@ const SimpleHeader = (props: ISimpleHeaderProps) => {
       style={{
         ...styles.headerConatiner,
       }}>
-      <TouchableOpacity style={styles.backbutton} onPress={props.onPressBack}>
+     <View style={{
+       width: '100%',
+       flexDirection: 'row',
+       paddingVertical: normalizeHeight(15),
+       paddingHorizontal: normalizeWidth(20),
+       justifyContent: 'center',
+       alignItems: 'center',
+     }}>
+     <TouchableOpacity style={styles.backbutton} onPress={props.onPressBack}>
         <FontAwesome6
           name="arrow-left-long"
           size={normalizeFont(20)}
@@ -48,19 +54,17 @@ const SimpleHeader = (props: ISimpleHeaderProps) => {
           AppColors.white
         }
       />
+     </View>
     </LinearGradient>
-    // {/* </View> */}
+    </View>
+    
   );
 };
 export default SimpleHeader;
 const styles = StyleSheet.create({
   headerConatiner: {
     width: '100%',
-    flexDirection: 'row',
-    paddingVertical: normalizeHeight(15),
-    paddingHorizontal: normalizeWidth(20),
-    justifyContent: 'center',
-    alignItems: 'center',
+    
   },
   backbutton: {
     position: 'absolute',

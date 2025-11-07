@@ -34,6 +34,9 @@ import {AlertPopUp} from '../common/popups/Alert';
 import {TalkPopup} from '../common/popups/TalkPopUp';
 import {ITeachersProfile} from '../../@types/ApiInterfaces/IBookTeachers';
 import SimpleHeader from '../common/SimpleHeader';
+import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 interface IProps
   extends IRating,
@@ -802,7 +805,14 @@ const VideoSection = (props: IVideoProps) => {
 };
 const BookTeacherProfile = (props: IProps) => {
   return (
-    <View style={style.parentView}>
+
+     <SafeAreaView
+        edges={["top"]}
+          style={{
+            flex: 1,
+            backgroundColor: AppColors.white,
+          }}>
+ <View style={style.parentView}>
       <Loader loading={props.loading} isnotTransparent />
       <SimpleHeader title={'Teacher Profile'} onPressBack={props.onPressBack} />
 
@@ -1005,6 +1015,9 @@ const BookTeacherProfile = (props: IProps) => {
         </TouchableOpacity>
       </View>
     </View>
+          </SafeAreaView>
+   
+   
   );
 };
 

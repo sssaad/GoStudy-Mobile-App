@@ -65,6 +65,7 @@ import {ProfileSubjectPopUp} from '../common/popups/ProfileSubjectPopUp';
 import PhoneInput from 'react-native-phone-input';
 import CountryPicker, {Country} from 'react-native-country-picker-modal';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface IProps
   extends IPersonalDetails,
@@ -3740,7 +3741,10 @@ const PaymentSectionRender = memo((props: IPaymentDetsila) => {
 
 const CompleteProfile = (props: IProps) => {
   return (
-    <View style={styles.container}>
+    <SafeAreaView
+    edges={["top"]}
+     style={{flex:1}}>
+      <View style={styles.container}>
       <Loader loading={props.loading} isnotTransparent />
       <SimpleHeader title={'Profile'} onPressBack={props.onPressBack} />
       <ImagePickerPopup
@@ -4118,6 +4122,7 @@ const CompleteProfile = (props: IProps) => {
         </View>
       </ScrollView>
     </View>
+    </SafeAreaView>
   );
 };
 

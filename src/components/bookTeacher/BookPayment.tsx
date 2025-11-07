@@ -15,6 +15,8 @@ import {
 import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
 import SimpleHeader from '../common/SimpleHeader';
+import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Iprops {
   item: ITeachersProfile;
@@ -26,7 +28,13 @@ interface Iprops {
 }
 const BookPayment = (props: Iprops) => {
   return (
-    <View
+    <SafeAreaView
+            edges={["top"]}
+              style={{
+                flex: 1,
+                backgroundColor: AppColors.white,
+              }}>
+                <View
       style={{
         flex: 1,
         backgroundColor: AppColors.parentbg,
@@ -399,6 +407,8 @@ const BookPayment = (props: Iprops) => {
         </View>
       </ScrollView>
     </View>
+              </SafeAreaView>
+    
   );
 };
 export default BookPayment;

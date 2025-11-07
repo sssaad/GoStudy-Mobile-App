@@ -2,10 +2,12 @@ import {
   FlatList,
   Image,
   Modal,
+  
   Touchable,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomText from '../common/reuseable/CustomText';
 import {AppColors} from '../../constants/AppColors';
 import SimpleHeader from '../common/SimpleHeader';
@@ -18,6 +20,7 @@ import {
 import {INote} from '../../@types/ApiInterfaces/ISideMenu';
 import Loader from '../common/reuseable/Loader';
 import {activeOpacity} from '../../constants/AppConstants';
+import React from 'react';
 
 interface Iprops extends IsimpleHeader {
   loading: boolean;
@@ -30,7 +33,8 @@ interface Iprops extends IsimpleHeader {
 
 const Notes = (props: Iprops) => {
   return (
-    <View
+    <SafeAreaView
+    edges={["top"]}
       style={{
         flex: 1,
         backgroundColor: AppColors.white,
@@ -185,7 +189,7 @@ const Notes = (props: Iprops) => {
           );
         }}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

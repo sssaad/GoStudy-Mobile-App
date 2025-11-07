@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   FlatList,
   ScrollView,
+  SafeAreaView,
 } from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
 import {
@@ -169,7 +170,14 @@ const Header = memo(
       start={{x: 0, y: 0}} // left
       end={{x: 1, y: 0}}
       style={styles.headerConatiner}>
-      <View style={styles.iconConatiner}>
+    <View style={{
+      width: '100%',
+      flexDirection: 'row',
+      paddingVertical: normalizeHeight(15),
+      paddingHorizontal: normalizeWidth(20),
+      justifyContent: 'space-between',
+    }}>
+    <View style={styles.iconConatiner}>
         <TouchableOpacity
           activeOpacity={activeOpacity}
           onPress={onPressSideMenu}>
@@ -224,13 +232,14 @@ const Header = memo(
           </TouchableOpacity>
         )}
       </View>
+    </View>
     </LinearGradient>
   ),
 );
 
 const Assignment: FC<IProps> = props => {
   return (
-    <View
+    <SafeAreaView
       style={{
         flex: 1,
         // paddingTop: normalizeHeight(20),
@@ -314,7 +323,7 @@ const Assignment: FC<IProps> = props => {
           </View>
         </ScrollView>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -348,10 +357,7 @@ const styles = StyleSheet.create({
     // backgroundColor: '#D0EBCB',
     // backgroundColor: AppColors.backgorundColor,
     width: '100%',
-    flexDirection: 'row',
-    paddingVertical: normalizeHeight(15),
-    paddingHorizontal: normalizeWidth(20),
-    justifyContent: 'space-between',
+    
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

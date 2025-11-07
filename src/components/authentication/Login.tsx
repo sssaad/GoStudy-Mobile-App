@@ -32,6 +32,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import FastImage from 'react-native-fast-image';
 import React from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -60,7 +61,11 @@ interface IUserInfo {
 
 const Login = (props: IProps) => {
   return (
-    <View style={styles.mainContainer}>
+
+    <SafeAreaView
+           edges={["top"]}
+            style={{flex:1}}>
+              <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
 
       <ProfilePopUp
@@ -386,6 +391,8 @@ const Login = (props: IProps) => {
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
+            </SafeAreaView>
+    
   );
 };
 export default Login;

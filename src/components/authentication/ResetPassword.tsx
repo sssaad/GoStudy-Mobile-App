@@ -27,6 +27,7 @@ import {activeOpacity} from '../../constants/AppConstants';
 import Loader from '../common/reuseable/Loader';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -46,7 +47,10 @@ interface IUserInfo {
 
 const ResetPassword = (props: IProps) => {
   return (
-    <View style={styles.mainContainer}>
+     <SafeAreaView
+                   edges={["top"]}
+                    style={{flex:1}}>
+                       <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
       <KeyboardAvoidingView behavior="height">
         <ScrollView
@@ -195,6 +199,11 @@ const ResetPassword = (props: IProps) => {
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
+
+
+
+                    </SafeAreaView>
+   
   );
 };
 export default ResetPassword;

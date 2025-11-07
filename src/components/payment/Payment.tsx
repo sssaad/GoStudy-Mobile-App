@@ -5,6 +5,8 @@ import {useState} from 'react';
 import {AlertPopUp} from '../common/popups/Alert';
 import React from 'react';
 
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppColors } from '../../constants/AppColors';
 interface IProps {
   loading: boolean;
   showWebView: boolean;
@@ -17,7 +19,13 @@ interface IProps {
 }
 const Payment = (props: IProps) => {
   return (
-    <View
+    <SafeAreaView
+            // edges={["top"]}
+              style={{
+                flex: 1,
+                backgroundColor: AppColors.white,
+              }}>
+                 <View
       style={{
         flex: 1,
       }}>
@@ -41,6 +49,8 @@ const Payment = (props: IProps) => {
         />
       ) : null}
     </View>
+              </SafeAreaView>
+   
   );
 };
 export default Payment;

@@ -34,6 +34,7 @@ import PhoneInput from 'react-native-phone-input';
 import CountryPicker, {Country} from 'react-native-country-picker-modal';
 import {useEffect, useRef, useState} from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -89,7 +90,10 @@ const Register = (props: IProps) => {
   };
 
   return (
-    <View style={styles.mainContainer}>
+     <SafeAreaView
+               edges={["top"]}
+                style={{flex:1}}>
+                   <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
 
       <ProfilePopUp
@@ -556,6 +560,8 @@ const Register = (props: IProps) => {
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
+                </SafeAreaView>
+   
   );
 };
 export default Register;

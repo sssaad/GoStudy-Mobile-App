@@ -7,6 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  SafeAreaView,
 } from 'react-native';
 import moment, {Moment} from 'moment';
 import MonthPickerPopUp from '../common/popups/MonthPickerPopUp';
@@ -158,7 +159,15 @@ const Header = memo(
       start={{x: 0, y: 0}} // left
       end={{x: 1, y: 0}}
       style={styles.headerConatiner}>
-      <View style={styles.iconConatiner}>
+     <View style={{
+      width: '100%',
+      flexDirection: 'row',
+      paddingVertical: normalizeHeight(15),
+      paddingHorizontal: normalizeWidth(20),
+      justifyContent: 'space-between',
+      alignItems: 'center',
+     }}>
+     <View style={styles.iconConatiner}>
         <TouchableOpacity
           activeOpacity={activeOpacity}
           onPress={onPressSideMenu}>
@@ -217,6 +226,7 @@ const Header = memo(
           </TouchableOpacity>
         )}
       </View>
+     </View>
     </LinearGradient>
   ),
 );
@@ -224,7 +234,7 @@ const Header = memo(
 const Schedule = (props: Iprops) => {
   console.log('++++', props.scheduleList);
   return (
-    <View
+    <SafeAreaView
       style={{
         flex: 1,
         backgroundColor: AppColors.parentbg,
@@ -307,7 +317,7 @@ const Schedule = (props: Iprops) => {
           )}
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -370,11 +380,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#D0EBCB',
     // backgroundColor: AppColors.backgorundColor,
     width: '100%',
-    flexDirection: 'row',
-    paddingVertical: normalizeHeight(15),
-    paddingHorizontal: normalizeWidth(20),
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

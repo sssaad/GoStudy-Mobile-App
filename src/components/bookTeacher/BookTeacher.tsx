@@ -2,6 +2,7 @@ import {
   FlatList,
   Image,
   Modal,
+  
   StyleSheet,
   TextInput,
   TouchableOpacity,
@@ -29,6 +30,8 @@ import IonIcons from 'react-native-vector-icons/Ionicons';
 import {CustomDropdown} from '../common/popups/GenderPopup';
 import SuporTutorPop from '../common/popups/SuporTutorPop';
 import TimeAvailability from '../common/popups/TimeAvailability';
+import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 interface IBookTeachers extends IsimpleHeader, IFilterProps {
   loading: boolean;
   isShowvideo: boolean;
@@ -135,7 +138,7 @@ const VideoSection = ({
               alignSelf: 'center',
             }}>
             {!url ? (
-              <>{showToast('There is no url for thsi video')}</>
+              <>{showToast('There is no url for this video')}</>
             ) : url.includes('youtube') ? (
               <YoutubePlayer
                 height={normalizeHeight(300)}
@@ -726,7 +729,10 @@ const Filters = memo((props: IFilterProps) => {
 });
 const BookTeacher = (props: IBookTeachers) => {
   return (
-    <View style={styles.parentView}>
+   <SafeAreaView
+       edges={["top"]}
+        style={{flex:1}}>
+      <View style={styles.parentView}>
       <Loader loading={props.loading} isnotTransparent />
       <SimpleHeader
         title={'Book a Teacher'}
@@ -795,6 +801,7 @@ const BookTeacher = (props: IBookTeachers) => {
         }}
       />
     </View>
+    </SafeAreaView>
   );
 };
 export default BookTeacher;

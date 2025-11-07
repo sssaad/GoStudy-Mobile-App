@@ -18,6 +18,7 @@ import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import LogoutPopup from '../common/popups/LogOutPopup';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Iprops {
   userInfo: IUser | null;
@@ -36,7 +37,8 @@ interface Iprops {
 const greenColor = AppColors.white;
 const SideMenu = (props: Iprops) => {
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={{flex:1}}>
+      <View style={styles.container}>
       <ScrollView>
         {/* Back Button */}
         <View style={styles.header}>
@@ -154,6 +156,7 @@ const SideMenu = (props: Iprops) => {
         />
       )}
     </View>
+    </SafeAreaView>
   );
 };
 

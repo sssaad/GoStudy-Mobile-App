@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   TextInput,
   RefreshControl,
+  
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -49,6 +50,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
 import {upcomingAssignmentService} from '../../services/DashBoardServices';
 import DeletePopup from '../common/popups/DeletePopup';
+import { SafeAreaView } from 'react-native-safe-area-context';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -147,6 +149,14 @@ const Header = memo(
       start={{x: 0, y: 0}} // left
       end={{x: 1, y: 0}}
       style={styles.headerConatiner}>
+      <View style={{
+         width: '100%',
+         flexDirection: 'row',
+         paddingVertical: normalizeHeight(15),
+         paddingHorizontal: normalizeWidth(20),
+         justifyContent: 'space-between',
+         alignItems: 'center',
+      }}>
       <View style={styles.iconConatiner}>
         <TouchableOpacity
           activeOpacity={activeOpacity}
@@ -206,6 +216,7 @@ const Header = memo(
             />
           </TouchableOpacity>
         )}
+      </View>
       </View>
     </LinearGradient>
   ),
@@ -1567,7 +1578,9 @@ const DashBoard = (props: IProps) => {
     );
   };
   return (
-    <View style={styles.mainConatiner}>
+    <SafeAreaView
+    edges={["top"]} style={{flex:1}}>
+      <View style={styles.mainConatiner}>
       <Header
         userInfo={props.userInfo}
         haveaChildren={props.haveaChildren}
@@ -2145,6 +2158,7 @@ const DashBoard = (props: IProps) => {
         </View>
       </ScrollView>
     </View>
+    </SafeAreaView>
   );
 };
 
@@ -2236,12 +2250,8 @@ const styles = StyleSheet.create({
   headerConatiner: {
     backgroundColor: '#D0EBCB',
     // backgroundColor: AppColors.backgorundColor,
-    width: '100%',
-    flexDirection: 'row',
-    paddingVertical: normalizeHeight(15),
-    paddingHorizontal: normalizeWidth(20),
-    justifyContent: 'space-between',
-    alignItems: 'center',
+   
+    
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

@@ -22,6 +22,7 @@ import {Dispatch, SetStateAction} from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import React from 'react';
 import {ProfilePopUp} from '../common/popups/ProfilePopUp';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface IProps extends ILoader, IOtpSection {
   userInfo: IUserInfo;
@@ -91,7 +92,10 @@ const OtpSection = (props: IOtpSection) => {
 };
 const ForgetPassword = (props: IProps) => {
   return (
-    <View style={styles.mainContainer}>
+     <SafeAreaView
+               edges={["top"]}
+                style={{flex:1}}>
+                   <View style={styles.mainContainer}>
       <Loader loading={props.loading} />
 
       <ProfilePopUp
@@ -212,6 +216,8 @@ const ForgetPassword = (props: IProps) => {
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
+                </SafeAreaView>
+   
   );
 };
 export default ForgetPassword;
@@ -235,6 +241,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(12.51),
     backgroundColor: AppColors.white,
+    paddingHorizontal:normalizeWidth(10)
     // paddingLeft: normalizeWidth(15),
   },
   registerInnerContainer: {

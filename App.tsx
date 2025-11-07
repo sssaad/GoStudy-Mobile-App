@@ -7,9 +7,7 @@ import {KeyboardProvider} from 'react-native-keyboard-controller';
 
 export default function App() {
   return (
-    <NavigationContainer
-    // ref={navigationRef}
-    >
+    <NavigationContainer>
       <KeyboardProvider navigationBarTranslucent={false}>
         <UserProvider>
           <SafeAreaProvider>
