@@ -35,8 +35,7 @@ import {TalkPopup} from '../common/popups/TalkPopUp';
 import {ITeachersProfile} from '../../@types/ApiInterfaces/IBookTeachers';
 import SimpleHeader from '../common/SimpleHeader';
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 interface IProps
   extends IRating,
@@ -805,219 +804,224 @@ const VideoSection = (props: IVideoProps) => {
 };
 const BookTeacherProfile = (props: IProps) => {
   return (
+    <SafeAreaView
+      edges={['top']}
+      style={{
+        flex: 1,
+        backgroundColor: AppColors.white,
+      }}>
+      <View style={style.parentView}>
+        <Loader loading={props.loading} isnotTransparent />
+        <SimpleHeader
+          title={'Teacher Profile'}
+          onPressBack={props.onPressBack}
+        />
 
-     <SafeAreaView
-        edges={["top"]}
-          style={{
-            flex: 1,
-            backgroundColor: AppColors.white,
-          }}>
- <View style={style.parentView}>
-      <Loader loading={props.loading} isnotTransparent />
-      <SimpleHeader title={'Teacher Profile'} onPressBack={props.onPressBack} />
-
-      <AlertPopUp
+        <AlertPopUp
           isVisible={props.isShowBookingPopUp}
-        onhidePopUp={props.hidebookingPopUp}
-        title={'Successfully Booked!'}
-        description={`You've booked a slot with David Thomas of ${
-          props.selectedSlotSingle
-            ? props.selectedSlotSingle?.timeto
-            : props.selectedSlotGroupSlot?.timeto
-        }-${props.selectedSlotSingle?.timefrom} on 
+          onhidePopUp={props.hidebookingPopUp}
+          title={'Successfully Booked!'}
+          description={`You've booked a slot with David Thomas of ${
+            props.selectedSlotSingle
+              ? props.selectedSlotSingle?.timeto
+              : props.selectedSlotGroupSlot?.timeto
+          }-${props.selectedSlotSingle?.timefrom} on 
           ${
             props.selectedSlotSingle
               ? props.selectedSlotSingle?.timeto
               : props.selectedSlotGroupSlot?.timeto
           }-${props.selectedSlotSingle?.timefrom}.`}
-      />
-      <TalkPopup
-        isVisible={props.isShowTalkPopup}
-        onhidePopUp={props.onPressOkTalkPopUp}
-        title={
-          props.selectedTeacher.firstname + ' ' + props.selectedTeacher.lastname
-        }
-        image={props.selectedTeacher.imagepath}
-        description={
-          props.selectedTeacher.intro ? props.selectedTeacher.intro : ''
-        }
-      />
-      <CustomDropdown<ITimeZone>
-        isVisible={props.isSHowSingleSchedulePopUp}
-        data={props.timeZones}
-        labelKey="timezone"
-        selectedItem={props.selectedTimeZone}
-        onSelect={props.handleSelectDropDownItem}
-        placeholder=""
-        onhideDropDown={props.onPressHideSingleTimePopUp}
-      />
-      <CustomDropdown<ITimeZone>
-        isVisible={props.isSHowGroupSchedulePopUp}
-        data={props.timeZones}
-        labelKey="timezone"
-        selectedItem={props.selectedGroupTimeZone}
-        onSelect={props.handleSelectGroupDropDownItem}
-        placeholder=""
-        onhideDropDown={props.onPressHideGroupTimePopUp}
-      />
-      <ScrollView
-        contentContainerStyle={{
-          paddingBottom: normalizeHeight(100),
-        }}>
-        <VideoSection teacherProfile={props.teacherProfile} />
-        <View style={style.infoParentView}>
-          <View style={style.namemainView}>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
+        />
+        <TalkPopup
+          isVisible={props.isShowTalkPopup}
+          onhidePopUp={props.onPressOkTalkPopUp}
+          title={
+            props.selectedTeacher.firstname +
+            ' ' +
+            props.selectedTeacher.lastname
+          }
+          image={props.selectedTeacher.imagepath}
+          description={
+            props.selectedTeacher.intro ? props.selectedTeacher.intro : ''
+          }
+        />
+        <CustomDropdown<ITimeZone>
+          isVisible={props.isSHowSingleSchedulePopUp}
+          data={props.timeZones}
+          labelKey="timezone"
+          selectedItem={props.selectedTimeZone}
+          onSelect={props.handleSelectDropDownItem}
+          placeholder=""
+          onhideDropDown={props.onPressHideSingleTimePopUp}
+        />
+        <CustomDropdown<ITimeZone>
+          isVisible={props.isSHowGroupSchedulePopUp}
+          data={props.timeZones}
+          labelKey="timezone"
+          selectedItem={props.selectedGroupTimeZone}
+          onSelect={props.handleSelectGroupDropDownItem}
+          placeholder=""
+          onhideDropDown={props.onPressHideGroupTimePopUp}
+        />
+        <ScrollView
+          contentContainerStyle={{
+            paddingBottom: normalizeHeight(100),
+          }}>
+          <VideoSection teacherProfile={props.teacherProfile} />
+          <View style={style.infoParentView}>
+            <View style={style.namemainView}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  maxWidth: '50%',
+                  // backgroundColor: 'red',
+                }}>
+                <CustomText
+                  fontSize={18}
+                  fontType="medium"
+                  text={`${props.teacherProfile?.profile[0].firstname}  ${props.teacherProfile?.profile[0].lastname}`}
+                  color={AppColors.black}
+                />
+                {props.isTickFlag === 1 && (
+                  <Image
+                    source={require('../../assets/images/bookteacher/tick.png')}
+                    style={{
+                      width: normalizeWidth(25),
+                      height: normalizeWidth(25),
+                      marginLeft: normalizeWidth(7),
+                    }}
+                  />
+                )}
+              </View>
+
+              <CustomText
+                fontSize={13}
+                fontType="regular"
+                text={`${props.teacherProfile?.profile[0].headline}`}
+                color={AppColors.white}
+                style={{
+                  maxWidth: '50%',
+                  backgroundColor: AppColors.lightBlueText,
+                  paddingVertical: normalizeHeight(7),
+                  paddingHorizontal: normalizeWidth(10),
+                  borderRadius: normalizeFont(4),
+                  textAlign: 'center',
+                }}
+              />
+            </View>
+            <View style={style.descriptionView}>
               <CustomText
                 fontSize={18}
                 fontType="medium"
-                text={`${props.teacherProfile?.profile[0].firstname}  ${props.teacherProfile?.profile[0].lastname}`}
-                color={AppColors.black}
+                text={`About me`}
+                color={AppColors.mainHeading}
               />
-              {props.isTickFlag === 1 && (
-                <Image
-                  source={require('../../assets/images/bookteacher/tick.png')}
-                  style={{
-                    width: normalizeWidth(25),
-                    height: normalizeWidth(25),
-                    marginLeft: normalizeWidth(7),
-                  }}
-                />
-              )}
+              <CustomText
+                fontSize={13}
+                fontType="regular"
+                text={`${props.teacherProfile?.profile[0].intro}`}
+                color={AppColors.black}
+                style={{marginTop: normalizeHeight(6)}}
+              />
             </View>
-
-            <CustomText
-              fontSize={13}
-              fontType="regular"
-              text={`${props.teacherProfile?.profile[0].headline}`}
-              color={AppColors.white}
-              style={{
-                maxWidth: '90%',
-                backgroundColor: AppColors.lightBlueText,
-                paddingVertical: normalizeHeight(7),
-                paddingHorizontal: normalizeWidth(10),
-                borderRadius: normalizeFont(4),
-              }}
+            <ScheduleSingle
+              slots={props.slots}
+              selectedTimeZone={props.selectedTimeZone}
+              timeZones={props.timeZones}
+              selectedSlotSingle={props.selectedSlotSingle}
+              visibleDaysSingle={props.visibleDaysSingle}
+              teacherProfile={props.teacherProfile}
+              onPressShowSingleTimePopUp={props.onPressShowSingleTimePopUp}
+              handleBackDateSingle={props.handleBackDateSingle}
+              handleNextDateSingle={props.handleNextDateSingle}
+              getSlotsForDay={props.getSlotsForDay}
+              onSelectSlotSingle={props.onSelectSlotSingle}
             />
-          </View>
-          <View style={style.descriptionView}>
-            <CustomText
-              fontSize={18}
-              fontType="medium"
-              text={`About me`}
-              color={AppColors.mainHeading}
+            <ScheduleGroup
+              slots={props.slots}
+              selectedGroupTimeZone={props.selectedGroupTimeZone}
+              timeZones={props.timeZones}
+              selectedSlotGroupSlot={props.selectedSlotGroupSlot}
+              visibleDaysGrouped={props.visibleDaysGrouped}
+              teacherProfile={props.teacherProfile}
+              onPressShowGroupTimePopUp={props.onPressShowGroupTimePopUp}
+              handleBackDateGrouped={props.handleBackDateGrouped}
+              handleNextDateGrouped={props.handleNextDateGrouped}
+              getSlotsForDay={props.getSlotsForDay}
+              onSelectSlotGrouped={props.onSelectSlotGrouped}
             />
-            <CustomText
-              fontSize={13}
-              fontType="regular"
-              text={`${props.teacherProfile?.profile[0].intro}`}
-              color={AppColors.black}
-              style={{marginTop: normalizeHeight(6)}}
-            />
-          </View>
-          <ScheduleSingle
-            slots={props.slots}
-            selectedTimeZone={props.selectedTimeZone}
-            timeZones={props.timeZones}
-            selectedSlotSingle={props.selectedSlotSingle}
-            visibleDaysSingle={props.visibleDaysSingle}
-            teacherProfile={props.teacherProfile}
-            onPressShowSingleTimePopUp={props.onPressShowSingleTimePopUp}
-            handleBackDateSingle={props.handleBackDateSingle}
-            handleNextDateSingle={props.handleNextDateSingle}
-            getSlotsForDay={props.getSlotsForDay}
-            onSelectSlotSingle={props.onSelectSlotSingle}
-          />
-          <ScheduleGroup
-            slots={props.slots}
-            selectedGroupTimeZone={props.selectedGroupTimeZone}
-            timeZones={props.timeZones}
-            selectedSlotGroupSlot={props.selectedSlotGroupSlot}
-            visibleDaysGrouped={props.visibleDaysGrouped}
-            teacherProfile={props.teacherProfile}
-            onPressShowGroupTimePopUp={props.onPressShowGroupTimePopUp}
-            handleBackDateGrouped={props.handleBackDateGrouped}
-            handleNextDateGrouped={props.handleNextDateGrouped}
-            getSlotsForDay={props.getSlotsForDay}
-            onSelectSlotGrouped={props.onSelectSlotGrouped}
-          />
-          {props.teacherProfile?.certifications &&
-            props.teacherProfile?.certifications?.length > 0 && (
-              <CertificationSection teacherProfile={props.teacherProfile} />
+            {props.teacherProfile?.certifications &&
+              props.teacherProfile?.certifications?.length > 0 && (
+                <CertificationSection teacherProfile={props.teacherProfile} />
+              )}
+            {props.teacherRating && props.teacherRating?.length > 0 && (
+              <RatingSection teacherRating={props.teacherRating} />
             )}
-          {props.teacherRating && props.teacherRating?.length > 0 && (
-            <RatingSection teacherRating={props.teacherRating} />
-          )}
+          </View>
+        </ScrollView>
+        <View
+          style={{
+            width: '100%',
+            flexDirection: 'row',
+            justifyContent: 'space-evenly',
+            alignItems: 'center',
+            position: 'absolute',
+            bottom: normalizeHeight(25),
+          }}>
+          <TouchableOpacity
+            activeOpacity={activeOpacity}
+            onPress={props.onPressTalk}
+            style={{
+              backgroundColor: AppColors.parentbg,
+              borderColor: AppColors.borderColor,
+              borderWidth: 0.6,
+              paddingHorizontal: normalizeWidth(20),
+              paddingVertical: normalizeHeight(13),
+              borderRadius: normalizeFont(10),
+            }}>
+            <CustomText
+              fontSize={14}
+              fontType="medium"
+              text={`Lets Talk`}
+              color={AppColors.lightBlueText}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={props.onPressFreeTrial}
+            activeOpacity={activeOpacity}
+            style={{
+              backgroundColor: AppColors.lightBlueText,
+              paddingHorizontal: normalizeWidth(20),
+              paddingVertical: normalizeHeight(12),
+              borderRadius: normalizeFont(10),
+            }}>
+            <CustomText
+              fontSize={15}
+              fontType="medium"
+              text={`Free Trial`}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={props.onpressBookNow}
+            activeOpacity={activeOpacity}
+            style={{
+              backgroundColor: AppColors.lightBlueText,
+              paddingHorizontal: normalizeWidth(20),
+              paddingVertical: normalizeHeight(12),
+              borderRadius: normalizeFont(10),
+            }}>
+            <CustomText
+              fontSize={15}
+              fontType="medium"
+              text={`Book Now`}
+              color={AppColors.white}
+            />
+          </TouchableOpacity>
         </View>
-      </ScrollView>
-      <View
-        style={{
-          width: '100%',
-          flexDirection: 'row',
-          justifyContent: 'space-evenly',
-          alignItems: 'center',
-          position: 'absolute',
-          bottom: normalizeHeight(25),
-        }}>
-        <TouchableOpacity
-          activeOpacity={activeOpacity}
-          onPress={props.onPressTalk}
-          style={{
-            backgroundColor: AppColors.parentbg,
-            borderColor: AppColors.borderColor,
-            borderWidth: 0.6,
-            paddingHorizontal: normalizeWidth(20),
-            paddingVertical: normalizeHeight(13),
-            borderRadius: normalizeFont(10),
-          }}>
-          <CustomText
-            fontSize={14}
-            fontType="medium"
-            text={`Lets Talk`}
-            color={AppColors.lightBlueText}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={props.onPressFreeTrial}
-          activeOpacity={activeOpacity}
-          style={{
-            backgroundColor: AppColors.lightBlueText,
-            paddingHorizontal: normalizeWidth(20),
-            paddingVertical: normalizeHeight(12),
-            borderRadius: normalizeFont(10),
-          }}>
-          <CustomText
-            fontSize={15}
-            fontType="medium"
-            text={`Free Trial`}
-            color={AppColors.white}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={props.onpressBookNow}
-          activeOpacity={activeOpacity}
-          style={{
-            backgroundColor: AppColors.lightBlueText,
-            paddingHorizontal: normalizeWidth(20),
-            paddingVertical: normalizeHeight(12),
-            borderRadius: normalizeFont(10),
-          }}>
-          <CustomText
-            fontSize={15}
-            fontType="medium"
-            text={`Book Now`}
-            color={AppColors.white}
-          />
-        </TouchableOpacity>
       </View>
-    </View>
-          </SafeAreaView>
-   
-   
+    </SafeAreaView>
   );
 };
 

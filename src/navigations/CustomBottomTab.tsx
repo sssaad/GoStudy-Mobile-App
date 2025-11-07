@@ -35,12 +35,10 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             alignItems: 'center',
             justifyContent: 'space-between',
             paddingHorizontal: normalizeWidth(32),
-            paddingBottom:  normalizeHeight(15),
+            paddingBottom: Platform.OS === 'android' ? 0 : normalizeHeight(15),
             height: normalizeHeight(90),
-            // backgroundColor:"pink",
-            paddingTop:normalizeHeight(0)
-
-            
+            backgroundColor: 'transparent',
+            paddingTop: normalizeHeight(0),
           }}>
           {state.routes.map((route, index) => {
             const {options} = descriptors[route.key];
@@ -65,7 +63,9 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
               });
             };
 
-            const label = ['Home', 'Schedule', 'Assignments', 'My Profile'][index];
+            const label = ['Home', 'Schedule', 'Assignments', 'My Profile'][
+              index
+            ];
 
             const icon = [
               require('../assets/images/bottomTab/DashBoard.png'),
@@ -97,7 +97,6 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
                         // position: 'absolute',
                         top: normalizeHeight(-35), // 👈 lifts above gradient
                         zIndex: 10,
-                      
                       }}>
                       <Image
                         source={icon[index]}
@@ -107,7 +106,6 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
                           height: normalizeWidth(30),
                         }}
                       />
-                       
                     </View>
                     <CustomText
                       fontSize={13}
@@ -115,7 +113,6 @@ function BottomTabBar({state, descriptors, navigation}: BottomTabBarProps) {
                       text={label}
                       fontType="regular"
                       color={'white'}
-                      
                     />
                   </View>
                 ) : (

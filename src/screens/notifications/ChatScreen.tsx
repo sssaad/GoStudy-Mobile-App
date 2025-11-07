@@ -4,6 +4,7 @@ import database from '@react-native-firebase/database';
 import {IChatMessage} from '../../@types/CommonTypes';
 import {useUserContext} from '../../context/Context';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import React from 'react';
 
 let chatId = '';
 const ChatScreen = ({route, navigation}: MainStackScreenProps<'Chat'>) => {

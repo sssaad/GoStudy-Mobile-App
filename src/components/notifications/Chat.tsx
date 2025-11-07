@@ -24,6 +24,8 @@ import CustomText from '../common/reuseable/CustomText';
 import {activeOpacity} from '../../constants/AppConstants';
 import SimpleHeader from '../common/SimpleHeader';
 import {IMessage} from '../../@types/ApiInterfaces/IDashBoard';
+import React from 'react';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 interface IProps {
   chatMessages: IChatMessage[];
@@ -121,10 +123,10 @@ const RenderChat = memo(
 
 const Chat = (props: IProps) => {
   return (
-    <View style={style.parentView}>
+    <SafeAreaView edges={['top']} style={style.parentView}>
       <View
         style={{
-          marginVertical: normalizeHeight(20),
+          marginBottom: normalizeHeight(20),
         }}>
         <SimpleHeader title="Chat" onPressBack={props.onPressBack} />
       </View>
@@ -185,7 +187,7 @@ const Chat = (props: IProps) => {
           />
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 export default Chat;

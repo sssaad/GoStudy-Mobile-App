@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, {memo} from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   Image,
   ScrollView,
-  
 } from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
 import {
@@ -24,7 +23,7 @@ import {IUserProfileData} from '../../@types/ApiInterfaces/IDashBoard';
 import moment from 'moment';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import LinearGradient from 'react-native-linear-gradient';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 interface IProps {
   userInfo: IUser | null;
   loading: boolean;
@@ -57,387 +56,172 @@ const Header = memo(
       start={{x: 0, y: 0}} // left
       end={{x: 1, y: 0}}
       style={styles.headerConatiner}>
-    <View style={{
-      width: '100%',
-      flexDirection: 'row',
-      paddingVertical: normalizeHeight(15),
-      paddingHorizontal: normalizeWidth(20),
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    }}>
-    <View style={styles.iconConatiner}>
-        <TouchableOpacity
-          activeOpacity={activeOpacity}
-          onPress={onPressSideMenu}>
-          <Image
-            source={require('../../assets/images/home/navigationIcon.webp')}
-            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
-            resizeMode="contain"
-            tintColor={AppColors.white}
-          />
-        </TouchableOpacity>
-        <CustomText
-          fontSize={20}
-          text={'Dashboard'}
-          fontType={'medium'}
-           style={{marginLeft: normalizeWidth(16),marginTop: normalizeWidth(5), alignItems: 'center',
-                        justifyContent: 'center', }}
-          color={AppColors.white}
-        />
-      </View>
-      <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        {userInfo?.roleid !== 2 && (
+      <View
+        style={{
+          width: '100%',
+          flexDirection: 'row',
+          paddingVertical: normalizeHeight(15),
+          paddingHorizontal: normalizeWidth(20),
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <View style={styles.iconConatiner}>
           <TouchableOpacity
             activeOpacity={activeOpacity}
-            onPress={onPressBookTeacher}
+            onPress={onPressSideMenu}>
+            <Image
+              source={require('../../assets/images/home/navigationIcon.webp')}
+              style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+              resizeMode="contain"
+              tintColor={AppColors.white}
+            />
+          </TouchableOpacity>
+          <CustomText
+            fontSize={20}
+            text={'Dashboard'}
+            fontType={'medium'}
             style={{
-              width: normalizeWidth(110),
-              height: normalizeHeight(35),
-              // backgroundColor: AppColors.darkYellow,
-              backgroundColor: AppColors.lightBlueText,
+              marginLeft: normalizeWidth(16),
+              marginTop: normalizeWidth(5),
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: normalizeFont(7),
-              marginRight: normalizeWidth(10),
-            }}>
-            <CustomText
-              fontSize={12}
-              fontType="medium"
-              text={'Book a Teacher'}
-              color={AppColors.white}
-            />
-          </TouchableOpacity>
-        )}
-        {userInfo?.roleid !== 4 && (
-          <TouchableOpacity
-            activeOpacity={activeOpacity}
-            onPress={onPressNotification}>
-            <Image
-              source={require('../../assets/images/home/notificationIcon.webp')}
-              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
-        )}
+            }}
+            color={AppColors.white}
+          />
+        </View>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          {userInfo?.roleid !== 2 && (
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              onPress={onPressBookTeacher}
+              style={{
+                width: normalizeWidth(110),
+                height: normalizeHeight(35),
+                // backgroundColor: AppColors.darkYellow,
+                backgroundColor: AppColors.lightBlueText,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: normalizeFont(7),
+                marginRight: normalizeWidth(10),
+              }}>
+              <CustomText
+                fontSize={12}
+                fontType="medium"
+                text={'Book a Teacher'}
+                color={AppColors.white}
+              />
+            </TouchableOpacity>
+          )}
+          {userInfo?.roleid !== 4 && (
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              onPress={onPressNotification}>
+              <Image
+                source={require('../../assets/images/home/notificationIcon.webp')}
+                style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
-    </View>
     </LinearGradient>
   ),
 );
 const Profile = (props: IProps) => {
   return (
-    <SafeAreaView
-    edges={["top"]} style={{flex:1}}>
+    <SafeAreaView edges={['top']} style={{flex: 1}}>
       <View style={styles.container}>
-      <Loader loading={props.loading} isnotTransparent />
-      {/* <SimpleHeader
+        <Loader loading={props.loading} isnotTransparent />
+        {/* <SimpleHeader
         title={'My Profile'}
         onPressBack={props.onPressBack}
         backgroundColor="#0B1A2A"
       /> */}
-       <Header
-        userInfo={props.userInfo}
-        onPressBookTeacher={props.onPressBookTeacher}
-        onPressSideMenu={props.onPressSideMenu}
-        onPressNotification={props.onPressNotification}
-      />
-      <View style={styles.innerContainer}>
-        <View style={styles.detailsView}>
-          <View style={styles.userImageShadowView}>
-            <TouchableOpacity
-              style={{...styles.userImageView}}
-              activeOpacity={activeOpacity}
-              disabled>
-              <Image
-                resizeMode="cover"
-                style={styles.userImage}
-                source={
-                  props.userProfile?.profile[0].imagepath
-                    ? {uri: props.userProfile?.profile[0].imagepath}
-                    : require('../../assets/images/bottomTab/userprofile.png')
-                }
-              />
-            </TouchableOpacity>
-          </View>
+        <Header
+          userInfo={props.userInfo}
+          onPressBookTeacher={props.onPressBookTeacher}
+          onPressSideMenu={props.onPressSideMenu}
+          onPressNotification={props.onPressNotification}
+        />
+        <View style={styles.innerContainer}>
+          <View style={styles.detailsView}>
+            <View style={styles.userImageShadowView}>
+              <TouchableOpacity
+                style={{...styles.userImageView}}
+                activeOpacity={activeOpacity}
+                disabled>
+                <Image
+                  resizeMode="cover"
+                  style={styles.userImage}
+                  source={
+                    props.userProfile?.profile[0].imagepath
+                      ? {uri: props.userProfile?.profile[0].imagepath}
+                      : require('../../assets/images/bottomTab/userprofile.png')
+                  }
+                />
+              </TouchableOpacity>
+            </View>
 
-          <View style={styles.userInformationView}>
-            <CustomText
-              text="Personal Information"
-              fontSize={normalizeFont(18)}
-              color={AppColors.mainHeading}
-              fontType="medium"
-              style={{
-                marginBottom: normalizeHeight(28),
-              }}
-            />
-
-            <View style={styles.valuesView}>
-              <ScrollView
-                showsVerticalScrollIndicator={false}
+            <View style={styles.userInformationView}>
+              <CustomText
+                text="Personal Information"
+                fontSize={normalizeFont(18)}
+                color={AppColors.mainHeading}
+                fontType="medium"
                 style={{
-                  flex: 1,
-                }}>
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'First Name'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
+                  marginBottom: normalizeHeight(28),
+                }}
+              />
 
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder="First Name"
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0]?.firstname}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'Last Name'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder="Last Name"
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0]?.lastname}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'Email'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder="Email"
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0]?.email}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'Date of Birth'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder=""
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={moment(
-                      moment().format(props.userProfile?.profile[0].dob),
-                    ).format('YYYY/MM/DD')}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'Phone Number'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder="Phone Number"
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0]?.phonenumber}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
-                {props.userInfo?.roleid === 2 && (
-                  <>
-                    {' '}
-                    <View style={styles.textInpuViews}>
-                      <CustomText
-                        fontSize={15}
-                        fontType="medium"
-                        text={'Passport Id'}
-                        color={AppColors.mainHeading}
-                        style={{
-                          marginBottom: normalizeHeight(7),
-                          marginLeft: normalizeWidth(7),
-                          marginTop: normalizeHeight(5),
-                        }}
-                      />
-                      <CustomTextInput
-                        editable={false}
-                        style={[
-                          styles.textInput,
-                          {
-                            borderColor:
-                              //  props.inputError?.name
-                              //   ? AppColors.errorRed
-                              //   :
-                              AppColors.borderColor,
-                          },
-                        ]}
-                        maxLength={25}
-                        placeholder="Passport Id"
-                        placeholderTextColor={AppColors.placeholderColor}
-                        value={props.userProfile?.profile[0]?.passportid}
-                        fontFamily="medium"
-                        onChangeText={
-                          (val: string) => {}
-                          // props.handleInputChange('name', val)
-                        }
-                      />
-                    </View>
-                    <View style={styles.textInpuViews}>
-                      <CustomText
-                        fontSize={15}
-                        fontType="medium"
-                        text={'Driving License'}
-                        color={AppColors.mainHeading}
-                        style={{
-                          marginBottom: normalizeHeight(7),
-                          marginLeft: normalizeWidth(7),
-                          marginTop: normalizeHeight(5),
-                        }}
-                      />
-                      <CustomTextInput
-                        editable={false}
-                        style={[
-                          styles.textInput,
-                          {
-                            borderColor:
-                              //  props.inputError?.name
-                              //   ? AppColors.errorRed
-                              //   :
-                              AppColors.borderColor,
-                          },
-                        ]}
-                        maxLength={25}
-                        placeholder="Driving License"
-                        placeholderTextColor={AppColors.placeholderColor}
-                        value={props.userProfile?.profile[0]?.drivinglicense}
-                        fontFamily="medium"
-                        onChangeText={
-                          (val: string) => {}
-                          // props.handleInputChange('name', val)
-                        }
-                      />
-                    </View>
-                  </>
-                )}
-                {props.userInfo?.roleid === 3 && (
+              <View style={styles.valuesView}>
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  style={{
+                    flex: 1,
+                  }}>
                   <View style={styles.textInpuViews}>
                     <CustomText
                       fontSize={15}
                       fontType="medium"
-                      text={'Parent Email'}
+                      text={'First Name'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(7),
+                        marginTop: normalizeHeight(5),
+                      }}
+                    />
+
+                    <CustomTextInput
+                      editable={false}
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder="First Name"
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={props.userProfile?.profile[0]?.firstname}
+                      fontFamily="medium"
+                      onChangeText={
+                        (val: string) => {}
+                        // props.handleInputChange('name', val)
+                      }
+                    />
+                  </View>
+
+                  <View style={styles.textInpuViews}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Last Name'}
                       color={AppColors.mainHeading}
                       style={{
                         marginBottom: normalizeHeight(7),
@@ -458,9 +242,9 @@ const Profile = (props: IProps) => {
                         },
                       ]}
                       maxLength={25}
-                      placeholder="Parent Emial"
+                      placeholder="Last Name"
                       placeholderTextColor={AppColors.placeholderColor}
-                      value={props.userProfile?.profile[0]?.parentemail}
+                      value={props.userProfile?.profile[0]?.lastname}
                       fontFamily="medium"
                       onChangeText={
                         (val: string) => {}
@@ -468,44 +252,263 @@ const Profile = (props: IProps) => {
                       }
                     />
                   </View>
-                )}
-                <View style={styles.textInpuViews}>
-                  <CustomText
-                    fontSize={15}
-                    fontType="medium"
-                    text={'Gender'}
-                    color={AppColors.mainHeading}
-                    style={{
-                      marginBottom: normalizeHeight(7),
-                      marginLeft: normalizeWidth(7),
-                      marginTop: normalizeHeight(5),
-                    }}
-                  />
-                  <CustomTextInput
-                    editable={false}
-                    style={[
-                      styles.textInput,
-                      {
-                        borderColor:
-                          //  props.inputError?.name
-                          //   ? AppColors.errorRed
-                          //   :
-                          AppColors.borderColor,
-                      },
-                    ]}
-                    maxLength={25}
-                    placeholder="Gender"
-                    placeholderTextColor={AppColors.placeholderColor}
-                    value={props.userProfile?.profile[0].gender}
-                    fontFamily="medium"
-                    onChangeText={
-                      (val: string) => {}
-                      // props.handleInputChange('name', val)
-                    }
-                  />
-                </View>
+                  <View style={styles.textInpuViews}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Email'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(7),
+                        marginTop: normalizeHeight(5),
+                      }}
+                    />
+                    <CustomTextInput
+                      editable={false}
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder="Email"
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={props.userProfile?.profile[0]?.email}
+                      fontFamily="medium"
+                      onChangeText={
+                        (val: string) => {}
+                        // props.handleInputChange('name', val)
+                      }
+                    />
+                  </View>
 
-                {/* <View style={styles.textInpuViews}>
+                  <View style={styles.textInpuViews}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Date of Birth'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(7),
+                        marginTop: normalizeHeight(5),
+                      }}
+                    />
+                    <CustomTextInput
+                      editable={false}
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder=""
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={moment(
+                        moment().format(props.userProfile?.profile[0].dob),
+                      ).format('YYYY/MM/DD')}
+                      fontFamily="medium"
+                      onChangeText={
+                        (val: string) => {}
+                        // props.handleInputChange('name', val)
+                      }
+                    />
+                  </View>
+                  <View style={styles.textInpuViews}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Phone Number'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(7),
+                        marginTop: normalizeHeight(5),
+                      }}
+                    />
+                    <CustomTextInput
+                      editable={false}
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder="Phone Number"
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={props.userProfile?.profile[0]?.phonenumber}
+                      fontFamily="medium"
+                      onChangeText={
+                        (val: string) => {}
+                        // props.handleInputChange('name', val)
+                      }
+                    />
+                  </View>
+                  {props.userInfo?.roleid === 2 && (
+                    <>
+                      {' '}
+                      <View style={styles.textInpuViews}>
+                        <CustomText
+                          fontSize={15}
+                          fontType="medium"
+                          text={'Passport Id'}
+                          color={AppColors.mainHeading}
+                          style={{
+                            marginBottom: normalizeHeight(7),
+                            marginLeft: normalizeWidth(7),
+                            marginTop: normalizeHeight(5),
+                          }}
+                        />
+                        <CustomTextInput
+                          editable={false}
+                          style={[
+                            styles.textInput,
+                            {
+                              borderColor:
+                                //  props.inputError?.name
+                                //   ? AppColors.errorRed
+                                //   :
+                                AppColors.borderColor,
+                            },
+                          ]}
+                          maxLength={25}
+                          placeholder="Passport Id"
+                          placeholderTextColor={AppColors.placeholderColor}
+                          value={props.userProfile?.profile[0]?.passportid}
+                          fontFamily="medium"
+                          onChangeText={
+                            (val: string) => {}
+                            // props.handleInputChange('name', val)
+                          }
+                        />
+                      </View>
+                      <View style={styles.textInpuViews}>
+                        <CustomText
+                          fontSize={15}
+                          fontType="medium"
+                          text={'Driving License'}
+                          color={AppColors.mainHeading}
+                          style={{
+                            marginBottom: normalizeHeight(7),
+                            marginLeft: normalizeWidth(7),
+                            marginTop: normalizeHeight(5),
+                          }}
+                        />
+                        <CustomTextInput
+                          editable={false}
+                          style={[
+                            styles.textInput,
+                            {
+                              borderColor:
+                                //  props.inputError?.name
+                                //   ? AppColors.errorRed
+                                //   :
+                                AppColors.borderColor,
+                            },
+                          ]}
+                          maxLength={25}
+                          placeholder="Driving License"
+                          placeholderTextColor={AppColors.placeholderColor}
+                          value={props.userProfile?.profile[0]?.drivinglicense}
+                          fontFamily="medium"
+                          onChangeText={
+                            (val: string) => {}
+                            // props.handleInputChange('name', val)
+                          }
+                        />
+                      </View>
+                    </>
+                  )}
+                  {props.userInfo?.roleid === 3 && (
+                    <View style={styles.textInpuViews}>
+                      <CustomText
+                        fontSize={15}
+                        fontType="medium"
+                        text={'Parent Email'}
+                        color={AppColors.mainHeading}
+                        style={{
+                          marginBottom: normalizeHeight(7),
+                          marginLeft: normalizeWidth(7),
+                          marginTop: normalizeHeight(5),
+                        }}
+                      />
+                      <CustomTextInput
+                        editable={false}
+                        style={[
+                          styles.textInput,
+                          {
+                            borderColor:
+                              //  props.inputError?.name
+                              //   ? AppColors.errorRed
+                              //   :
+                              AppColors.borderColor,
+                          },
+                        ]}
+                        maxLength={25}
+                        placeholder="Parent Emial"
+                        placeholderTextColor={AppColors.placeholderColor}
+                        value={props.userProfile?.profile[0]?.parentemail}
+                        fontFamily="medium"
+                        onChangeText={
+                          (val: string) => {}
+                          // props.handleInputChange('name', val)
+                        }
+                      />
+                    </View>
+                  )}
+                  <View style={styles.textInpuViews}>
+                    <CustomText
+                      fontSize={15}
+                      fontType="medium"
+                      text={'Gender'}
+                      color={AppColors.mainHeading}
+                      style={{
+                        marginBottom: normalizeHeight(7),
+                        marginLeft: normalizeWidth(7),
+                        marginTop: normalizeHeight(5),
+                      }}
+                    />
+                    <CustomTextInput
+                      editable={false}
+                      style={[
+                        styles.textInput,
+                        {
+                          borderColor:
+                            //  props.inputError?.name
+                            //   ? AppColors.errorRed
+                            //   :
+                            AppColors.borderColor,
+                        },
+                      ]}
+                      maxLength={25}
+                      placeholder="Gender"
+                      placeholderTextColor={AppColors.placeholderColor}
+                      value={props.userProfile?.profile[0].gender}
+                      fontFamily="medium"
+                      onChangeText={
+                        (val: string) => {}
+                        // props.handleInputChange('name', val)
+                      }
+                    />
+                  </View>
+
+                  {/* <View style={styles.textInpuViews}>
                   <CustomTextInput
                     editable={false}
                     style={[
@@ -529,37 +532,37 @@ const Profile = (props: IProps) => {
                     }
                   />
                 </View> */}
-                <View
-                  style={{
-                    width: '100%',
-                    marginBottom: normalizeHeight(70),
-                    marginTop: normalizeHeight(15),
-                  }}>
-                  <TouchableOpacity
-                    onPress={props.onPressButton}
-                    activeOpacity={activeOpacity}
+                  <View
                     style={{
                       width: '100%',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: AppColors.lightBlueText,
-                      paddingVertical: normalizeHeight(12),
-                      borderRadius: 100,
+                      marginBottom: normalizeHeight(70),
+                      marginTop: normalizeHeight(15),
                     }}>
-                    <CustomText
-                      fontSize={15}
-                      fontType="medium"
-                      text={'Update'}
-                      color={AppColors.white}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </ScrollView>
+                    <TouchableOpacity
+                      onPress={props.onPressButton}
+                      activeOpacity={activeOpacity}
+                      style={{
+                        width: '100%',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: AppColors.lightBlueText,
+                        paddingVertical: normalizeHeight(12),
+                        borderRadius: 100,
+                      }}>
+                      <CustomText
+                        fontSize={15}
+                        fontType="medium"
+                        text={'Update'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </ScrollView>
+              </View>
             </View>
           </View>
         </View>
       </View>
-    </View>
     </SafeAreaView>
   );
 };
@@ -616,6 +619,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,
+    marginRight: normalizeWidth(2),
     // backgroundColor: AppColors.innerCardBg,
   },
   updateButton: {
@@ -656,11 +660,10 @@ const styles = StyleSheet.create({
   titleView: {
     marginBottom: normalizeHeight(12),
   },
-    headerConatiner: {
+  headerConatiner: {
     backgroundColor: '#D0EBCB',
     // backgroundColor: AppColors.backgorundColor,
     width: '100%',
-   
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

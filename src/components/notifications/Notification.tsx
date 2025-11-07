@@ -19,6 +19,8 @@ import {
 } from '../../utils/CommonFunctions';
 import CustomText from '../common/reuseable/CustomText';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
+import React from 'react';
+import {SafeAreaView} from 'react-native-safe-area-context';
 interface IProps {
   userInfo: IUser | null;
   chatMessages: IMessage[];
@@ -80,11 +82,11 @@ const RenderItem = memo((props: IRender) => {
 });
 const Notification = (props: IProps) => {
   return (
-    <View style={style.parentview}>
+    <SafeAreaView edges={['top']} style={style.parentview}>
       <Loader loading={props.loading} isnotTransparent />
       <View
         style={{
-          marginTop: normalizeHeight(20),
+          // marginTop: normalizeHeight(20),
           marginBottom: normalizeHeight(10),
         }}>
         <SimpleHeader onPressBack={props.onPressBack} title="Notifications" />
@@ -106,7 +108,7 @@ const Notification = (props: IProps) => {
           );
         }}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 export default Notification;

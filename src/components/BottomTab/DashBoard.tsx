@@ -11,7 +11,6 @@ import {
   TouchableOpacity,
   TextInput,
   RefreshControl,
-  
 } from 'react-native';
 import {
   imageAspectHeight,
@@ -50,7 +49,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
 import {upcomingAssignmentService} from '../../services/DashBoardServices';
 import DeletePopup from '../common/popups/DeletePopup';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -149,74 +148,75 @@ const Header = memo(
       start={{x: 0, y: 0}} // left
       end={{x: 1, y: 0}}
       style={styles.headerConatiner}>
-      <View style={{
-         width: '100%',
-         flexDirection: 'row',
-         paddingVertical: normalizeHeight(15),
-         paddingHorizontal: normalizeWidth(20),
-         justifyContent: 'space-between',
-         alignItems: 'center',
-      }}>
-      <View style={styles.iconConatiner}>
-        <TouchableOpacity
-          activeOpacity={activeOpacity}
-          onPress={onPressSideMenu}>
-          <Image
-            source={require('../../assets/images/home/navigationIcon.webp')}
-            style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
-            resizeMode="contain"
-            tintColor={AppColors.white}
-          />
-        </TouchableOpacity>
-        <CustomText
-          fontSize={20}
-          text={'Dashboard'}
-          fontType={'medium'}
-          style={{
-            marginLeft: normalizeWidth(16),
-            marginTop: normalizeWidth(5),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          color={AppColors.white}
-        />
-      </View>
-      <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        {(userInfo?.roleid === 3 ||
-          (userInfo?.roleid === 4 && haveaChildren)) && (
+      <View
+        style={{
+          width: '100%',
+          flexDirection: 'row',
+          paddingVertical: normalizeHeight(15),
+          paddingHorizontal: normalizeWidth(20),
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <View style={styles.iconConatiner}>
           <TouchableOpacity
             activeOpacity={activeOpacity}
-            onPress={onPressBookTeacher}
+            onPress={onPressSideMenu}>
+            <Image
+              source={require('../../assets/images/home/navigationIcon.webp')}
+              style={{height: normalizeWidth(20), width: normalizeWidth(26)}}
+              resizeMode="contain"
+              tintColor={AppColors.white}
+            />
+          </TouchableOpacity>
+          <CustomText
+            fontSize={20}
+            text={'Dashboard'}
+            fontType={'medium'}
             style={{
-              width: normalizeWidth(110),
-              height: normalizeHeight(35),
-              // backgroundColor: AppColors.darkYellow,
-              backgroundColor: AppColors.lightBlueText,
+              marginLeft: normalizeWidth(16),
+              marginTop: normalizeWidth(5),
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: normalizeFont(7),
-              marginRight: normalizeWidth(10),
-            }}>
-            <CustomText
-              fontSize={12}
-              fontType="medium"
-              text={'Book a Teacher'}
-              color={AppColors.white}
-            />
-          </TouchableOpacity>
-        )}
-        {userInfo?.roleid !== 4 && (
-          <TouchableOpacity
-            activeOpacity={activeOpacity}
-            onPress={onPressNotification}>
-            <Image
-              source={require('../../assets/images/home/notificationIcon.webp')}
-              style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
-        )}
-      </View>
+            }}
+            color={AppColors.white}
+          />
+        </View>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          {(userInfo?.roleid === 3 ||
+            (userInfo?.roleid === 4 && haveaChildren)) && (
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              onPress={onPressBookTeacher}
+              style={{
+                width: normalizeWidth(110),
+                height: normalizeHeight(35),
+                // backgroundColor: AppColors.darkYellow,
+                backgroundColor: AppColors.lightBlueText,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: normalizeFont(7),
+                marginRight: normalizeWidth(10),
+              }}>
+              <CustomText
+                fontSize={12}
+                fontType="medium"
+                text={'Book a Teacher'}
+                color={AppColors.white}
+              />
+            </TouchableOpacity>
+          )}
+          {userInfo?.roleid !== 4 && (
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              onPress={onPressNotification}>
+              <Image
+                source={require('../../assets/images/home/notificationIcon.webp')}
+                style={{height: normalizeWidth(40), width: normalizeWidth(40)}}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
     </LinearGradient>
   ),
@@ -1578,442 +1578,446 @@ const DashBoard = (props: IProps) => {
     );
   };
   return (
-    <SafeAreaView
-    edges={["top"]} style={{flex:1}}>
+    <SafeAreaView edges={['top']} style={{flex: 1}}>
       <View style={styles.mainConatiner}>
-      <Header
-        userInfo={props.userInfo}
-        haveaChildren={props.haveaChildren}
-        onPressBookTeacher={props.onPressBookTeacher}
-        onPressSideMenu={props.onPressSideMenu}
-        onPressNotification={props.onPressNotification}
-      />
+        <Header
+          userInfo={props.userInfo}
+          haveaChildren={props.haveaChildren}
+          onPressBookTeacher={props.onPressBookTeacher}
+          onPressSideMenu={props.onPressSideMenu}
+          onPressNotification={props.onPressNotification}
+        />
 
-      <Loader loading={props.loading} isnotTransparent />
-      <CustomDropdown<ISelectedChild>
-        isVisible={props.isShowChildDropDown}
-        data={props.childList}
-        labelKey="childName"
-        selectedItem={props.selectedChild}
-        onSelect={props.handleSelectDropDownItem}
-        placeholder=""
-        onhideDropDown={props.onhideDropDownchild}
-      />
-      <ScrollView
-        style={{marginBottom: 100}}
-        refreshControl={
-          <RefreshControl
-            refreshing={props.loading}
-            onRefresh={props.onRefresh}
-          />
-        }>
-        <View style={styles.innerConatiner}>
-          <MainBanner userInfo={props.userInfo} />
+        <Loader loading={props.loading} isnotTransparent />
+        <CustomDropdown<ISelectedChild>
+          isVisible={props.isShowChildDropDown}
+          data={props.childList}
+          labelKey="childName"
+          selectedItem={props.selectedChild}
+          onSelect={props.handleSelectDropDownItem}
+          placeholder=""
+          onhideDropDown={props.onhideDropDownchild}
+        />
+        <ScrollView
+          style={{marginBottom: 100}}
+          refreshControl={
+            <RefreshControl
+              refreshing={props.loading}
+              onRefresh={props.onRefresh}
+            />
+          }>
+          <View style={styles.innerConatiner}>
+            <MainBanner userInfo={props.userInfo} />
 
-          {props.counts && (
-            <View
-              style={{
-                marginTop: normalizeHeight(22),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginHorizontal: normalizeWidth(10),
-              }}>
-              <InfoCard counts={props.counts} userInfo={props.userInfo} />
-            </View>
-          )}
-
-          {props.userInfo?.roleid === 3 &&
-            props.parentRequestlist.length > 0 &&
-            checkIsAccepted(props.parentRequestlist) && (
+            {props.counts && (
               <View
                 style={{
-                  width: '100%',
-                  backgroundColor: '#38BDF8',
-                  borderRadius: normalizeFont(7),
-                  paddingVertical: normalizeHeight(30),
-                  alignItems: 'center',
-                  marginTop: normalizeHeight(20),
+                  marginTop: normalizeHeight(22),
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  marginHorizontal: normalizeWidth(10),
                 }}>
-                <CustomText
-                  fontSize={14}
-                  text={`${props.parentRequestlist[0]?.firstname} ${props.parentRequestlist[0]?.firstname} wants to register as your parent:`}
-                  fontType={'bold'}
-                  color={AppColors.mainHeading}
-                />
-                <View
-                  style={{
-                    width: '100%',
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginTop: normalizeHeight(30),
-                  }}>
-                  <TouchableOpacity
-                    activeOpacity={activeOpacity}
-                    onPress={() => {
-                      props.onPressAcceptRequest(props.parentRequestlist[0]);
-                    }}
-                    style={{
-                      width: normalizeWidth(150),
-                      height: normalizeHeight(60),
-                      borderColor: '#16a34a',
-                      borderWidth: 1,
-                      borderRadius: normalizeFont(6),
-                      backgroundColor: '#16a34a',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}>
-                    <CustomText
-                      fontSize={14}
-                      text={'Accept as Parent'}
-                      fontType={'medium'}
-                      color={AppColors.white}
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    activeOpacity={activeOpacity}
-                    onPress={() => {
-                      props.onPressDenyRequest(props.parentRequestlist[0]);
-                    }}
-                    style={{
-                      width: normalizeWidth(150),
-                      height: normalizeHeight(60),
-                      borderColor: AppColors.danger,
-                      borderWidth: 1,
-                      borderRadius: normalizeFont(6),
-                      backgroundColor: 'rgba(248, 113, 113, 0.6)',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginLeft: normalizeWidth(10),
-                    }}>
-                    <CustomText
-                      fontSize={14}
-                      text={'Deny Request'}
-                      fontType={'medium'}
-                      color={AppColors.danger}
-                    />
-                  </TouchableOpacity>
-                </View>
+                <InfoCard counts={props.counts} userInfo={props.userInfo} />
               </View>
             )}
 
-          {/* upcomming */}
-          {props.userInfo?.roleid !== 4 && (
-            <View style={styles.upComingContainer}>
-              <View style={styles.upCommingInnerContainer}>
-                <View>
-                  <CustomText
-                    fontSize={14}
-                    text={'Upcoming Sessions'}
-                    fontType={'bold'}
-                    color={AppColors.mainHeading}
-                  />
-
-                  {props.upcommingSessions.length > 0 && (
-                    <CustomText
-                      fontSize={14}
-                      text={moment(
-                        props.upcommingSessions[0]?.bookdate,
-                        'YYYY-MM-DD',
-                      ).format('D MMM YYYY, dddd')}
-                      fontType={'bold'}
-                      color="#908F8C"
-                      style={{marginTop: normalizeHeight(5)}}
-                    />
-                  )}
-                </View>
-              </View>
-
-              <FlatList
-                data={props.upcommingSessions}
-                contentContainerStyle={{marginTop: normalizeHeight(24)}}
-                renderItem={({item, index}) => (
-                  <UpCommingsessionCard
-                    item={item}
-                    index={index}
-                    userInfo={props.userInfo}
-                    onPressJoinSession={props.onPressJoinSession}
-                  />
-                )}
-                keyExtractor={(item, index) => index.toString()}
-                ListEmptyComponent={() => {
-                  return (
-                    <View
-                      style={{
-                        width: '100%',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        minHeight: normalizeHeight(300),
-                      }}>
-                      <CustomText
-                        fontSize={14}
-                        text={
-                          props.userInfo?.roleid === 3
-                            ? AppMessages.noSession
-                            : AppMessages.noassignedSession
-                        }
-                        fontType={'bold'}
-                        color={AppColors.black}
-                      />
-                    </View>
-                  );
-                }}
-              />
-            </View>
-          )}
-          {props.userInfo?.roleid === 4 && (
-            <ChildSection
-              childList={props.childList}
-              isAddChild={props.isAddChild}
-              childEmail={props.childEmail}
-              isShowChildSection={props.isShowChildSection}
-              isSentInvite={props.isSentInvite}
-              childListorignal={props.childListorignal}
-              showChildEmailField={props.showChildEmailField}
-              childPerformance={props.childPerformance}
-              selectedChild={props.selectedChild}
-              onShowChildDropDown={props.onShowChildDropDown}
-              onAddAnotherChild={props.onAddAnotherChild}
-              onHideChildAdd={props.onHideChildAdd}
-              onpressaddChild={props.onpressaddChild}
-              onChangeChildEmail={props.onChangeChildEmail}
-              onPressSentinvite={props.onPressSentinvite}
-              onPressDeleteChild={props.onPressDeleteChild}
-              onPressAnotherChild={props.onPressAnotherChild}
-              onpressHideChildSection={props.onpressHideChildSection}
-              onpressShowChildSection={props.onpressShowChildSection}
-            />
-          )}
-          {/* upcoming deadlines  */}
-          {props.userInfo?.roleid !== 4 && props.allAssignments.length > 0 && (
-            <UpcomingDeadlines
-              allAssignments={props.allAssignments}
-              onDownloadFile={props.onDownloadFile}
-            />
-          )}
-          {/*  Course Instrucutor*/}
-          {props.bookedteachersList.length > 0 && (
-            <CourseInsctructor
-              bookedteachersList={props.bookedteachersList}
-              userInfo={props.userInfo}
-            />
-          )}
-          {props.teacherRating && props.teacherRating?.length > 0 && (
-            <RatingSection teacherRating={props.teacherRating} />
-          )}
-
-          <View
-            style={{
-              marginTop: normalizeHeight(80),
-            }}></View>
-          {/*  Banner Instrucutor*/}
-          {props.upcomingAssignments && (
-            <LinearGradient
-              colors={['rgba(6, 46, 82, 1)', 'rgba(35, 153, 243, 1)']} // Light blue to dark blue
-              start={{x: 0, y: 0}} // top
-              end={{x: 0, y: 1}}
-              locations={[0, 1]}
-              style={{
-                width: '100%',
-                minHeight: normalizeHeight(359),
-                borderRadius: normalizeFont(10),
-                marginBottom: normalizeHeight(20),
-              }}>
-              <View
-                style={{
-                  width: '50%',
-                  alignSelf: 'center',
-                  // height: normalizeHeight(100),
-                  backgroundColor: AppColors.lightBlueText,
-                  borderRadius: normalizeFont(10),
-                  marginTop: normalizeHeight(-40),
-                  alignItems: 'center',
-                  paddingBottom: normalizeHeight(10),
-                }}>
-                <Image
-                  source={{
-                    uri:
-                      props.userInfo?.roleid === 2
-                        ? props.upcomingAssignments?.studentimage
-                        : props.upcomingAssignments?.teacherimage,
-                  }}
-                  style={{
-                    width: normalizeWidth(50),
-                    height: normalizeWidth(50),
-                    borderColor: AppColors.backgorundColor,
-                    borderWidth: 1,
-                    borderRadius: 100,
-                    marginTop: normalizeHeight(-20),
-                  }}
-                />
-
-                <CustomText
-                  fontSize={14}
-                  text={
-                    props.userInfo?.roleid === 2
-                      ? `Prof.${props.upcomingAssignments?.studentname ?? ''} `
-                      : `Prof.${props.upcomingAssignments?.teachername ?? ''} `
-                  }
-                  fontType={'bold'}
-                  color={AppColors.white}
-                  style={{
-                    marginTop: normalizeHeight(10),
-                  }}
-                />
-              </View>
-              <View
-                style={{
-                  width: '100%',
-                  paddingHorizontal: normalizeWidth(25),
-                }}>
-                <CustomText
-                  fontSize={18}
-                  text={'Assignment Deadline '}
-                  fontType={'bold'}
-                  color={AppColors.white}
-                  style={{
-                    marginTop: normalizeHeight(10),
-                  }}
-                />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    marginTop: normalizeHeight(20),
-                  }}>
-                  <Image
-                    source={require('../../assets/images/popupicons/calender-icon.png')}
-                    style={{
-                      width: normalizeWidth(40),
-                      height: normalizeWidth(40),
-                      marginRight: normalizeWidth(10),
-                    }}
-                    resizeMode="cover"
-                  />
-                  <View
-                    style={{
-                      width: '100%',
-                    }}>
-                    <CustomText
-                      fontSize={14}
-                      text={'Date'}
-                      fontType={'regular'}
-                      color={AppColors.white}
-                    />
-                    <CustomText
-                      fontSize={14}
-                      text={props.upcomingAssignments?.duedate ?? ''}
-                      fontType={'medium'}
-                      color={AppColors.white}
-                    />
-                  </View>
-                </View>
-                {/* time  */}
-
+            {props.userInfo?.roleid === 3 &&
+              props.parentRequestlist.length > 0 &&
+              checkIsAccepted(props.parentRequestlist) && (
                 <View
                   style={{
                     width: '100%',
-                    marginTop: normalizeHeight(10),
-                    flexDirection: 'row',
+                    backgroundColor: '#38BDF8',
+                    borderRadius: normalizeFont(7),
+                    paddingVertical: normalizeHeight(30),
                     alignItems: 'center',
+                    marginTop: normalizeHeight(20),
+                  }}>
+                  <CustomText
+                    fontSize={14}
+                    text={`${props.parentRequestlist[0]?.firstname} ${props.parentRequestlist[0]?.firstname} wants to register as your parent:`}
+                    fontType={'bold'}
+                    color={AppColors.mainHeading}
+                  />
+                  <View
+                    style={{
+                      width: '100%',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginTop: normalizeHeight(30),
+                    }}>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      onPress={() => {
+                        props.onPressAcceptRequest(props.parentRequestlist[0]);
+                      }}
+                      style={{
+                        width: normalizeWidth(150),
+                        height: normalizeHeight(60),
+                        borderColor: '#16a34a',
+                        borderWidth: 1,
+                        borderRadius: normalizeFont(6),
+                        backgroundColor: '#16a34a',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        text={'Accept as Parent'}
+                        fontType={'medium'}
+                        color={AppColors.white}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      onPress={() => {
+                        props.onPressDenyRequest(props.parentRequestlist[0]);
+                      }}
+                      style={{
+                        width: normalizeWidth(150),
+                        height: normalizeHeight(60),
+                        borderColor: AppColors.danger,
+                        borderWidth: 1,
+                        borderRadius: normalizeFont(6),
+                        backgroundColor: 'rgba(248, 113, 113, 0.6)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginLeft: normalizeWidth(10),
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        text={'Deny Request'}
+                        fontType={'medium'}
+                        color={AppColors.danger}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              )}
+
+            {/* upcomming */}
+            {props.userInfo?.roleid !== 4 && (
+              <View style={styles.upComingContainer}>
+                <View style={styles.upCommingInnerContainer}>
+                  <View>
+                    <CustomText
+                      fontSize={14}
+                      text={'Upcoming Sessions'}
+                      fontType={'bold'}
+                      color={AppColors.mainHeading}
+                    />
+
+                    {props.upcommingSessions.length > 0 && (
+                      <CustomText
+                        fontSize={14}
+                        text={moment(
+                          props.upcommingSessions[0]?.bookdate,
+                          'YYYY-MM-DD',
+                        ).format('D MMM YYYY, dddd')}
+                        fontType={'bold'}
+                        color="#908F8C"
+                        style={{marginTop: normalizeHeight(5)}}
+                      />
+                    )}
+                  </View>
+                </View>
+
+                <FlatList
+                  data={props.upcommingSessions}
+                  contentContainerStyle={{marginTop: normalizeHeight(24)}}
+                  renderItem={({item, index}) => (
+                    <UpCommingsessionCard
+                      item={item}
+                      index={index}
+                      userInfo={props.userInfo}
+                      onPressJoinSession={props.onPressJoinSession}
+                    />
+                  )}
+                  keyExtractor={(item, index) => index.toString()}
+                  ListEmptyComponent={() => {
+                    return (
+                      <View
+                        style={{
+                          width: '100%',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          minHeight: normalizeHeight(300),
+                        }}>
+                        <CustomText
+                          fontSize={14}
+                          text={
+                            props.userInfo?.roleid === 3
+                              ? AppMessages.noSession
+                              : AppMessages.noassignedSession
+                          }
+                          fontType={'bold'}
+                          color={AppColors.black}
+                        />
+                      </View>
+                    );
+                  }}
+                />
+              </View>
+            )}
+            {props.userInfo?.roleid === 4 && (
+              <ChildSection
+                childList={props.childList}
+                isAddChild={props.isAddChild}
+                childEmail={props.childEmail}
+                isShowChildSection={props.isShowChildSection}
+                isSentInvite={props.isSentInvite}
+                childListorignal={props.childListorignal}
+                showChildEmailField={props.showChildEmailField}
+                childPerformance={props.childPerformance}
+                selectedChild={props.selectedChild}
+                onShowChildDropDown={props.onShowChildDropDown}
+                onAddAnotherChild={props.onAddAnotherChild}
+                onHideChildAdd={props.onHideChildAdd}
+                onpressaddChild={props.onpressaddChild}
+                onChangeChildEmail={props.onChangeChildEmail}
+                onPressSentinvite={props.onPressSentinvite}
+                onPressDeleteChild={props.onPressDeleteChild}
+                onPressAnotherChild={props.onPressAnotherChild}
+                onpressHideChildSection={props.onpressHideChildSection}
+                onpressShowChildSection={props.onpressShowChildSection}
+              />
+            )}
+            {/* upcoming deadlines  */}
+            {props.userInfo?.roleid !== 4 &&
+              props.allAssignments.length > 0 && (
+                <UpcomingDeadlines
+                  allAssignments={props.allAssignments}
+                  onDownloadFile={props.onDownloadFile}
+                />
+              )}
+            {/*  Course Instrucutor*/}
+            {props.bookedteachersList.length > 0 && (
+              <CourseInsctructor
+                bookedteachersList={props.bookedteachersList}
+                userInfo={props.userInfo}
+              />
+            )}
+            {props.teacherRating && props.teacherRating?.length > 0 && (
+              <RatingSection teacherRating={props.teacherRating} />
+            )}
+
+            <View
+              style={{
+                marginTop: normalizeHeight(80),
+              }}></View>
+            {/*  Banner Instrucutor*/}
+            {props.upcomingAssignments && (
+              <LinearGradient
+                colors={['rgba(6, 46, 82, 1)', 'rgba(35, 153, 243, 1)']} // Light blue to dark blue
+                start={{x: 0, y: 0}} // top
+                end={{x: 0, y: 1}}
+                locations={[0, 1]}
+                style={{
+                  width: '100%',
+                  minHeight: normalizeHeight(359),
+                  borderRadius: normalizeFont(10),
+                  marginBottom: normalizeHeight(20),
+                }}>
+                <View
+                  style={{
+                    width: '50%',
+                    alignSelf: 'center',
+                    // height: normalizeHeight(100),
+                    backgroundColor: AppColors.lightBlueText,
+                    borderRadius: normalizeFont(10),
+                    marginTop: normalizeHeight(-40),
+                    alignItems: 'center',
+                    paddingBottom: normalizeHeight(10),
                   }}>
                   <Image
-                    source={require('../../assets/images/popupicons/Hour-glass-icon.png')}
-                    style={{
-                      width: normalizeWidth(40),
-                      height: normalizeWidth(40),
-                      marginRight: normalizeWidth(10),
+                    source={{
+                      uri:
+                        props.userInfo?.roleid === 2
+                          ? props.upcomingAssignments?.studentimage
+                          : props.upcomingAssignments?.teacherimage,
                     }}
-                    resizeMode="cover"
+                    style={{
+                      width: normalizeWidth(50),
+                      height: normalizeWidth(50),
+                      borderColor: AppColors.backgorundColor,
+                      borderWidth: 1,
+                      borderRadius: 100,
+                      marginTop: normalizeHeight(-20),
+                    }}
                   />
+
+                  <CustomText
+                    fontSize={14}
+                    text={
+                      props.userInfo?.roleid === 2
+                        ? `Prof.${
+                            props.upcomingAssignments?.studentname ?? ''
+                          } `
+                        : `Prof.${
+                            props.upcomingAssignments?.teachername ?? ''
+                          } `
+                    }
+                    fontType={'bold'}
+                    color={AppColors.white}
+                    style={{
+                      marginTop: normalizeHeight(10),
+                    }}
+                  />
+                </View>
+                <View
+                  style={{
+                    width: '100%',
+                    paddingHorizontal: normalizeWidth(25),
+                  }}>
+                  <CustomText
+                    fontSize={18}
+                    text={'Assignment Deadline '}
+                    fontType={'bold'}
+                    color={AppColors.white}
+                    style={{
+                      marginTop: normalizeHeight(10),
+                    }}
+                  />
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginTop: normalizeHeight(20),
+                    }}>
+                    <Image
+                      source={require('../../assets/images/popupicons/calender-icon.png')}
+                      style={{
+                        width: normalizeWidth(40),
+                        height: normalizeWidth(40),
+                        marginRight: normalizeWidth(10),
+                      }}
+                      resizeMode="cover"
+                    />
+                    <View
+                      style={{
+                        width: '100%',
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        text={'Date'}
+                        fontType={'regular'}
+                        color={AppColors.white}
+                      />
+                      <CustomText
+                        fontSize={14}
+                        text={props.upcomingAssignments?.duedate ?? ''}
+                        fontType={'medium'}
+                        color={AppColors.white}
+                      />
+                    </View>
+                  </View>
+                  {/* time  */}
 
                   <View
                     style={{
                       width: '100%',
+                      marginTop: normalizeHeight(10),
+                      flexDirection: 'row',
+                      alignItems: 'center',
                     }}>
-                    <CustomText
-                      fontSize={14}
-                      text={'Time'}
-                      fontType={'regular'}
-                      color={AppColors.white}
+                    <Image
+                      source={require('../../assets/images/popupicons/Hour-glass-icon.png')}
+                      style={{
+                        width: normalizeWidth(40),
+                        height: normalizeWidth(40),
+                        marginRight: normalizeWidth(10),
+                      }}
+                      resizeMode="cover"
                     />
-                    <CustomText
-                      fontSize={14}
-                      text={'12:00 AM'}
-                      fontType={'medium'}
-                      color={AppColors.white}
-                    />
-                  </View>
-                </View>
-              </View>
-              {props.userInfo?.roleid === 3 && (
-                //  props.upcomingAssignments.assignmentpath && (
-                <TouchableOpacity
-                  onPress={() => {
-                    props.onDownloadFile(
-                      props.upcomingAssignments?.assignmentpath
-                        ? props.upcomingAssignments?.assignmentpath
-                        : '',
-                      props.upcomingAssignments?.subjectname
-                        ? props.upcomingAssignments?.subjectname
-                        : '',
-                    );
-                  }}
-                  style={{
-                    width: '90%',
-                    alignSelf: 'center',
-                    borderRadius: normalizeFont(100),
-                    paddingVertical: normalizeHeight(15),
-                    backgroundColor: AppColors.lightBlueText,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginTop: normalizeHeight(60),
-                    marginBottom: normalizeHeight(20),
-                  }}>
-                  <CustomText
-                    fontSize={14}
-                    text={`Download`}
-                    fontType={'bold'}
-                    color={AppColors.white}
-                  />
-                </TouchableOpacity>
-              )}
-            </LinearGradient>
-          )}
 
-          {props.userInfo?.roleid !== 2 &&
-            props.chartData &&
-            props.chartData.length > 0 && (
-              <View
-                style={{
-                  width: '100%',
-                }}>
-                <CustomText
-                  fontSize={18}
-                  text={'Performance'}
-                  fontType={'semiBold'}
-                  color={AppColors.black}
-                  style={{
-                    marginVertical: normalizeHeight(20),
-                  }}
-                />
-
-                {props.userInfo?.roleid !== 2 &&
-                  props.chartData &&
-                  props.chartData.length > 0 && (
                     <View
                       style={{
                         width: '100%',
-                        borderColor: AppColors.borderColor,
-                        borderWidth: 0.6,
-                        borderRadius: normalizeFont(4),
-                        paddingHorizontal: normalizeWidth(10),
-                        paddingTop: normalizeHeight(10),
-
-                        paddingBottom: normalizeHeight(20),
-                        marginBottom: normalizeHeight(20),
                       }}>
-                      {/* <View
+                      <CustomText
+                        fontSize={14}
+                        text={'Time'}
+                        fontType={'regular'}
+                        color={AppColors.white}
+                      />
+                      <CustomText
+                        fontSize={14}
+                        text={'12:00 AM'}
+                        fontType={'medium'}
+                        color={AppColors.white}
+                      />
+                    </View>
+                  </View>
+                </View>
+                {props.userInfo?.roleid === 3 && (
+                  //  props.upcomingAssignments.assignmentpath && (
+                  <TouchableOpacity
+                    onPress={() => {
+                      props.onDownloadFile(
+                        props.upcomingAssignments?.assignmentpath
+                          ? props.upcomingAssignments?.assignmentpath
+                          : '',
+                        props.upcomingAssignments?.subjectname
+                          ? props.upcomingAssignments?.subjectname
+                          : '',
+                      );
+                    }}
+                    style={{
+                      width: '90%',
+                      alignSelf: 'center',
+                      borderRadius: normalizeFont(100),
+                      paddingVertical: normalizeHeight(15),
+                      backgroundColor: AppColors.lightBlueText,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginTop: normalizeHeight(60),
+                      marginBottom: normalizeHeight(20),
+                    }}>
+                    <CustomText
+                      fontSize={14}
+                      text={`Download`}
+                      fontType={'bold'}
+                      color={AppColors.white}
+                    />
+                  </TouchableOpacity>
+                )}
+              </LinearGradient>
+            )}
+
+            {props.userInfo?.roleid !== 2 &&
+              props.chartData &&
+              props.chartData.length > 0 && (
+                <View
+                  style={{
+                    width: '100%',
+                  }}>
+                  <CustomText
+                    fontSize={18}
+                    text={'Performance'}
+                    fontType={'semiBold'}
+                    color={AppColors.black}
+                    style={{
+                      marginVertical: normalizeHeight(20),
+                    }}
+                  />
+
+                  {props.userInfo?.roleid !== 2 &&
+                    props.chartData &&
+                    props.chartData.length > 0 && (
+                      <View
+                        style={{
+                          width: '100%',
+                          borderColor: AppColors.borderColor,
+                          borderWidth: 0.6,
+                          borderRadius: normalizeFont(4),
+                          paddingHorizontal: normalizeWidth(10),
+                          paddingTop: normalizeHeight(10),
+
+                          paddingBottom: normalizeHeight(20),
+                          marginBottom: normalizeHeight(20),
+                        }}>
+                        {/* <View
                   style={{
                     width: '100%',
                     flexDirection: 'row',
@@ -2038,126 +2042,126 @@ const DashBoard = (props: IProps) => {
                     }}
                   />
                 </View> */}
-                      <View
-                        style={{
-                          width: '100%',
-                          alignItems: 'center',
-                          overflow: 'hidden',
-                        }}>
-                        <LineChart
-                          areaChart
-                          data={props.chartData}
-                          color={'#F2B949'}
-                          dataPointsColor={'#F2B949'}
-                          startFillColor="#F2B949"
-                          endFillColor="#FFFFFF"
-                          startOpacity={0.7}
-                          endOpacity={0}
-                          maxValue={100}
-                          // yAxisTextStyle={{color: AppColors.lightBlueText}}
-                          xAxisLabelTextStyle={{
-                            // color: AppColors.lightBlueText,
-                            fontSize: normalizeFont(10), // reduce this further if needed
-                            width: normalizeWidth(60), // increase width to give space to the label
-                            textAlign: 'center',
-                            marginLeft: normalizeWidth(40),
-                            marginTop: normalizeHeight(-7),
-                          }}
-                          xAxisLabelsVerticalShift={10}
-                          spacing={80}
-                          xAxisLabelTexts={
-                            props.chartData.length > 0
-                              ? props.chartData.map(item => item.label)
-                              : []
-                          }
-                        />
+                        <View
+                          style={{
+                            width: '100%',
+                            alignItems: 'center',
+                            overflow: 'hidden',
+                          }}>
+                          <LineChart
+                            areaChart
+                            data={props.chartData}
+                            color={'#F2B949'}
+                            dataPointsColor={'#F2B949'}
+                            startFillColor="#F2B949"
+                            endFillColor="#FFFFFF"
+                            startOpacity={0.7}
+                            endOpacity={0}
+                            maxValue={100}
+                            // yAxisTextStyle={{color: AppColors.lightBlueText}}
+                            xAxisLabelTextStyle={{
+                              // color: AppColors.lightBlueText,
+                              fontSize: normalizeFont(10), // reduce this further if needed
+                              width: normalizeWidth(60), // increase width to give space to the label
+                              textAlign: 'center',
+                              marginLeft: normalizeWidth(40),
+                              marginTop: normalizeHeight(-7),
+                            }}
+                            xAxisLabelsVerticalShift={10}
+                            spacing={80}
+                            xAxisLabelTexts={
+                              props.chartData.length > 0
+                                ? props.chartData.map(item => item.label)
+                                : []
+                            }
+                          />
+                        </View>
                       </View>
-                    </View>
-                  )}
-              </View>
-            )}
+                    )}
+                </View>
+              )}
 
-          {props.userInfo?.roleid !== 2 &&
-            props.totalPercentageAssignment !== -1 && (
-              <View
-                style={{
-                  width: '100%',
-                }}>
-                <CustomText
-                  fontSize={18}
-                  text={'Performance'}
-                  fontType={'semiBold'}
-                  color={AppColors.black}
-                  style={{
-                    marginVertical: normalizeHeight(20),
-                  }}
-                />
-
+            {props.userInfo?.roleid !== 2 &&
+              props.totalPercentageAssignment !== -1 && (
                 <View
                   style={{
                     width: '100%',
-                    borderColor: AppColors.borderColor,
-                    borderWidth: 0.6,
-                    borderRadius: normalizeFont(4),
-                    paddingHorizontal: normalizeWidth(10),
-                    paddingTop: normalizeHeight(10),
-
-                    paddingBottom: normalizeHeight(20),
-                    marginBottom: normalizeHeight(20),
                   }}>
+                  <CustomText
+                    fontSize={18}
+                    text={'Performance'}
+                    fontType={'semiBold'}
+                    color={AppColors.black}
+                    style={{
+                      marginVertical: normalizeHeight(20),
+                    }}
+                  />
+
                   <View
                     style={{
                       width: '100%',
-                      flexDirection: 'row',
-                      alignItems: 'center',
+                      borderColor: AppColors.borderColor,
+                      borderWidth: 0.6,
+                      borderRadius: normalizeFont(4),
+                      paddingHorizontal: normalizeWidth(10),
+                      paddingTop: normalizeHeight(10),
+
+                      paddingBottom: normalizeHeight(20),
+                      marginBottom: normalizeHeight(20),
                     }}>
                     <View
                       style={{
-                        width: normalizeWidth(10),
-                        height: normalizeWidth(10),
-                        backgroundColor: '#F37AB4',
-                        marginRight: normalizeWidth(5),
-                        borderRadius: 100,
-                      }}
-                    />
-                    <CustomText
-                      fontSize={14}
-                      text={'Assignment Submission Performance'}
-                      fontType={'regular'}
-                      color={AppColors.black}
+                        width: '100%',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                      }}>
+                      <View
+                        style={{
+                          width: normalizeWidth(10),
+                          height: normalizeWidth(10),
+                          backgroundColor: '#F37AB4',
+                          marginRight: normalizeWidth(5),
+                          borderRadius: 100,
+                        }}
+                      />
+                      <CustomText
+                        fontSize={14}
+                        text={'Assignment Submission Performance'}
+                        fontType={'regular'}
+                        color={AppColors.black}
+                        style={{
+                          marginVertical: normalizeHeight(10),
+                        }}
+                      />
+                    </View>
+                    <View
                       style={{
-                        marginVertical: normalizeHeight(10),
-                      }}
-                    />
-                  </View>
-                  <View
-                    style={{
-                      width: '100%',
-                      alignItems: 'center',
-                    }}>
-                    <PieChart
-                      data={performanceData}
-                      donut
-                      radius={70}
-                      innerRadius={50}
-                      centerLabelComponent={() => (
-                        <Text
-                          style={{
-                            fontSize: normalizeFont(18),
-                            fontWeight: 'bold',
-                            color: '#F37AB4',
-                          }}>
-                          {props.totalPercentageAssignment}%
-                        </Text>
-                      )}
-                    />
+                        width: '100%',
+                        alignItems: 'center',
+                      }}>
+                      <PieChart
+                        data={performanceData}
+                        donut
+                        radius={70}
+                        innerRadius={50}
+                        centerLabelComponent={() => (
+                          <Text
+                            style={{
+                              fontSize: normalizeFont(18),
+                              fontWeight: 'bold',
+                              color: '#F37AB4',
+                            }}>
+                            {props.totalPercentageAssignment}%
+                          </Text>
+                        )}
+                      />
+                    </View>
                   </View>
                 </View>
-              </View>
-            )}
-        </View>
-      </ScrollView>
-    </View>
+              )}
+          </View>
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };
@@ -2250,8 +2254,6 @@ const styles = StyleSheet.create({
   headerConatiner: {
     backgroundColor: '#D0EBCB',
     // backgroundColor: AppColors.backgorundColor,
-   
-    
   },
   innerConatiner: {
     paddingHorizontal: normalizeWidth(20),

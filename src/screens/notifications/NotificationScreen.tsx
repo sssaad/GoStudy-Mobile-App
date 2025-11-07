@@ -4,6 +4,7 @@ import {useUserContext} from '../../context/Context';
 import {messagesServices} from '../../services/DashBoardServices';
 import {IMessage} from '../../@types/ApiInterfaces/IDashBoard';
 import {MainStackScreenProps} from '../../@types/NavigationTypes';
+import React from 'react';
 
 const NotificationScreen = ({
   navigation,
