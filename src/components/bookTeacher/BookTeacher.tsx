@@ -2,7 +2,6 @@ import {
   FlatList,
   Image,
   Modal,
-  
   StyleSheet,
   TextInput,
   TouchableOpacity,
@@ -31,7 +30,7 @@ import {CustomDropdown} from '../common/popups/GenderPopup';
 import SuporTutorPop from '../common/popups/SuporTutorPop';
 import TimeAvailability from '../common/popups/TimeAvailability';
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 interface IBookTeachers extends IsimpleHeader, IFilterProps {
   loading: boolean;
   isShowvideo: boolean;
@@ -368,7 +367,7 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   alignItems: 'center',
                 }}>
                 <CustomText
-                 style={{
+                  style={{
                     marginHorizontal: normalizeHeight(10),
                   }}
                   fontSize={14}
@@ -377,7 +376,6 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   lineHeight={normalizeFont(14)}
                   numberOfLines={1}
                   color={AppColors.white}
-                  
                 />
                 <CustomText
                   fontSize={12}
@@ -729,78 +727,76 @@ const Filters = memo((props: IFilterProps) => {
 });
 const BookTeacher = (props: IBookTeachers) => {
   return (
-   <SafeAreaView
-       edges={["top"]}
-        style={{flex:1}}>
+    <SafeAreaView edges={['top']} style={{flex: 1}}>
       <View style={styles.parentView}>
-      <Loader loading={props.loading} isnotTransparent />
-      <SimpleHeader
-        title={'Book a Teacher'}
-        onPressBack={props.onPressBack}
-        backgroundColor="#0B1A2A"
-      />
+        <Loader loading={props.loading} isnotTransparent />
+        <SimpleHeader
+          title={'Book a Teacher'}
+          onPressBack={props.onPressBack}
+          backgroundColor="#0B1A2A"
+        />
 
-      <CustomDropdown<{
-        id: number;
-        value: string;
-      }>
-        isVisible={props.isshowPopularity}
-        data={props.popularitylist}
-        labelKey="value"
-        selectedItem={props.selectedPopularity}
-        onSelect={props.onSelectPopularity}
-        placeholder=""
-        onhideDropDown={props.onHidePopularity}
-      />
+        <CustomDropdown<{
+          id: number;
+          value: string;
+        }>
+          isVisible={props.isshowPopularity}
+          data={props.popularitylist}
+          labelKey="value"
+          selectedItem={props.selectedPopularity}
+          onSelect={props.onSelectPopularity}
+          placeholder=""
+          onhideDropDown={props.onHidePopularity}
+        />
 
-      <TimeAvailability
-        weekDays={props.weekDays}
-        isShowAvailability={props.isShowAvailability}
-        onHidetimeAvailability={props.onHidetimeAvailability}
-        onSelectDay={props.onSelectDay}
-        onSelectSlot={props.onSelectSlot}
-        onClearAll={props.onClearAll}
-        onapply={props.onapply}
-        filters={props.filters}
-        selectedSlots={props.selectedSlots}
-        selecteddays={props.selecteddays}
-      />
+        <TimeAvailability
+          weekDays={props.weekDays}
+          isShowAvailability={props.isShowAvailability}
+          onHidetimeAvailability={props.onHidetimeAvailability}
+          onSelectDay={props.onSelectDay}
+          onSelectSlot={props.onSelectSlot}
+          onClearAll={props.onClearAll}
+          onapply={props.onapply}
+          filters={props.filters}
+          selectedSlots={props.selectedSlots}
+          selecteddays={props.selecteddays}
+        />
 
-      <SuporTutorPop
-        isshowsuperTutor={props.isshowsuperTutor}
-        onHideSuperTutor={props.onHideSuperTutor}
-        onPressclearSuporTutor={props.onPressclearSuporTutor}
-        onSelectSuperTutor={props.onSelectSuperTutor}
-      />
-      <Filters
-        searchValue={props.searchValue}
-        selectedSuperTutor={props.selectedSuperTutor}
-        selectedPopularity={props.selectedPopularity}
-        onSearchTeacher={props.onSearchTeacher}
-        onPressPopularity={props.onPressPopularity}
-        onPressSuperTutor={props.onPressSuperTutor}
-        onShowtimeAVailability={props.onShowtimeAVailability}
-      />
-      <FlatList
-        data={props.teacherProfilesList}
-        contentContainerStyle={{
-          paddingBottom: normalizeHeight(60),
-        }}
-        renderItem={({item, index}) => {
-          return (
-            <RenderTeacherProfile
-              item={item}
-              index={index}
-              selectedIndex={props.selectedIndex}
-              isShowvideo={props.isShowvideo}
-              onPressBook={props.onPressBook}
-              onPressShowVideo={props.onPressShowVideo}
-              onPressHidePopUp={props.onPressHidePopUp}
-            />
-          );
-        }}
-      />
-    </View>
+        <SuporTutorPop
+          isshowsuperTutor={props.isshowsuperTutor}
+          onHideSuperTutor={props.onHideSuperTutor}
+          onPressclearSuporTutor={props.onPressclearSuporTutor}
+          onSelectSuperTutor={props.onSelectSuperTutor}
+        />
+        <Filters
+          searchValue={props.searchValue}
+          selectedSuperTutor={props.selectedSuperTutor}
+          selectedPopularity={props.selectedPopularity}
+          onSearchTeacher={props.onSearchTeacher}
+          onPressPopularity={props.onPressPopularity}
+          onPressSuperTutor={props.onPressSuperTutor}
+          onShowtimeAVailability={props.onShowtimeAVailability}
+        />
+        <FlatList
+          data={props.teacherProfilesList}
+          contentContainerStyle={{
+            paddingBottom: normalizeHeight(60),
+          }}
+          renderItem={({item, index}) => {
+            return (
+              <RenderTeacherProfile
+                item={item}
+                index={index}
+                selectedIndex={props.selectedIndex}
+                isShowvideo={props.isShowvideo}
+                onPressBook={props.onPressBook}
+                onPressShowVideo={props.onPressShowVideo}
+                onPressHidePopUp={props.onPressHidePopUp}
+              />
+            );
+          }}
+        />
+      </View>
     </SafeAreaView>
   );
 };

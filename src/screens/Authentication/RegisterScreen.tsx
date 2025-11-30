@@ -33,6 +33,7 @@ GoogleSignin.configure({
   offlineAccess: true,
   // forceCodeForRefreshToken: true,
 });
+let otp = -1;
 
 const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const {isInternetConnected, roles, updateUserInfo, updateUserProfile} =
@@ -42,6 +43,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const [selectedRole, setSelectedrole] = useState<null | IRole>(null);
   const [isSHow, setIsShow] = useState(false);
   const [isShowPopUp, setIsShowPopUp] = useState(false);
+  const [isShowEmailSendPopup, setIsShowEmailSendPopup] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(true);
   const [isShowConfrimPassword, setIsShowConfirmPassword] = useState(true);
 
@@ -168,12 +170,8 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       const response = await registerOtpService({userId: userId});
       console.log('otp resposn e:::::::', response);
       if (response.statusCode === 200) {
-        navigation.navigate('ForgetPassword', {
-          isFromRegister: true,
-          password: userInfo.password,
-          email: userInfo.email,
-          Registerotp: response.data.otp,
-        });
+        otp = response.data.otp;
+        setIsShowEmailSendPopup(true);
       } else {
         showToast(AppMessages.wentWrong);
       }
@@ -287,11 +285,26 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const onPressToggleConfirmPassword = () => {
     setIsShowConfirmPassword(!isShowConfrimPassword);
   };
+
+  const onHidePopUpSendEmail = () => {
+    setIsShowEmailSendPopup(false);
+  };
+  const onPressSendEMail = () => {
+    setIsShowEmailSendPopup(false);
+    navigation.navigate('ForgetPassword', {
+      isFromRegister: true,
+      password: userInfo.password,
+      email: userInfo.email,
+      Registerotp: otp,
+    });
+  };
+
   return (
     <Register
       loading={loading}
       roles={roles}
       isShowPopUp={isShowPopUp}
+      isShowEmailSendPopup={isShowEmailSendPopup}
       isSHow={isSHow}
       isShowPassword={isShowPassword}
       isShowConfrimPassword={isShowConfrimPassword}
@@ -308,6 +321,8 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       onPressGotoProfile={onPressGotoProfile}
       onPressTogglePassword={onPressTogglePassword}
       onPressToggleConfirmPassword={onPressToggleConfirmPassword}
+      onHidePopUpSendEmail={onHidePopUpSendEmail}
+      onPressSendEMail={onPressSendEMail}
     />
   );
 };

@@ -5,6 +5,7 @@ import {
   allAssignmentsService,
   bookTeacherParentService,
   bookTeacherService,
+  cancelPlanService,
   countSerivice,
   DeleteInvite,
   getallperformanceService,
@@ -31,11 +32,26 @@ import moment from 'moment';
 import DashBoard from '../../components/BottomTab/DashBoard';
 import {AppScreenProps} from '../../@types/NavigationTypes';
 import {ref} from '@react-native-firebase/database';
-import {ISelectedChild} from '../../@types/ApiInterfaces/IProfileInterfaces';
+import {
+  IGrade,
+  ISelectedChild,
+} from '../../@types/ApiInterfaces/IProfileInterfaces';
 import {showToast} from '../../utils/CommonFunctions';
 import {AppMessages} from '../../constants/AppMessages';
 import RNFS from 'react-native-fs';
 import {timeoutDelay} from '../../constants/Config';
+import {
+  IFutureBookingItem,
+  IMonthlyResponse,
+  MonthlySubscription,
+  SubscriptionDetailsData,
+} from '../../@types/ApiInterfaces/IBookTeachers';
+import {
+  FutureCountsService,
+  getMonhtlySubscriptionService,
+  GetPricing,
+  getSubsbcriptionDetailsService,
+} from '../../services/bookingTeacherServices';
 
 const scoreMap: Record<string, number> = {
   Excellent: 20,
@@ -111,7 +127,17 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
   const [isShowChildSection, setIsShowChildSection] = useState(false);
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
   const [haveaChildren, setHaveaChildren] = useState(false);
+  const [futureCounts, setFutureCounts] = useState<IFutureBookingItem[]>([]);
+  const [subsriptionDetails, setSubsriptionDetails] =
+    useState<SubscriptionDetailsData | null>(null);
 
+  const [monhltySubsription, setMonhtlySubscription] = useState<
+    MonthlySubscription[]
+  >([]);
+
+  const [isShowManagePlanPopup, setIsShowManagePlanPopup] = useState(false);
+
+  const [isShowSubsDetailsPopup, setisShowSubsDetailsPopup] = useState(false);
   useEffect(() => {
     setLoading(true);
     let promise: Promise<any>[] = [];
@@ -137,6 +163,11 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       promise.push(getCounts());
     }
     promise.push(getUserProfile());
+    if (userInfo?.roleid === 3 || userInfo?.roleid === 4) {
+      promise.push(getFutureCounts());
+      promise.push(getMonhtlySubscription());
+      promise.push(getSubscritionDetails());
+    }
 
     Promise.all(promise).finally(() => {
       setLoading(false);
@@ -145,6 +176,50 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       global.childId = -1;
     };
   }, [refresh]);
+
+  const getFutureCounts = async () => {
+    try {
+      let data = {
+        tablename: 'bookteacher',
+        conditions: [{studentid: userInfo?.id, bookdate: 'CURDATE()'}],
+        studentid: userInfo?.id,
+      };
+      const response = await FutureCountsService(data);
+      console.log('Response of future counts :::: ', response);
+      if (response.statusCode == 200) {
+        setFutureCounts(response.data);
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting payment profile');
+    }
+  };
+
+  const getMonhtlySubscription = async () => {
+    try {
+      let data = {userid: userInfo?.id};
+      const response = await getMonhtlySubscriptionService(data);
+      console.log('Response of monthly subscription :::: ', response);
+      if (response.statusCode == 200) {
+        setMonhtlySubscription(response.data);
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting payment profile');
+    }
+  };
+
+  const getSubscritionDetails = async () => {
+    try {
+      console.log('++++++++++++++++');
+      let data = {userid: userInfo?.id};
+      const response = await getSubsbcriptionDetailsService(data);
+      console.log('Response of  subscription Details :::: ', response);
+      if (response.statusCode == 200) {
+        setSubsriptionDetails(response.data);
+      }
+    } catch (error) {
+      console.log('Erorr arises on  subscription details ', error);
+    }
+  };
 
   const getTeacherRating = async () => {
     try {
@@ -805,9 +880,68 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       setLoading(false);
     }
   };
+
+  const onpressSubscribeNow = () => {
+    navigation.navigate('BlockBooking', {
+      isFromHome: true,
+    });
+  };
+
+  const onPressManagePlan = () => {
+    setIsShowManagePlanPopup(true);
+  };
+  const onHideManagePlanPopup = () => {
+    setIsShowManagePlanPopup(false);
+  };
+
+  const onCancelledPlan = async () => {
+    try {
+      console.log('++++');
+      setIsShowManagePlanPopup(false);
+      setLoading(true);
+      let data = {
+        userid: userInfo?.id,
+        subscription_id: monhltySubsription[0]?.stripe_subscription_id,
+      };
+
+      const response = await cancelPlanService(data);
+      console.log('Reposne of invite send :::', response);
+      if (response.statusCode === 200) {
+        updateRefresh(!refresh);
+        showToast('Plan Cancelled Successfully');
+      }
+    } catch (error) {
+      console.log('Eror arises on cancle plan ', error);
+      showToast(AppMessages.wentWrong);
+    } finally {
+      setLoading(true);
+    }
+  };
+
+  const onViewPlanDetails = () => {
+    setisShowSubsDetailsPopup(true);
+  };
+
+  const onHidePlanDetails = () => {
+    setisShowSubsDetailsPopup(false);
+  };
+
+  const onSelectDownloadInVoice = async (url: string) => {
+    setisShowSubsDetailsPopup(false);
+
+    navigation.navigate('WebView', {
+      uri: url,
+    });
+  };
+
   return (
     <DashBoard
       loading={loading}
+      isShowSubsDetailsPopup={isShowSubsDetailsPopup}
+      isShowManagePlanPopup={isShowManagePlanPopup}
+      subsriptionDetails={subsriptionDetails}
+      futureCounts={futureCounts}
+      monhltySubsription={monhltySubsription}
       teacherRating={teacherRating}
       counts={counts}
       chartData={chartData}
@@ -850,6 +984,13 @@ const DashBoardScreen = ({navigation}: AppScreenProps<'Dashboard'>) => {
       isShowChildSection={isShowChildSection}
       onDownloadFile={onDownloadFile}
       onRefresh={onRefresh}
+      onpressSubscribeNow={onpressSubscribeNow}
+      onPressManagePlan={onPressManagePlan}
+      onHideManagePlanPopup={onHideManagePlanPopup}
+      onCancelledPlan={onCancelledPlan}
+      onViewPlanDetails={onViewPlanDetails}
+      onSelectDownloadInVoice={onSelectDownloadInVoice}
+      onHidePlanDetails={onHidePlanDetails}
     />
   );
 };

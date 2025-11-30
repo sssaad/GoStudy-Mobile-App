@@ -50,6 +50,13 @@ import {LineChart, PieChart} from 'react-native-gifted-charts';
 import {upcomingAssignmentService} from '../../services/DashBoardServices';
 import DeletePopup from '../common/popups/DeletePopup';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {
+  IFutureBookingItem,
+  MonthlySubscription,
+  SubscriptionDetailsData,
+} from '../../@types/ApiInterfaces/IBookTeachers';
+import ManageSubscriptionPopup from '../common/popups/ManageSubscriptionPopup';
+import SubscriptionDetailPopup from '../common/popups/SubscriptionDetailPopup';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -63,7 +70,12 @@ interface IProps
     IUpcomingDeadlines,
     IChildProps {
   loading: boolean;
+  isShowManagePlanPopup: boolean;
+  isShowSubsDetailsPopup: boolean;
+  subsriptionDetails: SubscriptionDetailsData | null;
   haveaChildren: boolean;
+  futureCounts: IFutureBookingItem[];
+  monhltySubsription: MonthlySubscription[];
   totalPercentageAssignment: number;
   isShowChildDropDown: boolean;
   chartData: ChartDataItem[];
@@ -82,6 +94,13 @@ interface IProps
   onPressAcceptRequest: (item: IChild) => void;
   onPressDenyRequest: (item: IChild) => void;
   onRefresh: () => void;
+  onpressSubscribeNow: () => void;
+  onPressManagePlan: () => void;
+  onHideManagePlanPopup: () => void;
+  onCancelledPlan: () => void;
+  onViewPlanDetails: () => void;
+  onSelectDownloadInVoice: (url: string) => void;
+  onHidePlanDetails: () => void;
 }
 interface IBanner {
   userInfo: IUser | null;
@@ -1577,6 +1596,17 @@ const DashBoard = (props: IProps) => {
       </View>
     );
   };
+
+  const expiryDate =
+    props.monhltySubsription.length > 0
+      ? props.monhltySubsription[0]?.stripe_subscription?.items.data[0]
+          ?.current_period_end
+      : 0;
+
+  const expirationDate = moment.unix(expiryDate);
+  const formattedExpiration = expirationDate.format('ddd MMM YYYY');
+  const today = moment();
+  const daysRemaining = expirationDate.diff(today, 'days');
   return (
     <SafeAreaView edges={['top']} style={{flex: 1}}>
       <View style={styles.mainConatiner}>
@@ -1589,6 +1619,24 @@ const DashBoard = (props: IProps) => {
         />
 
         <Loader loading={props.loading} isnotTransparent />
+
+        <ManageSubscriptionPopup
+          isVisible={props.isShowManagePlanPopup}
+          onHidePopUp={props.onHideManagePlanPopup}
+          onCancelledPlan={props.onCancelledPlan}
+          status={props.monhltySubsription[0]?.status}
+          remainingSessions={`You still have ${props.monhltySubsription[0]?.remaining_bookings} sessions to book before your next billing date.`}
+          monthsSessionCounts={`${props.monhltySubsription[0]?.used_bookings}/${props.monhltySubsription[0]?.no_of_products}`}
+        />
+
+        <SubscriptionDetailPopup
+          isVisible={props.isShowSubsDetailsPopup}
+          subsriptionDetails={props.subsriptionDetails}
+          monhltySubsription={props.monhltySubsription}
+          onHidePopUp={props.onHidePlanDetails}
+          status={props.monhltySubsription[0]?.status}
+          onSelectDownloadInVoice={props.onSelectDownloadInVoice}
+        />
         <CustomDropdown<ISelectedChild>
           isVisible={props.isShowChildDropDown}
           data={props.childList}
@@ -1791,6 +1839,400 @@ const DashBoard = (props: IProps) => {
                   onDownloadFile={props.onDownloadFile}
                 />
               )}
+
+            {(props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4) && (
+              <View
+                style={{
+                  width: '100%',
+                  minHeight: normalizeHeight(200),
+                  elevation: 1,
+                  backgroundColor: '#fff',
+                  marginTop: normalizeHeight(20),
+                  borderRadius: normalizeFont(7),
+                  alignItems: 'center',
+                  paddingVertical: normalizeHeight(10),
+                }}>
+                <CustomText
+                  fontSize={16}
+                  fontType="bold"
+                  text={'Block Booking Credits'}
+                />
+
+                <View
+                  style={{
+                    width: '90%',
+                    // paddingHorizontal: normalizeWidth(30),
+                    paddingVertical: normalizeHeight(17),
+                    backgroundColor: '#e3e2e2ff',
+                    borderRadius: normalizeFont(10),
+                    marginVertical: normalizeHeight(10),
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingHorizontal: normalizeWidth(15),
+                  }}>
+                  <CustomText
+                    fontSize={13}
+                    fontType="bold"
+                    text={'Total Credits'}
+                  />
+                  <CustomText
+                    fontSize={13}
+                    fontType="bold"
+                    text={
+                      props.monhltySubsription?.length === 0
+                        ? '0'
+                        : props.monhltySubsription[0]?.used_bookings +
+                          props.monhltySubsription[0]?.remaining_bookings
+                    }
+                  />
+                </View>
+                <View
+                  style={{
+                    width: '90%',
+                    // paddingHorizontal: normalizeWidth(30),
+                    paddingVertical: normalizeHeight(17),
+                    backgroundColor: '#e3e2e2ff',
+                    borderRadius: normalizeFont(10),
+                    marginVertical: normalizeHeight(10),
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingHorizontal: normalizeWidth(15),
+                  }}>
+                  <CustomText
+                    fontSize={13}
+                    fontType="bold"
+                    text={'Remaining Credits'}
+                  />
+                  <CustomText
+                    fontSize={13}
+                    fontType="bold"
+                    text={
+                      props.monhltySubsription?.length === 0
+                        ? '0'
+                        : props.monhltySubsription[0]?.remaining_bookings
+                    }
+                  />
+                </View>
+
+                {props.monhltySubsription[0]?.status?.toLowerCase() ===
+                  'ative' && (
+                  <>
+                    <View
+                      style={{
+                        backgroundColor: '#c6ecc4ff',
+                        // alignSelf: 'flex-start',
+                        paddingVertical: normalizeHeight(13),
+                        paddingHorizontal: normalizeWidth(20),
+                        borderRadius: 100,
+                        marginLeft: normalizeWidth(20),
+                        marginTop: normalizeHeight(5),
+                      }}>
+                      <CustomText
+                        fontSize={13}
+                        fontType="bold"
+                        text={`${daysRemaining} days left`}
+                      />
+                    </View>
+                    <CustomText
+                      fontSize={16}
+                      fontType="bold"
+                      text={`Valid up to ${formattedExpiration}`}
+                      style={{
+                        marginTop: normalizeHeight(10),
+                      }}
+                    />
+                  </>
+                )}
+
+                {props.monhltySubsription.length === 0 && (
+                  <TouchableOpacity
+                    activeOpacity={activeOpacity}
+                    onPress={props.onpressSubscribeNow}
+                    style={{
+                      paddingHorizontal: normalizeWidth(20),
+                      paddingVertical: normalizeHeight(10),
+                      borderRadius: 100,
+                      borderWidth: 0.8,
+                      borderColor: AppColors.lightBlueText,
+                      marginTop: normalizeHeight(20),
+                    }}>
+                    <CustomText
+                      fontSize={14}
+                      fontType="bold"
+                      text={'Subscribe Now'}
+                      color={AppColors.lightBlueText}
+                    />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+
+            {(props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4) && (
+              <>
+                {props.monhltySubsription.length === 0 ? (
+                  <View
+                    style={{
+                      width: '100%',
+                      height: normalizeHeight(200),
+                      elevation: 1,
+                      backgroundColor: '#fff',
+                      marginTop: normalizeHeight(20),
+                      borderRadius: normalizeFont(7),
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(10),
+                    }}>
+                    <CustomText
+                      fontSize={16}
+                      fontType="bold"
+                      text={'Monthly Subscription'}
+                    />
+                    {props.monhltySubsription.length === 0 ? (
+                      <View
+                        style={{
+                          paddingHorizontal: normalizeWidth(30),
+                          paddingVertical: normalizeHeight(10),
+                          backgroundColor: '#e8d5deff',
+                          borderRadius: 100,
+                          marginVertical: normalizeHeight(10),
+                        }}>
+                        <CustomText
+                          fontSize={11}
+                          fontType="bold"
+                          text={'No Subscription found'}
+                          color="red"
+                        />
+                      </View>
+                    ) : (
+                      ''
+                    )}
+
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      onPress={props.onpressSubscribeNow}
+                      style={{
+                        paddingHorizontal: normalizeWidth(20),
+                        paddingVertical: normalizeHeight(10),
+                        borderRadius: 100,
+                        borderWidth: 0.8,
+                        borderColor: AppColors.lightBlueText,
+                        marginTop: normalizeHeight(20),
+                      }}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="bold"
+                        text={'Subscribe Now'}
+                        color={AppColors.lightBlueText}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                ) : (
+                  <View
+                    style={{
+                      width: '100%',
+                      minHeight: normalizeHeight(200),
+                      elevation: 1,
+                      backgroundColor: '#fff',
+                      marginTop: normalizeHeight(20),
+                      borderRadius: normalizeFont(7),
+                      alignItems: 'center',
+                      paddingVertical: normalizeHeight(10),
+                    }}>
+                    <View
+                      style={{
+                        width: '100%',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        paddingHorizontal: normalizeWidth(15),
+                      }}>
+                      <CustomText
+                        fontSize={16}
+                        fontType="bold"
+                        text={'Monthly Subscription'}
+                      />
+
+                      <View
+                        style={{
+                          paddingHorizontal: normalizeWidth(20),
+                          paddingVertical: normalizeHeight(10),
+                          backgroundColor:
+                            props.monhltySubsription[0]?.status?.toLowerCase() ===
+                            'active'
+                              ? '#ebf3f0ff'
+                              : '#e8d5deff',
+                          borderRadius: 100,
+                          marginVertical: normalizeHeight(10),
+                        }}>
+                        <CustomText
+                          fontSize={11}
+                          fontType="bold"
+                          text={
+                            props.monhltySubsription[0]?.status?.toLowerCase() ===
+                            'active'
+                              ? 'Active'
+                              : props.monhltySubsription[0]?.status?.toLowerCase() ===
+                                'canceled'
+                              ? 'Cancelled'
+                              : props.monhltySubsription[0]?.is_expired
+                              ? 'Expired'
+                              : ''
+                          }
+                          color={
+                            props.monhltySubsription[0]?.status?.toLowerCase() ===
+                            'active'
+                              ? '#134406ff'
+                              : 'red'
+                          }
+                        />
+                      </View>
+                    </View>
+
+                    <View
+                      style={{
+                        width: '100%',
+                        paddingHorizontal: normalizeWidth(15),
+                      }}>
+                      {/* plan */}
+                      <View
+                        style={{
+                          width: '100%',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          marginTop: normalizeHeight(20),
+                        }}>
+                        <CustomText
+                          fontSize={16}
+                          fontType="regular"
+                          text={'Plan'}
+                        />
+
+                        <CustomText
+                          fontSize={16}
+                          fontType="bold"
+                          text={props.monhltySubsription[0].package_name
+                            .split('.')[0]
+                            .slice(0, 9)}
+                        />
+                      </View>
+                      {/* price */}
+                      <View
+                        style={{
+                          width: '100%',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          marginTop: normalizeHeight(10),
+                        }}>
+                        <CustomText
+                          fontSize={16}
+                          fontType="regular"
+                          text={'Price'}
+                        />
+
+                        <CustomText
+                          fontSize={16}
+                          fontType="bold"
+                          text={`${
+                            props.monhltySubsription[0]?.package_price
+                          } ${props.monhltySubsription[0]?.stripe_subscription?.plan.currency?.toLocaleUpperCase()}/${
+                            props.monhltySubsription[0]?.stripe_subscription
+                              ?.plan.interval
+                          }`}
+                        />
+                      </View>
+                      {/* session this  month  */}
+                      <View
+                        style={{
+                          width: '100%',
+                          flexDirection: 'row',
+                          alignItems: 'flex-end',
+                          justifyContent: 'space-between',
+                          marginTop: normalizeHeight(-20),
+                        }}>
+                        <CustomText
+                          fontSize={16}
+                          fontType="regular"
+                          text={'Sessions of this month'}
+                        />
+
+                        <CustomText
+                          fontSize={16}
+                          fontType="bold"
+                          text={`
+                    ${props.monhltySubsription[0]?.used_bookings}/${props.monhltySubsription[0]?.no_of_products}`}
+                        />
+                      </View>
+                    </View>
+                    <View
+                      style={{
+                        width: '100%',
+                        paddingHorizontal: normalizeWidth(20),
+                        marginTop: normalizeHeight(10),
+                      }}>
+                      <CustomText
+                        fontSize={16}
+                        fontType="regular"
+                        text={`You still have ${props.monhltySubsription[0]?.remaining_bookings} sessions to book before your next billing date.`}
+                        style={{
+                          width: '100%',
+                          textAlign: 'center',
+                        }}
+                      />
+                    </View>
+
+                    <View
+                      style={{
+                        width: '100%',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        paddingHorizontal: normalizeWidth(10),
+                      }}>
+                      <TouchableOpacity
+                        activeOpacity={activeOpacity}
+                        onPress={props.onPressManagePlan}
+                        style={{
+                          paddingHorizontal: normalizeWidth(20),
+                          paddingVertical: normalizeHeight(10),
+                          borderRadius: 100,
+                          borderWidth: 0.8,
+                          borderColor: AppColors.lightBlueText,
+                          marginTop: normalizeHeight(20),
+                        }}>
+                        <CustomText
+                          fontSize={14}
+                          fontType="bold"
+                          text={'Manage Plan'}
+                          color={AppColors.lightBlueText}
+                        />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        activeOpacity={activeOpacity}
+                        onPress={props.onViewPlanDetails}
+                        style={{
+                          paddingHorizontal: normalizeWidth(20),
+                          paddingVertical: normalizeHeight(10),
+                          borderRadius: 100,
+                          borderWidth: 0.8,
+                          borderColor: AppColors.lightBlueText,
+                          marginTop: normalizeHeight(20),
+                          backgroundColor: AppColors.lightBlueText,
+                        }}>
+                        <CustomText
+                          fontSize={14}
+                          fontType="bold"
+                          text={'View Details'}
+                          color={AppColors.white}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                )}
+              </>
+            )}
             {/*  Course Instrucutor*/}
             {props.bookedteachersList.length > 0 && (
               <CourseInsctructor

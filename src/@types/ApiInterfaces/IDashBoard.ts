@@ -439,3 +439,9 @@ export interface IAcceptRequestResponse {
     id: number;
   };
 }
+
+export interface ICancelResponse {
+  statusCode: number;
+  message: string;
+  data: [];
+}

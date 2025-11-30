@@ -32,6 +32,10 @@ import BookPaymentScreen from '../screens/sideMenu/bookTeacher/BookPaymentScreen
 import CategoriesScreen from '../screens/onboarding/CategoriesScreen';
 import React from 'react';
 import MyWhiteBoardScreen from '../screens/sideMenu/MyWhiteBoardScreen';
+import blockBookingScreen from '../screens/sideMenu/bookTeacher/BlockBookingScreen';
+import BlockBookingPaymentScreen from '../screens/sideMenu/bookTeacher/BlockBookingPaymentScreen';
+import CustomWebView from '../components/common/CustomWebView';
+import BlockPaymentScreen from '../screens/payment/BlockPaymentScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Bottom = createBottomTabNavigator<BottomStackParamList>();
@@ -73,6 +77,15 @@ export const StackNavigation = () => {
       <Stack.Screen name="BookPayment" component={BookPaymentScreen} />
       <Stack.Screen name="Categories" component={CategoriesScreen} />
       <Stack.Screen name="WhiteBoard" component={MyWhiteBoardScreen} />
+      <Stack.Screen name="BlockBooking" component={blockBookingScreen} />
+      <Stack.Screen
+        name="BlockBookingPayment"
+        component={BlockBookingPaymentScreen}
+      />
+
+      <Stack.Screen name="WebView" component={CustomWebView} />
+
+      <Stack.Screen name="BlockPayment" component={BlockPaymentScreen} />
     </Stack.Navigator>
   );
 };

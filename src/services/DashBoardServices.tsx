@@ -4,6 +4,7 @@ import {
   IBookingTeachersParentResponse,
   IBookingTeachersResponse,
   IBookTeacherProfileResponse,
+  ICancelResponse,
   IChildsRequestResponse,
   ICountResponse,
   IInviteSentResponse,
@@ -146,6 +147,14 @@ export const getChildRequestService = async (data: {}) => {
 export const acceptRequestService = async (data: {}) => {
   let {data: response}: {data: IAcceptRequestResponse} = await postRequest(
     Apinames.updateDynamic,
+    data,
+  );
+  return response;
+};
+
+export const cancelPlanService = async (data: {}) => {
+  let {data: response}: {data: ICancelResponse} = await postRequest(
+    Apinames.cancelPlan,
     data,
   );
   return response;

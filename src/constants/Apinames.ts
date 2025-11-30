@@ -31,7 +31,13 @@ export const Apinames = {
   updateDynamic: 'update_dynamic_data',
   notes: 'getallnotesbyuserid',
   paymentDetails: 'get_lookup_data',
-
   grades: 'get_pricing',
   registerOtp: 'send_email_otp',
+  monhtlySubscription: 'get_monthly_subscription_by_userid',
+  getpricing: 'get_pricing',
+  getFuturebookingCount: 'get_future_booking_count',
+  subscriptionDetails: 'get_subscription_details_by_id',
+
+  monhtlyPaymentIntent: 'create_monthly_subscription_payment_intent',
+  cancelPlan: 'cancel_subscription',
 };

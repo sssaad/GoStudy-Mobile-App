@@ -49,8 +49,15 @@ export type RootStackParamList = {
   };
   Splash: undefined;
   Payment: {
-    item: ITeachersProfile;
-    selectedSlotDate: string;
+    item?: ITeachersProfile;
+    selectedSlotDate?: string;
+
+    blockSidePayment?: {
+      productName: string;
+      productPrice: string;
+      successUrl: string;
+      cancelUrl: string;
+    };
   };
 
   WhiteBoard: undefined;
@@ -63,6 +70,19 @@ export type RootStackParamList = {
   Notification: undefined;
   Chat: {
     user: IMessage;
+  };
+  BlockBooking: {
+    isFromHome?: boolean;
+  };
+  BlockBookingPayment: {
+    noofclasses: string;
+    price: string;
+  };
+
+  WebView: {uri: string};
+
+  BlockPayment: {
+    price: string;
   };
 };
 

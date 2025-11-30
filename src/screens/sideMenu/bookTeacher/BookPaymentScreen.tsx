@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 import BookPayment from '../../../components/bookTeacher/BookPayment';
+import React from 'react';
 
 const BookPaymentScreen = ({
   navigation,
@@ -22,6 +23,10 @@ const BookPaymentScreen = ({
   const onPressStripe = () => {
     setISselected(true);
   };
+
+  const onpressBlockBooking = () => {
+    navigation.navigate('BlockBooking', {isFromHome: false});
+  };
   return (
     <BookPayment
       item={item}
@@ -30,6 +35,7 @@ const BookPaymentScreen = ({
       onpressBookNow={onpressBookNow}
       onPressBack={onPressBack}
       onPressStripe={onPressStripe}
+      onpressBlockBooking={onpressBlockBooking}
     />
   );
 };
