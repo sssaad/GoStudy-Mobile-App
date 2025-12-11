@@ -316,7 +316,22 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
         ...styles.innerContainer,
         width: props.userInfo?.roleid === 2 ? '95%' : widthPercentageToDP(90),
       }}>
+         
       <View style={styles.detailsView}>
+       <Image
+  source={
+    props.userInfo?.roleid === 3
+      ? require('../../assets/images/subscription/StudentProfileOne.png')  // Student
+      : props.userInfo?.roleid === 2
+      ? require('../../assets/images/subscription/TeacherStepOne.png')  // Teacher
+      : require('../../assets/images/subscription/ParentProfileOne.png')   // Parent
+  }
+  style={{
+    width: normalizeWidth(420),
+    height: normalizeWidth(120),
+  }}
+  resizeMode="contain"
+/>
         <View style={styles.userImageShadowView}>
           <TouchableOpacity
             style={{...styles.userImageView}}
@@ -401,6 +416,7 @@ const PersonalDetailsSection = memo((props: IPersonalDetails) => {
             fontType="medium"
             style={{
               marginBottom: normalizeHeight(28),
+              marginTop:normalizeHeight(28),
             }}
           />
 
@@ -796,6 +812,20 @@ const SubPersonalDetailsSection = memo((props: IPersonalDetails) => {
         width: props.userInfo?.roleid === 2 ? '95%' : widthPercentageToDP(90),
       }}>
       <View style={styles.detailsView}>
+         <Image
+  source={
+    props.userInfo?.roleid === 3
+      ? require('../../assets/images/subscription/StudentProfileOne.png')  // Student
+      : props.userInfo?.roleid === 2
+      ? require('../../assets/images/subscription/TeacherStepOne.png')  // Teacher
+      : require('../../assets/images/subscription/ParentProfileOne.png')   // Parent
+  }
+  style={{
+    width: normalizeWidth(420),
+    height: normalizeWidth(120),
+  }}
+  resizeMode="contain"
+/>
         <View style={styles.userInformationView}>
           <CustomText
             text="Personal Information"
@@ -1636,14 +1666,14 @@ const RenderEducationDEtails = memo(
             </View>
           </>
         )}
-        {/* specialization */}
+        {/* Specialisation */}
         <CustomText
           fontSize={15}
           fontType="medium"
           text={
             props.userInfo?.roleid === 3
               ? 'Which curriculum are you studying'
-              : 'Specialization'
+              : 'Specialisation'
           }
           color={AppColors.mainHeading}
           style={{
@@ -1652,10 +1682,24 @@ const RenderEducationDEtails = memo(
           }}
         />
         <CurriculumDropdown
-          value={item.specialization}
+          value={item.Specialisation}
           onSelect={selectedValue =>
-            props.onChangeEducation(selectedValue, index, 'specialization')
+            props.onChangeEducation(selectedValue, index, 'Specialisation')
           }
+        />
+         <CustomText
+          fontSize={15}
+          fontType="medium"
+          text={
+          
+              'Teaching Qualification Certificate'
+          }
+          color={AppColors.mainHeading}
+          style={{
+            marginBottom: normalizeHeight(7),
+            marginLeft: normalizeWidth(10),
+            marginTop: normalizeHeight(15),
+          }}
         />
         {/* start date  */}
         {/* <View style={styles.textInpuViews}>
@@ -1786,6 +1830,14 @@ const RenderEducationDEtails = memo(
 const EducationalDetails = memo((props: IEducationDetails) => {
   return (
     <View style={styles.innerContainer}>
+       <Image
+                source={require('../../assets/images/subscription/StudentProfileTwo.png')}
+                style={{
+                  width: normalizeWidth(420),
+                  height: normalizeWidth(120),
+                }}
+                resizeMode="contain"
+              />
       <View style={styles.userInformationView}>
         {props.userInfo?.roleid === 3 && (
           <>
@@ -1970,7 +2022,7 @@ const RenderCertificationDEtails = memo(
             }}
           />
         </View>
-        {/* specialization */}
+        {/* Specialisation */}
         <View style={styles.textInpuViews}>
           <CustomTextInput
             style={[
@@ -1984,7 +2036,7 @@ const RenderCertificationDEtails = memo(
               },
             ]}
             maxLength={25}
-            placeholder="Specialization"
+            placeholder="Specialisation"
             placeholderTextColor={AppColors.placeholderColor}
             value={item.issuedby ?? 'Issued By'}
             fontFamily="medium"
@@ -2480,6 +2532,14 @@ const TeachingProfile = memo((props: ITeachingProfile) => {
         paddingHorizontal: normalizeWidth(15),
       }}>
       <View style={{...styles.userInformationView}}>
+      <Image
+    source={require('../../assets/images/subscription/TeacherStep3.png')}
+    style={{
+      width: normalizeWidth(420),
+      height: normalizeWidth(120),
+    }}
+    resizeMode="contain"
+  />
         <View
           style={{
             // width: normalizeWidth(300),
@@ -2791,6 +2851,14 @@ const VideoProfile = memo((props: IIVideoProfile) => {
         paddingHorizontal: normalizeWidth(15),
       }}>
       <View style={{...styles.userInformationView}}>
+          <Image
+    source={require('../../assets/images/subscription/TeacherStep4.png')}
+    style={{
+      width: normalizeWidth(420),
+      height: normalizeWidth(120),
+    }}
+    resizeMode="contain"
+  />
         <View
           style={{
             // width: normalizeWidth(300),
@@ -3245,6 +3313,14 @@ const Availabilitysection = memo((props: IAvailability) => {
         width: normalizeWidth(440),
         paddingHorizontal: normalizeWidth(15),
       }}>
+          <Image
+    source={require('../../assets/images/subscription/TeacherStep5.png')}
+    style={{
+      width: normalizeWidth(420),
+      height: normalizeWidth(120),
+    }}
+    resizeMode="contain"
+  />
       <CustomText
         text="Availability"
         fontSize={normalizeFont(18)}
@@ -3504,10 +3580,162 @@ interface IPaymentDetsila {
   onchangePaymentDetails: (text: string, key: keyof IPaymentDetail) => void;
 }
 const PaymentSectionRender = memo((props: IPaymentDetsila) => {
+   const [selectedCurrency, setSelectedCurrency] = useState('AED');
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [hourlyRate, setHourlyRate] = useState('');
+
+  const currencies = ['AED', 'USD', 'GBP', 'EUR'];
+
+  const toggleDropdown = () => {
+    setDropdownVisible(!dropdownVisible);
+  };
+
+  const selectCurrency = (item: string) => {
+    setSelectedCurrency(item);
+    setDropdownVisible(false);
+  };
   return (
     <View style={styles.innerContainer}>
+       <Image
+    source={require('../../assets/images/subscription/TeacherStep6.png')}
+    style={{
+      width: normalizeWidth(400),
+      height: normalizeWidth(120),
+      marginTop: normalizeHeight(-18),
+    }}
+    resizeMode="contain"
+  />
       <View style={styles.detailsView}>
+        
         <View style={styles.userInformationView}>
+           <View>
+          {/* <View 
+          style={{ alignItems: 'center', justifyContent: 'center' }}>
+  <Image
+    source={require('../../assets/images/subscription/pricing.png')}
+    style={{
+      width: normalizeWidth(180),
+      height: normalizeHeight(180),
+      resizeMode: 'contain',
+    }}
+  />
+</View> */}
+ 
+<CustomText
+            text="Let's Talk About Money!"
+            fontSize={normalizeFont(18)}
+            color={AppColors.black}
+            fontType="bold"
+            style={{
+              marginBottom: normalizeHeight(10),
+            }}
+          />
+
+<CustomText
+            text="We want to earn money with you, not from you."
+            fontSize={normalizeFont(16)}
+            color={AppColors.black}
+            fontType="bold"
+            style={{
+              marginBottom: normalizeHeight(10),
+            }}
+          />
+          <CustomText
+            text="You tell us how much you want to earn for your time and expertise."
+            fontSize={normalizeFont(14)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{
+              marginBottom: normalizeHeight(0),
+            }}
+          />
+          <CustomText
+            text="We charge the student a fee, so the price they see on our website is higher than your hourly rate."
+            fontSize={normalizeFont(14)}
+            color={AppColors.black}
+            fontType="medium"
+            style={{
+              marginBottom: normalizeHeight(10),
+            }}
+          />
+           <View style={{  marginBottom: normalizeHeight(25) }}>
+  {/* Currency Dropdown */}
+  <View style={{  }}>
+    <CustomText
+      fontSize={15}
+      fontType="medium"
+      text={'Select Currency'}
+      color={AppColors.mainHeading}
+      style={{
+        marginBottom: normalizeHeight(7),
+        marginLeft: normalizeWidth(10),
+      }}
+    />
+  
+
+            {/* Custom Dropdown */}
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+              onPress={toggleDropdown}
+              style={styles.dropdownButton}>
+              <CustomText
+                fontSize={14}
+                fontType="regular"
+                text={selectedCurrency}
+                color={AppColors.black}
+              />
+            </TouchableOpacity>
+
+            {dropdownVisible && (
+              <View style={styles.dropdownList}>
+                <FlatList
+                  data={currencies}
+                  keyExtractor={(item) => item}
+                  renderItem={({item}) => (
+                    <TouchableOpacity
+                      activeOpacity={activeOpacity}
+                      style={styles.dropdownItem}
+                      onPress={() => selectCurrency(item)}>
+                      <CustomText
+                        fontSize={14}
+                        fontType="regular"
+                        text={item}
+                        color={AppColors.black}
+                      />
+                    </TouchableOpacity>
+                  )}
+                />
+              </View>
+            )}
+  </View>
+
+  {/* Hourly Rate Input */}
+  <View style={{  }}>
+    <CustomText
+      fontSize={15}
+      fontType="medium"
+      text={'Expected Minimum Session Per Hour Rate'}
+      color={AppColors.mainHeading}
+      style={{
+        marginBottom: normalizeHeight(7),
+        marginLeft: normalizeWidth(10),
+      }}
+    />
+    <CustomTextInput
+      style={[
+        styles.textInput,
+        { borderColor: AppColors.borderColor },
+      ]}
+      keyboardType="numeric"
+      placeholder="Minimum Hourly Rate"
+      placeholderTextColor={AppColors.placeholderColor}
+      value={props.paymentDetails.hourlyrate}
+      fontFamily="medium"
+      onChangeText={text => props.onchangePaymentDetails(text, 'hourlyrate')}
+    />
+  </View>
+</View>
+</View>
           <CustomText
             text="Payment Details"
             fontSize={normalizeFont(18)}
@@ -4142,7 +4370,7 @@ const styles = StyleSheet.create({
     // paddingHorizontal: normalizeWidth(16),
     backgroundColor: AppColors.parentbg,
     borderRadius: 20,
-    marginTop: normalizeHeight(12),
+    marginTop: normalizeHeight(2),
     marginBottom: normalizeHeight(9.6),
   },
   detailsView: {
@@ -4161,7 +4389,7 @@ const styles = StyleSheet.create({
   },
   userInformationView: {
     flex: 1,
-    marginTop: normalizeHeight(24),
+    marginTop: normalizeHeight(4),
   },
   valuesView: {
     flex: 1,
@@ -4248,5 +4476,38 @@ const styles = StyleSheet.create({
     paddingHorizontal: normalizeWidth(8),
     borderRadius: normalizeWidth(5),
     justifyContent: 'center',
+  },
+  dropdownButton: {
+    marginHorizontal: normalizeWidth(0),
+    marginBottom:10,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 10,
+    paddingVertical: normalizeHeight(10),
+    paddingHorizontal: normalizeWidth(12),
+  },
+  dropdownList: {
+    marginHorizontal: normalizeWidth(0),
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 10,
+    backgroundColor: '#fff',
+    marginTop: 4,
+    elevation: 3,
+    maxHeight: normalizeHeight(250),
+  },
+  dropdownItem: {
+    paddingVertical: normalizeHeight(8),
+    paddingHorizontal: normalizeWidth(12),
+  },
+  input: {
+    marginHorizontal: normalizeWidth(20),
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 10,
+    paddingVertical: normalizeHeight(10),
+    paddingHorizontal: normalizeWidth(12),
+    fontSize: 14,
+    color: '#000',
   },
 });

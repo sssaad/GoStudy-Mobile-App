@@ -200,7 +200,16 @@ const Register = (props: IProps) => {
                 </TouchableOpacity>
               </View>
             </ImageBackground>
-
+ <Image
+                source={require('../../assets/images/subscription/learnImageLogin.png')}
+                style={{
+                  alignSelf: 'center',
+                  width: normalizeWidth(206),
+                  height: normalizeWidth(106),
+                  marginTop: normalizeHeight(8),
+                }}
+                resizeMode="contain"
+              />
             <View style={styles.registerContainer}>
               <View
                 style={{
@@ -220,21 +229,39 @@ const Register = (props: IProps) => {
               fontType={'semiBold'}
               color={AppColors.black}
             /> */}
+            
+            <View style={{marginRight:normalizeHeight(17)}}>
+  <CustomText
+    fontSize={normalizeFont(14)}
+    fontType="bold"
+    color={AppColors.black}
+    text={
+      `You're registering as a ${
+        props.selectedRole?.rolename
+          ? capitalizeWords(props.selectedRole?.rolename)
+          : ''
+      }`
+    }
+  />
+</View>
+
                 <TouchableOpacity
                   onPress={props.onPressSelectRole}
                   activeOpacity={activeOpacity}
                   style={{
                     paddingHorizontal: normalizeWidth(15),
                     paddingVertical: normalizeHeight(6),
-                    borderRadius: normalizeFont(32),
+                    borderRadius: normalizeFont(5),
                     borderColor: AppColors.borderColor,
                     borderWidth: 0.6,
                     flexDirection: 'row',
                     alignItems: 'center',
+                   
                   }}>
                   <CustomText
                     fontSize={14}
                     text={
+                      
                       props.selectedRole?.rolename
                         ? capitalizeWords(props.selectedRole?.rolename)
                         : ''
@@ -301,19 +328,10 @@ const Register = (props: IProps) => {
                   </View>
                 )}
               </View>
-              <Image
-                source={require('../../assets/images/subscription/learnImageLogin.png')}
-                style={{
-                  alignSelf: 'center',
-                  width: normalizeWidth(206),
-                  height: normalizeWidth(106),
-                  marginTop: normalizeHeight(18),
-                }}
-                resizeMode="contain"
-              />
+             
               <View style={styles.registerInnerContainer}>
                 <CustomText
-                  fontSize={20}
+                  fontSize={22}
                   text={'Register Your Account '}
                   fontType={'semiBold'}
                   color={AppColors.black}
@@ -398,7 +416,7 @@ const Register = (props: IProps) => {
                     style={{
                       position: 'absolute',
                       right: normalizeWidth(10),
-                      top: normalizeHeight(0),
+                      bottom: normalizeHeight(15),
                       // paddingVertical: normalizeHeight(10),
                       paddingTop: normalizeHeight(30),
                     }}>
@@ -440,7 +458,7 @@ const Register = (props: IProps) => {
                     style={{
                       position: 'absolute',
                       right: normalizeWidth(10),
-                      top: normalizeHeight(0),
+                      bottom: normalizeHeight(15),
                       // paddingVertical: normalizeHeight(10),
                       paddingTop: normalizeHeight(30),
                     }}>
@@ -536,8 +554,8 @@ const Register = (props: IProps) => {
                   text={'Register'}
                   fontSize={16}
                   textColor={AppColors.white}
-                  paddingHorizontal={120}
-                  paddingVertical={11}
+                  paddingHorizontal={150}
+                  paddingVertical={10}
                   backgroundColor={AppColors.lightBlueText}
                   fontType={'bold'}
                   onPress={props.onPressRegister}
@@ -586,23 +604,23 @@ const styles = StyleSheet.create({
     color: AppColors.black,
   },
   textInputStyling: {
-    width: normalizeWidth(292),
+    width: normalizeWidth(360),
     paddingLeft: normalizeWidth(13),
-    paddingVertical: normalizeHeight(12),
+    paddingVertical: normalizeHeight(8),
     borderColor: AppColors.borderColor,
     borderWidth: 1,
     borderRadius: normalizeFont(7),
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,
-    marginVertical: normalizeHeight(12.51),
+    marginVertical: normalizeHeight(6.51),
   },
   registerInnerContainer: {
     alignItems: 'center',
     marginTop: normalizeHeight(16),
   },
   registerContainer: {
-    marginTop: normalizeHeight(35),
+    // marginTop: normalizeHeight(35),
     marginBottom: 10,
     paddingHorizontal: normalizeWidth(36),
     width: '100%',

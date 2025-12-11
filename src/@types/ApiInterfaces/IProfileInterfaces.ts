@@ -85,6 +85,8 @@ export interface IPaymentDetail {
   createddate: string;
   modifiedby: string | null;
   modifieddate: string | null;
+  currency: string;
+  hourlyrate: string;
 }
 
 export interface IUpdatePaymentDetails extends Icommon {

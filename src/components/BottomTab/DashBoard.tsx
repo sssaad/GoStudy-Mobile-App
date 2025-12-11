@@ -1,4 +1,4 @@
-import React, {act, memo} from 'react';
+import React, {act, memo, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -57,6 +57,7 @@ import {
 } from '../../@types/ApiInterfaces/IBookTeachers';
 import ManageSubscriptionPopup from '../common/popups/ManageSubscriptionPopup';
 import SubscriptionDetailPopup from '../common/popups/SubscriptionDetailPopup';
+import RegisterModal from '../common/popups/RegisterModal';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
@@ -422,61 +423,72 @@ const InfoCard = memo((props: IInfo) => (
 const MainBanner = memo((props: IBanner) => {
   return (
     <ImageBackground
-      source={require('../../assets/images/home/HomeBanner.png')}
-      // tintColor={AppColors.backgorundColor}
+  source={
+    props.userInfo?.roleid === 2
+      ? require('../../assets/images/home/TeacherBanner.png')   // Teacher wali image
+      : props.userInfo?.roleid === 3
+      ? require('../../assets/images/home/StudentBanner.png')   // Student wali image
+      : require('../../assets/images/home/ParentBanner.png')    // Parent wali image
+  }
+  style={{
+    width: normalizeWidth(392),
+    height: imageAspectHeight(392, 291),
+    alignSelf: 'center',
+    marginTop: normalizeHeight(16),
+    paddingHorizontal: normalizeWidth(20),
+    paddingTop: normalizeHeight(26),
+    borderRadius: normalizeWidth(15),   // jitna round chahiye
+    overflow: 'hidden',       
+  }}
+  resizeMode="stretch"
+>
+  {/* aapka neeche ka pura code jaisa ka taisa */}
+  <View style={styles.infoConatiner}>
+    <Image
+      source={
+        props.userInfo?.imagepath
+          ? { uri: props.userInfo?.imagepath }
+          : require('../../assets/images/home/profileImage.webp')
+      }
       style={{
-        width: normalizeWidth(392),
-        height: imageAspectHeight(392, 291),
-        alignSelf: 'center',
-        marginTop: normalizeHeight(16),
-        paddingHorizontal: normalizeWidth(20),
-        paddingTop: normalizeHeight(26),
+        width: normalizeWidth(70),
+        height: normalizeWidth(70),
+        borderRadius: 100,
       }}
-      resizeMode="stretch">
-      <View style={styles.infoConatiner}>
-        <Image
-          source={
-            props.userInfo?.imagepath
-              ? {uri: props.userInfo?.imagepath}
-              : require('../../assets/images/home/profileImage.webp')
-          }
-          style={{
-            width: normalizeWidth(70),
-            height: normalizeWidth(70),
-            borderRadius: 100,
-          }}
-          resizeMode="contain"
-        />
-        <View style={styles.innerInfoContainer}>
-          <CustomText
-            fontSize={11}
-            text={moment(props.userInfo?.createddate).format('MMMM D, YYYY')}
-            fontType={'regular'}
-            color="white"
-          />
-          <CustomText
-            fontSize={18}
-            text={`Welcome back, ${props.userInfo?.fullname ?? 'User'}!`}
-            fontType={'semiBold'}
-            color="white"
-            style={{marginTop: normalizeHeight(11)}}
-          />
-          <CustomText
-            fontSize={11}
-            text={`Always stay updated in your ${
-              props.userInfo?.roleid === 2
-                ? 'teacher'
-                : props.userInfo?.roleid === 3
-                ? 'student'
-                : 'parent'
-            }  portal`}
-            fontType={'regular'}
-            color="white"
-            style={{marginTop: normalizeHeight(3)}}
-          />
-        </View>
-      </View>
-    </ImageBackground>
+      resizeMode="contain"
+    />
+
+    <View style={styles.innerInfoContainer}>
+      <CustomText
+        fontSize={11}
+        text={moment(props.userInfo?.createddate).format('MMMM D, YYYY')}
+        fontType={'regular'}
+        color="white"
+      />
+      <CustomText
+        fontSize={18}
+        text={`Welcome back, ${props.userInfo?.fullname ?? 'User'}!`}
+        fontType={'semiBold'}
+        color="white"
+        style={{marginTop: normalizeHeight(11)}}
+      />
+      <CustomText
+        fontSize={11}
+        text={`Always stay updated in your ${
+          props.userInfo?.roleid === 2
+            ? 'teacher'
+            : props.userInfo?.roleid === 3
+            ? 'student'
+            : 'parent'
+        } portal`}
+        fontType={'regular'}
+        color="white"
+        style={{marginTop: normalizeHeight(3)}}
+      />
+    </View>
+  </View>
+</ImageBackground>
+
   );
 });
 const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
@@ -1063,6 +1075,7 @@ const RenderChildPerformance = memo(({item}: {item: IChildPerformance}) => {
   );
 });
 const ChildSection = memo((props: IChildProps) => {
+  const [showRegisterModal, setShowRegisterModal] = useState(false);
   return (
     <View
       style={{
@@ -1472,7 +1485,7 @@ const ChildSection = memo((props: IChildProps) => {
               activeOpacity={activeOpacity}
               onPress={props.onpressShowChildSection}
               style={{
-                width: normalizeWidth(150),
+                width: normalizeWidth(250),
                 height: normalizeHeight(50),
                 backgroundColor: AppColors.lightBlueText,
                 borderRadius: normalizeFont(5),
@@ -1486,20 +1499,47 @@ const ChildSection = memo((props: IChildProps) => {
                 text={'Add another child'}
                 color={AppColors.white}
               />
+              
             </TouchableOpacity>
           )}
+           {!props.isShowChildSection && (
+            <TouchableOpacity
+              activeOpacity={activeOpacity}
+             onPress={() => {
+  console.log("Pressed");
+  setShowRegisterModal(true);
+}}
+              style={{
+                width: normalizeWidth(250),
+                height: normalizeHeight(50),
+                marginTop: normalizeHeight(10),
+                backgroundColor: "#4ee44e",
+                borderRadius: normalizeFont(5),
+                borderColor: AppColors.lightBlueText,
+                borderWidth: 0.8,
+                alignItems: 'center',
+                justifyContent: 'center',
+                alignSelf: 'center',
+              }}>
+              <CustomText
+                fontSize={14}
+                fontType="medium"
+                text={'Signup on Behalf of Your Child'}
+                color={AppColors.white}
+              />
+              
+            </TouchableOpacity>
+          )}
+           {showRegisterModal && (
+  <RegisterModal
+    visible={showRegisterModal}
+    onClose={() => setShowRegisterModal(false)}
+  />
+)}
         </View>
-        <FlatList
-          horizontal
-          contentContainerStyle={{
-            marginTop: normalizeHeight(30),
-          }}
-          data={props.childPerformance}
-          renderItem={({item}) => {
-            return <RenderChildPerformance item={item} />;
-          }}
-        />
+       
       </View>
+     
     </View>
   );
 });
@@ -1845,19 +1885,38 @@ const DashBoard = (props: IProps) => {
                 style={{
                   width: '100%',
                   minHeight: normalizeHeight(200),
-                  elevation: 1,
+                  elevation: 2,
                   backgroundColor: '#fff',
                   marginTop: normalizeHeight(20),
-                  borderRadius: normalizeFont(7),
+                  borderRadius: normalizeFont(15),
                   alignItems: 'center',
                   paddingVertical: normalizeHeight(10),
+                  // paddingHorizontal:  normalizeHeight(15),
+                 
                 }}>
+                  <View
+                  style={{flexDirection:"row"}}
+                  >
+                    <View 
+                    style={{marginRight:normalizeHeight(10)}}
+                    >
+                  <Image 
+                   source={require('../../assets/images/popupicons/credit-card-icon.png')}
+                                  style={{
+                                    width: normalizeWidth(32),
+                                    height: normalizeWidth(32),
+                                   
+                                  }}
+                                  resizeMode="contain"
+                  />
+                  </View>
                 <CustomText
-                  fontSize={16}
+              //  style={{ alignSelf: 'center',}}
+                  fontSize={20}
                   fontType="bold"
                   text={'Block Booking Credits'}
                 />
-
+</View>
                 <View
                   style={{
                     width: '90%',
@@ -1956,12 +2015,12 @@ const DashBoard = (props: IProps) => {
                       borderRadius: 100,
                       borderWidth: 0.8,
                       borderColor: AppColors.lightBlueText,
-                      marginTop: normalizeHeight(20),
+                      marginTop: normalizeHeight(13),
                     }}>
                     <CustomText
                       fontSize={14}
                       fontType="bold"
-                      text={'Subscribe Now'}
+                      text={'Book Credits Now'}
                       color={AppColors.lightBlueText}
                     />
                   </TouchableOpacity>
@@ -1976,18 +2035,35 @@ const DashBoard = (props: IProps) => {
                     style={{
                       width: '100%',
                       height: normalizeHeight(200),
-                      elevation: 1,
+                      elevation: 2,
                       backgroundColor: '#fff',
                       marginTop: normalizeHeight(20),
-                      borderRadius: normalizeFont(7),
+                      borderRadius: normalizeFont(15),
                       alignItems: 'center',
                       paddingVertical: normalizeHeight(10),
                     }}>
+                        <View
+                  style={{flexDirection:"row"}}
+                  >
+                  <View 
+                    style={{marginRight:normalizeHeight(10)}}
+                    >
+                  <Image 
+                   source={require('../../assets/images/popupicons/credit-card-icon.png')}
+                                  style={{
+                                    width: normalizeWidth(32),
+                                    height: normalizeWidth(32),
+                                   
+                                  }}
+                                  resizeMode="contain"
+                  />
+                  </View>
                     <CustomText
-                      fontSize={16}
+                      fontSize={20}
                       fontType="bold"
                       text={'Monthly Subscription'}
                     />
+                    </View>
                     {props.monhltySubsription.length === 0 ? (
                       <View
                         style={{

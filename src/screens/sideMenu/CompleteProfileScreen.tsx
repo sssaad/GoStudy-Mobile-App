@@ -690,6 +690,7 @@ const CompleteProfileScreen = ({
     street: '',
     parentemail: '',
     timezoneid: '',
+    currency: '',
   };
 
   const handleSelectDropDownItem = (
@@ -992,7 +993,7 @@ const CompleteProfileScreen = ({
           degreetype: item.degreetype,
           docpath: item.docpath ?? '',
           enddate: item.enddate,
-          specialization: item.specialization,
+          Specialisation: item.Specialisation,
           startdate: item.startdate,
           university: item.university,
           userid: userInfo?.id,
@@ -1201,7 +1202,7 @@ const CompleteProfileScreen = ({
         university: '',
         degree: '',
         degreetype: '',
-        specialization: '',
+        Specialisation: '',
         startdate: '',
         enddate: '',
         docpath: '',
@@ -2016,7 +2017,7 @@ const CompleteProfileScreen = ({
             university: '',
             degree: '',
             degreetype: '',
-            specialization: '',
+            Specialisation: '',
             startdate: '',
             enddate: '',
             docpath: '',
@@ -2058,7 +2059,7 @@ const CompleteProfileScreen = ({
       const check = educationalDetails.every(item => {
         if (
           (item.degree && item.degreetype,
-          item.specialization && item.university)
+          item.Specialisation && item.university)
         ) {
           return true;
         } else {

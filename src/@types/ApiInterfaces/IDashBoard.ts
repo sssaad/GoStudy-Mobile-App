@@ -259,6 +259,7 @@ export interface IUserProfile {
   postcode: string;
   parentemail: string;
   timezoneid: string;
+   currency: string;
 }
 export interface ICertification {
   id: string;
@@ -283,7 +284,8 @@ export interface IEducationDetail {
   university: string;
   degree: string;
   degreetype: string;
-  specialization: string;
+  Specialisation: string;
+  // Specialisation: string;
   startdate: string;
   enddate: string;
   docpath: string;

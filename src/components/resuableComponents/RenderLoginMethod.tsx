@@ -66,7 +66,7 @@ const RenderLoginMethod = (props: IProps) => {
 
 const styles = StyleSheet.create({
   btnStyling: {
-    width: normalizeWidth(290),
+    width: normalizeWidth(360),
     backgroundColor: AppColors.lightBlueText,
     borderColor: 'lightgrey',
     borderWidth: 1,

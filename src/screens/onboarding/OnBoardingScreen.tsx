@@ -38,7 +38,7 @@ const OnboardingScreen = ({navigation}: MainStackScreenProps<'Onboarding'>) => {
     {
       id: '2',
       image: require('../../assets/images/onboarding/splash2.webp'),
-      title: 'One click to learn \n grow, and explore',
+      title: '',
     },
     {
       id: '3',

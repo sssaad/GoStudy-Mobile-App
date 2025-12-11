@@ -160,7 +160,16 @@ const Login = (props: IProps) => {
               </TouchableOpacity>
             </View>
           </ImageBackground>
-
+ <Image
+                source={require('../../assets/images/subscription/learnImageLogin.png')}
+                style={{
+                  alignSelf: 'center',
+                  width: normalizeWidth(206),
+                  height: normalizeWidth(106),
+                  marginTop: normalizeHeight(8),
+                }}
+                resizeMode="contain"
+              />
           <View style={styles.registerContainer}>
             <View
               style={{
@@ -180,13 +189,28 @@ const Login = (props: IProps) => {
               fontType={'semiBold'}
               color={AppColors.black}
             /> */}
+            <View style={{ flex: 1 }}>
+  <CustomText
+    fontSize={normalizeFont(17)}
+    fontType="bold"
+    color={AppColors.black}
+    text={
+      `${
+        props.selectedRole?.rolename
+          ? capitalizeWords(props.selectedRole?.rolename)
+          : ''
+      }`
+    }
+    style={{ textAlign: 'left' }}
+  />
+</View>
               <TouchableOpacity
                 onPress={props.onPressSelectRole}
                 activeOpacity={activeOpacity}
                 style={{
                   paddingHorizontal: normalizeWidth(15),
                   paddingVertical: normalizeHeight(6),
-                  borderRadius: normalizeFont(32),
+                  borderRadius: normalizeFont(5),
                   borderColor: AppColors.borderColor,
                   borderWidth: 0.6,
                   flexDirection: 'row',
@@ -264,18 +288,10 @@ const Login = (props: IProps) => {
               )}
             </View>
 
-            <Image
-              source={require('../../assets/images/subscription/learnImageLogin.png')}
-              style={{
-                alignSelf: 'center',
-                width: normalizeWidth(226),
-                height: normalizeWidth(106),
-                marginTop: normalizeHeight(18),
-              }}
-              resizeMode="contain"
-            />
+         
             <View style={styles.registerInnerContainer}>
               <CustomText
+              style={{marginBottom: normalizeHeight(15)}}
                 fontSize={20}
                 text={'Login Your Account '}
                 fontType={'semiBold'}
@@ -315,7 +331,8 @@ const Login = (props: IProps) => {
                   style={{
                     position: 'absolute',
                     right: normalizeWidth(10),
-                    top: normalizeHeight(0),
+                    bottom: normalizeHeight(15),
+                    // top: normalizeHeight(0),
                     // paddingVertical: normalizeHeight(10),
                     paddingTop: normalizeHeight(30),
                   }}>
@@ -342,8 +359,8 @@ const Login = (props: IProps) => {
                 text={'Login'}
                 fontSize={16}
                 textColor={AppColors.white}
-                paddingHorizontal={120}
-                paddingVertical={11}
+                paddingHorizontal={150}
+                paddingVertical={10}
                 backgroundColor={AppColors.lightBlueText}
                 fontType={'bold'}
                 onPress={props.onPressLogin}
@@ -405,23 +422,24 @@ const styles = StyleSheet.create({
     color: AppColors.black,
   },
   textInputStyling: {
-    width: normalizeWidth(292),
+    width: normalizeWidth(340),
     paddingLeft: normalizeWidth(13),
-    paddingVertical: normalizeHeight(10),
+    paddingVertical: normalizeHeight(8),
     borderColor: AppColors.borderColor,
     borderWidth: 1,
     borderRadius: normalizeFont(7),
     fontSize: normalizeFont(14),
     color: AppColors.black,
     fontFamily: Fonts.regular,
-    marginVertical: normalizeHeight(12.51),
+    marginVertical: normalizeHeight(6.51),
   },
   registerInnerContainer: {
     alignItems: 'center',
     marginTop: normalizeHeight(16),
+    
   },
   registerContainer: {
-    marginTop: normalizeHeight(35),
+    // marginTop: normalizeHeight(35),
     marginBottom: 10,
     paddingHorizontal: normalizeWidth(36),
     width: '100%',
