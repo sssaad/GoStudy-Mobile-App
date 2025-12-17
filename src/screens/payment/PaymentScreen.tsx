@@ -12,7 +12,8 @@ const PaymentScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'Payment'>) => {
-  const {item, selectedSlotDate, blockSidePayment} = route?.params;
+  const {item, selectedSlotDate, blockSidePayment, priceAccordingToGrade} =
+    route?.params;
 
   const {refresh, updateRefresh} = useUserContext();
 
@@ -42,7 +43,11 @@ const PaymentScreen = ({
             cancel_url: blockSidePayment.cancelUrl,
           }
         : {
-            amount: `${item?.fees}00`,
+            amount: `${
+              priceAccordingToGrade
+                ? priceAccordingToGrade.price_per_hour
+                : item?.fees
+            }00`,
             product_name: item?.subjectname,
             success_url: 'http://successpage',
             cancel_url: 'http://cancelpage',

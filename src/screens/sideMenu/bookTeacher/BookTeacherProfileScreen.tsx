@@ -33,7 +33,8 @@ const BookTeacherProfileScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'BookTeacherProfile'>) => {
-  const {teacherId, selectedTeacher, isTickFlag} = route.params;
+  const {teacherId, selectedTeacher, isTickFlag, priceAccordingToGrade} =
+    route.params || {};
   const {userInfo, updateRefresh, refresh} = useUserContext();
   const [loading, setLoading] = useState(true);
   const [teacherRating, setTeacherRating] = useState<ITeacherRating[]>([]);
@@ -442,6 +443,7 @@ const BookTeacherProfileScreen = ({
       showToast(AppMessages.selectSlot);
     } else {
       navigation.navigate('BookPayment', {
+        priceAccordingToGrade: priceAccordingToGrade,
         item: selectedTeacher,
         selectedSlotDate: selectedSlotDate,
       });

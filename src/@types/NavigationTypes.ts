@@ -2,6 +2,7 @@ import {NavigatorScreenParams} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {IMessage, IUpcommingSession} from './ApiInterfaces/IDashBoard';
 import {ITeachersProfile} from './ApiInterfaces/IBookTeachers';
+import {IGrade} from './ApiInterfaces/IProfileInterfaces';
 
 export type RootStackParamList = {
   Walkthrough: {
@@ -40,6 +41,7 @@ export type RootStackParamList = {
   };
   PaymentRecords: undefined;
   BookPayment: {
+    priceAccordingToGrade?: IGrade;
     item: ITeachersProfile;
     selectedSlotDate: string;
   };
@@ -49,6 +51,7 @@ export type RootStackParamList = {
   };
   Splash: undefined;
   Payment: {
+    priceAccordingToGrade?: IGrade;
     item?: ITeachersProfile;
     selectedSlotDate?: string;
 
@@ -62,6 +65,7 @@ export type RootStackParamList = {
 
   WhiteBoard: undefined;
   BookTeacherProfile: {
+    priceAccordingToGrade?: IGrade;
     teacherId: number;
     selectedTeacher: ITeachersProfile;
     isTickFlag: number | null;

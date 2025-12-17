@@ -1,12 +1,16 @@
 import {useEffect, useState} from 'react';
 import BookTeacher from '../../../components/bookTeacher/BookTeacher';
-import {teacherProfilesService} from '../../../services/bookingTeacherServices';
+import {
+  GetPricing,
+  teacherProfilesService,
+} from '../../../services/bookingTeacherServices';
 import {ITeachersProfile} from '../../../@types/ApiInterfaces/IBookTeachers';
 import {MainStackScreenProps} from '../../../@types/NavigationTypes';
 import {preferencesClearAll} from '@react-native-firebase/app';
 import {useUserContext} from '../../../context/Context';
 import React from 'react';
 import {timeoutDelay} from '../../../constants/Config';
+import {IGrade} from '../../../@types/ApiInterfaces/IProfileInterfaces';
 
 interface Ifilters {
   searchText: string;
@@ -53,11 +57,12 @@ const timeRanges = {
 //   day: {start: 9, end: 16}, // 09:00 to 16:00
 //   evening: {start: 18, end: 3}, // 18:00 to 03:00 (wrap past midnight)
 // };
+let pricinglist: IGrade[] = [];
 const BookTeacherScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'BookTeacher'>) => {
-  const {userInfo, updateRefresh, refresh} = useUserContext();
+  const {userInfo, updateRefresh, refresh, userProfile} = useUserContext();
 
   const [loading, setLoading] = useState(true);
   const [teacherProfilesList, setTeacherProfilesList] = useState<
@@ -66,6 +71,9 @@ const BookTeacherScreen = ({
   const [isShowvideo, setIsShowVideo] = useState(false);
   const [selectedIndex, setSelectedindex] = useState(-1);
   const [searchValue, setSearchValue] = useState('');
+  // const [pricinglist, setPricinglist] = useState<IGrade[]>([]);
+  const [userCurrentPrice, setUserCurrentPrice] = useState<IGrade>();
+
   const [selectedAvailability, setSelectedAvailability] = useState<{
     [day: string]: string[]; // example: { Monday: ['10:00', '18:00'] }
   }>({});
@@ -113,6 +121,7 @@ const BookTeacherScreen = ({
 
   useEffect(() => {
     getTechersProfiles();
+    getPricingList();
   }, [route.params]);
   const getTechersProfiles = async () => {
     try {
@@ -133,6 +142,34 @@ const BookTeacherScreen = ({
       setLoading(false);
     }
   };
+
+  const getPricingList = async () => {
+    try {
+      const response = await GetPricing({});
+      console.log('Response of pricing  ', response);
+      if (response.statusCode == 200) {
+        pricinglist = response.data;
+
+        console.log(
+          'User grade id :::',
+          userProfile?.educationdeails[0].degree,
+        );
+        const result = response.data.find(
+          it => it.id === Number(userProfile?.educationdeails[0].degree),
+        );
+        console.log('result ::::', result);
+        if (result) {
+          setUserCurrentPrice(result);
+        } else {
+          if (!userInfo) {
+            setUserCurrentPrice(pricinglist[0]);
+          }
+        }
+      }
+    } catch (error) {
+      console.log('Erorr arises on getting payment profile');
+    }
+  };
   const onPressBack = () => {
     if (!userInfo) {
       navigation.replace('Walkthrough', {
@@ -145,6 +182,7 @@ const BookTeacherScreen = ({
   };
   const onPressBook = (item: ITeachersProfile) => {
     navigation.navigate('BookTeacherProfile', {
+      priceAccordingToGrade: userCurrentPrice,
       teacherId: item.userid,
       selectedTeacher: item,
       isTickFlag: item.certified_flag,
@@ -461,6 +499,7 @@ const BookTeacherScreen = ({
       searchValue={searchValue}
       isShowvideo={isShowvideo}
       selectedIndex={selectedIndex}
+      userCurrentPrice={userCurrentPrice}
       teacherProfilesList={teacherProfilesList}
       onPressBack={onPressBack}
       onPressBook={onPressBook}

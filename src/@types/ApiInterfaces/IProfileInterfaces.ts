@@ -98,7 +98,7 @@ export interface IGradesResponse extends Icommon {
 }
 
 export interface IGrade {
-  id: string;
+  id: number;
   Year: number;
   price_per_hour: number;
   price_per_month: number;

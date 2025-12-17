@@ -7,12 +7,13 @@ const BookPaymentScreen = ({
   navigation,
   route,
 }: MainStackScreenProps<'BookPayment'>) => {
-  const {item, selectedSlotDate} = route.params;
+  const {item, selectedSlotDate, priceAccordingToGrade} = route.params || {};
   const [selectedSlotDates, setselectedslotDate] = useState(selectedSlotDate);
   const [isselected, setISselected] = useState(false);
 
   const onpressBookNow = () => {
     navigation.navigate('Payment', {
+      priceAccordingToGrade: priceAccordingToGrade,
       item: item,
       selectedSlotDate: selectedSlotDate,
     });
@@ -30,6 +31,7 @@ const BookPaymentScreen = ({
   return (
     <BookPayment
       item={item}
+      priceAccordingToGrade={priceAccordingToGrade}
       isselected={isselected}
       selectedSlotDates={selectedSlotDates}
       onpressBookNow={onpressBookNow}

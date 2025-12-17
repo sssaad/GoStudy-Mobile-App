@@ -31,8 +31,11 @@ import SuporTutorPop from '../common/popups/SuporTutorPop';
 import TimeAvailability from '../common/popups/TimeAvailability';
 import React from 'react';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {IGrade} from '../../@types/ApiInterfaces/IProfileInterfaces';
 interface IBookTeachers extends IsimpleHeader, IFilterProps {
   loading: boolean;
+
+  userCurrentPrice: IGrade | undefined;
   isShowvideo: boolean;
   popularitylist: {
     id: number;
@@ -79,6 +82,7 @@ interface IRenderProps {
   isShowvideo: boolean;
   selectedIndex: number;
   index: number;
+  userCurrentPrice: IGrade | undefined;
   onPressBook: (item: ITeachersProfile) => void;
   onPressShowVideo: (index: number) => void;
   onPressHidePopUp: () => void;
@@ -137,6 +141,7 @@ const VideoSection = ({
               alignSelf: 'center',
             }}>
             {!url ? (
+              // @ts-ignore
               <>{showToast('There is no url for this video')}</>
             ) : url.includes('youtube') ? (
               <YoutubePlayer
@@ -372,7 +377,9 @@ const RenderTeacherProfile = memo((props: IRenderProps) => {
                   }}
                   fontSize={14}
                   fontType="medium"
-                  text={props.item.fees ? `AED ${props.item.fees}` : ''}
+                  // text={props.item.fees ? `AED ${props.item.fees}` : ''}
+
+                  text={props.userCurrentPrice?.price_per_hour ?? ''}
                   lineHeight={normalizeFont(14)}
                   numberOfLines={1}
                   color={AppColors.white}
@@ -789,6 +796,7 @@ const BookTeacher = (props: IBookTeachers) => {
                 index={index}
                 selectedIndex={props.selectedIndex}
                 isShowvideo={props.isShowvideo}
+                userCurrentPrice={props.userCurrentPrice}
                 onPressBook={props.onPressBook}
                 onPressShowVideo={props.onPressShowVideo}
                 onPressHidePopUp={props.onPressHidePopUp}

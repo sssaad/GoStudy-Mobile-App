@@ -17,11 +17,13 @@ import {activeOpacity} from '../../constants/AppConstants';
 import SimpleHeader from '../common/SimpleHeader';
 import React from 'react';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {IGrade} from '../../@types/ApiInterfaces/IProfileInterfaces';
 
 interface Iprops {
   item: ITeachersProfile;
   isselected: boolean;
   selectedSlotDates: string;
+  priceAccordingToGrade: IGrade | undefined;
   onpressBookNow: () => void;
   onPressBack: () => void;
   onPressStripe: () => void;
@@ -212,7 +214,7 @@ const BookPayment = (props: Iprops) => {
                 <CustomText
                   fontSize={15}
                   fontType="regular"
-                  text={props.selectedSlotDates.slice(10, 19)}
+                  text={props.selectedSlotDates.slice(10, 21)}
                   color={AppColors.mainHeading}
                 />
               </View>
@@ -234,7 +236,11 @@ const BookPayment = (props: Iprops) => {
                 <CustomText
                   fontSize={15}
                   fontType="regular"
-                  text={`AED${props.item.fees}`}
+                  text={
+                    props.priceAccordingToGrade
+                      ? `AED${props.priceAccordingToGrade.price_per_hour}`
+                      : `AED${props.item.fees}`
+                  }
                   color={AppColors.lightBlueText}
                 />
               </View>
