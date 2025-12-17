@@ -114,7 +114,7 @@ const PaymentScreen = ({
     setIsShowPoUp(false);
     updateRefresh(!refresh);
     setTimeout(() => {
-      navigation.goBack();
+      navigation.replace('bottomTabs', {screen: 'Dashboard'});
     }, timeoutDelay);
   };
 
