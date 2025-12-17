@@ -149,7 +149,7 @@ const blockBookingScreen = ({
         blockSidePayment: {
           cancelUrl: 'https://gostudy.ae/block-payment?cancel',
           successUrl: 'https://gostudy.ae/block-payment?success',
-          productPrice: '213750',
+          productPrice: '261250',
           productName: 'Stripe Test',
         },
       });
@@ -158,7 +158,7 @@ const blockBookingScreen = ({
         blockSidePayment: {
           cancelUrl: 'https://gostudy.ae/block-payment?cancel',
           successUrl: 'https://gostudy.ae/block-payment?success',
-          productPrice: '382500',
+          productPrice: '467500',
           productName: 'Stripe Test',
         },
       });

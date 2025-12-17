@@ -20,7 +20,6 @@ export type RootStackParamList = {
     teacherId?: number;
     selectedTeacher?: ITeachersProfile;
     isTickFlag?: number | null;
-    
   };
   ForgetPassword: {
     email?: string;
@@ -53,7 +52,7 @@ export type RootStackParamList = {
     item?: ITeachersProfile;
     selectedSlotDate?: string;
 
-    blockSidePayment?: {
+    blockSidePayment?: null | {
       productName: string;
       productPrice: string;
       successUrl: string;

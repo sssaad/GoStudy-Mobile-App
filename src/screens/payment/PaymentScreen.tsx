@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Payment from '../../components/payment/Payment';
 import {urlService} from '../../services/bookingTeacherServices';
 import {showToast} from '../../utils/CommonFunctions';
@@ -15,40 +15,41 @@ const PaymentScreen = ({
   const {item, selectedSlotDate, blockSidePayment} = route?.params;
 
   const {refresh, updateRefresh} = useUserContext();
+
   const [loading, setLoading] = useState(true);
   const [paymentUrl, setPaymentUrl] = useState('');
   const [showWebView, setShowWebView] = useState(true);
   const [isShowPopUp, setIsShowPoUp] = useState(false);
   const [infoText, setInfoText] = useState('');
   const [title, setTitle] = useState('');
+
+  // prevents multiple triggers
+  const isHandled = useRef(false);
+
   useEffect(() => {
     getUrl();
   }, []);
+
   const getUrl = async () => {
     try {
       setLoading(true);
-      let data = {};
 
-      if (blockSidePayment) {
-        data = {
-          amount: blockSidePayment?.productPrice,
-          product_name: blockSidePayment.productName,
-          success_url: blockSidePayment.successUrl,
-          cancel_url: blockSidePayment.cancelUrl,
-        };
-      } else {
-        data = {
-          // amount: Number(item.fees) >= 58 ? item.fees?.toString() : '58',
-          amount: `${item?.fees}00`,
-          product_name: item?.subjectname,
-          success_url: 'http://successpage',
-          cancel_url: 'http://cancelpage',
-        };
-      }
+      const data = blockSidePayment
+        ? {
+            amount: blockSidePayment.productPrice,
+            product_name: blockSidePayment.productName,
+            success_url: blockSidePayment.successUrl,
+            cancel_url: blockSidePayment.cancelUrl,
+          }
+        : {
+            amount: `${item?.fees}00`,
+            product_name: item?.subjectname,
+            success_url: 'http://successpage',
+            cancel_url: 'http://cancelpage',
+          };
 
-      console.log('Data ::::', data);
       const response = await urlService(data);
-      console.log('response of payment url :::', response);
+
       if (response.statusCode === 200) {
         setPaymentUrl(response.data.url);
       } else {
@@ -56,7 +57,6 @@ const PaymentScreen = ({
       }
     } catch (error) {
       showToast(AppMessages.wentWrong);
-      console.log('error arises on getting url', error);
     } finally {
       setLoading(false);
     }
@@ -64,43 +64,49 @@ const PaymentScreen = ({
 
   const handleNavigationChange = (navState: any) => {
     const url = navState.url;
+    if (!url || isHandled.current) return;
 
+    // ---------- BLOCK SIDE PAYMENT ----------
     if (blockSidePayment) {
-      setShowWebView(false);
-      setTimeout(() => {
-        setIsShowPoUp(true);
-      }, timeoutDelay);
-      if (url.includes('?success') || url.includes('?cancel')) {
-        // Fallback if parsing fails
-        setInfoText(`You've booked a slot .`);
-        setTitle('Successfully Booked!');
-      } else {
-        setInfoText(AppMessages.wentWrong);
-        setTitle('Alert');
-      }
-    } else {
-      if (url.includes('successpage') || url.includes('cancelpage')) {
+      if (url.includes('?success')) {
+        isHandled.current = true;
         setShowWebView(false);
-        setTimeout(() => {
-          setIsShowPoUp(true);
-        }, timeoutDelay);
-
-        if (url.includes('successpage')) {
-          // Fallback if parsing fails
-          setInfoText(
-            `You've booked a slot with ${item?.firstname} ${
-              item?.lastname
-            } of ${selectedSlotDate?.slice(-13)} on ${selectedSlotDate?.slice(
-              10,
-              19,
-            )}.`,
-          );
-          setTitle('Successfully Booked!');
-        } else {
-          setInfoText(AppMessages.wentWrong);
-          setTitle('Alert');
-        }
+        setTitle('Successfully Booked!');
+        setInfoText(`You've booked a slot.`);
+        setIsShowPoUp(true);
       }
+
+      if (url.includes('?cancel')) {
+        isHandled.current = true;
+        setShowWebView(false);
+        setTitle('Alert');
+        setInfoText(AppMessages.wentWrong);
+        setIsShowPoUp(true);
+      }
+      return;
+    }
+
+    // ---------- NORMAL PAYMENT ----------
+    if (url.includes('successpage')) {
+      isHandled.current = true;
+      setShowWebView(false);
+      setTitle('Successfully Booked!');
+      setInfoText(
+        `You've booked a slot with ${item?.firstname} ${item?.lastname}
+        of ${selectedSlotDate?.slice(-13)} on ${selectedSlotDate?.slice(
+          10,
+          19,
+        )}.`,
+      );
+      setIsShowPoUp(true);
+    }
+
+    if (url.includes('cancelpage')) {
+      isHandled.current = true;
+      setShowWebView(false);
+      setTitle('Alert');
+      setInfoText(AppMessages.wentWrong);
+      setIsShowPoUp(true);
     }
   };
 
@@ -108,9 +114,10 @@ const PaymentScreen = ({
     setIsShowPoUp(false);
     updateRefresh(!refresh);
     setTimeout(() => {
-      navigation.replace('bottomTabs', {screen: 'Dashboard'});
+      navigation.goBack();
     }, timeoutDelay);
   };
+
   return (
     <Payment
       loading={loading}
@@ -124,4 +131,5 @@ const PaymentScreen = ({
     />
   );
 };
+
 export default PaymentScreen;

@@ -74,7 +74,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
               <CustomText
                 fontSize={15}
                 fontType="medium"
-                text={'5 Lessons - 1662.5 AED'}
+                text={'5 Lessons - 2612.5 AED'}
                 color={AppColors.white}
               />
               {props.dropDownBlockBookingid === '0' ? (
@@ -104,7 +104,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                 <CustomText
                   fontSize={14}
                   fontType="bold"
-                  text={'Price without discount: 1750 AED.'}
+                  text={'Price without discount: 2750 AED.'}
                   color={AppColors.borderColor}
                   style={{
                     marginTop: normalizeHeight(10),
@@ -113,7 +113,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                 <CustomText
                   fontSize={14}
                   fontType="bold"
-                  text={'Price with discount: 1662.5 AED'}
+                  text={'Price with discount: 2612.5 AED'}
                   color={AppColors.borderColor}
                   style={{
                     marginTop: normalizeHeight(3),
@@ -124,9 +124,9 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                   activeOpacity={activeOpacity}
                   style={styles.booknowButton}>
                   <CustomText
-                    fontSize={15}
+                    fontSize={14}
                     fontType="medium"
-                    text={`Book Now`}
+                    text={'Pay 2612.5 AED Now'}
                     color={AppColors.white}
                   />
                 </TouchableOpacity>
@@ -142,7 +142,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
               <CustomText
                 fontSize={15}
                 fontType="medium"
-                text={'10 Lessons - 2975 AED'}
+                text={'10 Lessons - 4675 AED'}
                 color={AppColors.white}
               />
               {props.dropDownBlockBookingid === '1' ? (
@@ -172,7 +172,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                 <CustomText
                   fontSize={14}
                   fontType="bold"
-                  text={'Price without discount: 3500 AED'}
+                  text={'Price without discount: 5500 AED'}
                   color={AppColors.borderColor}
                   style={{
                     marginTop: normalizeHeight(10),
@@ -181,7 +181,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                 <CustomText
                   fontSize={14}
                   fontType="bold"
-                  text={'Price with discount: 2975 AED'}
+                  text={'Price with discount: 4675 AED'}
                   color={AppColors.borderColor}
                   style={{
                     marginTop: normalizeHeight(3),
@@ -194,7 +194,7 @@ const BlockBookingPopUp = (props: IDeletePopUp) => {
                   <CustomText
                     fontSize={15}
                     fontType="medium"
-                    text={`Book Now`}
+                    text={'Pay 4675 AED Now'}
                     color={AppColors.white}
                   />
                 </TouchableOpacity>
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     marginTop: normalizeHeight(20),
   },
   booknowButton: {
-    width: '50%',
+    width: '70%',
     backgroundColor: AppColors.lightBlueText,
     paddingHorizontal: normalizeWidth(20),
     paddingVertical: normalizeHeight(8),
