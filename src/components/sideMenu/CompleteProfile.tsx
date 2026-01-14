@@ -1681,90 +1681,45 @@ const RenderEducationDEtails = memo(
             marginLeft: normalizeWidth(10),
           }}
         />
-        <CurriculumDropdown
-          value={item.Specialisation}
-          onSelect={selectedValue =>
-            props.onChangeEducation(selectedValue, index, 'Specialisation')
-          }
-        />
-        <CustomText
-          fontSize={15}
-          fontType="medium"
-          text={'Teaching Qualification Certificate'}
-          color={AppColors.mainHeading}
-          style={{
-            marginBottom: normalizeHeight(7),
-            marginLeft: normalizeWidth(10),
-            marginTop: normalizeHeight(15),
-          }}
-        />
-        {/* start date  */}
-        {/* <View style={styles.textInpuViews}>
-          <TouchableOpacity
-            style={styles.dropDownView}
-            activeOpacity={activeOpacity}
-            onPress={() => {
-              props.onPresDegreestartDate(index);
-            }}>
-            <CustomText
-              fontSize={14}
-              fontType="regular"
-              text={item.startdate ? item.startdate : 'YYYY/MM/DD'}
-              color={AppColors.black}
-            />
-            <FontAwsome
-              name="calendar"
-              size={normalizeFont(15)}
-              color={AppColors.black}
-            />
-          </TouchableOpacity>
-        </View> */}
-        {/* {props.showStartDateCalender && props.startDateIndex === index && (
-          <DateTimePicker
-            aria-disabled
-            // value={new Date('2025-06-12')}
-            value={moment(item.startdate).toDate()}
-            mode="date"
-            display="default"
-            onChange={(event, selectedDate) => {
-              props.onChangeDegreeStartDate(event, selectedDate!);
-            }}
-          />
-        )} */}
-
-        {/*end date */}
-        {/* <View style={styles.textInpuViews}>
-          <TouchableOpacity
-            style={styles.dropDownView}
-            activeOpacity={activeOpacity}
-            onPress={() => {
-              props.onPresDegreeEndDate(index);
-            }}>
-            <CustomText
-              fontSize={14}
-              fontType="regular"
-              text={item.enddate ? item.enddate : 'YYYY/MM/DD'}
-              color={AppColors.black}
-            />
-            <FontAwsome
-              name="calendar"
-              size={normalizeFont(15)}
-              color={AppColors.black}
-            />
-          </TouchableOpacity>
-        </View>
-        {props.showendDateCalender && props.endDtaeIndex === index && (
-          <DateTimePicker
-            aria-disabled
-            // value={new Date('2025-06-12')}
-            value={moment(item.enddate).toDate()}
-            mode="date"
-            display="default"
-            onChange={(event, selectedDate) => {
-              props.onChangeDegreeEndDate(event, selectedDate!);
-            }}
-          />
-        )} */}
+       {props.userInfo?.roleid === 3 ? (
+  /* STUDENT → Dropdown */
+  <CurriculumDropdown
+    value={item.Specialisation}
+    onSelect={selectedValue =>
+      props.onChangeEducation(selectedValue, index, 'Specialisation')
+    }
+  />
+) : (
+  /* TEACHER / PARENT → Text Input */
+  <CustomTextInput
+              style={[
+                styles.textInput,
+                {
+                  borderColor:
+                    //  props.inputError?.name
+                    //   ? AppColors.errorRed
+                    //   :
+                    AppColors.borderColor,
+                },
+              ]}
+              value={item.Specialisation}
+              placeholder="Enter specialisation"
+              placeholderTextColor={AppColors.placeholderColor}
+              onChangeText={text => props.onChangeEducation(text, index, 'Specialisation')} fontFamily={'bold'}  />
+)}
+       {props.userInfo?.roleid === 2 && (
+  <CustomText
+    fontSize={15}
+    fontType="medium"
+    text={'Teaching Qualification Certificate'}
+    color={AppColors.mainHeading}
+    style={{
+      marginBottom: normalizeHeight(7),
+      marginLeft: normalizeWidth(10),
+      marginTop: normalizeHeight(15),
+    }}
+  />
+)}
         {/* brwose func */}
         {props.userInfo?.roleid === 2 && (
           <View
@@ -1895,25 +1850,29 @@ const EducationalDetails = memo((props: IEducationDetails) => {
             color={AppColors.mainHeading}
             fontType="medium"
           />
-          <TouchableOpacity
-            activeOpacity={activeOpacity}
-            onPress={props.onAddanother}
-            style={styles.addanotherbtn}>
-            <Feather
-              name="plus"
-              size={normalizeFont(10)}
-              color={AppColors.white}
-            />
-            <CustomText
-              text={'Add another'}
-              fontSize={11}
-              fontType="regular"
-              color={AppColors.white}
-              style={{
-                marginLeft: normalizeWidth(3),
-              }}
-            />
-          </TouchableOpacity>
+       {props.userInfo?.roleid === 2 && (
+  <TouchableOpacity
+    activeOpacity={activeOpacity}
+    onPress={props.onAddanother}
+    style={styles.addanotherbtn}
+  >
+    <Feather
+      name="plus"
+      size={normalizeFont(10)}
+      color={AppColors.white}
+    />
+    <CustomText
+      text={'Add another'}
+      fontSize={11}
+      fontType="regular"
+      color={AppColors.white}
+      style={{
+        marginLeft: normalizeWidth(3),
+      }}
+    />
+  </TouchableOpacity>
+)}
+
         </View>
         <View style={styles.valuesView}>
           <FlatList
@@ -2131,7 +2090,7 @@ const CerificationsDetails = memo((props: ICertificationDetails) => {
             color={AppColors.mainHeading}
             fontType="medium"
           />
-          <TouchableOpacity
+          {/* <TouchableOpacity
             activeOpacity={activeOpacity}
             onPress={props.onAddanotherCertification}
             style={styles.addanotherbtn}>
@@ -2149,7 +2108,7 @@ const CerificationsDetails = memo((props: ICertificationDetails) => {
                 marginLeft: normalizeWidth(3),
               }}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
         <View style={styles.valuesView}>
           <FlatList

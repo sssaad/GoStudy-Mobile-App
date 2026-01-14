@@ -62,9 +62,9 @@ const MonthlyPopUp = (props: IProps) => {
             </TouchableOpacity>
 
             <CustomText
-              fontSize={18}
+              fontSize={14}
               fontType="bold"
-              text={'Monthly Subscription'}
+              text={'Book Credits And Monthly Subscription'}
               color={AppColors.lightBlueText}
               style={{
                 textAlign: 'center',

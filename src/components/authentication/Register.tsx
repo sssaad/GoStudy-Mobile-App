@@ -1,4 +1,6 @@
 import React from 'react';
+import { Linking } from 'react-native';
+
 import {
   FlatList,
   Image,
@@ -236,7 +238,7 @@ const Register = (props: IProps) => {
     fontType="bold"
     color={AppColors.black}
     text={
-      `You're registering as a ${
+      `You're Registering as a ${
         props.selectedRole?.rolename
           ? capitalizeWords(props.selectedRole?.rolename)
           : ''
@@ -380,25 +382,31 @@ const Register = (props: IProps) => {
                     marginTop: normalizeHeight(-3),
                   }}
                 />
-                <TextInput
-                  style={styles.textInputStyling}
-                  value={props.userInfo.parentemail}
-                  placeholderTextColor={AppColors.placeholder}
-                  maxLength={255}
-                  keyboardType="email-address"
-                  placeholder="Parent Email"
-                  onChangeText={text => props.onChange('parentemail', text)}
-                />
-                <CustomText
-                  fontSize={12}
-                  text={props.errors.parentemail}
-                  fontType={'light'}
-                  style={{
-                    width: normalizeWidth(292),
-                    color: AppColors.danger,
-                    marginTop: normalizeHeight(-3),
-                  }}
-                />
+                
+                {props.selectedRole?.rolename?.includes('student') && (
+  <>
+    <TextInput
+      style={styles.textInputStyling}
+      value={props.userInfo.parentemail}
+      placeholderTextColor={AppColors.placeholder}
+      maxLength={255}
+      keyboardType="email-address"
+      placeholder="Parent Email"
+      onChangeText={text => props.onChange('parentemail', text)}
+    />
+
+    <CustomText
+      fontSize={12}
+      text={props.errors.parentemail}
+      fontType={'light'}
+      style={{
+        width: normalizeWidth(292),
+        color: AppColors.danger,
+        marginTop: normalizeHeight(-3),
+      }}
+    />
+  </>
+)}
 
                 <View>
                   <TextInput
@@ -560,6 +568,34 @@ const Register = (props: IProps) => {
                   fontType={'bold'}
                   onPress={props.onPressRegister}
                 />
+ {props.selectedRole?.rolename?.includes('teacher') && (
+  <TouchableOpacity
+    onPress={() =>
+      Linking.openURL('https://www.youtube.com/watch?v=LYPwJboN5aI&t')
+    }
+    activeOpacity={0.7}
+    style={{
+      marginTop: normalizeHeight(15),
+      alignSelf: 'center',
+      flexDirection: 'row',
+    }}
+  >
+    <CustomText
+      text="Confused? "
+      fontSize={normalizeFont(14)}
+      fontType="medium"
+      color={AppColors.placeholderColor}
+    />
+    <CustomText
+      text="Watch How to Register as a Tutor"
+      fontSize={normalizeFont(14)}
+      fontType="bold"
+      color="#32CD32"
+    />
+  </TouchableOpacity>
+)}
+
+
                 {/* <Text style={styles.loginText}>
               Already have an account?{' '}
               <Text

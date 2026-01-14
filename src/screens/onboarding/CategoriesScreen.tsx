@@ -514,6 +514,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
             data={categories}
             contentContainerStyle={{
               paddingBottom: normalizeHeight(300),
+              
             }}
             renderItem={({item}) => {
               return (
@@ -527,6 +528,7 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
                     backgroundColor: AppColors.parentbg,
                     borderWidth: 0,
                     justifyContent: 'center',
+                    
                   }}>
                   <CustomTextInput
                     editable={false}
@@ -658,11 +660,12 @@ const CategoriesScreen = ({navigation}: MainStackScreenProps<'Categories'>) => {
 export default CategoriesScreen;
 const style = StyleSheet.create({
   textInpuViews: {
-    marginBottom: normalizeHeight(15),
+    marginBottom: normalizeHeight(25),
     // backgroundColor: AppColors.innerCardBg,
     borderRadius: borderRadius,
     borderColor: AppColors.borderColor,
     borderWidth: 1,
+    
   },
   textInput: {
     borderWidth: 1,
@@ -670,6 +673,7 @@ const style = StyleSheet.create({
     paddingLeft: normalizeWidth(13),
     paddingRight: normalizeWidth(13),
     fontSize: normalizeFont(14),
+    height: normalizeHeight(70),
     color: AppColors.lightBlueText,
     fontFamily: Fonts.regular,
     backgroundColor: AppColors.green,
