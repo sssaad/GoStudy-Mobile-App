@@ -33,7 +33,7 @@ import FastImage from 'react-native-fast-image';
 import React from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import YoutubePlayer from 'react-native-youtube-iframe';
 interface IProps extends ILoader {
   roles: IRole[];
   userInfo: IUserInfo;
@@ -79,23 +79,33 @@ const Login = (props: IProps) => {
         <ScrollView
           style={styles.innerContainer}
           showsVerticalScrollIndicator={false}>
-          <ImageBackground
-            source={
-              props.selectedRole?.rolename.includes('student')
-                ? require('../../assets/images/subscription/studentbg.png')
-                : props.selectedRole?.rolename.includes('teacher')
-                ? require('../../assets/images/subscription/teacherbg.png')
-                : require('../../assets/images/subscription/parentbg.png')
-            }
-            resizeMode="stretch"
-            style={{
-              height: imageAspectHeight(402, 407),
-              paddingTop: normalizeHeight(46),
-              alignItems: 'center',
-              width: '100%',
-              justifyContent: 'flex-end',
-              paddingBottom: normalizeHeight(5),
-            }}>
+         
+           <View
+  style={{
+    height: imageAspectHeight(402, 237),
+    width: '100%',
+    overflow: 'hidden',
+  }}
+>
+  <YoutubePlayer
+    height={imageAspectHeight(402, 237)}
+    width={'100%'}
+    play={true}
+    videoId={
+      props.selectedRole?.rolename.includes('teacher')
+        ? 'LYPwJboN5aI'
+        : props.selectedRole?.rolename.includes('parent')
+        ? 'mv6-Zt2ZBSg'
+        : 'mv6-Zt2ZBSg'
+    }
+    initialPlayerParams={{
+      controls: false,
+      modestbranding: true,
+      rel: false,
+      showinfo: false,
+    }}
+  />
+</View>
             <View
               style={{
                 width: '100%',
@@ -159,7 +169,7 @@ const Login = (props: IProps) => {
                 />
               </TouchableOpacity>
             </View>
-          </ImageBackground>
+          
  <Image
                 source={require('../../assets/images/subscription/learnImageLogin.png')}
                 style={{

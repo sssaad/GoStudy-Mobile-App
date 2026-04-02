@@ -159,3 +159,38 @@ export const cancelPlanService = async (data: {}) => {
   );
   return response;
 };
+export const teacherProfileService = async (teacherId: number) => {
+  try {
+    let {data: response} = await postRequest('teacher_profile', {
+      teacherid: teacherId, // ✅ FINAL FIX
+    });
+
+    console.log('Teacher Profile API:', response);
+
+    return response;
+  } catch (error) {
+    console.log('Teacher Profile Error:', error);
+    return null;
+  }
+};
+
+export const getEnrolledStudentsService = async (
+  teacherId: number,
+  classuserid: string
+) => {
+  try {
+    let {data: response} = await postRequest('getallenrolledstudents', {
+      teacherid: teacherId,
+      classuserid: classuserid, // 🔥 MUST
+    });
+
+    console.log('student Profile API:', response);
+    
+
+    return response;
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+

@@ -46,6 +46,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const [isShowEmailSendPopup, setIsShowEmailSendPopup] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(true);
   const [isShowConfrimPassword, setIsShowConfirmPassword] = useState(true);
+  const [hasNoEmail, setHasNoEmail] = useState(false);
 
   const [userInfo, setUserInfo] = useState({
     name: '',
@@ -55,6 +56,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     phoneNumber: '',
     parentemail: '',
   });
+
   const [errors, setErrors] = useState({
     name: '',
     email: '',
@@ -63,6 +65,9 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     phoneNumber: '',
     parentemail: '',
   });
+
+  const isStudent =
+    selectedRole?.rolename?.toLowerCase().includes('student') || false;
 
   useEffect(() => {
     const filterResult = roles.find(item => item.rolename.includes('teacher'));
@@ -73,9 +78,25 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     setUserInfo(prev => ({...prev, [key]: value}));
     setErrors(prev => ({...prev, [key]: ''}));
   };
+
+  const onToggleHasNoEmail = () => {
+    if (!isStudent) {
+      return;
+    }
+    setHasNoEmail(prev => !prev);
+    setErrors(prev => ({...prev, email: ''}));
+  };
+
   const handleValidateFields = () => {
     const newErrors: any = {};
-    const {name, email, password, confirmPassword, phoneNumber} = userInfo;
+    const {
+      name,
+      email,
+      password,
+      confirmPassword,
+      phoneNumber,
+      parentemail,
+    } = userInfo;
 
     if (!name.trim()) {
       newErrors.name = AppMessages.nameRequired;
@@ -84,9 +105,19 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     }
 
     if (!email.trim()) {
-      newErrors.email = AppMessages.emailRequired;
-    } else if (!emailRegexSecond.test(email)) {
+      newErrors.email = isStudent && hasNoEmail
+        ? 'Username is required'
+        : AppMessages.emailRequired;
+    } else if (!(isStudent && hasNoEmail) && !emailRegexSecond.test(email)) {
       newErrors.email = AppMessages.invalidEmail;
+    }
+
+    if (isStudent) {
+      if (!parentemail.trim()) {
+        newErrors.parentemail = 'Parent email is required';
+      } else if (!emailRegexSecond.test(parentemail)) {
+        newErrors.parentemail = AppMessages.invalidEmail;
+      }
     }
 
     if (!password.trim()) {
@@ -102,11 +133,12 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     } else if (password !== confirmPassword) {
       newErrors.confirmPassword = AppMessages.passwordNotMatch;
     }
+
     console.log('phonr nuu ', phoneNumber.length);
+
     if (!phoneNumber.trim()) {
       newErrors.phoneNumber = AppMessages.phoneNumRequired;
     }
-
     // else if (!phoneNumberRegex.test(phoneNumber)) {
     //   newErrors.phoneNumber = AppMessages.invalidNumber;
     // }
@@ -123,15 +155,18 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       showToast(AppMessages.internet);
       return;
     }
+
     if (!selectedRole) {
       showToast(AppMessages.selectRole);
       return;
     }
+
     if (handleValidateFields()) {
       setLoading(true);
       handleAddUser();
     }
   };
+
   const handleAddUser = async () => {
     try {
       const data = {
@@ -146,7 +181,9 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
         parentemail: userInfo.parentemail,
         // city: 'rwp',
       };
+
       const response = await addUserService(data);
+
       if (response.statusCode === 200) {
         getOtp(response.data.id);
       } else {
@@ -169,6 +206,7 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     try {
       const response = await registerOtpService({userId: userId});
       console.log('otp resposn e:::::::', response);
+
       if (response.statusCode === 200) {
         otp = response.data.otp;
         setIsShowEmailSendPopup(true);
@@ -239,9 +277,17 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   //     setLoading(false);
   //   }
   // };
+
   const onSelectRole = (role: IRole) => {
     setSelectedrole(role);
     setIsShow(false);
+
+    const isSelectedStudent =
+      role?.rolename?.toLowerCase().includes('student') || false;
+
+    if (!isSelectedStudent) {
+      setHasNoEmail(false);
+    }
   };
 
   const onpressGoogle = async () => {
@@ -257,12 +303,12 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       ) {
         showToast(AppMessages.loginWentWrong);
       } else {
-        // something went wrong
         showToast(AppMessages.wentWrong);
       }
       console.warn('Google sign-in error', error);
     }
   };
+
   const onPressLogin = () => {
     navigation.replace('Login', {});
   };
@@ -270,18 +316,22 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const onPressSelectRole = () => {
     setIsShow(true);
   };
+
   const onHidePopUp = () => {
     setIsShowPopUp(false);
     navigation.replace('Login', {});
   };
+
   const onPressGotoProfile = () => {
     navigation.replace('CompleteProfile', {
       isFromLogin: true,
     });
   };
+
   const onPressTogglePassword = () => {
     setIsShowPassword(!isShowPassword);
   };
+
   const onPressToggleConfirmPassword = () => {
     setIsShowConfirmPassword(!isShowConfrimPassword);
   };
@@ -289,12 +339,14 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
   const onHidePopUpSendEmail = () => {
     setIsShowEmailSendPopup(false);
   };
+
   const onPressSendEMail = () => {
     setIsShowEmailSendPopup(false);
+
     navigation.navigate('ForgetPassword', {
       isFromRegister: true,
       password: userInfo.password,
-      email: userInfo.email,
+      email: isStudent && hasNoEmail ? userInfo.parentemail : userInfo.email,
       Registerotp: otp,
     });
   };
@@ -311,6 +363,8 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
       selectedRole={selectedRole}
       userInfo={userInfo}
       errors={errors}
+      hasNoEmail={hasNoEmail}
+      onToggleHasNoEmail={onToggleHasNoEmail}
       onChange={onChange}
       onSelectRole={onSelectRole}
       onPressRegister={onPressRegister}
@@ -326,4 +380,5 @@ const RegisterScreen = ({navigation}: MainStackScreenProps<'Register'>) => {
     />
   );
 };
+
 export default RegisterScreen;

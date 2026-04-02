@@ -28,6 +28,7 @@ export const postRequest = async (endPoint: string, data: {}) => {
   };
   const response = await axios({
     url: `${baseUrl}${endPoint}`,
+    
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -39,7 +40,9 @@ export const postRequest = async (endPoint: string, data: {}) => {
     },
     data: update,
     timeout: requestTimeout,
+    
   });
+  
   return response;
 };
 

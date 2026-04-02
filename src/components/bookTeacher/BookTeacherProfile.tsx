@@ -68,6 +68,13 @@ interface IProps
 }
 interface ICert {
   teacherProfile: IBookTeacherProfile | null;
+   
+}
+interface IEducationProps extends ICert {
+  selectedSubject: any;
+  setSelectedSubject: (item: any) => void;
+  showDropdown: boolean;
+  setShowDropdown: (value: boolean) => void;
 }
 interface IRating {
   teacherRating: ITeacherRating[];
@@ -237,7 +244,121 @@ const CertificationSection = (props: ICert) => {
     </View>
   );
 };
+const EducationQualificationSection = (props: IEducationProps) => {
+  const education = props.teacherProfile?.educationdeails?.[0];
+  const subjects = props.teacherProfile?.teachingprofile_subjects || [];
 
+  if (!education && !subjects) return null;
+
+  return (
+    <View style={style.eduMainContainer}>
+      
+      {/* 🔵 SUBJECTS CARD */}
+      {subjects && subjects.length > 0 && (
+        <View style={style.eduCard}>
+
+  {/* HEADER */}
+  <View style={style.subjectHeaderRow}>
+    <CustomText
+      fontSize={18}
+      fontType="medium"
+      text="Subjects"
+      color={AppColors.mainHeading}
+    />
+
+    <TouchableOpacity
+      style={style.subjectDropdown}
+      onPress={() => props.setShowDropdown(!props.showDropdown)}
+    >
+      <CustomText
+        fontSize={12}
+        fontType="regular"
+        text={
+          props.selectedSubject?.subjectname || 'Select Subject'
+        }
+        color={
+          props.selectedSubject
+            ? AppColors.black
+            : AppColors.borderColor
+        }
+      />
+      <Icon
+        name="keyboard-arrow-down"
+        size={normalizeFont(18)}
+        color={AppColors.borderColor}
+      />
+    </TouchableOpacity>
+  </View>
+
+  {/* DROPDOWN */}
+  {props.showDropdown && (
+    <View style={style.dropdownList}>
+      {subjects.map((item: any, index: number) => (
+        <TouchableOpacity
+          key={index}
+          style={style.dropdownItem}
+          onPress={() => {
+            props.setSelectedSubject(item);
+            props.setShowDropdown(false);
+          }}>
+          <CustomText
+            fontSize={13}
+            fontType="regular"
+            text={item.subjectname}
+            color={AppColors.black}
+          />
+        </TouchableOpacity>
+      ))}
+    </View>
+  )}
+
+  {/* SUBJECT TAGS */}
+  <View style={style.subjectContainer}>
+    {subjects.map((item: any, index: number) => (
+      <View key={index} style={style.subjectTag}>
+        <CustomText
+          fontSize={12}
+          fontType="medium"
+          text={item.subjectname}
+          color={AppColors.lightBlueText}
+        />
+      </View>
+    ))}
+  </View>
+
+</View>
+      )}
+
+      {/* 🔵 EDUCATION CARD */}
+      {education && (
+        <View style={style.eduCard}>
+          <CustomText
+            fontSize={18}
+            fontType="medium"
+            text="Educational Qualifications"
+            color={AppColors.mainHeading}
+          />
+
+          <View style={style.eduInnerCard}>
+            <CustomText
+              fontSize={15}
+              fontType="medium"
+              text={education.degree}
+              color={AppColors.black}
+            />
+            <CustomText
+              fontSize={13}
+              fontType="regular"
+              text={education.degreetype}
+              color={AppColors.borderColor}
+              style={{marginTop: normalizeHeight(4)}}
+            />
+          </View>
+        </View>
+      )}
+    </View>
+  );
+};
 const RenderRating = (props: IRatingRender) => {
   return (
     <View style={style.renderRatingView}>
@@ -802,7 +923,11 @@ const VideoSection = (props: IVideoProps) => {
     </View>
   );
 };
+
+
 const BookTeacherProfile = (props: IProps) => {
+  const [selectedSubject, setSelectedSubject] = React.useState<any>(null);
+const [showDropdown, setShowDropdown] = React.useState(false);
   return (
     <SafeAreaView
       edges={['top']}
@@ -925,6 +1050,13 @@ const BookTeacherProfile = (props: IProps) => {
                 style={{marginTop: normalizeHeight(6)}}
               />
             </View>
+           <EducationQualificationSection
+  teacherProfile={props.teacherProfile}
+  selectedSubject={selectedSubject}
+  setSelectedSubject={setSelectedSubject}
+  showDropdown={showDropdown}
+  setShowDropdown={setShowDropdown}
+/>
             <ScheduleSingle
               slots={props.slots}
               selectedTimeZone={props.selectedTimeZone}
@@ -987,7 +1119,7 @@ const BookTeacherProfile = (props: IProps) => {
               color={AppColors.lightBlueText}
             />
           </TouchableOpacity>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={props.onPressFreeTrial}
             activeOpacity={activeOpacity}
             style={{
@@ -1002,7 +1134,7 @@ const BookTeacherProfile = (props: IProps) => {
               text={`Free Trial`}
               color={AppColors.white}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity
             onPress={props.onpressBookNow}
             activeOpacity={activeOpacity}
@@ -1105,4 +1237,82 @@ const style = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  eduMainContainer: {
+  paddingHorizontal: normalizeWidth(15),
+  marginTop: normalizeHeight(20),
+},
+
+eduCard: {
+  width: '100%',
+  borderWidth: 1,
+  borderColor: AppColors.borderColor,
+  borderRadius: normalizeFont(10),
+  padding: normalizeWidth(14),
+  backgroundColor: AppColors.white,
+  marginBottom: normalizeHeight(15),
+
+  // 🔥 PREMIUM FEEL
+  shadowColor: '#000',
+  shadowOpacity: 0.05,
+  shadowRadius: 8,
+  elevation: 3,
+},
+
+eduInnerCard: {
+  marginTop: normalizeHeight(10),
+  borderWidth: 1,
+  borderColor: AppColors.lightBlueText,
+  borderRadius: normalizeFont(8),
+  padding: normalizeWidth(12),
+  backgroundColor: '#eef7ff',
+},
+
+subjectContainer: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  marginTop: normalizeHeight(10),
+},
+
+subjectTag: {
+  borderWidth: 1,
+  borderColor: AppColors.lightBlueText,
+  borderRadius: 20,
+  paddingHorizontal: normalizeWidth(12),
+  paddingVertical: normalizeHeight(6),
+  marginRight: normalizeWidth(8),
+  marginBottom: normalizeHeight(8),
+  backgroundColor: '#eef7ff',
+},
+subjectHeaderRow: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: normalizeHeight(8),
+},
+
+subjectDropdown: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  borderWidth: 1,
+  borderColor: AppColors.lightBlueText,
+  borderRadius: normalizeFont(6),
+  paddingHorizontal: normalizeWidth(10),
+  paddingVertical: normalizeHeight(6),
+  backgroundColor: '#f8fafc',
+},
+
+dropdownList: {
+  marginTop: normalizeHeight(6),
+  borderWidth: 1,
+  borderColor: AppColors.borderColor,
+  borderRadius: normalizeFont(8),
+  backgroundColor: AppColors.white,
+},
+
+dropdownItem: {
+  paddingVertical: normalizeHeight(10),
+  paddingHorizontal: normalizeWidth(10),
+  borderBottomWidth: 0.5,
+  borderColor: AppColors.borderColor,
+},
 });

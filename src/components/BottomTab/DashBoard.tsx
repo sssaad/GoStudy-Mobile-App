@@ -22,6 +22,7 @@ import {
 import CustomText from '.././common/reuseable/CustomText';
 import CustomTouchableOpacity from '.././common/reuseable/CustomTouchable';
 import {CardColors} from '../../constants/Config';
+import YoutubePlayer from 'react-native-youtube-iframe';
 import {IUser} from '../../@types/ApiInterfaces/IAuthentication';
 import moment from 'moment';
 import {
@@ -47,7 +48,8 @@ import LinearGradient from 'react-native-linear-gradient';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import {LineChart, PieChart} from 'react-native-gifted-charts';
-import {upcomingAssignmentService} from '../../services/DashBoardServices';
+import {getEnrolledStudentsService, upcomingAssignmentService} from '../../services/DashBoardServices';
+import {teacherProfileService} from '../../services/DashBoardServices';
 import DeletePopup from '../common/popups/DeletePopup';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {
@@ -57,10 +59,15 @@ import {
 } from '../../@types/ApiInterfaces/IBookTeachers';
 import ManageSubscriptionPopup from '../common/popups/ManageSubscriptionPopup';
 import SubscriptionDetailPopup from '../common/popups/SubscriptionDetailPopup';
+
 import RegisterModal from '../common/popups/RegisterModal';
+import { Modal } from 'react-native';
 type ChartDataItem = {
   value: number;
   label: string; // e.g., "Apr 24"
+};
+type Subject = {
+  subjectname: string;
 };
 interface IProps
   extends IBanner,
@@ -388,6 +395,7 @@ const InfoCard = memo((props: IInfo) => (
     </View> */}
 
     <View style={styles.infoCardContainer}>
+      
       <Image
         source={require('../../assets/images/home/EnrolledIcon.webp')}
         style={{
@@ -408,13 +416,13 @@ const InfoCard = memo((props: IInfo) => (
         <CustomText
           fontSize={9}
           text={
-            props.userInfo?.roleid === 2
+            props.userInfo?.roleid == 2
               ? 'Enrolled Students'
               : 'Enrolled Sessions'
           }
           fontType={'bold'}
           color={AppColors.black}
-          style={{marginLeft: normalizeWidth(13)}}
+          style={{ marginLeft: normalizeWidth(13)}}
         />
       </View>
     </View>
@@ -491,6 +499,154 @@ const MainBanner = memo((props: IBanner) => {
 
   );
 });
+// const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
+//   return (
+//     <View style={styles.instructorContainer}>
+//       <View style={styles.instructorTextConatiner}>
+//         <CustomText
+//           fontSize={18}
+//           text={'Upcoming Deadlines'}
+//           fontType={'semiBold'}
+//           color={AppColors.mainHeading}
+//         />
+//       </View>
+//       <FlatList
+//         style={{marginTop: normalizeHeight(15)}}
+//         data={props.allAssignments}
+//         showsHorizontalScrollIndicator={false}
+//         keyExtractor={(_, index) => index.toString()}
+//         showsVerticalScrollIndicator={false}
+//         renderItem={({item}: {item: IAllAssignment}) => {
+//           const daysLeft = moment(item.duedate).diff(
+//             moment().startOf('day'),
+//             'days',
+//           );
+//           return (
+//             <View style={{width: '100%', marginTop: normalizeHeight(10)}}>
+//               <View
+//                 style={{
+//                   flexDirection: 'row',
+//                   alignItems: 'center',
+//                 }}>
+//                 <View
+//                   style={{
+//                     width: normalizeWidth(11),
+//                     height: normalizeWidth(11),
+//                     backgroundColor: 'rgba(235, 12, 12, 0.8)',
+//                     // backgroundColor: AppColors.lightBlueText,
+//                     borderRadius: 100,
+//                     marginRight: normalizeWidth(10),
+//                   }}></View>
+//                 <View>
+//                   <CustomText
+//                     fontSize={14}
+//                     fontType="medium"
+//                     text={`${item.subjectname} Assignment`}
+//                     lineHeight={14}
+//                     color={AppColors.black}
+//                   />
+//                   {daysLeft >= 0 && (
+//                     <TouchableOpacity
+//                       activeOpacity={activeOpacity}
+//                       onPress={() => {
+//                         props.onDownloadFile(
+//                           item.assignmentpath,
+//                           item.studentname ? item.studentname : '',
+//                         );
+//                       }}
+//                       style={{
+//                         borderRadius: normalizeFont(6),
+//                         paddingVertical: normalizeHeight(6),
+//                         paddingHorizontal: normalizeWidth(10),
+//                         backgroundColor: AppColors.lightBlueText,
+//                         alignItems: 'center',
+//                         justifyContent: 'center',
+//                         marginTop: normalizeHeight(5),
+//                         marginLeft: normalizeWidth(5),
+//                       }}>
+//                       <CustomText
+//                         fontSize={13}
+//                         fontType="medium"
+//                         text={'Download'}
+//                         lineHeight={14}
+//                         color={AppColors.white}
+//                       />
+//                     </TouchableOpacity>
+//                   )}
+//                 </View>
+
+//                 <View
+//                   style={{
+//                     alignItems: 'center',
+//                   }}>
+//                   {daysLeft >= 0 && (
+//                     <CustomText
+//                       fontSize={10}
+//                       fontType="light"
+//                       text={
+//                         daysLeft >= 0
+//                           ? daysLeft === 0
+//                             ? `Due Last Day`
+//                             : daysLeft === 1
+//                             ? `Due within 01 Day`
+//                             : `Due in ${daysLeft} Days`
+//                           : ''
+//                       }
+//                       lineHeight={14}
+//                       color={AppColors.black}
+//                       style={{
+//                         marginBottom: normalizeHeight(-7),
+//                       }}
+//                     />
+//                   )}
+//                   <CustomText
+//                     fontSize={11}
+//                     fontType="regular"
+//                     text={item.duedate}
+//                     style={{
+//                       marginTop: normalizeHeight(14),
+//                       backgroundColor: 'rgba(235, 12, 12, 0.8)',
+//                       // backgroundColor: AppColors.lightBlueText,
+//                       borderRadius: normalizeWidth(32),
+//                       paddingHorizontal: normalizeWidth(10),
+//                       paddingTop: normalizeHeight(7),
+//                       paddingBottom: normalizeHeight(5),
+//                       color: AppColors.white,
+//                       minWidth: normalizeWidth(110),
+//                       textAlign: 'center',
+//                       marginLeft: normalizeWidth(20),
+//                     }}
+//                   />
+//                 </View>
+//               </View>
+//             </View>
+//           );
+//         }}
+//         ListEmptyComponent={() => {
+//           return (
+//             <View
+//               style={{
+//                 width: '100%',
+//                 alignItems: 'center',
+//                 justifyContent: 'center',
+//                 minHeight: normalizeHeight(100),
+//               }}>
+//               <CustomText
+//                 fontSize={14}
+//                 text={AppMessages.noAssignments}
+//                 fontType={'bold'}
+//                 color={AppColors.placeholder}
+//                 style={{textAlign: 'center', width: '100%'}}
+//               />
+//             </View>
+//           );
+//         }}
+//       />
+//     </View>
+//   );
+// });
+
+
 const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
   return (
     <View style={styles.instructorContainer}>
@@ -502,9 +658,21 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
           color={AppColors.mainHeading}
         />
       </View>
+
+      {/* ✅ NEW FILTER ADDED (nothing removed) */}
       <FlatList
         style={{marginTop: normalizeHeight(15)}}
-        data={props.allAssignments}
+        data={(props.allAssignments || []).filter(item => {
+          if (!item?.duedate || item.duedate === '0000-00-00')
+            return false;
+
+          const daysLeft = moment(item.duedate).diff(
+            moment().startOf('day'),
+            'days',
+          );
+
+          return daysLeft >= 0; // only upcoming
+        })}
         showsHorizontalScrollIndicator={false}
         keyExtractor={(_, index) => index.toString()}
         showsVerticalScrollIndicator={false}
@@ -513,6 +681,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
             moment().startOf('day'),
             'days',
           );
+
           return (
             <View style={{width: '100%', marginTop: normalizeHeight(10)}}>
               <View
@@ -525,10 +694,11 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                     width: normalizeWidth(11),
                     height: normalizeWidth(11),
                     backgroundColor: 'rgba(235, 12, 12, 0.8)',
-                    // backgroundColor: AppColors.lightBlueText,
                     borderRadius: 100,
                     marginRight: normalizeWidth(10),
-                  }}></View>
+                  }}
+                />
+
                 <View>
                   <CustomText
                     fontSize={14}
@@ -537,6 +707,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                     lineHeight={14}
                     color={AppColors.black}
                   />
+
                   {daysLeft >= 0 && (
                     <TouchableOpacity
                       activeOpacity={activeOpacity}
@@ -591,6 +762,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                       }}
                     />
                   )}
+
                   <CustomText
                     fontSize={11}
                     fontType="regular"
@@ -598,7 +770,6 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
                     style={{
                       marginTop: normalizeHeight(14),
                       backgroundColor: 'rgba(235, 12, 12, 0.8)',
-                      // backgroundColor: AppColors.lightBlueText,
                       borderRadius: normalizeWidth(32),
                       paddingHorizontal: normalizeWidth(10),
                       paddingTop: normalizeHeight(7),
@@ -614,6 +785,7 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
             </View>
           );
         }}
+
         ListEmptyComponent={() => {
           return (
             <View
@@ -638,98 +810,343 @@ const UpcomingDeadlines = memo((props: IUpcomingDeadlines) => {
   );
 });
 const CourseInsctructor = memo((props: ICourseInstrucotrs) => {
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [selectedInstructor, setSelectedInstructor] = useState<any>(null);
+  const [loadingInstructor, setLoadingInstructor] = useState<boolean>(false);
+  const [studentDetails, setStudentDetails] = useState<any>(null);
+
+  const isTeacher = props.userInfo?.roleid === 2;
+
+  const getInstructorDetails = async(
+  teacherId: number,
+  classuserid: string
+) => {
+    try {
+      setModalVisible(true);
+      setLoadingInstructor(true);
+
+      // ✅ FIX: separate variables (IMPORTANT)
+      const profileRes = await teacherProfileService(teacherId);
+
+      // 🔥 STUDENT API (ONLY TEACHER)
+      if (isTeacher) {
+        const studentRes = await getEnrolledStudentsService(
+  teacherId,
+  classuserid
+);
+
+        if (studentRes?.statusCode === 200) {
+          const student = studentRes.data?.student_data?.[0] || null;
+
+          // 🔥 EDUCATION PARSE
+          if (student?.studentEducation) {
+            try {
+              const parsed = JSON.parse(student.studentEducation);
+              student.educationParsed = parsed[0] || null;
+            } catch (e) {}
+          }
+
+          setStudentDetails(student);
+        } else {
+          setStudentDetails(null);
+        }
+      }
+
+      if (profileRes?.statusCode === 200) {
+        setSelectedInstructor(profileRes.data);
+      } else {
+        setSelectedInstructor(null);
+      }
+
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setLoadingInstructor(false);
+    }
+  };
+
+  const profile = selectedInstructor?.profile?.[0];
+
   return (
     <View style={styles.instructorContainer}>
-      <View style={styles.instructorTextConatiner}>
+       <View style={styles.instructorTextConatiner}>
         <CustomText
-          fontSize={18}
-          text={
-            props.userInfo?.roleid === 2
-              ? 'Enrolled Sessions'
-              : 'Course Instructors'
-          }
-          fontType={'semiBold'}
-          color={AppColors.black}
-        />
-        {/* {props.bookedteachersList.length > 0 && (
-          <CustomText
-            fontSize={12}
-            text={'See All'}
-            fontType={'semiBold'}
-            color="#0097EE"
-          />
-        )} */}
+  fontSize={20}
+  text={
+    props.userInfo?.roleid === 2
+      ? 'Enrolled Students'
+      : 'My Tutors'
+  }
+  fontType={'semiBold'}
+  color={AppColors.mainHeading}
+   style={{ marginBottom: 10 }}
+/>
       </View>
+      {/* LIST */}
       <FlatList
-        style={{marginTop: normalizeHeight(15)}}
         horizontal
-        data={props.bookedteachersList}
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(_, index) => index.toString()}
-        showsVerticalScrollIndicator={false}
-        renderItem={({item}: {item: IBookingTeacher}) => {
+        data={props.bookedteachersList || []}
+        keyExtractor={(_, i) => i.toString()}
+        renderItem={({item}: any) => {
+          const id =
+            props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
+              ? item.teacherid
+              : item.studentid;
+
           return (
-            <View
-              style={{
-                alignItems: 'center',
-              }}>
-              <Image
-                source={{
-                  uri:
-                    props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
-                      ? item.teacherimage
-                      : item.studentimage,
-                }}
-                resizeMode="contain"
-                style={{
-                  width: normalizeWidth(86),
-                  height: normalizeWidth(86),
-                  borderRadius: normalizeWidth(86),
-                  borderWidth: 3,
-                  borderColor: '#0097EE',
-                  marginHorizontal: normalizeWidth(11),
-                }}
-              />
-              <CustomText
-                fontSize={10}
-                fontType="regular"
-                text={
-                  props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
+            <TouchableOpacity
+  onPress={() => {
+    const teacherId = item?.teacherid;
+
+    if (!teacherId) {
+      console.log('Missing teacherId ❌', item);
+      return;
+    }
+
+    // 🔥 STUDENT LOGIN (Tutor open karega)
+    if (props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4) {
+      getInstructorDetails(teacherId);
+    }
+
+    // 🔥 TEACHER LOGIN (Student API ke liye classuserid chahiye)
+    else if (props.userInfo?.roleid === 2) {
+      const classId = item?.classuserid;
+
+      if (classId) {
+        getInstructorDetails(teacherId, String(classId));
+      } else {
+        console.log('Missing classuserid ❌', item);
+      }
+    }
+  }}
+>
+              
+              <View style={{alignItems: 'center'}}>
+                
+                <Image
+                  source={{
+                    uri:
+                      props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
+                        ? item.teacherimage
+                        : item.studentimage,
+                  }}
+                  style={styles.avatar}
+                />
+                <CustomText
+                  fontSize={10}
+                  text={props.userInfo?.roleid === 3 || props.userInfo?.roleid === 4
                     ? item.teachername
-                    : item.studentname
-                }
-                style={{
-                  marginTop: normalizeHeight(8),
-                }}
-                color={AppColors.black}
-              />
-            </View>
-          );
-        }}
-        ListEmptyComponent={() => {
-          return (
-            <View
-              style={{
-                width: '100%',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minHeight: normalizeHeight(100),
-              }}>
-              <CustomText
-                fontSize={14}
-                text={
-                  props.userInfo?.roleid === 3
-                    ? AppMessages.noTeachers
-                    : AppMessages.noassignedSession
-                }
-                fontType={'bold'}
-                color={AppColors.placeholder}
-                style={{textAlign: 'center', width: '100%'}}
-              />
-            </View>
+                    : item.studentname} fontType={'bold'}                />
+              </View>
+            </TouchableOpacity>
           );
         }}
       />
+
+      {/* MODAL */}
+      <Modal visible={modalVisible} transparent animationType="fade">
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+
+            {loadingInstructor ? (
+              <Loader loading={true} />
+            ) : isTeacher ? (
+
+              // 🔥 STUDENT UI ONLY
+              <>
+                <View style={styles.headerRow}>
+                  <Text style={styles.title}>Student Details</Text>
+                  <TouchableOpacity onPress={() => setModalVisible(false)}>
+                    <Text style={{fontSize: 18}}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <ScrollView>
+
+                  {/* TOP */}
+                  <View style={styles.topCard}>
+                    <View style={styles.profileRow}>
+                      {/* <Image
+                        source={{uri: studentDetails?.imagepath}}
+                        style={styles.profileImage}
+                      /> */}
+                      <Image
+  source={require('../../assets/images/home/dumyImage.png')}
+  style={styles.profileImage}
+/>
+                      <View>
+                        <Text style={styles.name}>
+                          {studentDetails?.studentname || '-'}
+                        </Text>
+                        <Text>
+                          {studentDetails?.nationalityname || '-'}
+                        </Text>
+                        <Text>
+                          Year: {studentDetails?.educationParsed?.degree || '-'}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  {/* PERSONAL */}
+                  <Text style={styles.sectionTitle}>Personal Details</Text>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Student Name</Text>
+                      <Text>{studentDetails?.studentname || '-'}</Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Email</Text>
+                      <Text>{studentDetails?.studentemail || '-'}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Nationality</Text>
+                      <Text>{studentDetails?.nationalityname || '-'}</Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Gender</Text>
+                      <Text>{studentDetails?.studentgender || '-'}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Date of Birth</Text>
+                      <Text>{studentDetails?.studentdob || '-'}</Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Year / Grade</Text>
+                      <Text>{studentDetails?.educationParsed?.degree || '-'}</Text>
+                    </View>
+</View>
+                  {/* EDUCATION */}
+                  <Text style={styles.sectionTitle}>Educational Details</Text>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>School</Text>
+                      <Text>{studentDetails?.educationParsed?.university || '-'}</Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={{fontWeight:"bold"}}>Curriculum</Text>
+                      <Text>{studentDetails?.educationParsed?.specialization || '-'}</Text>
+                    </View>
+                  </View>
+
+                </ScrollView>
+              </>
+            ) : profile ? (
+
+              // ✅ ORIGINAL TUTOR UI (100% SAME)
+              <>
+                <View style={styles.headerRow}>
+                  <Text style={styles.title}>Tutor Details</Text>
+                  <TouchableOpacity onPress={() => setModalVisible(false)}>
+                    <Text style={{fontSize: 18}}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.topCard}>
+                  <View style={styles.profileRow}>
+                    <Image source={{uri: profile.imagepath}} style={styles.profileImage} />
+                    <View style={{flex: 1}}>
+                      <Text style={styles.name}>
+                        {profile.firstname} {profile.lastname}
+                      </Text>
+                      <Text style={styles.email}>{profile.email}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.tagsRow}>
+                    <View style={styles.tag}>
+                      <Text style={styles.tagText}>
+                        Nationality: {profile.nationalityname}
+                      </Text>
+                    </View>
+                    <View style={styles.tag}>
+                      <Text style={styles.tagText}>
+                        Gender: {profile.gender}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+
+                <ScrollView showsVerticalScrollIndicator={false}>
+                  <Text style={styles.sectionTitle}>Personal Details</Text>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={styles.label}>Tutor Name</Text>
+                      <Text style={styles.value}>
+                        {profile.firstname} {profile.lastname}
+                      </Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={styles.label}>Email</Text>
+                      <Text style={styles.value}>{profile.email}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.row}>
+                    <View style={styles.box}>
+                      <Text style={styles.label}>Nationality</Text>
+                      <Text style={styles.value}>{profile.nationalityname}</Text>
+                    </View>
+
+                    <View style={styles.box}>
+                      <Text style={styles.label}>Gender</Text>
+                      <Text style={styles.value}>{profile.gender}</Text>
+                    </View>
+                  </View>
+
+                  <Text style={styles.sectionTitle}>Professional Details</Text>
+
+                  <View style={styles.row}>
+                    <View style={styles.boxLarge}>
+                      <Text style={styles.label}>Headline</Text>
+                      <Text style={styles.value}>{profile.headline}</Text>
+                    </View>
+
+                    <View style={styles.boxLarge}>
+                      <Text style={styles.label}>Introduction</Text>
+                      <Text style={styles.value}>{profile.intro}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.boxFull}>
+                    <Text style={styles.label}>Bio</Text>
+                    <Text style={styles.value}>{profile.motivedesc}</Text>
+                  </View>
+
+                  <Text style={styles.sectionTitle}>Subjects</Text>
+
+                  <View style={styles.subjectContainer}>
+                    {selectedInstructor?.teachingprofile_subjects?.map(
+                      (item: any, index: number) => (
+                        <View key={index} style={styles.subjectTag}>
+                          <Text style={styles.subjectText}>
+                            {item.subjectname}
+                          </Text>
+                        </View>
+                      ),
+                    )}
+                  </View>
+                </ScrollView>
+              </>
+            ) : null}
+
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 });
@@ -1784,6 +2201,38 @@ const DashBoard = (props: IProps) => {
                 </View>
               )}
 
+              {props.userInfo?.roleid === 2 && (
+  <View
+    style={{
+      marginTop: 15,
+      backgroundColor: '#fff',
+      borderRadius: 12,
+      padding: 10,
+    }}>
+
+    <CustomText
+      text="Click to See Whiteboard Tutorial"
+      fontSize={12}
+      fontType="bold"
+      style={{marginBottom: 4}}
+    />
+
+    <YoutubePlayer
+      height={200}
+      play={false}
+      videoId={'SNoNaAbcsI4'}
+    />
+
+    <CustomText
+      text="Watch the full step-by-step whiteboard guide."
+      fontSize={12}
+      color="#000000"
+      fontType={'bold'}
+      style={{marginTop: 6}}
+    />
+  </View>
+)}
+
             {/* upcomming */}
             {props.userInfo?.roleid !== 4 && (
               <View style={styles.upComingContainer}>
@@ -2820,6 +3269,165 @@ const styles = StyleSheet.create({
     borderColor: AppColors.borderColor,
     borderWidth: 1,
   },
+  avatar: {
+  width: normalizeWidth(86),
+  height: normalizeWidth(86),
+  borderRadius: normalizeWidth(86),
+  borderWidth: 3,
+  borderColor: '#0097EE',
+  marginHorizontal: normalizeWidth(11),
+},
+
+modalContainer: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.5)',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+
+
+
+headerRow: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+},
+
+modalContent: {
+  width: '92%',
+  height: '85%',
+  backgroundColor: '#fff',
+  borderRadius: 12,
+  padding: 15,
+},
+
+title: {
+  fontSize: 16,
+  fontWeight: '600',
+},
+
+topCard: {
+  borderWidth: 1,
+  borderColor: '#E5E7EB',
+  borderRadius: 10,
+  padding: 12,
+  marginTop: 10,
+},
+
+profileRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+},
+
+profileImage: {
+   width: normalizeWidth(60),
+  height: normalizeWidth(60),
+  borderRadius: 100,
+  backgroundColor: '#f2f2f2',
+  borderWidth: 1,
+  borderColor: '#e0e0e0',
+  marginRight:12
+},
+
+name: {
+  fontWeight: '600',
+  fontSize: 14,
+},
+
+email: {
+  fontSize: 12,
+  color: '#6B7280',
+},
+
+tagsRow: {
+  flexDirection: 'row',
+  marginTop: 10,
+},
+
+tag: {
+  backgroundColor: '#E6F4FF',
+  borderColor: '#2196F3',
+  borderWidth: 1,
+  paddingVertical: 4,
+  paddingHorizontal: 10,
+  borderRadius: 20,
+  marginRight: 8,
+},
+
+tagText: {
+  fontSize: 12,
+  color: '#2196F3',
+},
+
+sectionTitle: {
+  marginTop: 15,
+  fontWeight: '600',
+  fontSize: 14,
+},
+
+row: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  marginTop: 10,
+},
+
+box: {
+  width: '48%',
+  borderWidth: 1,
+  borderColor: '#E5E7EB',
+  borderRadius: 8,
+  padding: 10,
+  
+},
+
+boxLarge: {
+  width: '48%',
+  borderWidth: 1,
+  borderColor: '#E5E7EB',
+  borderRadius: 8,
+  padding: 10,
+},
+
+boxFull: {
+  width: '100%',
+  borderWidth: 1,
+  borderColor: '#E5E7EB',
+  borderRadius: 8,
+  padding: 10,
+  marginTop: 10,
+},
+
+label: {
+  fontSize: 12,
+  color: '#6B7280',
+},
+
+value: {
+  fontSize: 14,
+  fontWeight:"bold",
+  marginTop: 4,
+},
+
+subjectContainer: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  marginTop: 10,
+},
+
+subjectTag: {
+  backgroundColor: '#E6F4FF',
+  borderColor: '#2196F3',
+  borderWidth: 1,
+  paddingVertical: 5,
+  paddingHorizontal: 12,
+  borderRadius: 20,
+  marginRight: 8,
+  marginBottom: 8,
+},
+
+subjectText: {
+  color: '#2196F3',
+  fontSize: 12,
+},
 });
 
 export default DashBoard;

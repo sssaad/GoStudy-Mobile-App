@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking } from 'react-native';
+import {Linking} from 'react-native';
 
 import {
   FlatList,
@@ -11,6 +11,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Switch,
 } from 'react-native';
 import CustomText from '../common/reuseable/CustomText';
 import {
@@ -38,6 +39,7 @@ import {useEffect, useRef, useState} from 'react';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {SendEmailPopUp} from '../common/popups/SendEmailPopUp';
+import YoutubePlayer from 'react-native-youtube-iframe';
 
 interface IProps extends ILoader {
   roles: IRole[];
@@ -49,6 +51,8 @@ interface IProps extends ILoader {
   isShowPassword: boolean;
   isShowConfrimPassword: boolean;
   selectedRole: IRole | null;
+  hasNoEmail: boolean;
+  onToggleHasNoEmail: () => void;
   onSelectRole: (role: IRole) => void;
   onChange: (key: string, value: string) => void;
   onPressRegister: () => void;
@@ -73,16 +77,21 @@ interface IUserInfo {
 }
 
 const Register = (props: IProps) => {
-  const [countryCode, setCountryCode] = useState<string>('PK'); // ISO2 code (cca2)
+  const [countryCode, setCountryCode] = useState<string>('PK');
   const [countryPickerVisible, setCountryPickerVisible] =
     useState<boolean>(false);
 
   const phoneInputRef = useRef<PhoneInput | null>(null);
+
+  const isStudent =
+    props.selectedRole?.rolename?.toLowerCase().includes('student') || false;
+
   useEffect(() => {
     if (phoneInputRef.current) {
       phoneInputRef.current.selectCountry(countryCode.toLowerCase());
     }
   }, [countryCode]);
+
   const onSelectCountry = (country: Country): void => {
     setCountryCode(country.cca2);
     setCountryPickerVisible(false);
@@ -115,103 +124,113 @@ const Register = (props: IProps) => {
           title=""
           onPressGotoProfile={props.onPressSendEMail}
         />
+
         <KeyboardAvoidingView behavior="height">
           <ScrollView
             style={styles.innerContainer}
             showsVerticalScrollIndicator={false}>
-            <ImageBackground
-              source={
-                props.selectedRole?.rolename.includes('student')
-                  ? require('../../assets/images/subscription/studentbg.png')
-                  : props.selectedRole?.rolename.includes('teacher')
-                  ? require('../../assets/images/subscription/teacherbg.png')
-                  : require('../../assets/images/subscription/parentbg.png')
-              }
-              resizeMode="stretch"
+            <View
               style={{
-                height: imageAspectHeight(402, 407),
-                paddingTop: normalizeHeight(46),
-                alignItems: 'center',
+                height: imageAspectHeight(402, 237),
                 width: '100%',
-                justifyContent: 'flex-end',
-                paddingBottom: normalizeHeight(5),
+                overflow: 'hidden',
               }}>
-              <View
-                style={{
-                  width: '100%',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    props.onSelectRole(props.roles[1]);
-                  }}>
-                  <FastImage
-                    source={require('../../assets/images/subscription/studentGif.gif')}
-                    style={{
-                      width: props.selectedRole?.rolename.includes('student')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      height: props.selectedRole?.rolename.includes('student')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      borderRadius: 100,
-                    }}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => {
-                    props.onSelectRole(props.roles[0]);
-                  }}>
-                  <FastImage
-                    source={require('../../assets/images/subscription/teacherGif.gif')}
-                    style={{
-                      width: props.selectedRole?.rolename.includes('teacher')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      height: props.selectedRole?.rolename.includes('teacher')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      marginHorizontal: normalizeWidth(20),
-                      borderRadius: 100,
-                    }}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => {
-                    props.onSelectRole(props.roles[2]);
-                  }}>
-                  <FastImage
-                    source={require('../../assets/images/subscription/parentGif.gif')}
-                    style={{
-                      width: props.selectedRole?.rolename.includes('parent')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      height: props.selectedRole?.rolename.includes('parent')
-                        ? normalizeWidth(60)
-                        : normalizeWidth(45),
-                      borderRadius: 100,
-                    }}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              </View>
-            </ImageBackground>
- <Image
-                source={require('../../assets/images/subscription/learnImageLogin.png')}
-                style={{
-                  alignSelf: 'center',
-                  width: normalizeWidth(206),
-                  height: normalizeWidth(106),
-                  marginTop: normalizeHeight(8),
+              <YoutubePlayer
+                height={imageAspectHeight(402, 237)}
+                width={'100%'}
+                play={true}
+                videoId={
+                  props.selectedRole?.rolename.includes('teacher')
+                    ? 'LYPwJboN5aI'
+                    : props.selectedRole?.rolename.includes('parent')
+                    ? 'mv6-Zt2ZBSg'
+                    : 'mv6-Zt2ZBSg'
+                }
+                initialPlayerParams={{
+                  controls: false,
+                  modestbranding: true,
+                  rel: false,
                 }}
-                resizeMode="contain"
               />
+            </View>
+
+            <View
+              style={{
+                width: '100%',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[1]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/studentGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('student')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('student')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[0]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/teacherGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('teacher')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('teacher')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    marginHorizontal: normalizeWidth(20),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => {
+                  props.onSelectRole(props.roles[2]);
+                }}>
+                <FastImage
+                  source={require('../../assets/images/subscription/parentGif.gif')}
+                  style={{
+                    width: props.selectedRole?.rolename.includes('parent')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    height: props.selectedRole?.rolename.includes('parent')
+                      ? normalizeWidth(60)
+                      : normalizeWidth(45),
+                    borderRadius: 100,
+                  }}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
+            </View>
+
+            <Image
+              source={require('../../assets/images/subscription/learnImageLogin.png')}
+              style={{
+                alignSelf: 'center',
+                width: normalizeWidth(206),
+                height: normalizeWidth(106),
+                marginTop: normalizeHeight(8),
+              }}
+              resizeMode="contain"
+            />
+
             <View style={styles.registerContainer}>
               <View
                 style={{
@@ -221,31 +240,18 @@ const Register = (props: IProps) => {
                   justifyContent: 'flex-end',
                   paddingHorizontal: normalizeWidth(20),
                 }}>
-                {/* <CustomText
-              fontSize={14}
-              text={
-                props.selectedRole?.rolename
-                  ? capitalizeWords(props.selectedRole?.rolename)
-                  : ''
-              }
-              fontType={'semiBold'}
-              color={AppColors.black}
-            /> */}
-            
-            <View style={{marginRight:normalizeHeight(17)}}>
-  <CustomText
-    fontSize={normalizeFont(14)}
-    fontType="bold"
-    color={AppColors.black}
-    text={
-      `You're Registering as a ${
-        props.selectedRole?.rolename
-          ? capitalizeWords(props.selectedRole?.rolename)
-          : ''
-      }`
-    }
-  />
-</View>
+                <View style={{marginRight: normalizeHeight(17)}}>
+                  <CustomText
+                    fontSize={normalizeFont(14)}
+                    fontType="bold"
+                    color={AppColors.black}
+                    text={`You're Registering as a ${
+                      props.selectedRole?.rolename
+                        ? capitalizeWords(props.selectedRole?.rolename)
+                        : ''
+                    }`}
+                  />
+                </View>
 
                 <TouchableOpacity
                   onPress={props.onPressSelectRole}
@@ -258,12 +264,10 @@ const Register = (props: IProps) => {
                     borderWidth: 0.6,
                     flexDirection: 'row',
                     alignItems: 'center',
-                   
                   }}>
                   <CustomText
                     fontSize={14}
                     text={
-                      
                       props.selectedRole?.rolename
                         ? capitalizeWords(props.selectedRole?.rolename)
                         : ''
@@ -278,6 +282,7 @@ const Register = (props: IProps) => {
                     style={{marginLeft: normalizeWidth(10)}}
                   />
                 </TouchableOpacity>
+
                 {props.isSHow && (
                   <View
                     style={{
@@ -300,7 +305,6 @@ const Register = (props: IProps) => {
                           key={item.roleid}
                           onPress={() => {
                             props.onSelectRole(item);
-                            // setDropdownVisible(false);
                           }}
                           style={{
                             paddingVertical: 10,
@@ -330,7 +334,7 @@ const Register = (props: IProps) => {
                   </View>
                 )}
               </View>
-             
+
               <View style={styles.registerInnerContainer}>
                 <CustomText
                   fontSize={22}
@@ -363,15 +367,50 @@ const Register = (props: IProps) => {
                   }}
                 />
 
+                {isStudent && (
+                  <View style={styles.toggleContainer}>
+                    <Switch
+                      value={props.hasNoEmail}
+                      onValueChange={props.onToggleHasNoEmail}
+                      trackColor={{false: '#D9D9D9', true: '#A7D3FF'}}
+                      thumbColor={
+                        props.hasNoEmail ? AppColors.lightBlueText : '#FFFFFF'
+                      }
+                    />
+                    <View style={{marginLeft: normalizeWidth(10), flex: 1}}>
+                      <CustomText
+                        fontSize={13}
+                        text={"I don't have an email"}
+                        fontType={'semiBold'}
+                        color={AppColors.black}
+                      />
+                      <CustomText
+                        fontSize={11}
+                        text={'OTP via Parent Email'}
+                        fontType={'regular'}
+                        color={AppColors.placeholder}
+                      />
+                    </View>
+                  </View>
+                )}
+
                 <TextInput
                   style={styles.textInputStyling}
                   value={props.userInfo.email}
                   placeholderTextColor={AppColors.placeholder}
                   maxLength={255}
-                  keyboardType="email-address"
-                  placeholder="Your Email"
+                  keyboardType={
+                    isStudent && props.hasNoEmail ? 'default' : 'email-address'
+                  }
+                  autoCapitalize="none"
+                  placeholder={
+                    isStudent && props.hasNoEmail
+                      ? 'Your Username'
+                      : 'Your Email'
+                  }
                   onChangeText={text => props.onChange('email', text)}
                 />
+
                 <CustomText
                   fontSize={12}
                   text={props.errors.email}
@@ -382,31 +421,8 @@ const Register = (props: IProps) => {
                     marginTop: normalizeHeight(-3),
                   }}
                 />
-                
-                {props.selectedRole?.rolename?.includes('student') && (
-  <>
-    <TextInput
-      style={styles.textInputStyling}
-      value={props.userInfo.parentemail}
-      placeholderTextColor={AppColors.placeholder}
-      maxLength={255}
-      keyboardType="email-address"
-      placeholder="Parent Email"
-      onChangeText={text => props.onChange('parentemail', text)}
-    />
 
-    <CustomText
-      fontSize={12}
-      text={props.errors.parentemail}
-      fontType={'light'}
-      style={{
-        width: normalizeWidth(292),
-        color: AppColors.danger,
-        marginTop: normalizeHeight(-3),
-      }}
-    />
-  </>
-)}
+        
 
                 <View>
                   <TextInput
@@ -425,7 +441,6 @@ const Register = (props: IProps) => {
                       position: 'absolute',
                       right: normalizeWidth(10),
                       bottom: normalizeHeight(15),
-                      // paddingVertical: normalizeHeight(10),
                       paddingTop: normalizeHeight(30),
                     }}>
                     <Feather
@@ -467,7 +482,6 @@ const Register = (props: IProps) => {
                       position: 'absolute',
                       right: normalizeWidth(10),
                       bottom: normalizeHeight(15),
-                      // paddingVertical: normalizeHeight(10),
                       paddingTop: normalizeHeight(30),
                     }}>
                     <Feather
@@ -477,6 +491,7 @@ const Register = (props: IProps) => {
                     />
                   </TouchableOpacity>
                 </View>
+
                 <CustomText
                   fontSize={12}
                   text={props.errors.confirmPassword}
@@ -487,21 +502,10 @@ const Register = (props: IProps) => {
                     marginTop: normalizeHeight(-3),
                   }}
                 />
-                {/* <TextInput
-              style={styles.textInputStyling}
-              keyboardType="phone-pad"
-              maxLength={11}
-              value={props.userInfo.phoneNumber}
-              placeholderTextColor={AppColors.placeholder}
-              placeholder="Phone Number"
-              onChangeText={text => props.onChange('phoneNumber', text)}
-            /> */}
+
                 <View
                   style={{
                     ...styles.textInputStyling,
-
-                    // borderColor: AppColors.borderColor,
-                    // borderWidth: 0,
                     borderRadius: normalizeFont(7),
                   }}>
                   <PhoneInput
@@ -512,15 +516,7 @@ const Register = (props: IProps) => {
                       props.onChange('phoneNumber', text);
                     }}
                     onPressFlag={toggleCountryPicker}
-                    style={
-                      {
-                        // borderWidth: 1,
-                        // borderColor: '#E6E6E6',
-                        // paddingLeft: normalizeWidth(13),
-                        // paddingRight: normalizeWidth(13),
-                        // paddingVertical: normalizeHeight(15),
-                      }
-                    }
+                    style={{}}
                     textStyle={{
                       fontSize: normalizeFont(14),
                       color: AppColors.black,
@@ -529,7 +525,7 @@ const Register = (props: IProps) => {
                     }}
                     textProps={{
                       placeholder: 'Enter a phone number...',
-                      maxLength: 20, // ✅ limit input length
+                      maxLength: 20,
                       keyboardType: 'phone-pad',
                     }}
                   />
@@ -547,6 +543,7 @@ const Register = (props: IProps) => {
                     />
                   )}
                 </View>
+
                 <CustomText
                   fontSize={12}
                   text={props.errors.phoneNumber}
@@ -557,6 +554,31 @@ const Register = (props: IProps) => {
                     marginTop: normalizeHeight(-3),
                   }}
                 />
+        {isStudent && (
+                  <>
+                    <TextInput
+                      style={styles.textInputStyling}
+                      value={props.userInfo.parentemail}
+                      placeholderTextColor={AppColors.placeholder}
+                      maxLength={255}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      placeholder="Parent Email"
+                      onChangeText={text => props.onChange('parentemail', text)}
+                    />
+
+                    <CustomText
+                      fontSize={12}
+                      text={props.errors.parentemail}
+                      fontType={'light'}
+                      style={{
+                        width: normalizeWidth(292),
+                        color: AppColors.danger,
+                        marginTop: normalizeHeight(-3),
+                      }}
+                    />
+                  </>
+                )}
                 <CustomTouchableOpacity
                   style={{marginTop: normalizeHeight(28.1), borderRadius: 30}}
                   text={'Register'}
@@ -568,42 +590,35 @@ const Register = (props: IProps) => {
                   fontType={'bold'}
                   onPress={props.onPressRegister}
                 />
- {props.selectedRole?.rolename?.includes('teacher') && (
-  <TouchableOpacity
-    onPress={() =>
-      Linking.openURL('https://www.youtube.com/watch?v=LYPwJboN5aI&t')
-    }
-    activeOpacity={0.7}
-    style={{
-      marginTop: normalizeHeight(15),
-      alignSelf: 'center',
-      flexDirection: 'row',
-    }}
-  >
-    <CustomText
-      text="Confused? "
-      fontSize={normalizeFont(14)}
-      fontType="medium"
-      color={AppColors.placeholderColor}
-    />
-    <CustomText
-      text="Watch How to Register as a Tutor"
-      fontSize={normalizeFont(14)}
-      fontType="bold"
-      color="#32CD32"
-    />
-  </TouchableOpacity>
-)}
 
+                {props.selectedRole?.rolename?.includes('teacher') && (
+                  <TouchableOpacity
+                    onPress={() =>
+                      Linking.openURL(
+                        'https://www.youtube.com/watch?v=LYPwJboN5aI&t',
+                      )
+                    }
+                    activeOpacity={0.7}
+                    style={{
+                      marginTop: normalizeHeight(15),
+                      alignSelf: 'center',
+                      flexDirection: 'row',
+                    }}>
+                    <CustomText
+                      text="Confused? "
+                      fontSize={normalizeFont(14)}
+                      fontType="medium"
+                      color={AppColors.placeholderColor}
+                    />
+                    <CustomText
+                      text="Watch How to Register as a Tutor"
+                      fontSize={normalizeFont(14)}
+                      fontType="bold"
+                      color="#276221"
+                    />
+                  </TouchableOpacity>
+                )}
 
-                {/* <Text style={styles.loginText}>
-              Already have an account?{' '}
-              <Text
-                style={[styles.loginText, {color: AppColors.primaryColor}]}
-                onPress={props.onPressLogin}>
-                Login Now!{' '}
-              </Text>
-            </Text> */}
                 <View
                   style={{
                     marginTop: normalizeHeight(16),
@@ -613,7 +628,7 @@ const Register = (props: IProps) => {
                 </View>
               </View>
             </View>
-            {/* Copyright */}
+
             <CustomText
               fontSize={14}
               text={'© 2025 Go Study. All Rights Reserved'}
@@ -630,6 +645,7 @@ const Register = (props: IProps) => {
     </SafeAreaView>
   );
 };
+
 export default Register;
 
 const styles = StyleSheet.create({
@@ -651,12 +667,24 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.regular,
     marginVertical: normalizeHeight(6.51),
   },
+  toggleContainer: {
+  width: normalizeWidth(360),
+  borderColor: AppColors.borderColor,
+  borderWidth: 1,
+  borderRadius: normalizeFont(7),
+  paddingHorizontal: normalizeWidth(12),
+  paddingVertical: normalizeHeight(10),
+  flexDirection: 'row',
+  alignItems: 'center',
+
+  marginTop: normalizeHeight(-4),
+  marginBottom: normalizeHeight(14.51),
+},
   registerInnerContainer: {
     alignItems: 'center',
     marginTop: normalizeHeight(16),
   },
   registerContainer: {
-    // marginTop: normalizeHeight(35),
     marginBottom: 10,
     paddingHorizontal: normalizeWidth(36),
     width: '100%',
@@ -676,7 +704,6 @@ const styles = StyleSheet.create({
   },
   textInpuViews: {
     marginBottom: normalizeHeight(15),
-    // backgroundColor: AppColors.innerCardBg,
     borderRadius: borderRadius,
     borderColor: AppColors.borderColor,
     borderWidth: 1,

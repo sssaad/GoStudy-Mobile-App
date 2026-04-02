@@ -40,4 +40,6 @@ export const Apinames = {
 
   monhtlyPaymentIntent: 'create_monthly_subscription_payment_intent',
   cancelPlan: 'cancel_subscription',
+  recordings: 'gRestController_Thirdparty.php',
+  runStoredProcedure: 'runStoredProcedure',
 };

@@ -369,6 +369,10 @@ export interface IBookTeacherProfile {
   teacheravailability: IBookTeacherAvailability[];
   teachingprofile: ITeachingProfileinProfile[];
   video: IVideoProfile[];
+  teachingprofile_subjects?: {
+  subjectname: string;
+}[];
+
 }
 
 export interface IBookTeacherAvailability {

@@ -75,35 +75,41 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
     }
   };
 
-  const buildCalenderData = (
-    sessionList: IUpcommingSession[],
-    month: moment.Moment,
-  ) => {
-    try {
-      const startOfMonth = month.clone().startOf('month');
-      const daysInMonth = startOfMonth.daysInMonth();
-      const newData: DayBoxProps[] = [];
+ // ONLY CHANGE MARKED WITH ✅ FIX COMMENT
 
-      for (let i = 0; i < daysInMonth; i++) {
-        const date = startOfMonth.clone().add(i, 'days');
-        const dateStr = date.format('YYYY-MM-DD');
-        const sessions = sessionList.filter(item => item.bookdate === dateStr);
-        console.log('also check filter  session ::', sessions);
-        newData.push({
-          date: dateStr,
-          dayOfWeek: date.format('ddd'),
-          sessions,
-        });
-      }
+const buildCalenderData = (
+  sessionList: IUpcommingSession[],
+  month: moment.Moment,
+) => {
+  try {
+    const startOfMonth = month.clone().startOf('month');
+    const daysInMonth = startOfMonth.daysInMonth();
+    const newData: DayBoxProps[] = [];
 
-      setScheduleList(newData);
-      console.log('Check updted schdule ::', newData);
-    } catch (error) {
-      console.error('Error building calendar data:', error);
-    } finally {
-      setLoading(false);
+    for (let i = 0; i < daysInMonth; i++) {
+      const date = startOfMonth.clone().add(i, 'days');
+      const dateStr = date.format('YYYY-MM-DD');
+
+      // ✅ FIX (ONLY THIS LINE CHANGED)
+      const sessions = sessionList.filter(item => {
+        const itemDate = item.bookdate?.split(' ')[0];
+        return itemDate === dateStr;
+      });
+
+      newData.push({
+        date: dateStr,
+        dayOfWeek: date.format('ddd'),
+        sessions,
+      });
     }
-  };
+
+    setScheduleList(newData);
+  } catch (error) {
+    console.error('Error building calendar data:', error);
+  } finally {
+    setLoading(false);
+  }
+};
   const openPicker = () => {
     setMonthPickerVisible(true);
   };
@@ -182,3 +188,4 @@ const ScheduleScreen = ({navigation}: AppScreenProps<'Schedule'>) => {
 };
 
 export default ScheduleScreen;
+
